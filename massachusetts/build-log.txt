@@ -1,12 +1,16 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state MA --core /home/claude/sdf/Core --out /home/claude/work1/MA --data /home/claude/work1/MA/data --extras ma_core_extras
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state MA --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MA_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MA_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras ma_core_extras
 reading the core for Massachusetts ...
 [core] subjects: 138,414 school rows kept; dropped 63,478 rows with no school id and 2,860 with an id but no school record
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 15 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 159 rows
 [core] comparison schools: 15,273 rows
 [core] MRA surveys: 4 rows
   subject rows added from SchoolDigger's bulk file: 14,887 (Massachusetts 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
   subject rows 153,301 · roster rows 159 (15 schools) · comparison rows 15,273 (1674 schools) · MRA surveys 4
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   exits: 14 of 15 roster schools carry an expiration date; 12 past it by more than 30 days (exited), 0 inside the grace window, 2 in the future, 1 undated (1 with a start date)
   1,689 schools · 411 districts
@@ -40,17 +44,29 @@ folding in Massachusetts's own measures (ma_core_extras) ...
     set aside: school-percentile-2025.xlsx: the 2025 percentile research file: the indicator percentiles behind the 2025 accountability percentile, which the classification file already carries; 2023-2025 only
     set aside: criterion-referenced-percentage-2025.xlsx: the 2025 criterion-referenced research file: the target calculations by student group behind the 2025 target percentage, which the classification file already carries
     set aside: federal-designations-2025.xlsx: the 2025 federal designations lists (CSI, TSI, ATSI): a category, and the classification file carries each school's classification
-    NCES directory: 1,967 federal-to-state id pairs from the cache (8 CCD files unchanged)
-    state files: 282,622 rows over 11 families from the cache (files unchanged)
+    NCES directory: 1,967 federal-to-state id pairs for Massachusetts from 8 CCD files (2016-17 to 2023-24), cached
+    reading attendance ...
+    reading discipline ...
+    reading retention ...
+    reading mcas ...
+    reading legacy ...
+    reading postsec ...
+    reading dart ...
+    reading progression ...
+    reading masscore ...
+    reading cte ...
+    reading accountability ...
+    state files: 282,622 rows over 11 families, cached in cache/
   Massachusetts measures per school-year: 18,424 school-years, 62 measure keys; closure-year values set aside 56,816; beyond the page's last year 0; chronic_absent_ma 2018-2026 (12,777 values); pct_disciplined 2015-2025 (16,545 values); teacher_retention 2015-2026 (17,751 values); sgp_ela 2018-2025 (7,832 values); acct_percentile 2018-2025 (9,238 values); target_pct 2018-2025 (6,347 values); grad_rate_4yr 2015-2025 (3,521 values)
   crosswalk: NCES's organization code for each federal id, audited against the state files' own school names within district
     1,673 of 1,689 schools carry an organization code in NCES's directory; Leader in Me 15 of 15, comparison 1,658 of 1,674; 1,673 appear in at least one state file
-    names within district: the state files' school name agrees with DOMO's on 1,668 of 1,674 crosswalked schools, the district on 1,673 of 1,673; 0 pairs re-pointed to a folded id; 1 shared codes settled; 1 school carries more than one code across the years
+    names within district: the state files' school name agrees with DOMO's on 1,667 of 1,674 crosswalked schools, the district on 1,673 of 1,673; 0 pairs re-pointed to a folded id; 1 shared codes settled; 1 school carries more than one code across the years
     name disagreement: DOMO 'Vassal Lane Upper School' vs state 'Darby Vassall Upper School' (00490320)
     name disagreement: DOMO 'Stone Therapeutic Day Middle School' vs state 'Stone at Westall School' (00950326)
     name disagreement: DOMO 'J F Kennedy Memorial' vs state 'JFK School' (01010013)
     name disagreement: DOMO 'Leonard Middle School' vs state 'Francis M Leahy Middle' (01490090)
     name disagreement: DOMO 'Fecteau-Leary Junior/Senior High School' vs state 'Harold Durgin Success Academy' (01630525)
+    name disagreement: DOMO 'Saltonstall School' vs state 'Sarah Parker Remond School' (02580050)
     name disagreement: DOMO 'Bridgewater Middle School' vs state 'Edward J. O’Donoghue Middle School' (06250320)
   membership: Leader in Me schools counted per year on the cards {2015: 1, 2016: 2, 2017: 3, 2018: 4, 2019: 5, 2022: 4, 2023: 3, 2024: 11, 2025: 11, 2026: 4} (the core's own status)
   value check of the join (files the map was not built from): DOMO's graduation rate is the state's four-year cohort rate within a point on 2093 of 2094 school-years (to the decimal on 2093); DOMO's enrollment against the discipline file's on 1673 schools, r = 0.997, median size difference 3.6%
@@ -77,14 +93,14 @@ building matched pairs, inside each band ...
 best-performing schools: 2 of 4 counted schools, 63 measures in 16 outcomes
 
 wrote ma_payload.json  (39.1 MB, 58,673 rows) · page kind descriptive (4 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-10-06', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '80c29b2972e0'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
 
 $ python3 build2.py ma_payload.json MA_Dashboard.html MA_Methods.html
 payload 39.1 MB -> 3.26 MB gzip
 MA_Dashboard.html: 4566 KB
 MA_Methods.html: 72 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state MA --work /home/claude/work1/MA
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state MA --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MA_A
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -124,9 +140,9 @@ ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 24 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 6 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [24 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [6 Year 0 rows]
 ok   schools with no start date appear in neither group  [0 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -156,7 +172,7 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [257 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [275 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [445 schools]
 ok   the school count never exceeds the band-slice count  [1461 schools vs 1788 band slices]
@@ -179,7 +195,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.1s]
+ok   load time is workable  [0.5s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -216,7 +232,7 @@ ok   the matched view shrinks or equals the Leader in Me count  [3 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
 ok   Springfield generates cards or says there is nothing to report  [6 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.1657071682150993, 'n1': 4, 'n2': 1457}]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.1657071682150992, 'n1': 4, 'n2': 1457}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -233,11 +249,11 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [129 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [138,594 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [129,318 bytes]
 ok   the pptx export is named for the state and chart  [MA_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Massachusetts_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [140,559 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [131,833 bytes]
 ok   the docx export is named for the state and chart  [MA_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Massachusetts_schools.docx]
-ok   the research pack downloads with its sections  [32,681 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
+ok   the research pack downloads with its sections  [32,682 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
@@ -279,14 +295,14 @@ ok   a descriptive page says so on the methods page
 166 of 166 checks pass · 4 skipped
 ==========================================================================
 
-$ python3 /home/claude/sdf/Build/states/ma_core_verify.py --work /home/claude/work1/MA
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/ma_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MA_A
 
 Massachusetts's own measures
 --------------------------------------------------------------------------
 ok   the crosswalk reaches every Leader in Me school  [15 of 15]
 ok   the crosswalk reaches most comparison schools  [1,658 of 1,674]
 ok   NCES's own id pairs anchor the crosswalk  [1,674 pairs for 1,689 schools]
-ok   the state files' own school names agree with DOMO's on nearly every crosswalked school (the second audit of the join)  [1,668 of 1,674; 6 read one by one, none Leader in Me]
+ok   the state files' own school names agree with DOMO's on nearly every crosswalked school (the second audit of the join)  [1,667 of 1,674; 7 read one by one, none Leader in Me]
 ok   the state files' district agrees with DOMO's on nearly every crosswalked school  [1,673 of 1,673]
 ok   DOMO's graduation rate is the state's four-year cohort rate within a point on nearly every school-year both carry (an independent check of the join)  [2093 of 2094]
 ok   DOMO's enrollment tracks the discipline file's on the crosswalked schools  [r = 0.997 on 1673 schools]
@@ -360,7 +376,7 @@ ok   the state's 2025-26 values (attendance, retention, pathways) are on the pag
 ok   the pack's pathways enrollment stops at 2024-25 and starts at 2021-22
 ok   every exclusion is counted on the cleaning audit
 ok   the rounding defect of the bulk export is on the methods page and in the pull manifest's terms
-ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 15,911 school-years]
+ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 15,917 school-years]
 ok   no Leader in Me card member is a school-year the core dropped  [48 Leader in Me school-years on the cards]
 ok   every Leader in Me card member is a school the headline's roster counts  [15 schools]
 ok   no card member sits past the core's last year  [2026 vs 2026]

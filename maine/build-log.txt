@@ -1,40 +1,45 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state ME --core /home/claude/sdf/Core --out /home/claude/work1/ME --data /home/claude/work1/ME/data
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state ME --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ME_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ME_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache
 reading the core for Maine ...
 [core] subjects: 22,892 school rows kept; dropped 13,498 rows with no school id and 1,033 with an id but no school record
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 3 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 30 rows
 [core] comparison schools: 4,549 rows
 [core] MRA surveys: 0 rows
-  subject rows 22,892 · roster rows 30 (3 schools) · comparison rows 4,549 (579 schools) · MRA surveys 0
+  subject rows added from SchoolDigger's API: 1,347 (Maine 2025-26 results (SchoolDigger API, the source of DOMO's subject file))
+  subject rows 24,239 · roster rows 30 (3 schools) · comparison rows 4,549 (579 schools) · MRA surveys 0
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   exits: 3 of 3 roster schools carry an expiration date; 3 past it by more than 30 days (exited), 0 inside the grace window, 0 in the future, 0 undated (0 with a start date)
-  582 schools · 198 districts
+  582 schools · 200 districts
 applying the cleaning rules ...
-  10,546 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]
-  Leader in Me school-years counted: 0 of 27 reviewed
-  no start date: 1 schools · dated exits: 2 (school-years after an exit with rows: 0) · aggregate 'All grades' rows used 4098, skipped 2163
-  achievement levels as measures: no (four levels, numbered from the bottom; proficiency is the top 2; 7.9% of rows in years and subjects whose levels add up; not offered because the levels add up on too few rows to stand as measures)
+  11,445 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+  Leader in Me school-years counted: 0 of 30 reviewed
+  no start date: 0 schools · dated exits: 3 (school-years after an exit with rows: 0) · aggregate 'All grades' rows used 4977, skipped 2631
+  achievement levels as measures: no (four levels, numbered from the bottom; proficiency is the top 2; 7.5% of rows in years and subjects whose levels add up; not offered because the levels add up on too few rows to stand as measures)
   level values blanked on 6 year-subject cells that do not add up: 2021-22 ELA, 2021-22 Math, 2021-22 Science, 2022-23 ELA, 2022-23 Math, 2022-23 Science
-  proficiency = levels 3 and 4 on 7.8% of rows
+  proficiency = levels 3 and 4 on 7.4% of rows
   statewide jump: ELA 2022->2023: 84.0 -> 63.8 (-20.2)
   statewide jump: Math 2022->2023: 83.6 -> 50.1 (-33.4)
-  school type from NCES: Title I on 527 schools (323 yes), charter 12, magnet 1, alternative 0; Title I published 2017-2022, carried forward after
+  school type from NCES: Title I on 528 schools (324 yes), charter 12, magnet 1, alternative 0; Title I published 2017-2022, carried forward after
 building matched pairs, inside each band ...
   pairs 0  by band {'Primary': {'pairs': 0, 'unmatched': 0}, 'Secondary': {'pairs': 0, 'unmatched': 0}}
   MRA: 0 surveys · 0 schools · 0 sentinel values · 0 shells
-  headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 0, 'comp_n': 265, 'lim_change': None, 'comp_change': -25.6, 'p': None} · without the 0 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 0, 'comp_n': 265, 'lim_change': None, 'comp_change': -25.6, 'p': None}
-  roster: 0 counted, 2 exited, 0 not counted yet, 1 not counted
+  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 0, 'comp_n': 260, 'lim_change': None, 'comp_change': -24.34, 'p': None} · without the 0 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 0, 'comp_n': 260, 'lim_change': None, 'comp_change': -24.34, 'p': None}
+  roster: 0 counted, 3 exited, 0 not counted yet, 0 not counted
 best-performing schools: 0 of 0 counted schools, 9 measures in 6 outcomes
 
-wrote me_payload.json  (4.3 MB, 10,546 rows) · page kind territory (0 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-10-06', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '80c29b2972e0'}
+wrote me_payload.json  (4.6 MB, 11,445 rows) · page kind territory (0 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
 
 $ python3 build2.py me_payload.json ME_Dashboard.html ME_Methods.html
-payload 4.3 MB -> 0.22 MB gzip
-ME_Dashboard.html: 608 KB
-ME_Methods.html: 37 KB
+payload 4.6 MB -> 0.23 MB gzip
+ME_Dashboard.html: 625 KB
+ME_Methods.html: 39 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state ME --work /home/claude/work1/ME
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state ME --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ME_A
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -77,14 +82,14 @@ ok   no Leader in Me row counted before its Year 1  [0 rows]
 ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 0 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
 ok   Year 0 rows carry no years-in-process credit  [0 Year 0 rows]
-ok   schools with no start date appear in neither group  [1 schools]
+ok   schools with no start date appear in neither group  [0 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
 ok   exited schools keep their true Leader in Me years  [0 exited schools with counted years]
 ok   the exit counts on the methods page match the rule  [3 exited (0 from DOMO's flags)]
 ok   lim_exit carries every exited school and nothing else
 ok   the roster section lists every roster school once
-ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'exited': 2, 'not counted': 1}]
+ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'exited': 3}]
 ok   an exited school's reason names its expiration and the grace rule, or DOMO's own flag
 ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
@@ -97,10 +102,10 @@ ok   no level measure is offered when the level structure is unconfirmed  [the l
 ok   school names and start dates are in the payload for the pack
 skip MRA pack rows  [no surveys]
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [40 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [60 rows]
 ok   Lighthouse schools are inside the Leader in Me family
-ok   combined-grade schools appear in both bands  [153 schools]
-ok   the school count never exceeds the band-slice count  [265 schools vs 265 band slices]
+ok   combined-grade schools appear in both bands  [154 schools]
+ok   the school count never exceeds the band-slice count  [260 schools vs 260 band slices]
 skip matching contract  [no pairs (too few Leader in Me schools)]
 ok   no MRA value of exactly 100 survives into the payload
 ok   every MRA value sits on the published scale
@@ -122,9 +127,9 @@ ok   the incidents card shows exactly when the payload carries an incident trend
 ok   the state extras card shows exactly when the payload carries state measures  [no state files]
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
 skip headline recompute  [fewer than two schools a side]
-ok   the district filter re-renders the headline  [In Portland Public Schools schools, between 2021-22 and 2024-25, schools fell 19.6% on Per]
+ok   the district filter re-renders the headline  [In Portland Public Schools schools, between 2021-22 and 2025-26, schools fell 18.2% on Per]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools]
-ok   choosing 'Title I schools' narrows the view and names it  [157 of 540 schools; In Maine Title I schools, between 2021-22 and 2024-25, schools fell 23.3% on Per]
+ok   choosing 'Title I schools' narrows the view and names it  [157 of 541 schools; In Maine Title I schools, between 2021-22 and 2025-26, schools fell 22.0% on Per]
 ok   every school in the 'Title I schools' view carries that attribute
 ok   Title I status is known for most schools on the page  [97.6%]
 ok   the Primary band filter re-renders without error
@@ -141,11 +146,11 @@ ok   Portland Public Schools generates cards or says there is nothing to report 
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 skip MRA tab  [no surveys]
-ok   export c1.pptx downloads, opens and carries the chart image  [81,043 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [84,829 bytes]
 ok   the pptx export is named for the state and chart  [ME_Percent_meeting_the_standard_year_by_year_Maine_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [78,712 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [83,539 bytes]
 ok   the docx export is named for the state and chart  [ME_Percent_meeting_the_standard_year_by_year_Maine_schools.docx]
-ok   the research pack downloads with its sections  [4,278 rows, sections ['about', 'growth_test', 'look_alike', 'movement', 'mra', 'report_card', 'school', 'school_values']]
+ok   the research pack downloads with its sections  [4,387 rows, sections ['about', 'growth_test', 'look_alike', 'movement', 'mra', 'report_card', 'school', 'school_values']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades

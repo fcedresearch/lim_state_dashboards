@@ -2,12 +2,12 @@
  "state": "AZ",
  "name": "Arizona",
  "folder": "arizona",
- "built": "2026-11-12",
- "seconds": 110,
+ "built": "2026-11-23",
+ "seconds": 63,
  "builder": "build_payload_core.py",
  "page_kind": "full",
- "lim_headline_n": 72,
- "schools": 2087,
+ "lim_headline_n": 79,
+ "schools": 2094,
  "years": [
   2015,
   2026
@@ -20,9 +20,9 @@
    "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-11-12"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
@@ -37,30 +37,41 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/sdf/Build/work/AZ/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AZ_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 151415
   },
   "roster": {
-   "path": "/home/claude/sdf/Build/work/AZ/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AZ_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 1043
   },
   "comparison": {
-   "path": "/home/claude/sdf/Build/work/AZ/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AZ_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 15083
   },
   "mra": {
-   "path": "/home/claude/sdf/Build/work/AZ/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AZ_A/data/All MRA Surveys.csv",
    "rows": 126
   }
  },
  "state_files": [
+  "LiM roster with start dates_AZ.csv",
+  "School Grade_AZ/",
   "SchoolDigger API_AZ_2026/",
   "sd_newest_audit.json",
   "sd_newest_subjects.csv"
  ],
+ "start_dates": {
+  "applied": 124,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "AZ": "LiM roster with start dates_AZ.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 1916973,
+ "dashboard_bytes": 1922849,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -81,16 +92,16 @@
    "kind": "rows",
    "family": "academic",
    "years": {
-    "2015": 5989,
-    "2016": 7272,
-    "2017": 7408,
-    "2018": 7546,
-    "2019": 6580,
-    "2022": 5999,
-    "2023": 8222,
-    "2024": 5436,
-    "2025": 5396,
-    "2026": 4160
+    "2015": 6010,
+    "2016": 7296,
+    "2017": 7436,
+    "2018": 7569,
+    "2019": 6600,
+    "2022": 6028,
+    "2023": 8252,
+    "2024": 5462,
+    "2025": 5422,
+    "2026": 4179
    }
   },
   "percent_below": {
@@ -98,8 +109,8 @@
    "kind": "rows",
    "family": "academic",
    "years": {
-    "2015": 5283,
-    "2018": 4034
+    "2015": 5303,
+    "2018": 4047
    }
   },
   "standard_score": {
@@ -107,15 +118,15 @@
    "kind": "rows",
    "family": "academic",
    "years": {
-    "2015": 5293,
-    "2016": 6492,
-    "2017": 6656,
-    "2018": 6787,
-    "2019": 5861,
-    "2022": 5277,
-    "2023": 7438,
-    "2024": 4811,
-    "2025": 4796
+    "2015": 5313,
+    "2016": 6516,
+    "2017": 6684,
+    "2018": 6810,
+    "2019": 5881,
+    "2022": 5306,
+    "2023": 7468,
+    "2024": 4837,
+    "2025": 4822
    }
   },
   "grad_rate": {
@@ -123,12 +134,12 @@
    "kind": "rows",
    "family": "graduation",
    "years": {
-    "2016": 1220,
-    "2017": 1295,
-    "2018": 1405,
+    "2016": 1226,
+    "2017": 1305,
+    "2018": 1411,
     "2019": 1000,
-    "2022": 1135,
-    "2023": 838,
+    "2022": 1137,
+    "2023": 841,
     "2024": 561,
     "2025": 529
    }
@@ -530,22 +541,22 @@
    "with": {
     "y0": 2022,
     "y1": 2026,
-    "lim_n": 72,
+    "lim_n": 79,
     "comp_n": 1266,
-    "lim_change": 3.46,
+    "lim_change": 3.24,
     "comp_change": 1.42,
-    "p": 0.034
+    "p": 0.047
    },
    "without": {
     "y0": 2022,
     "y1": 2026,
-    "lim_n": 63,
+    "lim_n": 69,
     "comp_n": 1266,
-    "lim_change": 3.21,
+    "lim_change": 2.94,
     "comp_change": 1.42,
-    "p": 0.082
+    "p": 0.125
    },
-   "schools": 10
+   "schools": 11
   },
   "subjects_by_keyword": [],
   "subjects_excluded": []
@@ -554,11 +565,11 @@
   "qualified": 4,
   "in_the_process": 3,
   "lapsed_on_the_list": 1,
-  "reviewed": 81,
+  "reviewed": 88,
   "measures": 45,
   "outcomes": 8,
   "improved_every_year": 2,
   "lapsed_longer_ago": 26
  },
- "best_schools_added": "2026-11-12"
+ "best_schools_added": "2026-11-23"
 }

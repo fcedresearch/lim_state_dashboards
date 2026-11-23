@@ -2,11 +2,11 @@
  "state": "CT",
  "name": "Connecticut",
  "folder": "connecticut",
- "built": "2026-10-06",
- "seconds": 61,
+ "built": "2026-11-23",
+ "seconds": 55,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
- "lim_headline_n": 6,
+ "lim_headline_n": 5,
  "schools": 994,
  "years": [
   2015,
@@ -17,51 +17,62 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/CT/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/CT_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 50555
   },
   "roster": {
-   "path": "/home/claude/work1/CT/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/CT_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 108
   },
   "comparison": {
-   "path": "/home/claude/work1/CT/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/CT_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 8153
   },
   "mra": {
-   "path": "/home/claude/work1/CT/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/CT_A/data/All MRA Surveys.csv",
    "rows": 4
   }
  },
  "state_files": [
+  "LiM roster with start dates_CT.csv",
   "Next Generation Accountability_CT/",
   "PULL-MANIFEST_CT.csv",
+  "School Grade_CT/",
   "sd_newest_audit.json",
   "sd_newest_subjects.csv"
  ],
+ "start_dates": {
+  "applied": 13,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "CT": "LiM roster with start dates_CT.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": "ct_core_extras",
  "verified": true,
- "dashboard_bytes": 1847887,
+ "dashboard_bytes": 1847945,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -819,20 +830,20 @@
    "with": {
     "y0": 2025,
     "y1": 2026,
-    "lim_n": 6,
-    "comp_n": 767,
-    "lim_change": 1.23,
-    "comp_change": 0.25,
-    "p": 0.52
+    "lim_n": 5,
+    "comp_n": 769,
+    "lim_change": 0.79,
+    "comp_change": 0.27,
+    "p": 0.767
    },
    "without": {
     "y0": 2025,
     "y1": 2026,
-    "lim_n": 6,
-    "comp_n": 767,
-    "lim_change": 1.23,
-    "comp_change": 0.25,
-    "p": 0.52
+    "lim_n": 5,
+    "comp_n": 769,
+    "lim_change": 0.79,
+    "comp_change": 0.27,
+    "p": 0.767
    },
    "schools": 0
   },
@@ -843,11 +854,11 @@
   "qualified": 0,
   "in_the_process": 0,
   "lapsed_on_the_list": 0,
-  "reviewed": 6,
+  "reviewed": 5,
   "measures": 53,
   "outcomes": 14,
   "improved_every_year": 0,
   "lapsed_longer_ago": 3
  },
- "best_schools_added": "2026-10-01"
+ "best_schools_added": "2026-11-23"
 }

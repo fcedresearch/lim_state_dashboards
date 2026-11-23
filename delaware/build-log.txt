@@ -1,7 +1,9 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state DE --core /home/claude/sdf/Core --out /home/claude/work1/DE --data /home/claude/work1/DE/data --extras de_core_extras
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state DE --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DE_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DE_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras de_core_extras
 reading the core for Delaware ...
 [core] subjects: 11,474 school rows kept; dropped 4,587 rows with no school id and 358 with an id but no school record
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 37 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 374 rows
 [core] comparison schools: 1,312 rows
 [core] MRA surveys: 82 rows
@@ -9,6 +11,8 @@ reading the core for Delaware ...
   subject rows added from the state's own file: 891 (Delaware 2025-26 Smarter Balanced reading and math (Delaware Open Data Portal))
   subject rows 12,365 · roster rows 374 (37 schools) · comparison rows 1,312 (163 schools) · MRA surveys 82
   subject labels excluded (not achievement tests): ['Essay']
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   exits: 34 of 37 roster schools carry an expiration date; 19 past it by more than 30 days (exited), 0 inside the grace window, 15 in the future, 3 undated (3 with a start date)
   200 schools · 46 districts
@@ -28,7 +32,7 @@ folding in Delaware's own measures (de_core_extras) ...
     growth: 736 school-years from the cache (Student_Growth_kqmb-6xbs.csv unchanged)
   crosswalk: NCES's state district and school codes for each federal id, audited against the state files' own names within district
     200 of 200 schools carry a state school code (199 from NCES's directory, 1 by name within district); Leader in Me 37 of 37, comparison 163 of 163; 199 appear in at least one Delaware file
-    names: the state files' own school name agrees with DOMO's on 199 of 199 crosswalked schools, the district name on 193 of 196; 0 triples re-pointed to a folded id; 0 shared school codes settled; 0 NCES placeholders set aside; 0 schools carry more than one school code across the years
+    names: the state files' own school name agrees with DOMO's on 198 of 199 crosswalked schools, the district name on 195 of 196; 0 triples re-pointed to a folded id; 0 shared school codes settled; 0 NCES placeholders set aside; 0 schools carry more than one school code across the years
   value check of the join: the state's chronic-absence rate against DOMO's on 1,283 school-years (253 at Leader in Me schools): correlation 1.0, median difference 0.05 pts, 100.0% within a tenth of a point, largest 0.09 -> the same measure (DOMO carries the state figure cut to a tenth)
   rows gain: pct_oss on 1,715 school-year-bands (30 Leader in Me schools ever), pct_iss on 1,335 school-year-bands (29 Leader in Me schools ever), attendance_rate on 1,908 school-year-bands (33 Leader in Me schools ever), teacher_retention on 1,675 school-year-bands (33 Leader in Me schools ever); 0 school-years had no band to sit in
   fill: the state's chronic absence on 410 school-years DOMO lacks (2014-15: 184, 2015-16: 41, 2016-17: 43, 2017-18: 44, 2018-19: 12, 2021-22: 20, 2022-23: 21, 2023-24: 21, 2024-25: 24; 5 counted Leader in Me schools); no Delaware file in the folder carries a graduation rate, so DOMO's stands untouched
@@ -46,21 +50,21 @@ folding in Delaware's own measures (de_core_extras) ...
   school type from NCES: Title I on 201 schools (139 yes), charter 26, magnet 3, alternative 2; Title I published 2017-2022, carried forward after
   funders: 27 Delaware schools carry a funding source (27 on the page; Kern 4, 4 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
-  pairs 17  by band {'Primary': {'pairs': 16, 'unmatched': 11}, 'Secondary': {'pairs': 1, 'unmatched': 1}}
+  pairs 16  by band {'Primary': {'pairs': 15, 'unmatched': 9}, 'Secondary': {'pairs': 1, 'unmatched': 1}}
   MRA: 76 surveys · 26 schools · 292 sentinel values · 4 shells
-  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 15, 'comp_n': 100, 'lim_change': 1.76, 'comp_change': 1.75, 'p': 0.997} · without the 3 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 12, 'comp_n': 100, 'lim_change': 0.16, 'comp_change': 1.75, 'p': 0.529}
-  roster: 14 counted, 19 exited, 4 not counted yet, 0 not counted
-best-performing schools: 2 of 16 counted schools, 56 measures in 16 outcomes
+  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 16, 'comp_n': 99, 'lim_change': 1.08, 'comp_change': 1.86, 'p': 0.733} · without the 3 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 13, 'comp_n': 99, 'lim_change': -0.54, 'comp_change': 1.86, 'p': 0.329}
+  roster: 15 counted, 19 exited, 3 not counted yet, 0 not counted
+best-performing schools: 2 of 17 counted schools, 56 measures in 16 outcomes
 
-wrote de_payload.json  (4.8 MB, 5,732 rows) · page kind descriptive (15 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-10-06', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '80c29b2972e0'}
+wrote de_payload.json  (4.8 MB, 5,732 rows) · page kind descriptive (16 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
 
 $ python3 build2.py de_payload.json DE_Dashboard.html DE_Methods.html
 payload 4.8 MB -> 0.38 MB gzip
 DE_Dashboard.html: 821 KB
 DE_Methods.html: 66 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state DE --work /home/claude/work1/DE
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state DE --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DE_A
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -100,9 +104,9 @@ ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 3 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 14 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [3 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [14 Year 0 rows]
 ok   schools with no start date appear in neither group  [0 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -110,7 +114,7 @@ ok   exited schools keep their true Leader in Me years  [19 exited schools with 
 ok   the exit counts on the methods page match the rule  [19 exited (0 from DOMO's flags)]
 ok   lim_exit carries every exited school and nothing else
 ok   the roster section lists every roster school once
-ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'exited': 19, 'counted': 14, 'not counted yet': 4}]
+ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'exited': 19, 'counted': 15, 'not counted yet': 3}]
 ok   an exited school's reason names its expiration and the grace rule, or DOMO's own flag
 ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
@@ -125,7 +129,7 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [493 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [491 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [28 schools]
 ok   the school count never exceeds the band-slice count  [115 schools vs 127 band slices]
@@ -133,10 +137,10 @@ ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
-ok   the signed baseline gap recomputes to the payload's  [offline -0.382 vs payload -0.390 on 17 pairs]
-ok   the mean signed baseline gap is under one point  [-0.382]
+ok   the signed baseline gap recomputes to the payload's  [offline -0.119 vs payload -0.130 on 16 pairs]
+ok   the mean signed baseline gap is under one point  [-0.119]
 ok   the widest single baseline gap is inside the caliper's reach  [3.6 points]
-ok   the printed signed gap is not a negative zero  [-0.39]
+ok   the printed signed gap is not a negative zero  [-0.13]
 ok   no MRA value of exactly 100 survives into the payload
 ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
@@ -148,7 +152,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.3s]
+ok   load time is workable  [0.4s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -158,9 +162,9 @@ ok   the incidents card shows exactly when the payload carries an incident trend
 ok   the state extras card shows exactly when the payload carries state measures  [7 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.9935 scipy 0.9935 · window 2022-2026 · LiM n=15 mean +1.77 · comparison n=100 mean +1.75]
+ok   the headline p recomputes offline  [page 0.7381 scipy 0.7381 · window 2022-2026 · LiM n=16 mean +1.10 · comparison n=99 mean +1.86]
 ok   the headline counts schools, not band slices  [page 115 vs offline 115 on 2022-2026]
-ok   the page's Leader in Me count is the builder's  [15 vs 15]
+ok   the page's Leader in Me count is the builder's  [16 vs 16]
 ok   the district filter re-renders the headline  [In Christina School District schools, between 2021-22 and 2025-26, Leader in Me schools ro]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Kern Family Foundation schools]
 ok   choosing 'Title I schools' narrows the view and names it  [143 of 206 schools; In Delaware Title I schools, between 2021-22 and 2025-26, Leader in Me schools r]
@@ -183,7 +187,7 @@ ok   the matched view shrinks or equals the Leader in Me count  [11 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
 ok   Christina School District generates cards or says there is nothing to report  [11 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.9934810148038148, 'n1': 15, 'n2': 100}]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.7380636774789379, 'n1': 16, 'n2': 99}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -202,15 +206,15 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [2,085 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [182,665 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [192,376 bytes]
 ok   the pptx export is named for the state and chart  [DE_Percent_meeting_the_standard_year_by_year_Delaware_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [184,628 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [194,886 bytes]
 ok   the docx export is named for the state and chart  [DE_Percent_meeting_the_standard_year_by_year_Delaware_schools.docx]
-ok   the research pack downloads with its sections  [24,281 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
+ok   the research pack downloads with its sections  [23,755 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
 ok   the pack's Leader in Me count for the district is the page's  [4 vs 4]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In Delaware grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 5.3% on Percent ]
+ok   choosing a grade re-renders the headline and names the grade  [In Delaware grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 5.6% on Percent ]
 ok   whole-school measures switch off while a grade is chosen  [7 whole-school measures in the payload]
 ok   dark mode re-renders without errors
 ok   no horizontal overflow at 900px  [0px]
@@ -240,20 +244,20 @@ ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 ok   a descriptive page says so on the methods page
 
-  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +1.77 pts (n=15) vs comparison +1.75 pts (n=100), p=0.9935 -> not significant
+  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +1.10 pts (n=16) vs comparison +1.86 pts (n=99), p=0.7381 -> not significant
 
 ==========================================================================
 160 of 160 checks pass · 1 skipped
 ==========================================================================
 
-$ python3 /home/claude/sdf/Build/states/de_core_verify.py --work /home/claude/work1/DE
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/states/de_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DE_A
 
 Delaware's own measures
 --------------------------------------------------------------------------
 ok   the crosswalk reaches nearly every Leader in Me school  [37 of 37]
 ok   the crosswalk reaches nearly every school on the page  [200 of 200]
-ok   the crosswalk was audited a second way: the state files' own names agree with DOMO's on nearly every crosswalked school  [199 of 199; disagreements read one by one: 0]
-ok   the state files' district names agree with DOMO's on nearly every crosswalked school  [193 of 196]
+ok   the crosswalk was audited a second way: the state files' own names agree with DOMO's on nearly every crosswalked school  [198 of 199; disagreements read one by one: 1]
+ok   the state files' district names agree with DOMO's on nearly every crosswalked school  [195 of 196]
 ok   every Leader in Me school the crosswalk reaches appears in at least one Delaware file  [37 of 37]
 ok   no school code is claimed twice in the crosswalk  [200 triples]
 ok   every crosswalk triple is a real Delaware state id (district code, school code)
@@ -292,11 +296,11 @@ ok   the fill was declared to the page  [{'chronic_absent': 954}]
 ok   the state's chronic absence was read as the same measure before anything was filled
 ok   no graduation rate was touched (no Delaware file carries one)
 ok   the card carries the Delaware measures and stays under the dozen-chip ceiling  [7 chips: teacher_retention, teacher_turnover, pct_oss, pct_iss, attendance_rate, growth_ela, growth_math]
-ok   Teachers still at the same school a year later: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2025], n [4, 7, 9, 11, 13, 29, 29, 21]]
-ok   Teachers who left Delaware public schools: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2025], n [4, 7, 9, 11, 13, 29, 29, 21]]
-ok   Students suspended out of school: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025], n [3, 6, 9, 10, 13, 20, 25, 21, 14]]
-ok   Students suspended in school: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025], n [3, 4, 6, 8, 10, 17, 21, 21, 17]]
-ok   Attendance rate: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025], n [4, 7, 9, 11, 13, 29, 29, 28, 21]]
+ok   Teachers still at the same school a year later: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2025], n [4, 7, 9, 11, 13, 26, 29, 21]]
+ok   Teachers who left Delaware public schools: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2025], n [4, 7, 9, 11, 13, 26, 29, 21]]
+ok   Students suspended out of school: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025], n [3, 6, 9, 10, 13, 17, 25, 21, 14]]
+ok   Students suspended in school: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025], n [3, 4, 6, 8, 10, 14, 21, 21, 17]]
+ok   Attendance rate: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025], n [4, 7, 9, 11, 13, 26, 29, 28, 21]]
 ok   Reading growth: share of the growth target met: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2018, 2019, 2023, 2024], n [11, 13, 29, 28]]
 ok   Math growth: share of the growth target met: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2018, 2019, 2023, 2024], n [11, 13, 29, 28]]
 ok   every Delaware chip says the filters do not apply and names its source
@@ -326,7 +330,7 @@ ok   the prep's join is this build's crosswalk, apart from the school codes it r
 ok   every 2025-26 row is the state's own percent proficient for that school code, grade and subject, re-read from the open data file  [891 of 891 rows agree; DE_Student_Assessment_Performance_SBAC_2025_2026.csv]
 ok   no 2025-26 row comes from a row the state redacts  [0 rows on a redacted or missing state row]
 ok   a school code the state gave to another school puts no 2025-26 result on the old school's id (Capital's code 644)  [the file names code 644 Central Elementary School; the federal id 100019000049 is Central Middle School]
-ok   the Leader in Me schools with 2025-26 results are enough for a tested point  [15 Leader in Me schools in 2025-26; the prep counts 34 of 37 roster schools with rows]
+ok   the Leader in Me schools with 2025-26 results are enough for a tested point  [16 Leader in Me schools in 2025-26; the prep counts 34 of 37 roster schools with rows]
 ok   the methods page names the 2025-26 source, its update date and the proof against 2024-25
 
 ALL DELAWARE CHECKS PASS

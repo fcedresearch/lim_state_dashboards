@@ -1,7 +1,9 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state MS --core /home/claude/sdf/Core --out /home/claude/work1/MS --data /home/claude/work1/MS/data --extras ms_core_extras
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state MS --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MS_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MS_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras ms_core_extras
 reading the core for Mississippi ...
 [core] subjects: 53,580 school rows kept; dropped 24,996 rows with no school id and 1,701 with an id but no school record
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 1 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 82 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 769 rows
 [core] comparison schools: 6,722 rows
 [core] comparison: 8 rows set aside for 4 schools the roster now carries in the same years (joined after the comparison export)
@@ -9,12 +11,14 @@ reading the core for Mississippi ...
   newest-year like-for-like: 1 grade-test pairs not in the state's newest file; 0 rows at 0 schools left out of that year
   subject rows added from the state's own file: 4,883 (Mississippi 2025-26 MAAP results (Mississippi Department of Education))
   subject rows 58,463 · roster rows 769 (82 schools) · comparison rows 6,714 (816 schools) · MRA surveys 107
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   exits: 70 of 82 roster schools carry an expiration date; 37 past it by more than 30 days (exited), 0 inside the grace window, 33 in the future, 12 undated (11 with a start date)
   894 schools · 165 districts
 applying the cleaning rules ...
   29,841 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
-  Leader in Me school-years counted: 302 of 820 reviewed
+  Leader in Me school-years counted: 290 of 820 reviewed
   no start date: 1 schools · dated exits: 36 (school-years after an exit with rows: 86) · aggregate 'All grades' rows used 0, skipped 0
   achievement levels as measures: no (no combination of the reported levels reproduces the proficiency rate; 0.0% of rows in years and subjects whose levels add up; not offered because no combination of the reported levels reproduces PercentMetStandard on more than 10% of rows (a five-level state whose export carries four columns, usually))
   proficiency = level 4 alone on 12.2% of rows
@@ -29,7 +33,13 @@ folding in Mississippi's own measures (ms_core_extras) ...
     report_card 2024-25: 2024-2025ReportCardData.xlsx
     act 2023-24: 2023-2024-ACT-Results-for-Juniors.xlsx
     act 2024-25: 2025-ACT-Junior-Report.xlsx
-    report cards: 6,125 school-years from the cache (7 workbooks unchanged)
+    read 2017-2018ReportCardData.xlsx: 893 school rows
+    read 2018-2019ReportCardData.xlsx: 884 school rows
+    read 2019-2020ReportCardData.xlsx: 880 school rows
+    read 2021-2022ReportCardData.xlsx: 872 school rows
+    read 2022-2023ReportCardData.xlsx: 872 school rows
+    read 2023-2024ReportCardData.xlsx: 869 school rows
+    read 2024-2025ReportCardData.xlsx: 855 school rows
   report cards: 967 schools, 6,125 school-years, 2017-18 to 2024-25
   ACT juniors: 686 school-springs for 230 schools (2022-23, 2023-24, 2024-25); 280 district roll-up rows and 13 summary rows set aside; 20 school-spring values matched no report-card school, 0 matched more than one
     ACT value not joined: Capital City Alternative School 2024 (under Jackson Public School District, 2023-2024-ACT-Results-for-Juniors.xlsx)
@@ -53,7 +63,7 @@ folding in Mississippi's own measures (ms_core_extras) ...
     ACT value not joined: Mississippi School For The Blind and Deaf 2025 (under Meridian Public School District, 2025-ACT-Junior-Report.xlsx)
     ACT value not joined: Mississippi School For The Blind and Deaf 2024 (under Meridian Public School District, 2025-ACT-Junior-Report.xlsx)
     the spring both reports carry: 228 of 228 composites agree to two decimals; the newer report's copy is kept
-    NCES directory: 1,175 federal-to-state id pairs from the cache (8 CCD files unchanged)
+    NCES directory: 1,175 federal-to-state id pairs for Mississippi from 8 CCD files (2016-17 to 2023-24), cached
   crosswalk: NCES's state id for each federal id; the August name-and-district join as the audit and the fallback
     854 of 894 schools carry a state id the report cards know (ccd 881); Leader in Me 81 of 82, comparison 773 of 812; not reached: Ward-Stewart Elementary School (Starkville Oktibbeha Consolidated School District)
     audit against the August join: both speak for 800 schools and agree on 795; 0 schools joined by name alone; 0 shared state ids settled; 0 NCES pairs re-pointed to an id the core folded
@@ -72,21 +82,21 @@ folding in Mississippi's own measures (ms_core_extras) ...
   school type from NCES: Title I on 857 schools (687 yes), charter 7, magnet 13, alternative 3; Title I published 2017-2022, carried forward after
   funders: 28 Mississippi schools carry a funding source (28 on the page; Kern 11, 11 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
-  pairs 58  by band {'Primary': {'pairs': 31, 'unmatched': 0}, 'Secondary': {'pairs': 27, 'unmatched': 0}}
+  pairs 54  by band {'Primary': {'pairs': 28, 'unmatched': 0}, 'Secondary': {'pairs': 26, 'unmatched': 0}}
   MRA: 94 surveys · 36 schools · 384 sentinel values · 5 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 35, 'comp_n': 597, 'lim_change': 6.42, 'comp_change': 5.26, 'p': 0.372} · without the 11 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 28, 'comp_n': 597, 'lim_change': 6.77, 'comp_change': 5.26, 'p': 0.326}
   roster: 38 counted, 37 exited, 5 not counted yet, 2 not counted
 best-performing schools: 5 of 38 counted schools, 56 measures in 18 outcomes
 
 wrote ms_payload.json  (15.3 MB, 29,841 rows) · page kind full (35 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-10-06', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '80c29b2972e0'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
 
 $ python3 build2.py ms_payload.json MS_Dashboard.html MS_Methods.html
 payload 15.3 MB -> 0.88 MB gzip
-MS_Dashboard.html: 1465 KB
-MS_Methods.html: 58 KB
+MS_Dashboard.html: 1466 KB
+MS_Methods.html: 59 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state MS --work /home/claude/work1/MS
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state MS --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MS_A
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -126,13 +136,13 @@ ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 25 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 65 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [25 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [65 Year 0 rows]
 ok   schools with no start date appear in neither group  [1 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
-ok   exited schools keep their true Leader in Me years  [31 exited schools with counted years]
+ok   exited schools keep their true Leader in Me years  [30 exited schools with counted years]
 ok   the exit counts on the methods page match the rule  [37 exited (0 from DOMO's flags)]
 ok   lim_exit carries every exited school and nothing else
 ok   the roster section lists every roster school once
@@ -151,7 +161,7 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [1,336 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [1,342 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [289 schools]
 ok   the school count never exceeds the band-slice count  [632 schools vs 794 band slices]
@@ -159,10 +169,10 @@ ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
-ok   the signed baseline gap recomputes to the payload's  [offline +0.003 vs payload +0.000 on 58 pairs]
-ok   the mean signed baseline gap is under one point  [+0.003]
+ok   the signed baseline gap recomputes to the payload's  [offline -0.009 vs payload -0.010 on 54 pairs]
+ok   the mean signed baseline gap is under one point  [-0.009]
 ok   the widest single baseline gap is inside the caliper's reach  [2.0 points]
-ok   the printed signed gap is not a negative zero  [0.0]
+ok   the printed signed gap is not a negative zero  [-0.01]
 ok   no MRA value of exactly 100 survives into the payload
 ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
@@ -174,7 +184,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.6s]
+ok   load time is workable  [0.3s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -224,20 +234,17 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [2,837 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [175,410 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [184,721 bytes]
 ok   the pptx export is named for the state and chart  [MS_Percent_meeting_the_standard_year_by_year_Mississippi_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [176,611 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [186,573 bytes]
 ok   the docx export is named for the state and chart  [MS_Percent_meeting_the_standard_year_by_year_Mississippi_schools.docx]
-ok   the research pack downloads with its sections  [19,083 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [19,061 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
-ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Mississippi schools like Rankin County School District’s, between 2022-23 and 2023-24, Leader in Me schools rose 5.3%]
+ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [Not enough schools match these filters to compare anything yet. Remove a filter on the left and it will come back.]
 ok   the look-alike box reports both counts or says why not  [Schools like Rankin County School District’s: 5 Leader in Me schools and 218 comparison schools look like Rankin County School District’s 24 schools with result]
 ok   the matched switch is disabled while an anchor is set
 ok   no console errors in look-alike mode
-ok   the look-alike headline p recomputes offline  [p=0.1351]
-ok   the anchor's own schools are never inside the look-alike groups
-ok   the school list downloads with one row per school  [29 rows, 0 same-name pairs]
-ok   the school list carries traits and change columns
+skip look-alike recompute  [look-alike groups have no balanced window]
 ok   the grade filter lists the tested grades
 ok   choosing a grade re-renders the headline and names the grade  [In Mississippi grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 2.4% on Perce]
 ok   whole-school measures switch off while a grade is chosen  [3 whole-school measures in the payload]
@@ -271,10 +278,10 @@ ok   the undated schools are listed by name in the payload
   HEADLINE (statewide, 2022-2026, no filters): Leader in Me +6.42 pts (n=35) vs comparison +5.26 pts (n=597), p=0.3724 -> not significant
 
 ==========================================================================
-162 of 162 checks pass · 1 skipped
+158 of 158 checks pass · 2 skipped
 ==========================================================================
 
-$ python3 /home/claude/sdf/Build/states/ms_core_verify.py --work /home/claude/work1/MS
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/states/ms_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MS_A
 
 Mississippi's own measures
 --------------------------------------------------------------------------
@@ -286,11 +293,11 @@ ok   every disagreement is classified, and the Leader in Me ones are roster-dist
 ok   no state id is on two schools  [881 entries, 881 schools]
 ok   the Leader in Me schools the crosswalk cannot reach are named on the page
 ok   the methods page says how the join works and audits it
-ok   the 2024-25 growth index, experienced-teacher share and letter grade on the page equal the state's workbook for Leader in Me schools  [64 of 64 Leader in Me schools with one state id]
+ok   the 2024-25 growth index, experienced-teacher share and letter grade on the page equal the state's workbook for Leader in Me schools  [63 of 63 Leader in Me schools with one state id]
 ok   the 2024-25 chronic-absence column on the rows is the state's own workbook value  [690 of 690 schools]
-ok   Math growth (MDE): the latest Leader in Me point recomputes from the state's table and the membership file  [2025: payload 60.18 (n=43) vs offline 60.18 (n=43)]
-ok   Experienced teachers: the latest Leader in Me point recomputes from the state's table and the membership file  [2025: payload 65.43 (n=43) vs offline 65.43 (n=43)]
-ok   Suspensions kept low: the latest Leader in Me point recomputes from the state's table and the membership file  [2024: payload 31.43 (n=35) vs offline 31.43 (n=35)]
+ok   Math growth (MDE): the latest Leader in Me point recomputes from the state's table and the membership file  [2025: payload 60.32 (n=42) vs offline 60.32 (n=42)]
+ok   Experienced teachers: the latest Leader in Me point recomputes from the state's table and the membership file  [2025: payload 65.97 (n=42) vs offline 65.97 (n=42)]
+ok   Suspensions kept low: the latest Leader in Me point recomputes from the state's table and the membership file  [2024: payload 32.35 (n=34) vs offline 32.35 (n=34)]
 ok   ACT composite (juniors): the latest Leader in Me point recomputes from the state's table and the membership file  [2025: payload 15.01 (n=5) vs offline 15.01 (n=5)]
 ok   DOMO's chronic absence is the state's own rate on the crosswalked school-years (an independent check of the join)  [r = 1.0 across 3,447 school-years, 100.0% within a point]
 ok   DOMO's graduation rate is the state's own rate on the crosswalked school-years  [r = 1.0 across 1,325 school-years]
@@ -306,19 +313,19 @@ ok   the methods page names the suspension mask, the new cut scores and the chro
 ok   the state file each year came from is in the build record  [{'report_card': 7, 'act': 2}]
 ok   the ACT reports' roll-up and summary rows were set aside and the shared spring agrees between reports  [280 roll-ups, 13 summary lines, 228 of 228 agree]
 ok   no ACT value was joined to more than one school, and the unmatched ones are named in the audit  [20 unmatched values]
-ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 4,364 school-years]
-ok   no Leader in Me card member is a school-year the core dropped  [235 Leader in Me school-years on the cards]
+ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 4,354 school-years]
+ok   no Leader in Me card member is a school-year the core dropped  [223 Leader in Me school-years on the cards]
 ok   no card member sits beyond the core's last year
-ok   Suspensions kept low: the Leader in Me point in 2024 rests on at least three counted schools and a comparison line exists  [n=35]
-ok   Rated A or B: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=43]
-ok   Math growth (MDE): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=43]
-ok   ELA growth (MDE): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=43]
-ok   Math growth, lowest 25% (MDE): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=43]
-ok   ELA growth, lowest 25% (MDE): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=43]
+ok   Suspensions kept low: the Leader in Me point in 2024 rests on at least three counted schools and a comparison line exists  [n=34]
+ok   Rated A or B: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=42]
+ok   Math growth (MDE): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=42]
+ok   ELA growth (MDE): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=42]
+ok   Math growth, lowest 25% (MDE): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=42]
+ok   ELA growth, lowest 25% (MDE): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=42]
 ok   ACT composite (juniors): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=5]
 ok   College & career ready: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=5]
 ok   Went on to college: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=5]
-ok   Experienced teachers: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=43]
+ok   Experienced teachers: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=42]
 ok   level measures carry the poverty context line and the growth-index measures do not
 ok   the research pack's per-school Mississippi values are keyed to schools on the page  [5,411 records]
 ok   every school with a state id on the page has it in the pack  [877 of 890]

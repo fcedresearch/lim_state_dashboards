@@ -2,12 +2,12 @@
  "state": "ID",
  "name": "Idaho",
  "folder": "idaho",
- "built": "2026-10-06",
- "seconds": 54,
+ "built": "2026-11-23",
+ "seconds": 56,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 5,
- "schools": 688,
+ "schools": 689,
  "years": [
   2015,
   2026
@@ -17,53 +17,64 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/ID/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ID_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 30174
   },
   "roster": {
-   "path": "/home/claude/work1/ID/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ID_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 171
   },
   "comparison": {
-   "path": "/home/claude/work1/ID/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ID_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 3809
   },
   "mra": {
-   "path": "/home/claude/work1/ID/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ID_A/data/All MRA Surveys.csv",
    "rows": 23
   }
  },
  "state_files": [
   "IdahoReportCard_DataExport_Normalized_20260904_044242.csv",
+  "LiM roster with start dates_ID.csv",
   "PULL-MANIFEST_ID.csv",
   "Postsecondary Enrollment_ID/",
   "Proficiency_ID_2026/",
+  "Report Card_ID_2026/",
   "sd_newest_audit.json",
   "sd_newest_subjects.csv"
  ],
+ "start_dates": {
+  "applied": 25,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "ID": "LiM roster with start dates_ID.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": "id_core_extras",
  "verified": true,
- "dashboard_bytes": 781031,
+ "dashboard_bytes": 781745,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -83,9 +94,9 @@
    "kind": "rows",
    "family": "academic",
    "years": {
-    "2015": 1134,
-    "2016": 1221,
-    "2017": 1654,
+    "2015": 1137,
+    "2016": 1224,
+    "2017": 1657,
     "2018": 1251,
     "2019": 648,
     "2022": 992,
@@ -109,9 +120,9 @@
    "kind": "rows",
    "family": "academic",
    "years": {
-    "2015": 1024,
-    "2016": 1089,
-    "2017": 1441,
+    "2015": 1027,
+    "2016": 1092,
+    "2017": 1444,
     "2018": 1069,
     "2019": 542,
     "2022": 877,
@@ -149,11 +160,11 @@
    "kind": "pack",
    "family": "graduation",
    "years": {
-    "2015": 155,
-    "2016": 157,
-    "2017": 157,
-    "2018": 161,
-    "2019": 159
+    "2015": 156,
+    "2016": 158,
+    "2017": 158,
+    "2018": 162,
+    "2019": 160
    }
   },
   "college_fall": {
@@ -161,12 +172,12 @@
    "kind": "pack",
    "family": "graduation",
    "years": {
-    "2015": 155,
-    "2016": 157,
-    "2017": 157,
-    "2018": 161,
-    "2019": 159,
-    "2022": 167
+    "2015": 156,
+    "2016": 158,
+    "2017": 158,
+    "2018": 162,
+    "2019": 160,
+    "2022": 168
    }
   },
   "college_fall_four_year": {
@@ -174,12 +185,12 @@
    "kind": "pack",
    "family": "graduation",
    "years": {
-    "2015": 120,
-    "2016": 122,
-    "2017": 127,
-    "2018": 123,
-    "2019": 130,
-    "2022": 127
+    "2015": 121,
+    "2016": 123,
+    "2017": 128,
+    "2018": 124,
+    "2019": 131,
+    "2022": 128
    }
   },
   "college_fall_in_state": {
@@ -187,12 +198,12 @@
    "kind": "pack",
    "family": "graduation",
    "years": {
-    "2015": 120,
-    "2016": 122,
-    "2017": 127,
-    "2018": 123,
-    "2019": 130,
-    "2022": 127
+    "2015": 121,
+    "2016": 123,
+    "2017": 128,
+    "2018": 124,
+    "2019": 131,
+    "2022": 128
    }
   },
   "college_fall_public": {
@@ -200,12 +211,12 @@
    "kind": "pack",
    "family": "graduation",
    "years": {
-    "2015": 120,
-    "2016": 122,
-    "2017": 127,
-    "2018": 123,
-    "2019": 130,
-    "2022": 127
+    "2015": 121,
+    "2016": 123,
+    "2017": 128,
+    "2018": 124,
+    "2019": 131,
+    "2022": 128
    }
   },
   "college_first_year": {
@@ -213,11 +224,11 @@
    "kind": "pack",
    "family": "graduation",
    "years": {
-    "2015": 155,
-    "2016": 157,
-    "2017": 157,
-    "2018": 161,
-    "2019": 159
+    "2015": 156,
+    "2016": 158,
+    "2017": 158,
+    "2018": 162,
+    "2019": 160
    }
   },
   "graduates": {
@@ -225,12 +236,12 @@
    "kind": "pack",
    "family": null,
    "years": {
-    "2015": 155,
-    "2016": 157,
-    "2017": 157,
-    "2018": 161,
-    "2019": 159,
-    "2022": 167
+    "2015": 156,
+    "2016": 158,
+    "2017": 158,
+    "2018": 162,
+    "2019": 160,
+    "2022": 168
    }
   }
  },
@@ -813,5 +824,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 7
  },
- "best_schools_added": "2026-10-01"
+ "best_schools_added": "2026-11-23"
 }

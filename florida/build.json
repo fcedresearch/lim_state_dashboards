@@ -2,12 +2,12 @@
  "state": "FL",
  "name": "Florida",
  "folder": "florida",
- "built": "2026-10-06",
- "seconds": 275,
+ "built": "2026-11-23",
+ "seconds": 125,
  "builder": "build_payload_core.py",
  "page_kind": "full",
- "lim_headline_n": 188,
- "schools": 3900,
+ "lim_headline_n": 180,
+ "schools": 3902,
  "years": [
   2016,
   2026
@@ -17,39 +17,39 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/FL/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/FL_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 301734
   },
   "roster": {
-   "path": "/home/claude/work1/FL/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/FL_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 3161
   },
   "comparison": {
-   "path": "/home/claude/work1/FL/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/FL_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 31705
   },
   "mra": {
-   "path": "/home/claude/work1/FL/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/FL_A/data/All MRA Surveys.csv",
    "rows": 450
   }
  },
@@ -57,6 +57,7 @@
   "2425ABS21Days10Comparison.xlsx",
   "ADAADMSchl2425.xlsx",
   "Attendance_FL/",
+  "Broward impact report DRAFT 2026-11-10/",
   "CTE_FL/",
   "Discipline_FL/",
   "ELAGains22.xls",
@@ -64,10 +65,12 @@
   "ELAGains25.xls",
   "FETPIP_FL/",
   "FL build/",
+  "FL district inventory 2026-11-10/",
   "FL story search 2026-09-18/",
   "FLorida Title 1 Report August 2026/",
   "FedGradRateCategory2425.xls",
   "LiM Exit Date 2.csv",
+  "LiM roster with start dates_FL.csv",
   "MathGains22.xls",
   "MathGains24.xls",
   "MathGains25.xls",
@@ -119,9 +122,18 @@
   "sesir2223a-h.xlsx",
   "sesir2223i-z.xlsx"
  ],
+ "start_dates": {
+  "applied": 354,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "FL": "LiM roster with start dates_FL.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": "fl_core_extras",
  "verified": true,
- "dashboard_bytes": 4731797,
+ "dashboard_bytes": 4734481,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -142,15 +154,15 @@
    "kind": "rows",
    "family": "academic",
    "years": {
-    "2016": 13703,
-    "2017": 14197,
-    "2018": 14312,
-    "2019": 14827,
-    "2022": 15357,
-    "2023": 15604,
-    "2024": 15730,
-    "2025": 15841,
-    "2026": 15752
+    "2016": 13706,
+    "2017": 14200,
+    "2018": 14315,
+    "2019": 14830,
+    "2022": 15368,
+    "2023": 15616,
+    "2024": 15742,
+    "2025": 15853,
+    "2026": 15764
    }
   },
   "percent_below": {
@@ -158,15 +170,15 @@
    "kind": "rows",
    "family": "academic",
    "years": {
-    "2016": 13703,
-    "2017": 14197,
-    "2018": 14312,
-    "2019": 14827,
-    "2022": 15357,
-    "2023": 15604,
-    "2024": 15730,
-    "2025": 15841,
-    "2026": 15752
+    "2016": 13706,
+    "2017": 14200,
+    "2018": 14315,
+    "2019": 14830,
+    "2022": 15368,
+    "2023": 15616,
+    "2024": 15742,
+    "2025": 15853,
+    "2026": 15764
    }
   },
   "standard_score": {
@@ -174,15 +186,15 @@
    "kind": "rows",
    "family": "academic",
    "years": {
-    "2016": 13372,
-    "2017": 13877,
-    "2018": 13987,
-    "2019": 14495,
-    "2022": 14966,
-    "2023": 15188,
-    "2024": 15313,
-    "2025": 15370,
-    "2026": 15303
+    "2016": 13375,
+    "2017": 13880,
+    "2018": 13990,
+    "2019": 14498,
+    "2022": 14977,
+    "2023": 15200,
+    "2024": 15325,
+    "2025": 15382,
+    "2026": 15315
    }
   },
   "chronic_absent": {
@@ -190,12 +202,12 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2018": 13977,
-    "2019": 14596,
-    "2022": 15353,
-    "2023": 15600,
-    "2024": 15723,
-    "2025": 15454
+    "2018": 13980,
+    "2019": 14599,
+    "2022": 15364,
+    "2023": 15612,
+    "2024": 15735,
+    "2025": 15466
    }
   },
   "grad_rate": {
@@ -375,10 +387,10 @@
    "kind": "pack",
    "family": "academic",
    "years": {
-    "2022": 3319,
-    "2024": 3371,
-    "2025": 3370,
-    "2026": 3346
+    "2022": 3321,
+    "2024": 3373,
+    "2025": 3372,
+    "2026": 3348
    }
   },
   "inc_per100": {
@@ -386,10 +398,10 @@
    "kind": "pack",
    "family": "attendance",
    "years": {
-    "2022": 3524,
-    "2023": 3558,
-    "2024": 3573,
-    "2025": 3581
+    "2022": 3526,
+    "2023": 3560,
+    "2024": 3575,
+    "2025": 3583
    }
   }
  },
@@ -442,20 +454,20 @@
    "with": {
     "y0": 2023,
     "y1": 2026,
-    "lim_n": 188,
-    "comp_n": 3120,
-    "lim_change": 7.61,
+    "lim_n": 180,
+    "comp_n": 3121,
+    "lim_change": 7.44,
     "comp_change": 6.9,
-    "p": 0.165
+    "p": 0.305
    },
    "without": {
     "y0": 2023,
     "y1": 2026,
-    "lim_n": 149,
-    "comp_n": 3115,
-    "lim_change": 7.68,
+    "lim_n": 142,
+    "comp_n": 3116,
+    "lim_change": 7.58,
     "comp_change": 6.9,
-    "p": 0.161
+    "p": 0.236
    },
    "schools": 48
   },
@@ -466,11 +478,11 @@
   "qualified": 35,
   "in_the_process": 33,
   "lapsed_on_the_list": 2,
-  "reviewed": 194,
+  "reviewed": 185,
   "measures": 58,
   "outcomes": 19,
   "improved_every_year": 6,
   "lapsed_longer_ago": 117
  },
- "best_schools_added": "2026-10-06"
+ "best_schools_added": "2026-11-23"
 }

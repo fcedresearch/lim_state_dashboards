@@ -2,8 +2,8 @@
  "state": "KS",
  "name": "Kansas",
  "folder": "kansas",
- "built": "2026-11-12",
- "seconds": 107,
+ "built": "2026-11-23",
+ "seconds": 58,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 57,
@@ -20,9 +20,9 @@
    "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-11-12"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
@@ -37,30 +37,40 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/sdf/Build/work/KS/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/KS_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 103501
   },
   "roster": {
-   "path": "/home/claude/sdf/Build/work/KS/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/KS_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 751
   },
   "comparison": {
-   "path": "/home/claude/sdf/Build/work/KS/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/KS_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 11078
   },
   "mra": {
-   "path": "/home/claude/sdf/Build/work/KS/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/KS_A/data/All MRA Surveys.csv",
    "rows": 182
   }
  },
  "state_files": [
+  "LiM roster with start dates_KS.csv",
   "SchoolDigger API_KS_2026/",
   "sd_newest_audit.json",
   "sd_newest_subjects.csv"
  ],
+ "start_dates": {
+  "applied": 81,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "KS": "LiM roster with start dates_KS.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 2488331,
+ "dashboard_bytes": 2485683,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -612,14 +622,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 9,
-  "in_the_process": 8,
+  "qualified": 7,
+  "in_the_process": 6,
   "lapsed_on_the_list": 1,
   "reviewed": 59,
   "measures": 49,
   "outcomes": 9,
-  "improved_every_year": 2,
+  "improved_every_year": 1,
   "lapsed_longer_ago": 17
  },
- "best_schools_added": "2026-11-12"
+ "best_schools_added": "2026-11-23"
 }

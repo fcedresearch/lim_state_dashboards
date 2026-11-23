@@ -2,8 +2,8 @@
  "state": "MS",
  "name": "Mississippi",
  "folder": "mississippi",
- "built": "2026-10-06",
- "seconds": 66,
+ "built": "2026-11-23",
+ "seconds": 122,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 35,
@@ -17,39 +17,39 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/MS/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MS_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 53580
   },
   "roster": {
-   "path": "/home/claude/work1/MS/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MS_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 769
   },
   "comparison": {
-   "path": "/home/claude/work1/MS/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MS_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 6714
   },
   "mra": {
-   "path": "/home/claude/work1/MS/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MS_A/data/All MRA Surveys.csv",
    "rows": 107
   }
  },
@@ -64,16 +64,28 @@
   "2024-2025ReportCardData.xlsx",
   "2025-ACT-Junior-Report.xlsx",
   "LiM Materials/",
+  "LiM roster with start dates_MS.csv",
+  "MS Dashboard Build/",
   "Non-LIM Schools (9).csv",
   "Proficiency_MS_2026/",
+  "School Grade_MS_2026/",
   "ms_2026_hs_name_join.csv",
   "ms_2026_name_join.csv",
   "ms_2026_subjects.csv",
   "ms_2026_subjects_audit.json"
  ],
+ "start_dates": {
+  "applied": 82,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "MS": "LiM roster with start dates_MS.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": "ms_core_extras",
  "verified": true,
- "dashboard_bytes": 1500149,
+ "dashboard_bytes": 1500681,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -447,5 +459,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 36
  },
- "best_schools_added": "2026-09-30"
+ "best_schools_added": "2026-11-23"
 }

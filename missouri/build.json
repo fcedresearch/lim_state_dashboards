@@ -2,11 +2,11 @@
  "state": "MO",
  "name": "Missouri",
  "folder": "missouri",
- "built": "2026-10-06",
- "seconds": 100,
+ "built": "2026-11-23",
+ "seconds": 72,
  "builder": "build_payload_core.py",
  "page_kind": "full",
- "lim_headline_n": 160,
+ "lim_headline_n": 159,
  "schools": 2055,
  "years": [
   2015,
@@ -17,50 +17,60 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/MO/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 106874
   },
   "roster": {
-   "path": "/home/claude/work1/MO/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 2192
   },
   "comparison": {
-   "path": "/home/claude/work1/MO/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 15049
   },
   "mra": {
-   "path": "/home/claude/work1/MO/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A/data/All MRA Surveys.csv",
    "rows": 414
   }
  },
  "state_files": [
   "CCR_MO/",
+  "LiM roster with start dates_MO.csv",
   "PULL-MANIFEST_MO.csv",
   "School Grade_MO/"
  ],
+ "start_dates": {
+  "applied": 236,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "MO": "LiM roster with start dates_MO.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": "mo_core_extras",
  "verified": true,
- "dashboard_bytes": 2800481,
+ "dashboard_bytes": 2800819,
  "latest_results": {
   "year": 2025,
   "label": "2024-25",
@@ -1187,20 +1197,20 @@
    "with": {
     "y0": 2022,
     "y1": 2025,
-    "lim_n": 160,
+    "lim_n": 159,
     "comp_n": 1296,
-    "lim_change": 0.76,
+    "lim_change": 0.69,
     "comp_change": 1.73,
-    "p": 0.177
+    "p": 0.151
    },
    "without": {
     "y0": 2022,
     "y1": 2025,
-    "lim_n": 137,
+    "lim_n": 136,
     "comp_n": 1296,
-    "lim_change": 0.66,
+    "lim_change": 0.59,
     "comp_change": 1.73,
-    "p": 0.172
+    "p": 0.145
    },
    "schools": 28
   },
@@ -1211,11 +1221,11 @@
   "qualified": 24,
   "in_the_process": 23,
   "lapsed_on_the_list": 1,
-  "reviewed": 162,
+  "reviewed": 161,
   "measures": 58,
   "outcomes": 14,
   "improved_every_year": 0,
   "lapsed_longer_ago": 67
  },
- "best_schools_added": "2026-10-06"
+ "best_schools_added": "2026-11-23"
 }

@@ -1,12 +1,16 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state AK --core /home/claude/sdf/Core --out /home/claude/work1/AK --data /home/claude/work1/AK/data
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state AK --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AK_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AK_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache
 reading the core for Alaska ...
 [core] subjects: 28,122 school rows kept; dropped 7,859 rows with no school id and 1,623 with an id but no school record
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 3 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 14 rows
 [core] comparison schools: 2,853 rows
 [core] MRA surveys: 1 rows
   subject rows added from SchoolDigger's bulk file: 2,811 (Alaska 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
   subject rows 30,933 · roster rows 14 (3 schools) · comparison rows 2,853 (385 schools) · MRA surveys 1
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   exits: 3 of 3 roster schools carry an expiration date; 3 past it by more than 30 days (exited), 0 inside the grace window, 0 in the future, 0 undated (0 with a start date)
   388 schools · 53 districts
@@ -29,14 +33,14 @@ measures not offered (no school-year carries a value): chronic_absent
 best-performing schools: 0 of 0 counted schools, 28 measures in 9 outcomes
 
 wrote ak_payload.json  (5.5 MB, 12,522 rows) · page kind territory (0 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-10-06', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '80c29b2972e0'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
 
 $ python3 build2.py ak_payload.json AK_Dashboard.html AK_Methods.html
 payload 5.5 MB -> 0.25 MB gzip
 AK_Dashboard.html: 647 KB
 AK_Methods.html: 44 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state AK --work /home/claude/work1/AK
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state AK --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AK_A
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -117,7 +121,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.3s]
+ok   load time is workable  [0.4s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -159,9 +163,9 @@ ok   the MRA view downloads one row per school, year and measure  [20 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [88,257 bytes]
 ok   the pptx export is named for the state and chart  [AK_Percent_meeting_the_standard_year_by_year_Alaska_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [86,341 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [86,883 bytes]
 ok   the docx export is named for the state and chart  [AK_Percent_meeting_the_standard_year_by_year_Alaska_schools.docx]
-ok   the research pack downloads with its sections  [11,182 rows, sections ['about', 'growth_test', 'look_alike', 'movement', 'mra', 'report_card', 'school', 'school_values']]
+ok   the research pack downloads with its sections  [11,183 rows, sections ['about', 'growth_test', 'look_alike', 'movement', 'mra', 'report_card', 'school', 'school_values']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades

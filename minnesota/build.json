@@ -2,8 +2,8 @@
  "state": "MN",
  "name": "Minnesota",
  "folder": "minnesota",
- "built": "2026-10-06",
- "seconds": 91,
+ "built": "2026-11-23",
+ "seconds": 79,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 10,
@@ -17,49 +17,59 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/MN/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MN_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 127992
   },
   "roster": {
-   "path": "/home/claude/work1/MN/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MN_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 213
   },
   "comparison": {
-   "path": "/home/claude/work1/MN/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MN_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 15722
   },
   "mra": {
-   "path": "/home/claude/work1/MN/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MN_A/data/All MRA Surveys.csv",
    "rows": 30
   }
  },
  "state_files": [
+  "LiM roster with start dates_MN.csv",
   "sd_newest_audit.json",
   "sd_newest_subjects.csv"
  ],
+ "start_dates": {
+  "applied": 22,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "MN": "LiM roster with start dates_MN.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 3621331,
+ "dashboard_bytes": 3621481,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -614,5 +624,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 9
  },
- "best_schools_added": "2026-10-01"
+ "best_schools_added": "2026-11-23"
 }

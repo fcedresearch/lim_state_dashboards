@@ -1,42 +1,46 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state IA --core /home/claude/sdf/Core --out /home/claude/work1/IA --data /home/claude/work1/IA/data
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state IA --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IA_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IA_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache
 reading the core for Iowa ...
 [core] subjects: 72,500 school rows kept; dropped 54,368 rows with no school id and 1,058 with an id but no school record
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 1 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 192 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 1,772 rows
 [core] comparison schools: 9,592 rows
 [core] comparison: 10 rows set aside for 5 schools the roster now carries in the same years (joined after the comparison export)
 [core] MRA surveys: 353 rows
   subject rows 72,500 · roster rows 1,772 (192 schools) · comparison rows 9,582 (1112 schools) · MRA surveys 353
   identity: Berg Middle School (Newton): 192061001221 -> 192061002240
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   exits: 187 of 192 roster schools carry an expiration date; 44 past it by more than 30 days (exited), 0 inside the grace window, 143 in the future, 5 undated (4 with a start date)
   1,298 schools · 337 districts
 applying the cleaning rules ...
-  30,756 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]
-  Leader in Me school-years counted: 757 of 1728 reviewed
-  no start date: 2 schools · dated exits: 23 (school-years after an exit with rows: 42) · aggregate 'All grades' rows used 0, skipped 0
+  30,800 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]
+  Leader in Me school-years counted: 730 of 1728 reviewed
+  no start date: 1 schools · dated exits: 23 (school-years after an exit with rows: 42) · aggregate 'All grades' rows used 0, skipped 0
   achievement levels as measures: no (2 levels, numbered from the bottom; proficiency is the top 1; 27.6% of rows in years and subjects whose levels add up; not offered because the latest year's reading and math levels do not add up)
   level values blanked on 2 year-subject cells that do not add up: 2014-15 ELA, 2014-15 Math
   proficiency = 100 minus level 1 on 27.8% of rows
   statewide jump: Math 2018->2019: 78.2 -> 69.8 (-8.4)
-  school type from NCES: Title I on 1,251 schools (540 yes), charter 5, magnet 0, alternative 13; Title I published 2017-2022, carried forward after
+  school type from NCES: Title I on 1,252 schools (540 yes), charter 5, magnet 0, alternative 13; Title I published 2017-2022, carried forward after
   funders: 100 Iowa schools carry a funding source (100 on the page; Kern 81, 81 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
-  pairs 130  by band {'Primary': {'pairs': 76, 'unmatched': 2}, 'Secondary': {'pairs': 54, 'unmatched': 0}}
+  pairs 126  by band {'Primary': {'pairs': 75, 'unmatched': 2}, 'Secondary': {'pairs': 51, 'unmatched': 0}}
   MRA: 327 surveys · 123 schools · 1037 sentinel values · 7 shells
-  headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 147, 'comp_n': 915, 'lim_change': 4.08, 'comp_change': 4.27, 'p': 0.736} · without the 4 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 144, 'comp_n': 915, 'lim_change': 4.19, 'comp_change': 4.27, 'p': 0.891}
-  roster: 134 counted, 43 exited, 13 not counted yet, 2 not counted
-best-performing schools: 18 of 137 counted schools, 45 measures in 9 outcomes
+  headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 141, 'comp_n': 916, 'lim_change': 4.03, 'comp_change': 4.26, 'p': 0.678} · without the 4 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 138, 'comp_n': 916, 'lim_change': 4.14, 'comp_change': 4.26, 'p': 0.832}
+  roster: 128 counted, 44 exited, 19 not counted yet, 1 not counted
+best-performing schools: 17 of 131 counted schools, 45 measures in 9 outcomes
 
-wrote ia_payload.json  (14.1 MB, 30,756 rows) · page kind full (147 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-10-06', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '80c29b2972e0'}
+wrote ia_payload.json  (14.1 MB, 30,800 rows) · page kind full (141 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
 
 $ python3 build2.py ia_payload.json IA_Dashboard.html IA_Methods.html
 payload 14.1 MB -> 0.75 MB gzip
-IA_Dashboard.html: 1301 KB
+IA_Dashboard.html: 1302 KB
 IA_Methods.html: 46 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state IA --work /home/claude/work1/IA
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state IA --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IA_A
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -76,17 +80,17 @@ ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 37 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 115 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [37 Year 0 rows]
-ok   schools with no start date appear in neither group  [2 schools]
+ok   Year 0 rows carry no years-in-process credit  [115 Year 0 rows]
+ok   schools with no start date appear in neither group  [1 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
 ok   exited schools keep their true Leader in Me years  [40 exited schools with counted years]
 ok   the exit counts on the methods page match the rule  [44 exited (0 from DOMO's flags)]
 ok   lim_exit carries every exited school and nothing else
 ok   the roster section lists every roster school once
-ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 134, 'exited': 43, 'not counted yet': 13, 'not counted': 2}]
+ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 128, 'exited': 44, 'not counted yet': 19, 'not counted': 1}]
 ok   an exited school's reason names its expiration and the grace rule, or DOMO's own flag
 ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
@@ -101,16 +105,16 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [2,077 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [2,136 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [318 schools]
-ok   the school count never exceeds the band-slice count  [1062 schools vs 1228 band slices]
+ok   the school count never exceeds the band-slice count  [1063 schools vs 1229 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
-ok   the signed baseline gap recomputes to the payload's  [offline +0.047 vs payload +0.040 on 130 pairs]
-ok   the mean signed baseline gap is under one point  [+0.047]
+ok   the signed baseline gap recomputes to the payload's  [offline +0.042 vs payload +0.040 on 126 pairs]
+ok   the mean signed baseline gap is under one point  [+0.042]
 ok   the widest single baseline gap is inside the caliper's reach  [2.2 points]
 ok   the printed signed gap is not a negative zero  [0.04]
 ok   no MRA value of exactly 100 survives into the payload
@@ -124,7 +128,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.5s]
+ok   load time is workable  [0.3s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -133,12 +137,12 @@ ok   the discipline card shows exactly when the payload carries a discipline tre
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has no incidents]
 ok   the state extras card shows exactly when the payload carries state measures  [no state files]
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.7401 scipy 0.7401 · window 2022-2025 · LiM n=147 mean +4.08 · comparison n=915 mean +4.27]
-ok   the headline counts schools, not band slices  [page 1062 vs offline 1062 on 2022-2025]
-ok   the page's Leader in Me count is the builder's  [147 vs 147]
+ok   the headline p recomputes offline  [page 0.6819 scipy 0.6819 · window 2022-2025 · LiM n=141 mean +4.03 · comparison n=916 mean +4.26]
+ok   the headline counts schools, not band slices  [page 1057 vs offline 1057 on 2022-2025]
+ok   the page's Leader in Me count is the builder's  [141 vs 141]
 ok   the district filter re-renders the headline  [In Des Moines Independent Community School District schools, between 2021-22 and 2024-25, ]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Alternative schools, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [532 of 1295 schools; In Iowa Title I schools, between 2021-22 and 2024-25, Leader in Me schools rose ]
+ok   choosing 'Title I schools' narrows the view and names it  [532 of 1296 schools; In Iowa Title I schools, between 2021-22 and 2024-25, Leader in Me schools rose ]
 ok   every school in the 'Title I schools' view carries that attribute
 ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Iowa schools (Leader in Me side: Kern Family Foundation schools), between 2021-22 and 2024-25, Le]
 ok   Title I status is known for most schools on the page  [96.6%]
@@ -150,11 +154,11 @@ ok   measure 'standard_score' either draws or says why
 ok   measure 'chronic_absent' either draws or says why
 ok   measure 'grad_rate' either draws or says why
 ok   the matched toggle re-renders the headline  [In Iowa schools (matched to similar schools only), between 2021-22 and 2024-25, Leader in ]
-ok   the matched view shrinks or equals the Leader in Me count  [92 matched]
+ok   the matched view shrinks or equals the Leader in Me count  [89 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
 ok   Des Moines Independent Community School District generates cards or says there is nothing to report  [6 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.7400639568427505, 'n1': 147, 'n2': 915}]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.6819007445175076, 'n1': 141, 'n2': 916}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -173,22 +177,22 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [9,127 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [182,825 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [195,710 bytes]
 ok   the pptx export is named for the state and chart  [IA_Percent_meeting_the_standard_year_by_year_Iowa_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [181,206 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [194,736 bytes]
 ok   the docx export is named for the state and chart  [IA_Percent_meeting_the_standard_year_by_year_Iowa_schools.docx]
-ok   the research pack downloads with its sections  [8,901 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'roster', 'school']]
+ok   the research pack downloads with its sections  [8,902 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'roster', 'school']]
 ok   the pack's Leader in Me count for the district is the page's  [9 vs 9]
-ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Iowa schools like Dubuque Community School District’s, between 2021-22 and 2024-25, Leader in Me schools rose 4.3% on]
-ok   the look-alike box reports both counts or says why not  [Schools like Dubuque Community School District’s: 14 Leader in Me schools and 48 comparison schools look like Dubuque Community School District’s 19 schools wit]
+ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Iowa schools like Dubuque Community School District’s, between 2021-22 and 2024-25, Leader in Me schools rose 4.2% on]
+ok   the look-alike box reports both counts or says why not  [Schools like Dubuque Community School District’s: 13 Leader in Me schools and 48 comparison schools look like Dubuque Community School District’s 19 schools wit]
 ok   the matched switch is disabled while an anchor is set
 ok   no console errors in look-alike mode
-ok   the look-alike headline p recomputes offline  [p=0.6054]
+ok   the look-alike headline p recomputes offline  [p=0.6815]
 ok   the anchor's own schools are never inside the look-alike groups
-ok   the school list downloads with one row per school  [33 rows, 0 same-name pairs]
+ok   the school list downloads with one row per school  [32 rows, 0 same-name pairs]
 ok   the school list carries traits and change columns
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In Iowa grade 4 results, between 2021-22 and 2024-25, Leader in Me schools rose 2.4% on Percent meet]
+ok   choosing a grade re-renders the headline and names the grade  [In Iowa grade 4 results, between 2021-22 and 2024-25, Leader in Me schools rose 2.2% on Percent meet]
 ok   whole-school measures switch off while a grade is chosen  [3 whole-school measures in the payload]
 ok   dark mode re-renders without errors
 ok   no horizontal overflow at 900px  [0px]
@@ -218,7 +222,7 @@ ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 ok   a statewide jump is flagged on the methods page
 
-  HEADLINE (statewide, 2022-2025, no filters): Leader in Me +4.08 pts (n=147) vs comparison +4.27 pts (n=915), p=0.7401 -> not significant
+  HEADLINE (statewide, 2022-2025, no filters): Leader in Me +4.03 pts (n=141) vs comparison +4.26 pts (n=916), p=0.6819 -> not significant
 
 ==========================================================================
 163 of 163 checks pass

@@ -2,8 +2,8 @@
  "state": "AK",
  "name": "Alaska",
  "folder": "alaska",
- "built": "2026-10-06",
- "seconds": 38,
+ "built": "2026-11-23",
+ "seconds": 44,
  "builder": "build_payload_core.py",
  "page_kind": "territory",
  "lim_headline_n": 0,
@@ -17,49 +17,59 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/AK/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AK_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 28122
   },
   "roster": {
-   "path": "/home/claude/work1/AK/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AK_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 14
   },
   "comparison": {
-   "path": "/home/claude/work1/AK/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AK_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 2853
   },
   "mra": {
-   "path": "/home/claude/work1/AK/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AK_A/data/All MRA Surveys.csv",
    "rows": 1
   }
  },
  "state_files": [
+  "LiM roster with start dates_AK.csv",
   "sd_newest_audit.json",
   "sd_newest_subjects.csv"
  ],
+ "start_dates": {
+  "applied": 3,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "AK": "LiM roster with start dates_AK.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 662837,
+ "dashboard_bytes": 662971,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -524,5 +534,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 3
  },
- "best_schools_added": "2026-10-01"
+ "best_schools_added": "2026-11-23"
 }

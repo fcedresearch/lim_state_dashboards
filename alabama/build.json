@@ -2,8 +2,8 @@
  "state": "AL",
  "name": "Alabama",
  "folder": "alabama",
- "built": "2026-10-06",
- "seconds": 106,
+ "built": "2026-11-23",
+ "seconds": 125,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 89,
@@ -17,47 +17,49 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/AL/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AL_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 88300
   },
   "roster": {
-   "path": "/home/claude/work1/AL/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AL_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 1611
   },
   "comparison": {
-   "path": "/home/claude/work1/AL/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AL_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 10682
   },
   "mra": {
-   "path": "/home/claude/work1/AL/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AL_A/data/All MRA Surveys.csv",
    "rows": 112
   }
  },
  "state_files": [
   "2021-2022-SIR-Web-Report-by-School.xlsx",
+  "AL_Build_Folder/",
   "All Other Schools (Non-LiM & Exited) (1).csv",
   "CCR_AL/",
   "Discipline_AL 21_25/",
+  "LiM roster with start dates_AL.csv",
   "Non-LIM Schools (9).csv",
   "PULL-MANIFEST_AL.csv",
   "Postsecondary Enrollment_AL/",
@@ -69,9 +71,18 @@
   "al_2026_subjects.csv",
   "al_2026_subjects_audit.json"
  ],
+ "start_dates": {
+  "applied": 158,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "AL": "LiM roster with start dates_AL.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": "al_core_extras",
  "verified": true,
- "dashboard_bytes": 3457069,
+ "dashboard_bytes": 3457589,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -354,9 +365,9 @@
    "kind": "pack",
    "family": "attendance",
    "years": {
-    "2022": 1206,
+    "2022": 1207,
     "2023": 1219,
-    "2024": 1208,
+    "2024": 1205,
     "2025": 1196
    }
   },
@@ -365,9 +376,9 @@
    "kind": "pack",
    "family": null,
    "years": {
-    "2022": 1206,
+    "2022": 1207,
     "2023": 1219,
-    "2024": 1208,
+    "2024": 1205,
     "2025": 1196
    }
   },
@@ -904,14 +915,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 31,
-  "in_the_process": 30,
+  "qualified": 30,
+  "in_the_process": 29,
   "lapsed_on_the_list": 1,
   "reviewed": 93,
   "measures": 58,
   "outcomes": 15,
-  "improved_every_year": 9,
+  "improved_every_year": 8,
   "lapsed_longer_ago": 59
  },
- "best_schools_added": "2026-09-30"
+ "best_schools_added": "2026-11-23"
 }

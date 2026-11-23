@@ -1,20 +1,24 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state MO --core /home/claude/sdf/Core --out /home/claude/work1/MO --data /home/claude/work1/MO/data --extras mo_core_extras
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state MO --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras mo_core_extras
 reading the core for Missouri ...
 [core] subjects: 106,874 school rows kept; dropped 66,487 rows with no school id and 3,973 with an id but no school record
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 1 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 236 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 2,192 rows
 [core] comparison schools: 15,057 rows
 [core] comparison: 8 rows set aside for 4 schools the roster now carries in the same years (joined after the comparison export)
 [core] MRA surveys: 414 rows
   subject rows 106,874 · roster rows 2,192 (236 schools) · comparison rows 15,049 (1826 schools) · MRA surveys 414
   identity: Barry School (Kansas City): 292523003443 -> 292523001451
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   exits: 207 of 236 roster schools carry an expiration date; 71 past it by more than 30 days (exited), 0 inside the grace window, 136 in the future, 29 undated (28 with a start date)
   2,056 schools · 529 districts
   1 roster schools have comparison-export rows after their roster years (DOMO's own flag says they left): read as exited after [2017]
 applying the cleaning rules ...
   52,999 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]
-  Leader in Me school-years counted: 1115 of 2124 reviewed
+  Leader in Me school-years counted: 1107 of 2124 reviewed
   no start date: 1 schools · dated exits: 61 (school-years after an exit with rows: 156) · aggregate 'All grades' rows used 0, skipped 0
   achievement levels as measures: no (four levels, numbered from the bottom; proficiency is the top 2; 48.4% of rows in years and subjects whose levels add up; not offered because the latest year's reading and math levels do not add up)
   level values blanked on 37 year-subject cells that do not add up: 2015-16 ELA (end-of-course), 2015-16 ELA, 2015-16 Math (end-of-course), 2015-16 Math, 2015-16 Science (end-of-course), 2015-16 Science, 2015-16 Social Studies (end-of-course), 2017-18 Math (end-of-course) ...
@@ -44,7 +48,7 @@ folding in Missouri's own measures (mo_core_extras) ...
   state values on DOMO ids: 125,810 school-year values for 2,035 schools on the page; APR scores for 2022: 1,947, 2023: 1,966, 2024: 1,948, 2025: 1,941; buildings scored on attendance and KEA alone, off the measure: 2022 16, 2023 18, 2024 14, 2025 13
   value checks (files the map was not built from): 100 minus the state's attendance against DOMO's chronic absence 2017-18 r=0.992 gap -2.7 pts on 1,827; 2018-19 r=0.994 gap -2.7 pts on 1,839; 2021-22 r=0.996 gap -4.6 pts on 1,608; the state's four-year graduation rate against DOMO's at the same label 2017-18 61.3% within half a point of 483; 2018-19 72.5% within half a point of 487; 2021-22 85.2% within half a point of 385; the state's ELA percent proficient against the core's proficiency 2017-18 r=0.971; 2018-19 r=0.976; 2021-22 r=0.964
   graduation fill (only where DOMO has none): 2015-16, 2016-17 from the 2018 and 2019 files' prior-year columns, 1,021 school-years on 512 high schools
-  rows gain: apr_pct on 9,684 school-year-bands (206 Leader in Me schools ever), attend_90 on 12,237 school-year-bands (161 Leader in Me schools ever), ccr_assess on 2,544 school-year-bands (5 Leader in Me schools ever), adv_credit on 2,543 school-year-bands (5 Leader in Me schools ever); 0 school-years had no band to sit in
+  rows gain: apr_pct on 9,684 school-year-bands (205 Leader in Me schools ever), attend_90 on 12,237 school-year-bands (160 Leader in Me schools ever), ccr_assess on 2,544 school-year-bands (5 Leader in Me schools ever), adv_credit on 2,543 school-year-bands (5 Leader in Me schools ever); 0 school-years had no band to sit in
   card: 6 Missouri measures, each group on each year's own membership (thin, left off: follow_up)
   per-school records for the pack: 17,242 school-years on 2,034 schools; state codes for 2,049
   reach: APR supporting data for 236 of 236 Leader in Me schools and 1,796 of 1,820 comparison schools; an APR score for 235 Leader in Me; a state graduation rate for 16 Leader in Me and 503 comparison high schools
@@ -53,21 +57,21 @@ folding in Missouri's own measures (mo_core_extras) ...
   school type from NCES: Title I on 2,018 schools (1,091 yes), charter 92, magnet 28, alternative 4; Title I published 2017-2022, carried forward after
   funders: 148 Missouri schools carry a funding source (148 on the page; Kern 71, 71 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
-  pairs 142  by band {'Primary': {'pairs': 106, 'unmatched': 4}, 'Secondary': {'pairs': 36, 'unmatched': 2}}
+  pairs 141  by band {'Primary': {'pairs': 105, 'unmatched': 4}, 'Secondary': {'pairs': 36, 'unmatched': 2}}
   MRA: 392 surveys · 141 schools · 1287 sentinel values · 8 shells
-  headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 160, 'comp_n': 1296, 'lim_change': 0.76, 'comp_change': 1.73, 'p': 0.177} · without the 28 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 137, 'comp_n': 1296, 'lim_change': 0.66, 'comp_change': 1.73, 'p': 0.172}
-  roster: 157 counted, 72 exited, 6 not counted yet, 1 not counted
-best-performing schools: 24 of 162 counted schools, 58 measures in 14 outcomes
+  headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 159, 'comp_n': 1296, 'lim_change': 0.69, 'comp_change': 1.73, 'p': 0.151} · without the 28 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 136, 'comp_n': 1296, 'lim_change': 0.59, 'comp_change': 1.73, 'p': 0.145}
+  roster: 156 counted, 72 exited, 7 not counted yet, 1 not counted
+best-performing schools: 24 of 161 counted schools, 58 measures in 14 outcomes
 
-wrote mo_payload.json  (29.7 MB, 56,453 rows) · page kind full (160 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-10-06', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '80c29b2972e0'}
+wrote mo_payload.json  (29.7 MB, 56,453 rows) · page kind full (159 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
 
 $ python3 build2.py mo_payload.json MO_Dashboard.html MO_Methods.html
 payload 29.7 MB -> 1.85 MB gzip
 MO_Dashboard.html: 2735 KB
 MO_Methods.html: 66 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state MO --work /home/claude/work1/MO
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state MO --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -107,9 +111,9 @@ ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 14 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 33 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [14 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [33 Year 0 rows]
 ok   schools with no start date appear in neither group  [1 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -117,7 +121,7 @@ ok   exited schools keep their true Leader in Me years  [72 exited schools with 
 ok   the exit counts on the methods page match the rule  [72 exited (1 from DOMO's flags)]
 ok   lim_exit carries every exited school and nothing else
 ok   the roster section lists every roster school once
-ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 157, 'exited': 72, 'not counted yet': 6, 'not counted': 1}]
+ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 156, 'exited': 72, 'not counted yet': 7, 'not counted': 1}]
 ok   an exited school's reason names its expiration and the grace rule, or DOMO's own flag
 ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
@@ -132,7 +136,7 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [2,636 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [2,645 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [515 schools]
 ok   the school count never exceeds the band-slice count  [1456 schools vs 1619 band slices]
@@ -140,8 +144,8 @@ ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
-ok   the signed baseline gap recomputes to the payload's  [offline -0.019 vs payload -0.020 on 142 pairs]
-ok   the mean signed baseline gap is under one point  [-0.019]
+ok   the signed baseline gap recomputes to the payload's  [offline -0.025 vs payload -0.020 on 141 pairs]
+ok   the mean signed baseline gap is under one point  [-0.025]
 ok   the widest single baseline gap is inside the caliper's reach  [3.9 points]
 ok   the printed signed gap is not a negative zero  [-0.02]
 ok   no MRA value of exactly 100 survives into the payload
@@ -155,7 +159,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.9s]
+ok   load time is workable  [0.4s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -165,9 +169,9 @@ ok   the incidents card shows exactly when the payload carries an incident trend
 ok   the state extras card shows exactly when the payload carries state measures  [6 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.1758 scipy 0.1758 · window 2022-2025 · LiM n=160 mean +0.75 · comparison n=1296 mean +1.73]
-ok   the headline counts schools, not band slices  [page 1456 vs offline 1456 on 2022-2025]
-ok   the page's Leader in Me count is the builder's  [160 vs 160]
+ok   the headline p recomputes offline  [page 0.1502 scipy 0.1502 · window 2022-2025 · LiM n=159 mean +0.69 · comparison n=1296 mean +1.73]
+ok   the headline counts schools, not band slices  [page 1455 vs offline 1455 on 2022-2025]
+ok   the page's Leader in Me count is the builder's  [159 vs 159]
 ok   the district filter re-renders the headline  [In Independence 30 schools, between 2022-23 and 2024-25, Leader in Me schools rose 0.3% on]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Alternative schools, Kern Family Foundation schools]
 ok   choosing 'Title I schools' narrows the view and names it  [1067 of 2055 schools; In Missouri Title I schools, between 2021-22 and 2024-25, Leader in Me schools r]
@@ -186,11 +190,11 @@ ok   measure 'attend_90' either draws or says why
 ok   measure 'ccr_assess' either draws or says why
 ok   measure 'adv_credit' either draws or says why
 ok   the matched toggle re-renders the headline  [In Missouri schools (matched to similar schools only), between 2021-22 and 2024-25, Leader]
-ok   the matched view shrinks or equals the Leader in Me count  [93 matched]
+ok   the matched view shrinks or equals the Leader in Me count  [92 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
 ok   Independence 30 generates cards or says there is nothing to report  [10 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.17580879657735016, 'n1': 160, 'n2': 1296}]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.1501933079330554, 'n1': 159, 'n2': 1296}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -209,11 +213,11 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [10,623 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [152,921 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [166,840 bytes]
 ok   the pptx export is named for the state and chart  [MO_Percent_meeting_the_standard_year_by_year_Missouri_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [153,944 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [168,513 bytes]
 ok   the docx export is named for the state and chart  [MO_Percent_meeting_the_standard_year_by_year_Missouri_schools.docx]
-ok   the research pack downloads with its sections  [13,730 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [13,731 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [18 vs 18]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Missouri schools like Springfield R-Xii’s, between 2021-22 and 2024-25, Leader in Me schools fell 0.2% on Percent mee]
 ok   the look-alike box reports both counts or says why not  [Schools like Springfield R-Xii’s: 23 Leader in Me schools and 153 comparison schools look like Springfield R-Xii’s 49 schools with results in these years (each ]
@@ -254,13 +258,13 @@ ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 ok   a statewide jump is flagged on the methods page
 
-  HEADLINE (statewide, 2022-2025, no filters): Leader in Me +0.75 pts (n=160) vs comparison +1.73 pts (n=1296), p=0.1758 -> not significant
+  HEADLINE (statewide, 2022-2025, no filters): Leader in Me +0.69 pts (n=159) vs comparison +1.73 pts (n=1296), p=0.1502 -> not significant
 
 ==========================================================================
 168 of 168 checks pass
 ==========================================================================
 
-$ python3 /home/claude/sdf/Build/states/mo_core_verify.py --work /home/claude/work1/MO
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/mo_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A
 
 Missouri's own measures
 --------------------------------------------------------------------------
@@ -284,7 +288,7 @@ ok   Missouri 2025 APR Summary Building Report.xlsx: the percent rebuilds from t
 ok   the 2021-22 file's prior-year follow-up columns are all zero and were not read
 ok   a school-year carried by two files agrees on nearly every value (the later file's copy kept)  [adv_credit: files 2018 and 2019: 1,006 of 1,032; attend_90: files 2018 and 2019: 4,237 of 4,239; ccr_assess: files 2018 and 2019: 993 of 1,032; follow_up: files 2018 and 2019: 1,038 of 1,040; grad4: files 2018 and 2019: 999 of 1,040]
 ok   APR summary 2025: the pack's apr_pct for 2024-25 is the state file's own value through the crosswalk  [1940 of 1940 agree (need 100)]
-ok   APR summary 2025 (Leader in Me schools): the pack's apr_pct for 2024-25 is the state file's own value through the crosswalk  [226 of 226 agree (need 30)]
+ok   APR summary 2025 (Leader in Me schools): the pack's apr_pct for 2024-25 is the state file's own value through the crosswalk  [225 of 225 agree (need 30)]
 ok   APR summary 2025: the pack's apr_perf_pct for 2024-25 is the state file's own value through the crosswalk  [1940 of 1940 agree (need 100)]
 ok   APR summary 2022 (a fraction in the file): the pack's apr_pct for 2021-22 is the state file's own value through the crosswalk  [1946 of 1946 agree (need 100)]
 ok   APR supporting 2022: the pack's attend_90 for 2021-22 is the state file's own value through the crosswalk  [1961 of 1961 agree (need 100)]
@@ -327,11 +331,11 @@ ok   the Missouri card is on the page with a manageable set of measures  [6 meas
 ok   no card point sits in a closure year
 ok   every Leader in Me school-year on the card is a Leader in Me school-year in the rows  [0 outside]
 ok   every card school-year is a school-year the page carries a row for
-ok   APR score: share of accountability points earned: the Leader in Me point in 2024-25 rests on at least three counted schools  [n=167]
+ok   APR score: share of accountability points earned: the Leader in Me point in 2024-25 rests on at least three counted schools  [n=166]
 ok   APR score: share of accountability points earned: every card point recomputes from the pack on the core's own membership
-ok   Students attending 90% or more of days: the Leader in Me point in 2021-22 rests on at least three counted schools  [n=139]
+ok   Students attending 90% or more of days: the Leader in Me point in 2021-22 rests on at least three counted schools  [n=138]
 ok   Students attending 90% or more of days: every card point recomputes from the pack on the core's own membership
-ok   Attendance indicator points earned (share of possible): the Leader in Me point in 2024-25 rests on at least three counted schools  [n=167]
+ok   Attendance indicator points earned (share of possible): the Leader in Me point in 2024-25 rests on at least three counted schools  [n=166]
 ok   Attendance indicator points earned (share of possible): every card point recomputes from the pack on the core's own membership
 ok   Four-year graduation rate (DESE, class year): the Leader in Me point in the class of 2022 rests on at least three counted schools  [n=5]
 ok   Four-year graduation rate (DESE, class year): every card point recomputes from the pack on the core's own membership

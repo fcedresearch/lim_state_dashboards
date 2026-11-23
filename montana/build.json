@@ -2,8 +2,8 @@
  "state": "MT",
  "name": "Montana",
  "folder": "montana",
- "built": "2026-10-06",
- "seconds": 42,
+ "built": "2026-11-23",
+ "seconds": 38,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 6,
@@ -17,46 +17,58 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/MT/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MT_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 16746
   },
   "roster": {
-   "path": "/home/claude/work1/MT/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MT_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 59
   },
   "comparison": {
-   "path": "/home/claude/work1/MT/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MT_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 4969
   },
   "mra": {
-   "path": "/home/claude/work1/MT/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MT_A/data/All MRA Surveys.csv",
    "rows": 15
   }
  },
- "state_files": [],
+ "state_files": [
+  "LiM roster with start dates_MT.csv",
+  "mt_2026_HELD_audit.json"
+ ],
+ "start_dates": {
+  "applied": 7,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "MT": "LiM roster with start dates_MT.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 725197,
+ "dashboard_bytes": 725305,
  "latest_results": {
   "year": 2025,
   "label": "2024-25",
@@ -462,21 +474,21 @@
   "statewide_jumps": [],
   "sensitivity": {
    "with": {
-    "y0": 2024,
+    "y0": 2022,
     "y1": 2025,
     "lim_n": 6,
-    "comp_n": 328,
-    "lim_change": -7.95,
-    "comp_change": 0.15,
+    "comp_n": 434,
+    "lim_change": -8.73,
+    "comp_change": 1.55,
     "p": 0.0
    },
    "without": {
-    "y0": 2024,
+    "y0": 2022,
     "y1": 2025,
     "lim_n": 6,
-    "comp_n": 328,
-    "lim_change": -7.95,
-    "comp_change": 0.15,
+    "comp_n": 434,
+    "lim_change": -8.73,
+    "comp_change": 1.55,
     "p": 0.0
    },
    "schools": 1
@@ -497,5 +509,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 0
  },
- "best_schools_added": "2026-10-06"
+ "best_schools_added": "2026-11-23"
 }

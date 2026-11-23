@@ -1,21 +1,23 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state KS --core /home/claude/sdf/Core --out /home/claude/sdf/Build/work/KS --data /home/claude/sdf/Build/work/KS/data
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state KS --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/KS_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/KS_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache
 reading the core for Kansas ...
 [core] subjects: 103,501 school rows kept; dropped 50,385 rows with no school id and 2,529 with an id but no school record
-[core] roster start dates: 0 schools filled from the ledger (no ledger in Core/roster-updates), 2 with no date, 81 not in the ledger
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 2 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 81 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 751 rows
 [core] comparison schools: 11,084 rows
 [core] comparison: 6 rows set aside for 3 schools the roster now carries in the same years (joined after the comparison export)
 [core] MRA surveys: 182 rows
   subject rows added from SchoolDigger's API: 11,820 (Kansas 2025-26 results (SchoolDigger API, the source of DOMO's subject file))
   subject rows 115,321 · roster rows 751 (81 schools) · comparison rows 11,078 (1217 schools) · MRA surveys 182
-[core] roster start dates: 0 schools filled from the ledger (no ledger in Core/roster-updates), 266 with no date, 6430 not in the ledger
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   exits: 76 of 81 roster schools carry an expiration date; 22 past it by more than 30 days (exited), 0 inside the grace window, 54 in the future, 5 undated (3 with a start date)
   1,295 schools · 288 districts
 applying the cleaning rules ...
   41,989 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
-  Leader in Me school-years counted: 324 of 810 reviewed
+  Leader in Me school-years counted: 317 of 810 reviewed
   no start date: 2 schools · dated exits: 17 (school-years after an exit with rows: 38) · aggregate 'All grades' rows used 236, skipped 58
   achievement levels as measures: yes (four levels, numbered from the bottom; proficiency is the top 2; 78.0% of rows in years and subjects whose levels add up)
   level values blanked on 6 year-subject cells that do not add up: 2014-15 ELA (end-of-course), 2014-15 ELA, 2014-15 Math (end-of-course), 2014-15 Math, 2014-15 Science (end-of-course), 2014-15 Science
@@ -24,21 +26,21 @@ applying the cleaning rules ...
   school type from NCES: Title I on 1,302 schools (629 yes), charter 7, magnet 30, alternative 0; Title I published 2017-2022, carried forward after
   funders: 28 Kansas schools carry a funding source (28 on the page; Kern 10, 10 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
-  pairs 50  by band {'Primary': {'pairs': 37, 'unmatched': 2}, 'Secondary': {'pairs': 13, 'unmatched': 1}}
+  pairs 49  by band {'Primary': {'pairs': 36, 'unmatched': 2}, 'Secondary': {'pairs': 13, 'unmatched': 1}}
   MRA: 169 surveys · 68 schools · 562 sentinel values · 4 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 57, 'comp_n': 1087, 'lim_change': 10.72, 'comp_change': 12.26, 'p': 0.132} · without the 3 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 54, 'comp_n': 1087, 'lim_change': 10.72, 'comp_change': 12.26, 'p': 0.152}
   roster: 54 counted, 22 exited, 3 not counted yet, 2 not counted
-best-performing schools: 9 of 59 counted schools, 49 measures in 9 outcomes
+best-performing schools: 7 of 59 counted schools, 49 measures in 9 outcomes
 
 wrote ks_payload.json  (21.4 MB, 41,989 rows) · page kind full (57 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-10-06', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '76c03d6e5866'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
 
 $ python3 build2.py ks_payload.json KS_Dashboard.html KS_Methods.html
 payload 21.4 MB -> 1.62 MB gzip
-KS_Dashboard.html: 2430 KB
+KS_Dashboard.html: 2427 KB
 KS_Methods.html: 48 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state KS --work /home/claude/sdf/Build/work/KS
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state KS --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/KS_A
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -78,9 +80,9 @@ ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 9 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 36 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [9 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [36 Year 0 rows]
 ok   schools with no start date appear in neither group  [2 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -110,7 +112,7 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [1,436 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [1,434 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [314 schools]
 ok   the school count never exceeds the band-slice count  [1144 schools vs 1350 band slices]
@@ -118,8 +120,8 @@ ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
-ok   the signed baseline gap recomputes to the payload's  [offline -0.065 vs payload -0.070 on 50 pairs]
-ok   the mean signed baseline gap is under one point  [-0.065]
+ok   the signed baseline gap recomputes to the payload's  [offline -0.058 vs payload -0.070 on 49 pairs]
+ok   the mean signed baseline gap is under one point  [-0.058]
 ok   the widest single baseline gap is inside the caliper's reach  [1.3 points]
 ok   the printed signed gap is not a negative zero  [-0.07]
 ok   no MRA value of exactly 100 survives into the payload
@@ -133,7 +135,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.7s]
+ok   load time is workable  [0.4s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -162,7 +164,7 @@ ok   measure 'standard_score' either draws or says why
 ok   measure 'chronic_absent' either draws or says why
 ok   measure 'grad_rate' either draws or says why
 ok   the matched toggle re-renders the headline  [In Kansas schools (matched to similar schools only), between 2021-22 and 2025-26, Leader i]
-ok   the matched view shrinks or equals the Leader in Me count  [28 matched]
+ok   the matched view shrinks or equals the Leader in Me count  [27 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
 ok   Wichita generates cards or says there is nothing to report  [5 cards]
@@ -185,11 +187,11 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [4,899 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [191,858 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [208,669 bytes]
 ok   the pptx export is named for the state and chart  [KS_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Kansas_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [190,666 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [208,121 bytes]
 ok   the docx export is named for the state and chart  [KS_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Kansas_schools.docx]
-ok   the research pack downloads with its sections  [36,049 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
+ok   the research pack downloads with its sections  [36,050 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
 ok   the pack's Leader in Me count for the district is the page's  [4 vs 4]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Kansas schools like Blue Valley’s, between 2021-22 and 2025-26, Leader in Me schools rose 9.0% on Meeting or exceedin]
 ok   the look-alike box reports both counts or says why not  [Schools like Blue Valley’s: 11 Leader in Me schools and 60 comparison schools look like Blue Valley’s 39 schools with results in these years (each matched at it]
@@ -236,62 +238,3 @@ ok   a statewide jump is flagged on the methods page
 ==========================================================================
 174 of 174 checks pass
 ==========================================================================
-
-$ python3 Build/verify_best.py --page Out/kansas/index.html
-
---------------------------------------------------------------------------
-Tier A — who is on the list
---------------------------------------------------------------------------
-
---------------------------------------------------------------------------
-Tier B — every number rebuilt from the page's own data
---------------------------------------------------------------------------
-
---------------------------------------------------------------------------
-Tier C — the rules, applied again
---------------------------------------------------------------------------
-     (5 composite changes on this list are negative and are printed as such)
-
---------------------------------------------------------------------------
-Tier D — the order
---------------------------------------------------------------------------
-
---------------------------------------------------------------------------
-Tier E — what the page says
---------------------------------------------------------------------------
-
---------------------------------------------------------------------------
-Tier F — the tab in a real browser
---------------------------------------------------------------------------
-
-153 checks, 0 failed
-ALL CHECKS PASS
-
-$ python3 Build/prepublish_check.py --state KS ... (ledger beside the roster for check 22 only)
-== KS pre-publish checks
-  ok   1 coverage: the newest year reaches about as many schools and rows as the year before  [schools 1,015 vs 971 (1.05); grade-subject rows 6,118 vs 6,006 (1.02), grades 3-8 reading and math, against DOMO 2025]
-  ok   2 test set: every grade and test DOMO carried the year before is in the newest file
-  ok   3 levels: no more rows with only some of the four levels than DOMO's year before  [0.0% of newest-year rows against 0.0% in DOMO 2025]
-  ok   4 suppressed values: the audit counts masked, recovered and bounded cells  [ambiguous_rows_set_aside, ambiguous_pairs]
-  ok   5 definition: the audit compares the newest year with DOMO's year before  [definition_audit_prior_year]
-  ok   6 like-for-like: newest-year rows left out because the school took a test the newest file lacks  [0 rows]
-  ok   10a launch-year rule: no Leader in Me row is counted before its Year 1  [0 rows]
-  ok   10b Year 0 sits in neither group: every Year 0 row is a school's launch year, none is a comparison row  [9 Year 0 rows; 0 out of place; 0 launch years left in the comparison group]
-  ok   10c the page carries the years-since-launch chart and the Year 0 hover help  [chart yes, hover help yes]
-  ok   10d the methods page states the launch-year rule (September 15, Year 0)
-  WARN 3b levels: ELA level measures stop at 2025 on the page  [say why on the methods page, or fix the newest file's levels]
-  WARN 3b levels: Math level measures stop at 2025 on the page  [say why on the methods page, or fix the newest file's levels]
-  ok   7 statewide ELA 2025->2026: a change of 8 points or more is explained in the record  [44.7 -> 45.4 (+0.7)]
-  ok   7 statewide Math 2025->2026: a change of 8 points or more is explained in the record  [39.6 -> 41.0 (+1.4)]
-  ok   8 earlier years unchanged: 2023 values match the live page  [0 changed, 0 missing, 0 gone with 0 roster schools now in neither group, 0 new]
-  ok   8 earlier years unchanged: 2024 values match the live page  [0 changed, 0 missing, 0 gone with 0 roster schools now in neither group, 0 new]
-  ok   8 earlier years unchanged: 2025 values match the live page  [0 changed, 0 missing, 0 gone with 0 roster schools now in neither group, 0 new]
-  ok   11 every measure on the live page is on the new page  [8 measures now, 8 live]
-  ok   9 headline full_history: change against the live page is reported in the release note  [new -2.90 p=0.072 n=55 | live -2.70 p=0.109 n=56]
-  ok   9 headline since_covid: change against the live page is reported in the release note  [new -1.55 p=0.13 n=57 | live -1.27 p=0.248 n=60]
-  ok   22a start dates: every roster school is in the ledger  [0 not in school-start-dates-2026-11-11.csv]
-  ok   22b start dates: every school without a date has a recorded reason  [0 with none]
-  ok   22c start dates: the roster carries every date the ledger has  [0 blank on the roster, dated in the ledger]
-  WARN 22d start dates: the roster and the ledger agree  [2 differ: Central Heights High, Riverside Leadership Magnet Elementary]
-  ok   22e start dates: schools with no date count in neither group and are named on the page  [2 of 81 roster schools: Heritage Elementary, Nemaha Central Elementary and Middle School]
-  -> 0 FAIL, 3 WARN

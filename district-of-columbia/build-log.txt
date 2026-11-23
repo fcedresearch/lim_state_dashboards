@@ -1,13 +1,17 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state DC --core /home/claude/sdf/Core --out /home/claude/work1/DC --data /home/claude/work1/DC/data --extras dc_core_extras
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state DC --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DC_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DC_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras dc_core_extras
 reading the core for District of Columbia ...
 [core] subjects: 12,429 school rows kept; dropped 3,588 rows with no school id and 544 with an id but no school record
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 6 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 64 rows
 [core] comparison schools: 1,683 rows
 [core] MRA surveys: 6 rows
   newest-year like-for-like: 3 grade-test pairs not in the state's newest file; 0 rows at 0 schools left out of that year
   subject rows added from SchoolDigger's bulk file: 1,552 (District of Columbia 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
   subject rows 13,981 · roster rows 64 (6 schools) · comparison rows 1,683 (228 schools) · MRA surveys 6
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   exits: 6 of 6 roster schools carry an expiration date; 4 past it by more than 30 days (exited), 0 inside the grace window, 2 in the future, 0 undated (0 with a start date)
   234 schools · 72 districts
@@ -68,14 +72,59 @@ folding in District of Columbia's own measures (dc_core_extras) ...
     workforce retention 2026: 2025-26 Educator Workforce Data Files.xlsx :: Retention_overall_SCH (2024-25 to 2025-26)
     set aside: DC School Report Card – DC SAYS Adult Student and Staff Metric Scores (2025)v3.xlsx: adult-education LEAs only (each is one adult school); not on this page
     NCES directory: 270 federal-to-state id triples from the cache (8 CCD files unchanged)
-    OSSE workbooks: 41,537 school-metric rows and 1,269 retention rows from the cache (workbooks unchanged)
+    reading 2018 DC School Report Card and STAR Framework Public Data_2.xlsx :: School Report Card Scores (4.0 MB)
+    reading 2018 DC School Report Card and STAR Framework Public Data_2.xlsx :: STAR Scores (4.0 MB)
+    reading 2018 DC School Report Card and STAR Framework Public Data_2.xlsx :: Enrollment (4.0 MB)
+    reading 2019 DC School Report Card Aggregate Public Data_.xlsx :: STAR Scores (0.4 MB)
+    reading 2019 DC School Report Card Aggregate Public Data_.xlsx :: Enrollment (0.4 MB)
+    reading 2020 DC School Report Card Public Data - Metric Scores.xlsx :: School Metric Scores (0.9 MB)
+    reading 2021 DC School Report Card AP IB and SAT Metrics.xlsx :: School Metric Scores (0.7 MB)
+    reading 2021 DC School Report Card Attendance Metrics (1).xlsx :: School Metric Scores (5.8 MB)
+    reading 2021 DC School Report Card Graduation and College Enrollment Metrics.xlsx :: School Metric Scores (0.9 MB)
+    reading 2021 DC School Report Card Teacher and School Leader Metrics.xlsx :: Teacher and School Leader Staff (0.2 MB)
+    reading 2023 DC School Report Card Assessment- Metric Scores.xlsx :: School Overall Scores (1.5 MB)
+    reading 2122 DC School Report Card AP IB and SAT - Metric Scores.xlsx :: School Overall Scores (0.4 MB)
+    reading 2122 DC School Report Card Aggregate Public Data.xlsx :: School Scores (0.5 MB)
+    reading 2122 DC School Report Card Aggregate Public Data.xlsx :: Enrollment (0.5 MB)
+    reading 2122 DC School Report Card Attendance - Metric Scores.xlsx :: School Overall Scores (5.5 MB)
+    reading 2122 DC School Report Card Discipline - Metric Scores.xlsx :: School Overall Scores (9.8 MB)
+    reading 2122 DC School Report Card Graduation and College Enrollment - Metric Scores.xlsx :: School Overall Scores (0.7 MB)
+    reading 2122 DC School Report Card Teachers and School Leaders - Metric Scores.xlsx :: Teacher and School Leader Staff (0.4 MB)
+    reading 2223 DC School Report Card AP IB and SAT - Metric Scores_0.xlsx :: School Overall Scores (0.1 MB)
+    reading 2223 DC School Report Card Aggregate Public Data_1.xlsx :: School Scores (0.6 MB)
+    reading 2223 DC School Report Card Aggregate Public Data_1.xlsx :: Enrollment (0.6 MB)
+    reading 2223 DC School Report Card Attendance - Metric Scores.xlsx :: School Overall Scores (1.0 MB)
+    reading 2223 DC School Report Card Graduation and College Enrollment - Metric Scores_0.xlsx :: School Overall Scores (0.2 MB)
+    reading DC School Report Card - Summative Score Data (2023).xlsx :: All Schools (0.0 MB)
+    reading DC School Report Card Accountability Scores (2024).xlsx :: School Scores (0.4 MB)
+    reading DC School Report Card Accountability Scores (2025).xlsx :: School Scores (0.3 MB)
+    reading DC School Report Card Advanced Coursework and SAT - Metric Scores (2024).xlsx :: School Overall Scores (0.1 MB)
+    reading DC School Report Card Advanced Coursework and SAT - Metric Scores (2025).xlsx :: School Overall Scores (0.3 MB)
+    reading DC School Report Card Assessment - Metric Scores (2024).xlsx :: School Overall Scores (1.8 MB)
+    reading DC School Report Card Assessment - Metric Scores (2025).xlsx :: School Overall Scores (1.6 MB)
+    reading DC School Report Card Attendance - Metric Scores (2024).xlsx :: School Overall Scores (1.2 MB)
+    reading DC School Report Card Attendance - Metric Scores (2025).xlsx :: School Overall Scores (1.1 MB)
+    reading DC School Report Card Discipline - Metric Scores (2024).xlsx :: School Overall Scores (1.7 MB)
+    reading DC School Report Card Discipline - Metric Scores (2025).xlsx :: School Overall Scores (1.5 MB)
+    reading DC School Report Card Discipline Data (2023).xlsx :: School Overall Scores (2.4 MB)
+    reading DC School Report Card Graduation and College Enrollment - Metric Scores (2024).xlsx :: School Overall Scores (0.2 MB)
+    reading DC School Report Card Graduation and College Enrollment - Metric Scores (2025).xlsx :: School Overall Scores (0.3 MB)
+    reading DC School Report Card – DC SAYS Grades 3-12 Student Metric Scores (2025)v3.xlsx :: School Gradeband Scores (0.2 MB)
+    reading DC School Report Card – DC SAYS Grades PK-12 Family Metric Scores (2025)v3.xlsx :: School Overall Scores (0.1 MB)
+    reading DC School Report Card – DC SAYS Grades PK-12 Staff Metric Scores (2025)v3.xlsx :: School Overall Scores (0.1 MB)
+    reading Educator_Data_May_2022.xlsx :: Retention_School
+    reading Educator Data Flat File SY 2022-23 (3).xlsx :: Retention_overall_sch
+    reading 2024 Educator Workforce Data Files (Oct 28)_1.xlsx :: Retention_overall_SCH
+    reading 2025 Educator Data Flat File (All Files).xlsx :: Retention_overall_SCH
+    reading 2025-26 Educator Workforce Data Files.xlsx :: Retention_overall_SCH
+    OSSE workbooks: 41,766 school-metric rows and 1,269 retention rows, cached in cache/
   OSSE measures per school-year: 1,772 school-years, 70 measure keys; closure-year values set aside 1,189; chronic_absenteeism 2022-2025 (922 values); in_seat_attendance 2018-2022 (441 values); pct_oss 2018-2025 (806 values); teacher_retention 2022-2026 (1,234 values); mgp_ela 2018-2025 (670 values); grad_rate_4yr 2017-2025 (211 values)
   crosswalk: NCES's OSSE LEA and school codes for each federal id, audited against the OSSE files' own names
     223 of 234 schools carry an OSSE code in NCES's directory; Leader in Me 6 of 6, comparison 217 of 228; 222 appear in at least one OSSE file
     names: the OSSE files' own school name agrees with DOMO's on 222 of 223 crosswalked schools; 0 triples re-pointed to a folded id; 0 shared codes settled; 1 school carries more than one OSSE code across the years
     name disagreement: DOMO 'Center City PCS - Trinidad' vs OSSE 'Center City PCS - NoMa' (156-1108)
-  membership: Leader in Me schools counted per year on the cards {2022: 3, 2023: 4, 2024: 6, 2025: 5, 2026: 2} (the core's own status)
-  value check of the join (files the map was not built from): DOMO's graduation rate is OSSE's four-year rate within a point on 101 of 101 school-years (within 0.15 on 83); DOMO's enrollment against OSSE's on 214 schools, r = 0.954, median size difference 7.3%
+  membership: Leader in Me schools counted per year on the cards {2022: 3, 2023: 5, 2024: 5, 2025: 5, 2026: 2} (the core's own status)
+  value check of the join (files the map was not built from): DOMO's graduation rate is OSSE's four-year rate within a point on 101 of 101 school-years (within 0.15 on 83); DOMO's enrollment against OSSE's on 220 schools, r = 0.953, median size difference 7.5%
   fill: chronic absence from OSSE on 828 school-years for 208 schools on the page (2021-22 to 2024-25; DOMO carries 0 chronic-absence values for the District of Columbia); graduation: DOMO has 122 secondary school-years, OSSE adds a rate on 76 more; no DOMO value is overwritten
   rows gain: in_seat_attendance on 607 school-year-bands (3 Leader in Me schools ever), teacher_retention on 1,582 school-year-bands (6 Leader in Me schools ever); 0 school-years had no band to sit in
   card: 11 District of Columbia measures, each group on each year's own membership
@@ -103,14 +152,14 @@ building matched pairs, inside each band ...
 best-performing schools: 0 of 2 counted schools, 43 measures in 19 outcomes
 
 wrote dc_payload.json  (3.3 MB, 5,713 rows) · page kind descriptive (5 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-10-06', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '80c29b2972e0'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
 
 $ python3 build2.py dc_payload.json DC_Dashboard.html DC_Methods.html
 payload 3.3 MB -> 0.24 MB gzip
 DC_Dashboard.html: 636 KB
 DC_Methods.html: 64 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state DC --work /home/claude/work1/DC
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state DC --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DC_A
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -151,9 +200,9 @@ ok   the straight-numbers window starts in 2022 or later
 note the headline window settles on 2023-2025 (the window's edges are 2022-2026)
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 2 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 0 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [2 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [0 Year 0 rows]
 ok   schools with no start date appear in neither group  [0 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -176,7 +225,7 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [91 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [94 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [120 schools]
 ok   the school count never exceeds the band-slice count  [183 schools vs 224 band slices]
@@ -198,7 +247,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.3s]
+ok   load time is workable  [0.2s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -245,15 +294,15 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [29 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [119,296 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [110,287 bytes]
 ok   the pptx export is named for the state and chart  [DC_Percent_meeting_the_standard_year_by_year_District_of_Columbia_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [121,225 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [112,772 bytes]
 ok   the docx export is named for the state and chart  [DC_Percent_meeting_the_standard_year_by_year_District_of_Columbia_schools.docx]
-ok   the research pack downloads with its sections  [25,993 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [26,668 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [5 vs 5]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In District of Columbia grade 4 results, between 2023-24 and 2024-25, Leader in Me schools rose 7.6%]
+ok   choosing a grade re-renders the headline and names the grade  [Not enough schools match these filters to compare anything yet. Remove a filter on the left and it w]
 ok   whole-school measures switch off while a grade is chosen  [5 whole-school measures in the payload]
 ok   dark mode re-renders without errors
 ok   no horizontal overflow at 900px  [0px]
@@ -290,7 +339,7 @@ ok   a descriptive page says so on the methods page
 148 of 148 checks pass · 6 skipped
 ==========================================================================
 
-$ python3 /home/claude/sdf/Build/states/dc_core_verify.py --work /home/claude/work1/DC
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/states/dc_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DC_A
 
 The District of Columbia's own measures
 --------------------------------------------------------------------------
@@ -299,7 +348,7 @@ ok   the crosswalk reaches most comparison schools  [217 of 228]
 ok   NCES's own id triples anchor the crosswalk  [224 triples for 234 schools]
 ok   the OSSE files' own school names agree with DOMO's on nearly every crosswalked school  [222 of 223; 1 read one by one]
 ok   DOMO's graduation rate is OSSE's four-year rate within a point on nearly every school-year both carry (an independent check of the join)  [101 of 101]
-ok   DOMO's enrollment tracks OSSE's on the crosswalked schools  [r = 0.954 on 214 schools]
+ok   DOMO's enrollment tracks OSSE's on the crosswalked schools  [r = 0.953 on 220 schools]
 ok   no OSSE code is on two schools  [224 triples, 223 schools]
 ok   the Leader in Me schools the crosswalk cannot reach are named on the page, or every one is reached and the page says so
 ok   the join note on the card carries the reach
@@ -347,7 +396,7 @@ ok   college enrollment is keyed to the graduating class with the closure classe
 ok   the summative-score workbook of 2022-23 was checked against the aggregate file rather than read twice, and the revised schools are named  [192 of 199 within 0.1; 7 revised]
 ok   the adult-education DC SAYS workbook was set aside by name  [DC School Report Card – DC SAYS Adult Student and Staff Metric Scores (2025)v3.xlsx: adult-education LEAs only (each is one adult school); not on this page]
 ok   every exclusion is counted on the cleaning audit
-ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 1,586 school-years]
+ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 1,587 school-years]
 ok   no Leader in Me card member is a school-year the core dropped  [20 Leader in Me school-years on the cards]
 ok   every Leader in Me card member is a school the headline's roster counts  [6 schools]
 ok   no card member sits past the core's last year  [2026 vs 2026]

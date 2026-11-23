@@ -2,11 +2,11 @@
  "state": "HI",
  "name": "Hawaii",
  "folder": "hawaii",
- "built": "2026-10-06",
- "seconds": 41,
+ "built": "2026-11-23",
+ "seconds": 49,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
- "lim_headline_n": 8,
+ "lim_headline_n": 7,
  "schools": 292,
  "years": [
   2015,
@@ -17,53 +17,63 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/HI/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/HI_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 21812
   },
   "roster": {
-   "path": "/home/claude/work1/HI/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/HI_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 229
   },
   "comparison": {
-   "path": "/home/claude/work1/HI/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/HI_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 2589
   },
   "mra": {
-   "path": "/home/claude/work1/HI/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/HI_A/data/All MRA Surveys.csv",
    "rows": 28
   }
  },
  "state_files": [
   "CCR_HI/",
   "Discipline_HI/",
+  "LiM roster with start dates_HI.csv",
   "PULL-MANIFEST_HI.csv",
   "Strive HI KPI_HI/",
   "sd_newest_audit.json",
   "sd_newest_subjects.csv"
  ],
+ "start_dates": {
+  "applied": 22,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "HI": "LiM roster with start dates_HI.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": "hi_core_extras",
  "verified": true,
- "dashboard_bytes": 608045,
+ "dashboard_bytes": 608167,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -504,20 +514,20 @@
    "with": {
     "y0": 2022,
     "y1": 2026,
-    "lim_n": 8,
+    "lim_n": 7,
     "comp_n": 161,
-    "lim_change": 4.83,
+    "lim_change": 5.57,
     "comp_change": 2.17,
-    "p": 0.372
+    "p": 0.313
    },
    "without": {
     "y0": 2022,
     "y1": 2026,
-    "lim_n": 8,
+    "lim_n": 7,
     "comp_n": 161,
-    "lim_change": 4.83,
+    "lim_change": 5.57,
     "comp_change": 2.17,
-    "p": 0.372
+    "p": 0.313
    },
    "schools": 0
   },
@@ -528,11 +538,11 @@
   "qualified": 0,
   "in_the_process": 0,
   "lapsed_on_the_list": 0,
-  "reviewed": 16,
+  "reviewed": 15,
   "measures": 54,
   "outcomes": 16,
   "improved_every_year": 0,
   "lapsed_longer_ago": 5
  },
- "best_schools_added": "2026-10-01"
+ "best_schools_added": "2026-11-23"
 }

@@ -2,64 +2,78 @@
  "state": "ME",
  "name": "Maine",
  "folder": "maine",
- "built": "2026-10-06",
- "seconds": 30,
+ "built": "2026-11-23",
+ "seconds": 28,
  "builder": "build_payload_core.py",
  "page_kind": "territory",
  "lim_headline_n": 0,
- "schools": 540,
+ "schools": 541,
  "years": [
   2015,
-  2025
+  2026
  ],
  "lim_roster_schools": 3,
  "core_exports": {
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/ME/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ME_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 22892
   },
   "roster": {
-   "path": "/home/claude/work1/ME/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ME_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 30
   },
   "comparison": {
-   "path": "/home/claude/work1/ME/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ME_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 4549
   },
   "mra": {
-   "path": "/home/claude/work1/ME/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ME_A/data/All MRA Surveys.csv",
    "rows": 0
   }
  },
- "state_files": [],
+ "state_files": [
+  "LiM roster with start dates_ME.csv",
+  "SchoolDigger API_ME_2026/",
+  "sd_newest_audit.json",
+  "sd_newest_subjects.csv"
+ ],
+ "start_dates": {
+  "applied": 3,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "ME": "LiM roster with start dates_ME.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 622529,
+ "dashboard_bytes": 640353,
  "latest_results": {
-  "year": 2025,
-  "label": "2024-25",
+  "year": 2026,
+  "label": "2025-26",
   "status": "complete",
   "subjects": [
    "ELA",
@@ -67,8 +81,8 @@
    "Science"
   ],
   "missing": [],
-  "rows_share_of_prior": 1.01,
-  "prior_year": 2024
+  "rows_share_of_prior": 0.98,
+  "prior_year": 2025
  },
  "measure_years": {
   "percent_proficient": {
@@ -77,14 +91,15 @@
    "family": "academic",
    "years": {
     "2015": 806,
-    "2016": 1624,
-    "2017": 1623,
-    "2018": 1626,
-    "2019": 1592,
+    "2016": 1629,
+    "2017": 1628,
+    "2018": 1631,
+    "2019": 1597,
     "2022": 577,
     "2023": 911,
     "2024": 890,
-    "2025": 897
+    "2025": 897,
+    "2026": 879
    }
   },
   "percent_below": {
@@ -102,10 +117,10 @@
    "family": "academic",
    "years": {
     "2015": 779,
-    "2016": 1335,
-    "2017": 1329,
-    "2018": 1341,
-    "2019": 1297,
+    "2016": 1338,
+    "2017": 1332,
+    "2018": 1344,
+    "2019": 1300,
     "2022": 555,
     "2023": 881,
     "2024": 861,
@@ -117,8 +132,8 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2018": 1514,
-    "2019": 1484,
+    "2018": 1519,
+    "2019": 1489,
     "2022": 575,
     "2023": 910,
     "2024": 886,
@@ -141,18 +156,18 @@
  },
  "audits": {
   "levels": {
-   "rows": 22204,
-   "levels 3 and 4": 7.8,
+   "rows": 23551,
+   "levels 3 and 4": 7.4,
    "levels 2, 3 and 4": 0.0,
    "level 4 alone": 0.0,
    "100 minus level 1": 0.0,
    "best": "levels 3 and 4",
-   "levels_sum_to_100_share": 7.8,
+   "levels_sum_to_100_share": 7.4,
    "structure": "four levels, numbered from the bottom; proficiency is the top 2",
    "n_levels": 4,
    "proficient_from": 3,
    "reversed_numbering": false,
-   "coverage": 7.9,
+   "coverage": 7.5,
    "years_ok": [
     2024,
     2025
@@ -164,7 +179,8 @@
     2018,
     2019,
     2022,
-    2023
+    2023,
+    2026
    ],
    "cells_out": [
     "2021-22 ELA",
@@ -533,6 +549,33 @@
      "sum_to_100": 90.7,
      "match": 100.0,
      "ok": true
+    },
+    {
+     "year": 2026,
+     "subject": "ELA",
+     "rows": 484,
+     "level_rows": 0,
+     "sum_to_100": 0.0,
+     "match": 0.0,
+     "ok": false
+    },
+    {
+     "year": 2026,
+     "subject": "Math",
+     "rows": 490,
+     "level_rows": 0,
+     "sum_to_100": 0.0,
+     "match": 0.0,
+     "ok": false
+    },
+    {
+     "year": 2026,
+     "subject": "Science",
+     "rows": 373,
+     "level_rows": 0,
+     "sum_to_100": 0.0,
+     "match": 0.0,
+     "ok": false
     }
    ],
    "levels_as_measures": false
@@ -574,20 +617,20 @@
   "sensitivity": {
    "with": {
     "y0": 2022,
-    "y1": 2025,
+    "y1": 2026,
     "lim_n": 0,
-    "comp_n": 265,
+    "comp_n": 260,
     "lim_change": null,
-    "comp_change": -25.6,
+    "comp_change": -24.34,
     "p": null
    },
    "without": {
     "y0": 2022,
-    "y1": 2025,
+    "y1": 2026,
     "lim_n": 0,
-    "comp_n": 265,
+    "comp_n": 260,
     "lim_change": null,
-    "comp_change": -25.6,
+    "comp_change": -24.34,
     "p": null
    },
    "schools": 0
@@ -605,5 +648,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 3
  },
- "best_schools_added": "2026-10-06"
+ "best_schools_added": "2026-11-23"
 }
