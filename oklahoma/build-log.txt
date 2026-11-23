@@ -1,8 +1,9 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state OK --core /home/claude/sdf/Core --out /home/claude/sdf/Build/work/OK --data /home/claude/sdf/Build/work/OK/data --extras ok_core_extras
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state OK --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OK_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OK_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras ok_core_extras
 reading the core for Oklahoma ...
 [core] subjects: 61,176 school rows kept; dropped 35,465 rows with no school id and 6,607 with an id but no school record
-[core] roster start dates: 0 schools filled from the ledger (no ledger in Core/roster-updates), 0 with no date, 106 not in the ledger
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 106 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 769 rows
 [core] comparison schools: 9,330 rows
 [core] comparison: 3 rows set aside for 2 schools the roster now carries in the same years (joined after the comparison export)
@@ -10,13 +11,14 @@ reading the core for Oklahoma ...
   subject rows added from the state's own file: 13,455 (Oklahoma 2025-26 OSTP and CCRA results (Oklahoma School Report Card, Academic Achievement file))
   subject rows 74,631 · roster rows 769 (106 schools) · comparison rows 9,327 (1741 schools) · MRA surveys 118
   identity: Cherokee Elementary School (Catoosa): 400687029891 -> 400687029754
-[core] roster start dates: 0 schools filled from the ledger (no ledger in Core/roster-updates), 266 with no date, 6430 not in the ledger
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
-  exits: 99 of 106 roster schools carry an expiration date; 29 past it by more than 30 days (exited), 0 inside the grace window, 70 in the future, 7 undated (7 with a start date)
+  exits: 99 of 106 roster schools carry an expiration date; 29 past it by more than 30 days (exited), 1 inside the grace window, 69 in the future, 7 undated (7 with a start date)
   1,844 schools · 554 districts
 applying the cleaning rules ...
   32,092 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
-  Leader in Me school-years counted: 373 of 1060 reviewed
+  Leader in Me school-years counted: 356 of 1060 reviewed
   no start date: 0 schools · dated exits: 26 (school-years after an exit with rows: 51) · aggregate 'All grades' rows used 4718, skipped 2362
   achievement levels as measures: yes (four levels, numbered from the bottom; proficiency is the top 2; 86.5% of rows in years and subjects whose levels add up)
   level values blanked on 4 year-subject cells that do not add up: 2022-23 Social Studies, 2023-24 Social Studies, 2024-25 Social Studies, 2025-26 Social Studies
@@ -100,7 +102,7 @@ folding in Oklahoma's own measures (ok_core_extras) ...
   DOMO's graduation rate against the report card's four-year rate: 2016-17: 27.6% of 192 equal the file labelled 2017-18 to a hundredth, -% the same-labelled file; 2021-22: 83.5% of 345 equal the file labelled 2022-23 to a hundredth, 1.2% the same-labelled file; 2022-23: 66.8% of 431 equal the file labelled 2023-24 to a hundredth, 1.6% the same-labelled file; 2023-24: 100.0% of 427 equal the file labelled 2024-25 to a hundredth, 2.6% the same-labelled file
   graduation fill (only where DOMO has none, on the class's own year): class of 2018 from the 2018-19 file: 444 school-years DOMO lacks (0 DOMO has, kept); class of 2022 from the 2022-23 file: 101 school-years DOMO lacks (345 DOMO has, kept; 1 added rows take DOMO's export value); class of 2023 from the 2023-24 file: 26 school-years DOMO lacks (431 DOMO has, kept; 2 added rows take DOMO's export value); class of 2024 from the 2024-25 file: 32 school-years DOMO lacks (427 DOMO has, kept; 3 added rows take DOMO's export value); 2016-17 not filled (DOMO's own values that year are another source)
   chronic-absence fill (only where DOMO has none): 5,961 school-years (2017-18: 1661, 2018-19: 1666, 2021-22: 822, 2022-23: 788, 2023-24: 708, 2024-25: 316); DOMO's own values kept on 4,004; 29 added school-year-bands take DOMO's export value
-  rows gain: rc_points on 12,349 school-year-bands (99 Leader in Me schools ever), growth_score on 9,381 school-year-bands (88 Leader in Me schools ever), teacher_retention on 3,893 school-year-bands (42 Leader in Me schools ever), college_going on 3,645 school-year-bands (6 Leader in Me schools ever); 112 school-years had no band to sit in
+  rows gain: rc_points on 12,349 school-year-bands (90 Leader in Me schools ever), growth_score on 9,381 school-year-bands (81 Leader in Me schools ever), teacher_retention on 3,893 school-year-bands (38 Leader in Me schools ever), college_going on 3,645 school-year-bands (5 Leader in Me schools ever); 112 school-years had no band to sit in
   card: 12 Oklahoma measures, each group on each year's own membership
   per-school Oklahoma records for the pack: 11,365 school-years; state codes for 1,825 schools
   Oklahoma's measures on 13,778 school-year-bands: 6,823 joined to existing rows, 6,955 school-year-bands added with no test rows of their own
@@ -108,21 +110,21 @@ folding in Oklahoma's own measures (ok_core_extras) ...
   school type from NCES: Title I on 1,757 schools (1,215 yes), charter 78, magnet 0, alternative 1; Title I published 2017-2022, carried forward after
   funders: 72 Oklahoma schools carry a funding source (72 on the page; Kern 48, 48 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
-  pairs 24  by band {'Primary': {'pairs': 13, 'unmatched': 0}, 'Secondary': {'pairs': 11, 'unmatched': 0}}
+  pairs 22  by band {'Primary': {'pairs': 12, 'unmatched': 0}, 'Secondary': {'pairs': 10, 'unmatched': 0}}
   MRA: 110 surveys · 60 schools · 313 sentinel values · 4 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 59, 'comp_n': 745, 'lim_change': -3.84, 'comp_change': -3.39, 'p': 0.628} · without the 7 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 55, 'comp_n': 745, 'lim_change': -3.79, 'comp_change': -3.39, 'p': 0.68}
-  roster: 74 counted, 29 exited, 3 not counted yet, 0 not counted
-best-performing schools: 5 of 75 counted schools, 67 measures in 18 outcomes
+  roster: 73 counted, 29 exited, 4 not counted yet, 0 not counted
+best-performing schools: 5 of 74 counted schools, 67 measures in 18 outcomes
 
 wrote ok_payload.json  (23.6 MB, 39,047 rows) · page kind full (59 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-10-06', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '80c29b2972e0'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
 
 $ python3 build2.py ok_payload.json OK_Dashboard.html OK_Methods.html
 payload 23.6 MB -> 1.88 MB gzip
-OK_Dashboard.html: 2768 KB
+OK_Dashboard.html: 2762 KB
 OK_Methods.html: 73 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state OK --work /home/claude/sdf/Build/work/OK
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state OK --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OK_A
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -146,7 +148,7 @@ ok   the roster's '% White' is a count, not a percentage
 ok   one expiration date per roster school
 ok   every expiration date parsed
 ok   an expiration date that precedes the school's start date is set aside as stale, and counted  [0 stale]
-ok   the exit rule's counts recompute from the roster  [29 exited, 0 in grace, 70 future]
+ok   the exit rule's counts recompute from the roster  [29 exited, 1 in grace, 69 future]
 ok   the grace window is the 30 days Eve set
 ok   MRA exact-100 values were counted as sentinels  [21 composite cells at 100, 1 in 90-99.9]
 ok   name-and-city collisions between the two groups were handled (folded or kept apart)  [1 collisions]
@@ -162,17 +164,17 @@ ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 144 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 64 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [144 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [64 Year 0 rows]
 ok   schools with no start date appear in neither group  [0 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
-ok   exited schools keep their true Leader in Me years  [28 exited schools with counted years]
+ok   exited schools keep their true Leader in Me years  [27 exited schools with counted years]
 ok   the exit counts on the methods page match the rule  [29 exited (0 from DOMO's flags)]
 ok   lim_exit carries every exited school and nothing else
 ok   the roster section lists every roster school once
-ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 74, 'exited': 29, 'not counted yet': 3}]
+ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 73, 'exited': 29, 'not counted yet': 4}]
 ok   an exited school's reason names its expiration and the grace rule, or DOMO's own flag
 ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
@@ -194,7 +196,7 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [1,478 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [1,609 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [420 schools]
 ok   the school count never exceeds the band-slice count  [804 schools vs 868 band slices]
@@ -202,10 +204,10 @@ ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
-ok   the signed baseline gap recomputes to the payload's  [offline +0.104 vs payload +0.100 on 24 pairs]
-ok   the mean signed baseline gap is under one point  [+0.104]
-ok   the widest single baseline gap is inside the caliper's reach  [2.0 points]
-ok   the printed signed gap is not a negative zero  [0.1]
+ok   the signed baseline gap recomputes to the payload's  [offline +0.014 vs payload +0.010 on 22 pairs]
+ok   the mean signed baseline gap is under one point  [+0.014]
+ok   the widest single baseline gap is inside the caliper's reach  [1.5 points]
+ok   the printed signed gap is not a negative zero  [0.01]
 ok   no MRA value of exactly 100 survives into the payload
 ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
@@ -251,10 +253,10 @@ ok   measure 'growth_score' either draws or says why
 ok   measure 'teacher_retention' either draws or says why
 ok   measure 'college_going' either draws or says why
 ok   the matched toggle re-renders the headline  [In Oklahoma schools (matched to similar schools only), between 2021-22 and 2025-26, Leader]
-ok   the matched view shrinks or equals the Leader in Me count  [19 matched]
+ok   the matched view shrinks or equals the Leader in Me count  [18 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Moore generates cards or says there is nothing to report  [10 cards]
+ok   Moore generates cards or says there is nothing to report  [9 cards]
 ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.6291336621904187, 'n1': 59, 'n2': 745}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
@@ -274,11 +276,11 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [3,412 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [183,361 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [194,126 bytes]
 ok   the pptx export is named for the state and chart  [OK_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Oklahoma_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [184,717 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [196,129 bytes]
 ok   the docx export is named for the state and chart  [OK_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Oklahoma_schools.docx]
-ok   the research pack downloads with its sections  [30,483 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
+ok   the research pack downloads with its sections  [30,390 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Oklahoma schools like Edmond’s, between 2024-25 and 2025-26, Leader in Me schools rose 2.3% on Meeting or exceeding t]
 ok   the look-alike box reports both counts or says why not  [Schools like Edmond’s: 6 Leader in Me schools and 37 comparison schools look like Edmond’s 28 schools with results in these years (each matched at its first yea]
@@ -326,7 +328,7 @@ ok   a statewide jump is flagged on the methods page
 178 of 178 checks pass · 1 skipped
 ==========================================================================
 
-$ python3 /home/claude/sdf/Build/states/ok_core_verify.py --work /home/claude/sdf/Build/work/OK
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/states/ok_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OK_A
 
 Oklahoma's own measures
 --------------------------------------------------------------------------
@@ -360,11 +362,11 @@ ok   the name-joined OSRHE college-going rate equals the OEIP's coded copy of it
 ok   the report card overall score is a measure of its own
 ok   every report card overall score on the rows recomputes from the joined report card (whole-school, the same value on each band)  [12,287 school-year-bands, 0 with no source, max gap 0.000]
 ok   the report card overall score sits on the graded years only, no closure year  [years [2018, 2019, 2022, 2023, 2024, 2025]]
-ok   the report card overall score stands on three or more counted Leader in Me schools  [99 Leader in Me schools]
+ok   the report card overall score stands on three or more counted Leader in Me schools  [90 Leader in Me schools]
 ok   the growth indicator is a measure of its own
 ok   every growth indicator on the rows recomputes from the joined report card (whole-school, the same value on each band)  [9,328 school-year-bands, 0 with no source, max gap 0.000]
 ok   the growth indicator sits on the graded years only, no closure year  [years [2018, 2019, 2022, 2023, 2024, 2025]]
-ok   the growth indicator stands on three or more counted Leader in Me schools  [88 Leader in Me schools]
+ok   the growth indicator stands on three or more counted Leader in Me schools  [81 Leader in Me schools]
 ok   every counted school-year with a report card carries the overall score on the rows  [0 missing]
 ok   2024-25 overall scores, growth scores, chronic absence and letter grades on the rows and in the pack equal the state's file re-read here  [79 schools compared, 0 off]
 ok   the 2024-25 file's four-year graduation rates sit in the pack on the class of 2024, equal to the file  [462 high schools compared, 0 off]
@@ -373,22 +375,22 @@ ok   every chronic absence the page lacked and the state supplied equals the rep
 ok   no DOMO graduation rate was overwritten by the fill  [1,396 DOMO school-years kept]
 ok   every graduation rate the page lacked and the state supplied equals the file labelled a year later (the class's own year), and 2016-17 is not filled  [601 filled school-years across [2018, 2022, 2023, 2024], 0 off]
 ok   DOMO's graduation rate equals the file labelled a year later, to a hundredth, on the latest year both carry (the lag, established)  [2016-17 27.6% of 192; 2021-22 83.5% of 345; 2022-23 66.8% of 431; 2023-24 100.0% of 427]
-ok   teacher retention is a measure on the rows for 2022-23 and 2023-24 only, on three or more counted Leader in Me schools  [3,098 school-years, 42 Leader in Me schools]
+ok   teacher retention is a measure on the rows for 2022-23 and 2023-24 only, on three or more counted Leader in Me schools  [3,098 school-years, 38 Leader in Me schools]
 ok   2023-24 teacher retention on the rows equals the OEIP workbook re-read here  [1,546 schools compared, 0 off]
-ok   college-going is a measure on secondary rows only, on class years the Regents carry and never a closure class  [3,639 school-years, years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024], 6 Leader in Me high schools]
+ok   college-going is a measure on secondary rows only, on class years the Regents carry and never a closure class  [3,639 school-years, years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024], 5 Leader in Me high schools]
 ok   the class of 2024 college-going rate on the rows rebuilds from the Regents' own counts re-read here  [456 high schools compared, 0 off]
 ok   the pack's college-going values are the direct-to-college counts over the graduates, class by class
 ok   the card carries the Oklahoma measures under the dozen-chip ceiling  [['ach', 'attendance_rate', 'chronic_state', 'college_going', 'gpa_3plus', 'grad4_class', 'grade_ab', 'growth_score', 'postsec_opps', 'rc_points', 'remediation', 'teacher_retention'] (12)]
-ok   card line 'rc_points' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2018 l 52.44 (n=22); 2018 c 53.29 (n=1608); 2019 l 45.94 (n=30); 2019 c 49.53 (n=1608); 2022 l 46.55 (n=36); 2022 c 54.11 (n=1598); 2023 l 48.93 (n=29); 2023 c 52.48 (n=1593); 2024 l 50.52 (n=40); 2024 c 52.43 (n=1600); 2025 l 52.94 (n=79); 2025 c 49.58 (n=1594)]
-ok   card line 'grade_ab' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2018 l 33.33 (n=21); 2018 c 31.58 (n=1542); 2019 l 17.24 (n=29); 2019 c 24.45 (n=1550); 2022 l 30.56 (n=36); 2022 c 36.43 (n=1496); 2023 l 24.14 (n=29); 2023 c 25.51 (n=1533); 2024 l 12.5 (n=40); 2024 c 25.97 (n=1594); 2025 l 30.38 (n=79); 2025 c 20.67 (n=1592)]
-ok   card line 'ach' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2018 l 49.14 (n=22); 2018 c 50.92 (n=1590); 2019 l 36.8 (n=30); 2019 c 43.05 (n=1591); 2022 l 42.07 (n=36); 2022 c 51.48 (n=1561); 2023 l 43.98 (n=29); 2023 c 48.93 (n=1579); 2024 l 49.55 (n=40); 2024 c 50.66 (n=1599); 2025 l 50.61 (n=79); 2025 c 43.24 (n=1594)]
-ok   card line 'growth_score' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2018 l 54.11 (n=19); 2018 c 50.63 (n=1115); 2019 l 50.88 (n=26); 2019 c 53.04 (n=1113); 2022 l 55.36 (n=32); 2022 c 58.08 (n=1086); 2023 l 58.09 (n=26); 2023 c 55.27 (n=1097); 2024 l 52.86 (n=37); 2024 c 51.99 (n=1145); 2025 l 55.21 (n=71); 2025 c 53.29 (n=1141)]
-ok   card line 'chronic_state' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2018 l 11.6 (n=22); 2018 c 10.82 (n=1608); 2019 l 10.18 (n=30); 2019 c 11.22 (n=1607); 2022 l 20.18 (n=36); 2022 c 16.25 (n=1595); 2023 l 17.84 (n=29); 2023 c 15.36 (n=1593); 2024 l 15.54 (n=40); 2024 c 14.4 (n=1600); 2025 l 14.36 (n=79); 2025 c 14.78 (n=1594)]
-ok   card line 'postsec_opps' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2018 c 41.9 (n=451); 2019 l 45.7 (n=3); 2019 c 45.47 (n=450); 2022 l 33.81 (n=4); 2022 c 47.77 (n=423); 2023 l 45.01 (n=3); 2023 c 51.2 (n=447); 2024 l 59.46 (n=3); 2024 c 55.76 (n=451); 2025 l 54.6 (n=8); 2025 c 59.71 (n=451)]
-ok   card line 'grad4_class' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2017 c 85.87 (n=433); 2018 c 85.63 (n=440); 2022 l 72.02 (n=4); 2022 c 85.71 (n=442); 2023 l 66.45 (n=3); 2023 c 86.19 (n=454); 2024 l 84.55 (n=3); 2024 c 88.1 (n=452)]
-ok   card line 'college_going' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2015 c 43.95 (n=451); 2016 c 42.47 (n=450); 2017 c 41.44 (n=452); 2018 c 41.24 (n=450); 2019 l 41.28 (n=3); 2019 c 39.26 (n=452); 2022 l 28.5 (n=4); 2022 c 33.52 (n=458); 2023 l 32.85 (n=3); 2023 c 34.06 (n=454); 2024 l 34.95 (n=3); 2024 c 38.14 (n=449)]
-ok   card line 'teacher_retention' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2023 l 82.65 (n=33); 2023 c 77.87 (n=1518); 2024 l 80.83 (n=40); 2024 c 79.27 (n=1471)]
-ok   card line 'attendance_rate' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2023 l 93.04 (n=33); 2023 c 93.52 (n=1639); 2024 l 93.58 (n=40); 2024 c 93.73 (n=1605)]
+ok   card line 'rc_points' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2018 l 52.44 (n=22); 2018 c 53.29 (n=1608); 2019 l 45.94 (n=30); 2019 c 49.53 (n=1608); 2022 l 45.64 (n=34); 2022 c 54.11 (n=1600); 2023 l 48.86 (n=27); 2023 c 52.48 (n=1593); 2024 l 50.78 (n=36); 2024 c 52.6 (n=1637); 2025 l 52.07 (n=71); 2025 c 49.58 (n=1594)]
+ok   card line 'grade_ab' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2018 l 33.33 (n=21); 2018 c 31.58 (n=1542); 2019 l 17.24 (n=29); 2019 c 24.45 (n=1550); 2022 l 29.41 (n=34); 2022 c 36.38 (n=1498); 2023 l 25.93 (n=27); 2023 c 25.51 (n=1533); 2024 l 13.89 (n=36); 2024 c 26.49 (n=1631); 2025 l 28.17 (n=71); 2025 c 20.67 (n=1592)]
+ok   card line 'ach' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2018 l 49.14 (n=22); 2018 c 50.92 (n=1590); 2019 l 36.8 (n=30); 2019 c 43.05 (n=1591); 2022 l 40.97 (n=34); 2022 c 51.49 (n=1563); 2023 l 43.27 (n=27); 2023 c 48.93 (n=1579); 2024 l 50.55 (n=36); 2024 c 50.97 (n=1636); 2025 l 50.19 (n=71); 2025 c 43.24 (n=1594)]
+ok   card line 'growth_score' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2018 l 54.11 (n=19); 2018 c 50.63 (n=1115); 2019 l 50.88 (n=26); 2019 c 53.04 (n=1113); 2022 l 55.14 (n=30); 2022 c 58.07 (n=1088); 2023 l 58.7 (n=24); 2023 c 55.27 (n=1097); 2024 l 53.02 (n=34); 2024 c 52.15 (n=1177); 2025 l 54.62 (n=65); 2025 c 53.29 (n=1141)]
+ok   card line 'chronic_state' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2018 l 11.6 (n=22); 2018 c 10.82 (n=1608); 2019 l 10.18 (n=30); 2019 c 11.22 (n=1607); 2022 l 20.95 (n=34); 2022 c 16.25 (n=1597); 2023 l 17.77 (n=27); 2023 c 15.36 (n=1593); 2024 l 15.81 (n=36); 2024 c 14.42 (n=1637); 2025 l 15.08 (n=71); 2025 c 14.78 (n=1594)]
+ok   card line 'postsec_opps' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2018 c 41.9 (n=451); 2019 l 45.7 (n=3); 2019 c 45.47 (n=450); 2022 l 33.81 (n=4); 2022 c 47.77 (n=423); 2023 l 45.01 (n=3); 2023 c 51.2 (n=447); 2024 c 55.68 (n=456); 2025 l 54.39 (n=6); 2025 c 59.71 (n=451)]
+ok   card line 'grad4_class' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2017 c 85.87 (n=433); 2018 c 85.63 (n=440); 2022 l 72.02 (n=4); 2022 c 85.71 (n=442); 2023 l 66.45 (n=3); 2023 c 86.19 (n=454); 2024 c 88.12 (n=457)]
+ok   card line 'college_going' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2015 c 43.95 (n=451); 2016 c 42.47 (n=450); 2017 c 41.44 (n=452); 2018 c 41.24 (n=450); 2019 l 41.28 (n=3); 2019 c 39.26 (n=452); 2022 l 28.5 (n=4); 2022 c 33.52 (n=458); 2023 l 32.85 (n=3); 2023 c 34.06 (n=454); 2024 c 38.2 (n=454)]
+ok   card line 'teacher_retention' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2023 l 83.22 (n=31); 2023 c 77.87 (n=1518); 2024 l 80.8 (n=36); 2024 c 79.29 (n=1508)]
+ok   card line 'attendance_rate' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2023 l 93.02 (n=31); 2023 c 93.52 (n=1639); 2024 l 93.53 (n=36); 2024 c 93.73 (n=1642)]
 ok   card line 'gpa_3plus' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2018 c 45.66 (n=372); 2019 l 48.33 (n=3); 2019 c 45.68 (n=364); 2022 l 42.0 (n=4); 2022 c 51.58 (n=346); 2023 l 52.59 (n=3); 2023 c 52.05 (n=341)]
 ok   card line 'remediation' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2018 c 35.82 (n=372); 2019 l 23.65 (n=3); 2019 c 28.84 (n=368); 2022 l 30.85 (n=4); 2022 c 19.94 (n=352); 2023 l 28.97 (n=3); 2023 c 22.21 (n=344)]
 ok   the report-card lines sit on the graded years only  [[2018, 2019, 2022, 2023, 2024, 2025]]
@@ -396,8 +398,8 @@ ok   the grad4_class line sits on class years the files carry and never on a clo
 ok   the college_going line sits on class years the files carry and never on a closure class  [[2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024]]
 ok   the gpa_3plus line sits on class years the files carry and never on a closure class  [[2018, 2019, 2022, 2023]]
 ok   the remediation line sits on class years the files carry and never on a closure class  [[2018, 2019, 2022, 2023]]
-ok   every Leader in Me school-year behind the card is a roster school inside its counted years  [348 Leader in Me school-years, 0 after a dated exit]
-ok   every Leader in Me school-year in the pack is one the payload rows count  [245 pack school-years]
+ok   every Leader in Me school-year behind the card is a roster school inside its counted years  [331 Leader in Me school-years, 0 after a dated exit]
+ok   every Leader in Me school-year in the pack is one the payload rows count  [229 pack school-years]
 ok   every pack column carries a label  [[]]
 ok   the research pack's per-school values are keyed to schools on the page and carry no closure year  [11,365 records, years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]]
 ok   the pack carries no remediation share for the class of 2024 (the redesign) and no GPA for it
@@ -410,60 +412,3 @@ ok   the methods page names the exclusions
 ok   the sources name the report cards, the OEIP workbooks and the Regents' indicators
 
 ALL OKLAHOMA CHECKS PASS
-
-$ python3 Build/verify_best.py --page Out/oklahoma/index.html
-
---------------------------------------------------------------------------
-Tier A — who is on the list
---------------------------------------------------------------------------
-
---------------------------------------------------------------------------
-Tier B — every number rebuilt from the page's own data
---------------------------------------------------------------------------
-
---------------------------------------------------------------------------
-Tier C — the rules, applied again
---------------------------------------------------------------------------
-     (5 composite changes on this list are negative and are printed as such)
-
---------------------------------------------------------------------------
-Tier D — the order
---------------------------------------------------------------------------
-
---------------------------------------------------------------------------
-Tier E — what the page says
---------------------------------------------------------------------------
-
---------------------------------------------------------------------------
-Tier F — the tab in a real browser
---------------------------------------------------------------------------
-
-102 checks, 0 failed
-ALL CHECKS PASS
-
-$ python3 Build/prepublish_check.py --state OK ... (ledger beside the roster for check 22 only)
-== OK pre-publish checks
-  ok   1 coverage: the newest year reaches about as many schools and rows as the year before  [schools 982 vs 915 (1.07); grade-subject rows 5,662 vs 5,501 (1.03), grades 3-8 reading and math, against DOMO 2025]
-  ok   2 test set: every grade and test DOMO carried the year before is in the newest file
-  ok   3 levels: no more rows with only some of the four levels than DOMO's year before  [0.0% of newest-year rows against 0.0% in DOMO 2025]
-  ok   4 suppressed values: the audit counts masked, recovered and bounded cells  [rows_masked, what_masking_selects_check_23]
-  ok   5 definition: the audit compares the newest year with DOMO's year before  [domo_2024_25_definition, coverage_against_domo_2025]
-  ok   6 like-for-like: newest-year rows left out because the school took a test the newest file lacks  [0 rows]
-  ok   10a launch-year rule: no Leader in Me row is counted before its Year 1  [0 rows]
-  ok   10b Year 0 sits in neither group: every Year 0 row is a school's launch year, none is a comparison row  [144 Year 0 rows; 0 out of place; 0 launch years left in the comparison group]
-  ok   10c the page carries the years-since-launch chart and the Year 0 hover help  [chart yes, hover help yes]
-  ok   10d the methods page states the launch-year rule (September 15, Year 0)
-  ok   7 statewide ELA 2025->2026: a change of 8 points or more is explained in the record  [28.0 -> 27.0 (-1.0)]
-  ok   7 statewide Math 2025->2026: a change of 8 points or more is explained in the record  [23.9 -> 24.4 (+0.4)]
-  ok   8 earlier years unchanged: 2023 values match the live page  [0 changed, 0 missing, 0 gone with 0 roster schools now in neither group, 0 new]
-  ok   8 earlier years unchanged: 2024 values match the live page  [0 changed, 0 missing, 0 gone with 0 roster schools now in neither group, 0 new]
-  ok   8 earlier years unchanged: 2025 values match the live page  [0 changed, 0 missing, 0 gone with 0 roster schools now in neither group, 0 new]
-  ok   11 every measure on the live page is on the new page  [20 measures now, 20 live]
-  ok   9 headline full_history: change against the live page is reported in the release note  [new +0.65 p=0.705 n=39 | live +1.03 p=0.518 n=42]
-  ok   9 headline since_covid: change against the live page is reported in the release note  [new -0.45 p=0.629 n=59 | live -0.52 p=0.497 n=60]
-  ok   22a start dates: every roster school is in the ledger  [0 not in school-start-dates-2026-11-11.csv]
-  ok   22b start dates: every school without a date has a recorded reason  [0 with none]
-  ok   22c start dates: the roster carries every date the ledger has  [0 blank on the roster, dated in the ledger]
-  WARN 22d start dates: the roster and the ledger agree  [3 differ: Santa Fe South Shidler Elementary School, Wetumka Elementary School, Wetumka High School]
-  ok   22e start dates: schools with no date count in neither group and are named on the page  [0 of 106 roster schools]
-  -> 0 FAIL, 1 WARN

@@ -2,8 +2,8 @@
  "state": "ND",
  "name": "North Dakota",
  "folder": "north-dakota",
- "built": "2026-10-06",
- "seconds": 33,
+ "built": "2026-11-23",
+ "seconds": 35,
  "builder": "build_payload_core.py",
  "page_kind": "territory",
  "lim_headline_n": 1,
@@ -17,39 +17,39 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/ND/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ND_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 36889
   },
   "roster": {
-   "path": "/home/claude/work1/ND/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ND_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 37
   },
   "comparison": {
-   "path": "/home/claude/work1/ND/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ND_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 3577
   },
   "mra": {
-   "path": "/home/claude/work1/ND/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ND_A/data/All MRA Surveys.csv",
    "rows": 0
   }
  },
@@ -59,11 +59,25 @@
   "Attendance_ND/",
   "CCR_ND/",
   "CTE_ND/",
-  "PULL-MANIFEST_ND.csv"
+  "LiM roster with start dates_ND.csv",
+  "PULL-MANIFEST_ND.csv",
+  "Proficiency_ND_2025/",
+  "Proficiency_ND_2026/",
+  "SchoolDigger API_ND_2026/",
+  "nd_2026_HELD_audit.json"
  ],
+ "start_dates": {
+  "applied": 4,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "ND": "LiM roster with start dates_ND.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": "nd_core_extras",
  "verified": true,
- "dashboard_bytes": 785065,
+ "dashboard_bytes": 785127,
  "latest_results": {
   "year": 2025,
   "label": "2024-25",
@@ -869,5 +883,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 2
  },
- "best_schools_added": "2026-10-06"
+ "best_schools_added": "2026-11-23"
 }

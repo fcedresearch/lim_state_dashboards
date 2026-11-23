@@ -2,8 +2,8 @@
  "state": "RI",
  "name": "Rhode Island",
  "folder": "rhode-island",
- "built": "2026-11-12",
- "seconds": 93,
+ "built": "2026-11-23",
+ "seconds": 77,
  "builder": "build_payload_core.py",
  "page_kind": "territory",
  "lim_headline_n": 0,
@@ -20,9 +20,9 @@
    "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-07"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/sdf/Build/work/RI/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/RI_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 19917
   },
   "roster": {
-   "path": "/home/claude/sdf/Build/work/RI/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/RI_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 0
   },
   "comparison": {
-   "path": "/home/claude/sdf/Build/work/RI/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/RI_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 2761
   },
   "mra": {
-   "path": "/home/claude/sdf/Build/work/RI/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/RI_A/data/All MRA Surveys.csv",
    "rows": 0
   }
  },
@@ -62,12 +62,20 @@
   "Proficiency_RI_2026/",
   "Report Card Data_RI_2026/",
   "School Grade_RI/",
+  "SchoolDigger API_RI_2026/",
   "ri_2026_subjects.csv",
   "ri_2026_subjects_audit.json"
  ],
+ "start_dates": {
+  "applied": 0,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {},
+  "ledger": null
+ },
  "extras_module": "ri_core_extras",
  "verified": true,
- "dashboard_bytes": 1011703,
+ "dashboard_bytes": 1010211,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -875,5 +883,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 0
  },
- "best_schools_added": "2026-11-12"
+ "best_schools_added": "2026-11-23"
 }

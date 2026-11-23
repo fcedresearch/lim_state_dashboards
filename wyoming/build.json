@@ -2,8 +2,8 @@
  "state": "WY",
  "name": "Wyoming",
  "folder": "wyoming",
- "built": "2026-11-12",
- "seconds": 84,
+ "built": "2026-11-23",
+ "seconds": 42,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 14,
@@ -20,9 +20,9 @@
    "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-11-12"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
@@ -37,33 +37,44 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/sdf/Build/work/WY/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WY_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 17732
   },
   "roster": {
-   "path": "/home/claude/sdf/Build/work/WY/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WY_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 148
   },
   "comparison": {
-   "path": "/home/claude/sdf/Build/work/WY/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WY_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 2521
   },
   "mra": {
-   "path": "/home/claude/sdf/Build/work/WY/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WY_A/data/All MRA Surveys.csv",
    "rows": 25
   }
  },
  "state_files": [
   "English Learner Progress_WY/",
+  "LiM roster with start dates_WY.csv",
   "Proficiency_WY_2025/",
   "Proficiency_WY_2026/",
   "School Grade_WY/",
+  "SchoolDigger API_WY_2026/",
   "wy_2026_subjects.csv",
   "wy_2026_subjects_audit.json"
  ],
+ "start_dates": {
+  "applied": 15,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "WY": "LiM roster with start dates_WY.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": "wy_core_extras",
  "verified": true,
- "dashboard_bytes": 871641,
+ "dashboard_bytes": 871269,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -554,5 +565,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 1
  },
- "best_schools_added": "2026-11-12"
+ "best_schools_added": "2026-11-23"
 }

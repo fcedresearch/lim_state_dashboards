@@ -2,8 +2,8 @@
  "state": "OK",
  "name": "Oklahoma",
  "folder": "oklahoma",
- "built": "2026-11-12",
- "seconds": 135,
+ "built": "2026-11-23",
+ "seconds": 92,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 59,
@@ -20,9 +20,9 @@
    "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-11-12"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
@@ -37,39 +37,52 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/sdf/Build/work/OK/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OK_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 61176
   },
   "roster": {
-   "path": "/home/claude/sdf/Build/work/OK/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OK_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 769
   },
   "comparison": {
-   "path": "/home/claude/sdf/Build/work/OK/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OK_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 9327
   },
   "mra": {
-   "path": "/home/claude/sdf/Build/work/OK/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OK_A/data/All MRA Surveys.csv",
    "rows": 118
   }
  },
  "state_files": [
   "Academic Growth_OK/",
   "CCR_OK/",
+  "LiM roster with start dates_OK.csv",
   "OEIP_OK/",
   "PULL-MANIFEST_OK.csv",
   "Postsecondary Enrollment_OK/",
   "Postsecondary Outcomes_OK/",
   "Proficiency_OK_2026/",
+  "Report Card_OK_2025/",
   "Report Card_OK_2026/",
   "School Grade_OK/",
+  "SchoolDigger API_OK_2026/",
+  "ok_2025_prior_year_proof.json",
   "ok_2026_report_card_check.json",
   "ok_2026_subjects.csv",
   "ok_2026_subjects_audit.json"
  ],
+ "start_dates": {
+  "applied": 106,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "OK": "LiM roster with start dates_OK.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": "ok_core_extras",
  "verified": true,
- "dashboard_bytes": 2834803,
+ "dashboard_bytes": 2828379,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -305,7 +318,7 @@
     "2019": 2,
     "2022": 2,
     "2023": 2,
-    "2024": 2,
+    "2024": 1,
     "2025": 2
    }
   },
@@ -318,7 +331,7 @@
     "2018": 1,
     "2022": 2,
     "2023": 2,
-    "2024": 2
+    "2024": 1
    }
   },
   "attendance_rate": {
@@ -1236,11 +1249,11 @@
   "qualified": 5,
   "in_the_process": 4,
   "lapsed_on_the_list": 1,
-  "reviewed": 75,
+  "reviewed": 74,
   "measures": 67,
   "outcomes": 18,
   "improved_every_year": 2,
   "lapsed_longer_ago": 26
  },
- "best_schools_added": "2026-11-12"
+ "best_schools_added": "2026-11-23"
 }

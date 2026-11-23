@@ -1,7 +1,9 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state NC --core /home/claude/sdf/Core --out /home/claude/work1/NC --data /home/claude/work1/NC/data --extras nc_core_extras
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state NC --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NC_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NC_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras nc_core_extras
 reading the core for North Carolina ...
 [core] subjects: 173,498 school rows kept; dropped 20,403 rows with no school id and 3,207 with an id but no school record
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 1 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 199 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 2,067 rows
 [core] comparison schools: 22,705 rows
 [core] comparison: 8 rows set aside for 4 schools the roster now carries in the same years (joined after the comparison export)
@@ -9,6 +11,8 @@ reading the core for North Carolina ...
   newest-year like-for-like: 3 grade-test pairs not in the state's newest file; 0 rows at 0 schools left out of that year
   subject rows added from the state's own file: 14,735 (North Carolina 2025-26 End-of-Grade and End-of-Course results (NC DPI disaggregated data set))
   subject rows 188,233 · roster rows 2,067 (199 schools) · comparison rows 22,697 (2567 schools) · MRA surveys 302
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   crosswalk: NC DPI agency codes to the DOMO id (district, then name; charters by city and by statewide name; a state id that changed is settled by tested years)
     DOMO schools 2,762 · state schools 3,105 · crosswalked 2,712 (district+name 2537, district+name contains 103, district+loose name 28, city+name contains (charter) 16, city+loose name 15, district+name, years disambiguated 12, truncated charter name 1) · Leader in Me 195 of 195
@@ -24,40 +28,40 @@ reading the core for North Carolina ...
   crosswalk: Moss Street Elementary (Rockingham County Schools, 370399001540) shares state code 790358 with the same school under its current id, so it keeps its DOMO measures and no North Carolina measures
   poverty: North Carolina's economically-disadvantaged share on 2,686 schools (199 Leader in Me), latest year per school {2017: 11, 2018: 23, 2019: 19, 2020: 11, 2021: 6, 2022: 25, 2023: 13, 2024: 29, 2025: 2549}; against the lunch share r = 0.629 on 2,667 schools, lunch share +29.3 points above it at the median; high-poverty 9.5% of Leader in Me schools on the state's measure vs 69.3% on the lunch share
   poverty: North Carolina's own measure (North Carolina economically-disadvantaged share (NC DPI report cards, rcd_acc_eds)) replaces the lunch share on 2,686 schools (199 Leader in Me); 76 keep DOMO's
-  exits: 173 of 199 roster schools carry an expiration date; 52 past it by more than 30 days (exited), 0 inside the grace window, 121 in the future, 26 undated (25 with a start date)
+  exits: 173 of 199 roster schools carry an expiration date; 52 past it by more than 30 days (exited), 2 inside the grace window, 119 in the future, 26 undated (25 with a start date)
   districts: 232 charter schools grouped as "Charter schools (statewide)" (225 flagged CH by the state, 7 one-school DOMO districts the crosswalk could not reach)
   districts regrouped by North Carolina's module on 232 schools (Charter schools (statewide))
   2,762 schools · 118 districts
 applying the cleaning rules ...
   79,402 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
-  Leader in Me school-years counted: 1044 of 1990 reviewed
+  Leader in Me school-years counted: 1018 of 1990 reviewed
   no start date: 1 schools · dated exits: 47 (school-years after an exit with rows: 123) · aggregate 'All grades' rows used 0, skipped 0
   achievement levels as measures: no (no combination of the reported levels reproduces the proficiency rate; 0.0% of rows in years and subjects whose levels add up; not offered because no combination of the reported levels reproduces PercentMetStandard on more than 10% of rows (a five-level state whose export carries four columns, usually))
   proficiency = 100 minus level 1 on 51.4% of rows
 folding in North Carolina's own measures (nc_core_extras) ...
   crosswalk reach: 199 of 199 Leader in Me schools, 2,511 of 2,563 comparison schools
   card: 15 North Carolina measures, each group on each year's own membership
-  incidents: 12 statewide points, 679 district-year rows
+  incidents: 12 statewide points, 678 district-year rows
   core measures filled from the state's tables where DOMO had none: chronic_absent 47,477 rows (DOMO carries 0 chronic-absence values for North Carolina), grad_rate 7,543 rows (DOMO's own value is the state's cohort rate within 0.15 on 98.0% of 2,906 overlapping school-years and is kept); filled here rather than through fill_measures, see FILL_VIA_HOOK
   per-school report-card records for the pack: 17,895 · student-group rows 105,705 · counts 27,844 · published agency-years 2440 for 116 districts · state schools with no DOMO record in 2024-25: 151
   school type from NCES: Title I on 2,700 schools (1,452 yes), charter 220, magnet 169, alternative 77; Title I published 2017-2022, carried forward after
   funders: 116 North Carolina schools carry a funding source (115 on the page; Kern 50, 50 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
-  pairs 134  by band {'Primary': {'pairs': 95, 'unmatched': 0}, 'Secondary': {'pairs': 39, 'unmatched': 0}}
+  pairs 125  by band {'Primary': {'pairs': 89, 'unmatched': 0}, 'Secondary': {'pairs': 36, 'unmatched': 0}}
   MRA: 275 surveys · 126 schools · 839 sentinel values · 19 shells
-  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 143, 'comp_n': 2214, 'lim_change': 8.2, 'comp_change': 8.36, 'p': 0.814} · without the 25 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 120, 'comp_n': 2214, 'lim_change': 8.15, 'comp_change': 8.36, 'p': 0.794}
-  roster: 140 counted, 52 exited, 6 not counted yet, 1 not counted
-best-performing schools: 46 of 145 counted schools, 54 measures in 17 outcomes
+  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 141, 'comp_n': 2213, 'lim_change': 7.99, 'comp_change': 8.36, 'p': 0.58} · without the 25 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 118, 'comp_n': 2213, 'lim_change': 7.9, 'comp_change': 8.36, 'p': 0.553}
+  roster: 138 counted, 52 exited, 8 not counted yet, 1 not counted
+best-performing schools: 44 of 143 counted schools, 54 measures in 17 outcomes
 
-wrote nc_payload.json  (51.6 MB, 79,402 rows) · page kind full (143 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-10-06', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '80c29b2972e0'}
+wrote nc_payload.json  (51.6 MB, 79,402 rows) · page kind full (141 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
 
 $ python3 build2.py nc_payload.json NC_Dashboard.html NC_Methods.html
 payload 51.6 MB -> 4.59 MB gzip
 NC_Dashboard.html: 6300 KB
 NC_Methods.html: 66 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state NC --work /home/claude/work1/NC
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state NC --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NC_A
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -81,7 +85,7 @@ ok   the roster's '% White' is a count, not a percentage
 ok   one expiration date per roster school
 ok   every expiration date parsed
 ok   an expiration date that precedes the school's start date is set aside as stale, and counted  [0 stale]
-ok   the exit rule's counts recompute from the roster  [52 exited, 0 in grace, 121 future]
+ok   the exit rule's counts recompute from the roster  [52 exited, 2 in grace, 119 future]
 ok   the grace window is the 30 days Eve set
 ok   MRA exact-100 values were counted as sentinels  [50 composite cells at 100, 1 in 90-99.9]
 ok   name-and-city collisions between the two groups were handled (folded or kept apart)  [0 collisions]
@@ -97,9 +101,9 @@ ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 52 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 126 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [52 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [126 Year 0 rows]
 ok   schools with no start date appear in neither group  [1 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -107,7 +111,7 @@ ok   exited schools keep their true Leader in Me years  [49 exited schools with 
 ok   the exit counts on the methods page match the rule  [52 exited (0 from DOMO's flags)]
 ok   lim_exit carries every exited school and nothing else
 ok   the roster section lists every roster school once
-ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 140, 'exited': 52, 'not counted yet': 6, 'not counted': 1}]
+ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 138, 'exited': 52, 'not counted yet': 8, 'not counted': 1}]
 ok   an exited school's reason names its expiration and the grace rule, or DOMO's own flag
 ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
@@ -122,7 +126,7 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [2,493 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [2,506 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [432 schools]
 ok   the school count never exceeds the band-slice count  [2358 schools vs 2626 band slices]
@@ -130,8 +134,8 @@ ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
-ok   the signed baseline gap recomputes to the payload's  [offline -0.041 vs payload -0.040 on 134 pairs]
-ok   the mean signed baseline gap is under one point  [-0.041]
+ok   the signed baseline gap recomputes to the payload's  [offline -0.035 vs payload -0.040 on 125 pairs]
+ok   the mean signed baseline gap is under one point  [-0.035]
 ok   the widest single baseline gap is inside the caliper's reach  [3.2 points]
 ok   the printed signed gap is not a negative zero  [-0.04]
 ok   no MRA value of exactly 100 survives into the payload
@@ -145,7 +149,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.6s]
+ok   load time is workable  [0.7s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -155,9 +159,9 @@ ok   the incidents card shows exactly when the payload carries an incident trend
 ok   the state extras card shows exactly when the payload carries state measures  [15 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.8163 scipy 0.8163 · window 2022-2026 · LiM n=143 mean +8.20 · comparison n=2214 mean +8.35]
-ok   the headline counts schools, not band slices  [page 2357 vs offline 2357 on 2022-2026]
-ok   the page's Leader in Me count is the builder's  [143 vs 143]
+ok   the headline p recomputes offline  [page 0.5827 scipy 0.5827 · window 2022-2026 · LiM n=141 mean +7.99 · comparison n=2213 mean +8.36]
+ok   the headline counts schools, not band slices  [page 2354 vs offline 2354 on 2022-2026]
+ok   the page's Leader in Me count is the builder's  [141 vs 141]
 ok   the district filter re-renders the headline  [In Wake County Schools schools, between 2021-22 and 2025-26, Leader in Me schools rose 13.]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Alternative schools, Kern Family Foundation schools]
 ok   choosing 'Title I schools' narrows the view and names it  [1504 of 2760 schools; In North Carolina Title I schools, between 2021-22 and 2025-26, Leader in Me sch]
@@ -172,11 +176,11 @@ ok   measure 'standard_score' either draws or says why
 ok   measure 'chronic_absent' either draws or says why
 ok   measure 'grad_rate' either draws or says why
 ok   the matched toggle re-renders the headline  [In North Carolina schools (matched to similar schools only), between 2021-22 and 2025-26, ]
-ok   the matched view shrinks or equals the Leader in Me count  [89 matched]
+ok   the matched view shrinks or equals the Leader in Me count  [83 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
 ok   Wake County Schools generates cards or says there is nothing to report  [6 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.8162944278446047, 'n1': 143, 'n2': 2214}]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.5827308423927086, 'n1': 141, 'n2': 2213}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -195,22 +199,22 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [7,949 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [179,899 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [205,418 bytes]
 ok   the pptx export is named for the state and chart  [NC_Percent_meeting_the_standard_year_by_year_North_Carolina_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [182,785 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [208,859 bytes]
 ok   the docx export is named for the state and chart  [NC_Percent_meeting_the_standard_year_by_year_North_Carolina_schools.docx]
-ok   the research pack downloads with its sections  [54,824 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
+ok   the research pack downloads with its sections  [54,826 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
 ok   the pack's Leader in Me count for the district is the page's  [5 vs 5]
-ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In North Carolina schools like Cumberland County Schools’, between 2021-22 and 2025-26, Leader in Me schools rose 10.9% ]
-ok   the look-alike box reports both counts or says why not  [Schools like Cumberland County Schools’: 56 Leader in Me schools and 582 comparison schools look like Cumberland County Schools’ 85 schools with results in thes]
+ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In North Carolina schools like Cumberland County Schools’, between 2021-22 and 2025-26, Leader in Me schools rose 10.7% ]
+ok   the look-alike box reports both counts or says why not  [Schools like Cumberland County Schools’: 55 Leader in Me schools and 582 comparison schools look like Cumberland County Schools’ 85 schools with results in thes]
 ok   the matched switch is disabled while an anchor is set
 ok   no console errors in look-alike mode
-ok   the look-alike headline p recomputes offline  [p=0.3459]
+ok   the look-alike headline p recomputes offline  [p=0.4580]
 ok   the anchor's own schools are never inside the look-alike groups
-ok   the school list downloads with one row per school  [141 rows, 0 same-name pairs]
+ok   the school list downloads with one row per school  [140 rows, 0 same-name pairs]
 ok   the school list carries traits and change columns
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In North Carolina grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 6.9% on Pe]
+ok   choosing a grade re-renders the headline and names the grade  [In North Carolina grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 6.6% on Pe]
 ok   whole-school measures switch off while a grade is chosen  [3 whole-school measures in the payload]
 ok   dark mode re-renders without errors
 ok   no horizontal overflow at 900px  [0px]
@@ -240,13 +244,15 @@ ok   the methods page carries the exit-dating box
 ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 
-  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +8.20 pts (n=143) vs comparison +8.35 pts (n=2214), p=0.8163 -> not significant
+  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +7.99 pts (n=141) vs comparison +8.36 pts (n=2213), p=0.5827 -> not significant
 
 ==========================================================================
 164 of 164 checks pass
 ==========================================================================
 
-$ python3 /home/claude/sdf/Build/states/nc_core_verify.py --work /home/claude/work1/NC
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/nc_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NC_A
+/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/nc_core_verify.py:35: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  rows["xall"] = rows["xall"].fillna(False).astype(bool) if "xall" in rows.columns else False
 
 North Carolina's own measures
 --------------------------------------------------------------------------
@@ -258,22 +264,22 @@ ok   a state code claimed by two DOMO ids, if any, was resolved rather than join
 ok   every Leader in Me school the crosswalk cannot reach is named on the methods page  [0 unreached, 0 named]
 ok   the crosswalk reach and its audit are printed on the methods page
 ok   every school set aside for a shared state code is named on the methods page
-ok   every school-year on a card's Leader in Me line is one the page counts as Leader in Me  [0 disagreements across 858 school-years with rows]
+ok   every school-year on a card's Leader in Me line is one the page counts as Leader in Me  [0 disagreements across 832 school-years with rows]
 ok   every school-year on a card's comparison line is one the page counts as comparison  [0 disagreements]
 ok   a school-year on a card without test rows is a roster school the rules count, or a comparison school  [11 counted Leader in Me school-years without test rows]
 ok   a roster school with no start date sits on no card, on either line  [1 undated schools]
 ok   no school-year after a dated exit sits on any card, on either line  [0 school-years across 52 exited schools]
 ok   an exited school keeps its true Leader in Me years on the cards  [50 exited schools with counted years on a card]
 ok   closure years are off every card
-ok   in-school suspensions per 1,000 in 2025, lim: the card's mean and count recompute from rcd_inc2  [file 120.86 (n=150) vs card 120.86 (n=150)]
-ok   in-school suspensions per 1,000 in 2025, comparison: the card's mean and count recompute from rcd_inc2  [file 145.05 (n=2362) vs card 145.05 (n=2362)]
-ok   short-term suspensions per 100 students in 2025, lim: the card recomputes from rcd_inc2 and the state's membership  [12.31 on 150 schools vs card 12.31 on 150]
-ok   short-term suspensions per 100 students in 2025, comparison: the card recomputes from rcd_inc2 and the state's membership  [14.80 on 2360 schools vs card 14.8 on 2360]
+ok   in-school suspensions per 1,000 in 2025, lim: the card's mean and count recompute from rcd_inc2  [file 118.19 (n=140) vs card 118.19 (n=140)]
+ok   in-school suspensions per 1,000 in 2025, comparison: the card's mean and count recompute from rcd_inc2  [file 145.11 (n=2366) vs card 145.11 (n=2366)]
+ok   short-term suspensions per 100 students in 2025, lim: the card recomputes from rcd_inc2 and the state's membership  [11.83 on 140 schools vs card 11.83 on 140]
+ok   short-term suspensions per 100 students in 2025, comparison: the card recomputes from rcd_inc2 and the state's membership  [14.80 on 2364 schools vs card 14.8 on 2364]
 ok   the suspension card carries both groups over six years  [years [2018, 2019, 2022, 2023, 2024, 2025]]
-ok   the district suspension frame uses the payload's own district labels  [679 district-years]
+ok   the district suspension frame uses the payload's own district labels  [678 district-years]
 ok   Read to Achieve is the promoted share and reads the state's own statewide figure (79.4% in 2024-25)  [79.4]
 ok   WorkKeys reads the state's own statewide figure (59.8% of CTE concentrators in 2024-25)  [59.8]
-ok   teacher shares are on the percent scale, not fractions  [beginning 17.05, National Board 8.95]
+ok   teacher shares are on the percent scale, not fractions  [beginning 17.26, National Board 8.94]
 ok   college enrollment and ACT are on the percent scale
 ok   the ACT measure carries the state's own name for it (subject tests meeting the benchmark, counted by test, not by student) on the card, the school list and the published table, and the old composite label is gone  [ACT subject tests meeting the benchmark]
 ok   Read to Achieve draws on elementary schools (hundreds a side), WorkKeys on high schools (dozens a side)
@@ -308,7 +314,7 @@ ok   the state's share reaches nearly every crosswalked school  [2686 schools, 1
 ok   each school's poverty share on the page is the state's latest published share, to the tenth  [2,684 schools checked]
 ok   the poverty bands come from the state's measure (a minority of schools high-poverty, not seven in ten)  [13% high-poverty]
 ok   the poverty switch changes the picture materially, and the audit says by how much  [Leader in Me high-poverty 9.5% on the state's measure vs 69.3% on the lunch share]
-ok   the matched pairs were built on the state's poverty measure (three or more pairs a band)  [{'Primary': {'pairs': 95, 'unmatched': 0}, 'Secondary': {'pairs': 39, 'unmatched': 0}}]
+ok   the matched pairs were built on the state's poverty measure (three or more pairs a band)  [{'Primary': {'pairs': 89, 'unmatched': 0}, 'Secondary': {'pairs': 36, 'unmatched': 0}}]
 ok   every school the state flags as a charter sits under the charter label on the page  [224 of 224]
 ok   no school under the charter label is one the state files under a regular LEA  [0 crosswalked non-charters in the group]
 ok   the district filter is a list of districts, not of charters  [348 DOMO districts before, 118 labels after]
@@ -344,13 +350,13 @@ ok   Designated low-performing: held, so the card stops at 2024-25 or earlier  [
 ok   Economic disadvantage (context): held, so the card stops at 2024-25 or earlier  [latest 2025]
 ok   Title I schools (context): the card carries 2025-26 for both groups  [years [2018, 2019, 2022, 2023, 2024, 2025, 2026]]
 ok   eg_met 2025-26 per school is the workbook's own display-tab value (read a second way)  [2,484 schools, 0 unmatched]
-ok   Met or exceeded growth (EVAAS) 2025-26, lim: the card's mean and count recompute from the workbook's display tab  [tab 76.39 (n=144) vs card 76.39 (n=144)]
-ok   Met or exceeded growth (EVAAS) 2025-26, comparison: the card's mean and count recompute from the workbook's display tab  [tab 72.64 (n=2295) vs card 72.64 (n=2295)]
+ok   Met or exceeded growth (EVAAS) 2025-26, lim: the card's mean and count recompute from the workbook's display tab  [tab 77.46 (n=142) vs card 77.46 (n=142)]
+ok   Met or exceeded growth (EVAAS) 2025-26, comparison: the card's mean and count recompute from the workbook's display tab  [tab 72.67 (n=2294) vs card 72.67 (n=2294)]
 ok   eg_index 2025-26 per school is the workbook's own display-tab value (read a second way)  [2,484 schools, 0 unmatched]
-ok   EVAAS growth index 2025-26, lim: the card's mean and count recompute from the workbook's display tab  [tab -0.07 (n=144) vs card -0.07 (n=144)]
-ok   EVAAS growth index 2025-26, comparison: the card's mean and count recompute from the workbook's display tab  [tab 0.01 (n=2295) vs card 0.01 (n=2295)]
+ok   EVAAS growth index 2025-26, lim: the card's mean and count recompute from the workbook's display tab  [tab -0.00 (n=142) vs card -0.0 (n=142)]
+ok   EVAAS growth index 2025-26, comparison: the card's mean and count recompute from the workbook's display tab  [tab 0.01 (n=2294) vs card 0.01 (n=2294)]
 ok   act 2025-26 per school is the workbook's own display-tab value (read a second way)  [644 schools, 0 unmatched]
-ok   ACT subject tests meeting the benchmark 2025-26, lim: the card's mean and count recompute from the workbook's display tab  [tab 27.26 (n=22) vs card 27.26 (n=22)]
+ok   ACT subject tests meeting the benchmark 2025-26, lim: the card's mean and count recompute from the workbook's display tab  [tab 26.78 (n=21) vs card 26.78 (n=21)]
 ok   ACT subject tests meeting the benchmark 2025-26, comparison: the card's mean and count recompute from the workbook's display tab  [tab 30.58 (n=617) vs card 30.58 (n=617)]
 ok   workkeys 2025-26 per school is the workbook's own display-tab value (read a second way)  [432 schools, 0 unmatched]
 ok   CTE concentrators earning a WorkKeys certificate 2025-26, lim: the card's mean and count recompute from the workbook's display tab  [tab 58.84 (n=17) vs card 58.84 (n=17)]
@@ -361,21 +367,21 @@ ok   the demo district's published 2025-26 graduation rate is the workbook's dis
 ok   every 2024-25-or-earlier value of the folded measures is the report-card table's own, record for record  [51,629 records; page-only 0, table-only 0]
 ok   every 2024-25-or-earlier graduation rate on the page is DOMO's value or, where DOMO has none, the state table's  [4,819 school-years]
 ok   the methods page says which North Carolina measures run to 2025-26, gives the proof, and names what stays at 2024-25
-ok   Met or exceeded growth (EVAAS): the Leader in Me point in 2026 rests on at least three counted schools  [n=144]
-ok   EVAAS growth index: the Leader in Me point in 2026 rests on at least three counted schools  [n=144]
-ok   Share graded A or B: the Leader in Me point in 2025 rests on at least three counted schools  [n=149]
-ok   School performance score: the Leader in Me point in 2025 rests on at least three counted schools  [n=149]
-ok   In-school suspensions per 1,000 students: the Leader in Me point in 2025 rests on at least three counted schools  [n=150]
-ok   College and career ready share: the Leader in Me point in 2024 rests on at least three counted schools  [n=117]
-ok   Third graders promoted under Read to Achieve: the Leader in Me point in 2025 rests on at least three counted schools  [n=107]
-ok   Graduates enrolling in college: the Leader in Me point in 2025 rests on at least three counted schools  [n=21]
-ok   ACT subject tests meeting the benchmark: the Leader in Me point in 2026 rests on at least three counted schools  [n=22]
+ok   Met or exceeded growth (EVAAS): the Leader in Me point in 2026 rests on at least three counted schools  [n=142]
+ok   EVAAS growth index: the Leader in Me point in 2026 rests on at least three counted schools  [n=142]
+ok   Share graded A or B: the Leader in Me point in 2025 rests on at least three counted schools  [n=139]
+ok   School performance score: the Leader in Me point in 2025 rests on at least three counted schools  [n=139]
+ok   In-school suspensions per 1,000 students: the Leader in Me point in 2025 rests on at least three counted schools  [n=140]
+ok   College and career ready share: the Leader in Me point in 2024 rests on at least three counted schools  [n=112]
+ok   Third graders promoted under Read to Achieve: the Leader in Me point in 2025 rests on at least three counted schools  [n=102]
+ok   Graduates enrolling in college: the Leader in Me point in 2025 rests on at least three counted schools  [n=17]
+ok   ACT subject tests meeting the benchmark: the Leader in Me point in 2026 rests on at least three counted schools  [n=21]
 ok   CTE concentrators earning a WorkKeys certificate: the Leader in Me point in 2026 rests on at least three counted schools  [n=17]
-ok   Beginning teachers: the Leader in Me point in 2025 rests on at least three counted schools  [n=150]
-ok   National Board certified teachers: the Leader in Me point in 2025 rests on at least three counted schools  [n=142]
-ok   Designated low-performing: the Leader in Me point in 2025 rests on at least three counted schools  [n=150]
-ok   Economic disadvantage (context): the Leader in Me point in 2025 rests on at least three counted schools  [n=150]
-ok   Title I schools (context): the Leader in Me point in 2026 rests on at least three counted schools  [n=145]
+ok   Beginning teachers: the Leader in Me point in 2025 rests on at least three counted schools  [n=140]
+ok   National Board certified teachers: the Leader in Me point in 2025 rests on at least three counted schools  [n=133]
+ok   Designated low-performing: the Leader in Me point in 2025 rests on at least three counted schools  [n=140]
+ok   Economic disadvantage (context): the Leader in Me point in 2025 rests on at least three counted schools  [n=140]
+ok   Title I schools (context): the Leader in Me point in 2026 rests on at least three counted schools  [n=143]
 ok   no card cell is built on fewer than three schools
 ok   the fourteen report-card measures are on the card (fifteen with the college-and-career-ready share)  [act, beg_teachers, ccr, college, eds, eg_index, eg_met, iss_per1k, lowperf, nbpts, rta, spg_ab, spg_score, title1, workkeys]
 ok   the methods page owns the Title I-source, masking and suspension limitations

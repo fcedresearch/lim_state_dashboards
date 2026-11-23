@@ -1,11 +1,15 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state SD --core /home/claude/sdf/Core --out /home/claude/work1/SD --data /home/claude/work1/SD/data
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state SD --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/SD_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/SD_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache
 reading the core for South Dakota ...
 [core] subjects: 38,140 school rows kept; dropped 26,202 rows with no school id and 2,367 with an id but no school record
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 5 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 50 rows
 [core] comparison schools: 4,926 rows
 [core] MRA surveys: 12 rows
   subject rows 38,140 · roster rows 50 (5 schools) · comparison rows 4,926 (653 schools) · MRA surveys 12
+[core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
+[core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   exits: 5 of 5 roster schools carry an expiration date; 2 past it by more than 30 days (exited), 0 inside the grace window, 3 in the future, 0 undated (0 with a start date)
   658 schools · 151 districts
@@ -26,14 +30,14 @@ building matched pairs, inside each band ...
 best-performing schools: 0 of 4 counted schools, 46 measures in 9 outcomes
 
 wrote sd_payload.json  (6.8 MB, 13,639 rows) · page kind descriptive (5 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-10-06', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '80c29b2972e0'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
 
 $ python3 build2.py sd_payload.json SD_Dashboard.html SD_Methods.html
 payload 6.8 MB -> 0.51 MB gzip
 SD_Dashboard.html: 989 KB
 SD_Methods.html: 44 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state SD --work /home/claude/work1/SD
+$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state SD --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/SD_A
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -128,7 +132,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.4s]
+ok   load time is workable  [0.2s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -180,9 +184,9 @@ ok   the MRA view downloads one row per school, year and measure  [371 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [107,780 bytes]
 ok   the pptx export is named for the state and chart  [SD_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_South_Dakota_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [106,223 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [106,771 bytes]
 ok   the docx export is named for the state and chart  [SD_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_South_Dakota_schools.docx]
-ok   the research pack downloads with its sections  [7,685 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'roster', 'school']]
+ok   the research pack downloads with its sections  [7,686 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'roster', 'school']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades

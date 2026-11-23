@@ -2,8 +2,8 @@
  "state": "WV",
  "name": "West Virginia",
  "folder": "west-virginia",
- "built": "2026-10-06",
- "seconds": 72,
+ "built": "2026-11-23",
+ "seconds": 76,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 18,
@@ -17,51 +17,61 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/WV/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WV_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 41606
   },
   "roster": {
-   "path": "/home/claude/work1/WV/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WV_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 791
   },
   "comparison": {
-   "path": "/home/claude/work1/WV/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WV_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 5350
   },
   "mra": {
-   "path": "/home/claude/work1/WV/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WV_A/data/All MRA Surveys.csv",
    "rows": 39
   }
  },
  "state_files": [
   "ESSA Scorecard_WV/",
+  "LiM roster with start dates_WV.csv",
   "PULL-MANIFEST_WV.csv",
   "sd_newest_audit.json",
   "sd_newest_subjects.csv"
  ],
+ "start_dates": {
+  "applied": 77,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "WV": "LiM roster with start dates_WV.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": "wv_core_extras",
  "verified": true,
- "dashboard_bytes": 1604593,
+ "dashboard_bytes": 1604953,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -711,19 +721,19 @@
     "y0": 2022,
     "y1": 2026,
     "lim_n": 18,
-    "comp_n": 493,
+    "comp_n": 492,
     "lim_change": 5.12,
-    "comp_change": 6.35,
-    "p": 0.697
+    "comp_change": 6.36,
+    "p": 0.694
    },
    "without": {
     "y0": 2022,
     "y1": 2026,
     "lim_n": 12,
-    "comp_n": 493,
+    "comp_n": 492,
     "lim_change": 5.21,
-    "comp_change": 6.35,
-    "p": 0.698
+    "comp_change": 6.36,
+    "p": 0.695
    },
    "schools": 7
   },
@@ -740,5 +750,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 47
  },
- "best_schools_added": "2026-10-01"
+ "best_schools_added": "2026-11-23"
 }

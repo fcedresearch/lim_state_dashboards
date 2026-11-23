@@ -2,8 +2,8 @@
  "state": "SD",
  "name": "South Dakota",
  "folder": "south-dakota",
- "built": "2026-10-06",
- "seconds": 45,
+ "built": "2026-11-23",
+ "seconds": 37,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 5,
@@ -17,46 +17,61 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/SD/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/SD_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 38140
   },
   "roster": {
-   "path": "/home/claude/work1/SD/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/SD_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 50
   },
   "comparison": {
-   "path": "/home/claude/work1/SD/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/SD_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 4926
   },
   "mra": {
-   "path": "/home/claude/work1/SD/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/SD_A/data/All MRA Surveys.csv",
    "rows": 12
   }
  },
- "state_files": [],
+ "state_files": [
+  "LiM roster with start dates_SD.csv",
+  "Report Card_SD_2025/",
+  "Report Card_SD_2026/",
+  "SchoolDigger API_SD_2026/",
+  "sd_2026_HELD_audit.json"
+ ],
+ "start_dates": {
+  "applied": 5,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "SD": "LiM roster with start dates_SD.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 1012327,
+ "dashboard_bytes": 1012463,
  "latest_results": {
   "year": 2025,
   "label": "2024-25",
@@ -510,5 +525,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 1
  },
- "best_schools_added": "2026-10-06"
+ "best_schools_added": "2026-11-23"
 }

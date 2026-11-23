@@ -2,11 +2,11 @@
  "state": "NC",
  "name": "North Carolina",
  "folder": "north-carolina",
- "built": "2026-10-06",
- "seconds": 168,
+ "built": "2026-11-23",
+ "seconds": 130,
  "builder": "build_payload_core.py",
  "page_kind": "full",
- "lim_headline_n": 143,
+ "lim_headline_n": 141,
  "schools": 2760,
  "years": [
   2015,
@@ -17,81 +17,97 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/NC/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NC_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 173498
   },
   "roster": {
-   "path": "/home/claude/work1/NC/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NC_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 2067
   },
   "comparison": {
-   "path": "/home/claude/work1/NC/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NC_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 22697
   },
   "mra": {
-   "path": "/home/claude/work1/NC/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NC_A/data/All MRA Surveys.csv",
    "rows": 302
   }
  },
  "state_files": [
   "Accountability Data Set_NC/",
+  "LiM roster with start dates_NC.csv",
   "NC 15_25 All Other Schools (Non-LiM & Exited).csv",
   "NC 15_25 LIM Schools (Current_Active and Date Exited) .csv",
   "NC 15_25 Subjects_Tests_FINAL (8).csv",
   "NC 15_25All MRA Surveys.csv",
+  "NC build/",
+  "NC_Charlotte_Mecklenburg_Schools_research_pack.csv",
   "PULL-MANIFEST_NC.csv",
   "Proficiency_NC_2026/",
+  "Research pack project/",
+  "SRC Data Set_NC/",
   "SRC_Data_Dictionary_202425.xlsx",
+  "SchoolDigger API_NC_2026/",
   "nc_2026_subjects.csv",
   "nc_2026_subjects_audit.json",
-  "src/rcd_nbpts2.csv",
-  "src/rcd_acc_eds.csv",
-  "src/rcd_college.csv",
-  "src/rcd_location.csv",
-  "src/rcd_acc_lowperf.csv",
-  "src/rcd_acc_pc_all_students.csv.gz",
-  "src/SRC_Data_Dictionary_202425.xlsx",
+  "north-carolina-update/",
   "src/rcd_chronic_absent.csv",
-  "src/rcd_acc_essa_desig.csv",
-  "src/rcd_acc_wk.csv",
-  "src/rcd_code_desc.csv",
-  "src/rcd_inc2.csv",
   "src/rcd_acc_eg.csv",
-  "src/rcd_effectiveness3.csv",
   "src/rcd_adm.csv",
-  "src/rcd_eq.csv",
+  "src/rcd_acc_mcr.csv",
+  "src/rcd_location.csv",
   "src/rcd_acc_spg1.csv",
+  "src/rcd_nbpts2.csv",
+  "src/rcd_acc_spg2.csv",
+  "src/rcd_acc_cgr.csv",
+  "src/rcd_acc_pc_all_students.csv.gz",
+  "src/rcd_inc2.csv",
+  "src/rcd_acc_wk.csv",
+  "src/SRC_Data_Dictionary_202425.xlsx",
+  "src/rcd_code_desc.csv",
+  "src/rcd_college.csv",
+  "src/rcd_acc_eds.csv",
+  "src/rcd_acc_lowperf.csv",
+  "src/rcd_acc_act.csv",
   "src/rcd_acc_rta.csv",
   "src/rcd_acc_awa.csv",
-  "src/rcd_acc_mcr.csv",
-  "src/rcd_acc_spg2.csv",
-  "src/rcd_acc_act.csv",
-  "src/rcd_acc_cgr.csv",
+  "src/rcd_effectiveness3.csv",
+  "src/rcd_acc_essa_desig.csv",
+  "src/rcd_eq.csv",
   "src/rcd_sar.csv"
  ],
+ "start_dates": {
+  "applied": 199,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "NC": "LiM roster with start dates_NC.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": "nc_core_extras",
  "verified": true,
- "dashboard_bytes": 6451051,
+ "dashboard_bytes": 6450915,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -470,20 +486,20 @@
    "with": {
     "y0": 2022,
     "y1": 2026,
-    "lim_n": 143,
-    "comp_n": 2214,
-    "lim_change": 8.2,
+    "lim_n": 141,
+    "comp_n": 2213,
+    "lim_change": 7.99,
     "comp_change": 8.36,
-    "p": 0.814
+    "p": 0.58
    },
    "without": {
     "y0": 2022,
     "y1": 2026,
-    "lim_n": 120,
-    "comp_n": 2214,
-    "lim_change": 8.15,
+    "lim_n": 118,
+    "comp_n": 2213,
+    "lim_change": 7.9,
     "comp_change": 8.36,
-    "p": 0.794
+    "p": 0.553
    },
    "schools": 25
   },
@@ -491,14 +507,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 46,
-  "in_the_process": 45,
+  "qualified": 44,
+  "in_the_process": 43,
   "lapsed_on_the_list": 1,
-  "reviewed": 145,
+  "reviewed": 143,
   "measures": 54,
   "outcomes": 17,
-  "improved_every_year": 7,
+  "improved_every_year": 6,
   "lapsed_longer_ago": 47
  },
- "best_schools_added": "2026-09-30"
+ "best_schools_added": "2026-11-23"
 }

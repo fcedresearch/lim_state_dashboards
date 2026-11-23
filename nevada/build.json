@@ -2,12 +2,12 @@
  "state": "NV",
  "name": "Nevada",
  "folder": "nevada",
- "built": "2026-10-06",
- "seconds": 99,
+ "built": "2026-11-23",
+ "seconds": 53,
  "builder": "build_payload_core.py",
  "page_kind": "full",
- "lim_headline_n": 62,
- "schools": 695,
+ "lim_headline_n": 63,
+ "schools": 697,
  "years": [
   2015,
   2026
@@ -17,51 +17,61 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/NV/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NV_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 41155
   },
   "roster": {
-   "path": "/home/claude/work1/NV/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NV_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 892
   },
   "comparison": {
-   "path": "/home/claude/work1/NV/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NV_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 4405
   },
   "mra": {
-   "path": "/home/claude/work1/NV/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NV_A/data/All MRA Surveys.csv",
    "rows": 79
   }
  },
  "state_files": [
+  "LiM roster with start dates_NV.csv",
   "PULL-MANIFEST_NV.csv",
   "School Grade_NV/",
   "sd_newest_audit.json",
   "sd_newest_subjects.csv"
  ],
+ "start_dates": {
+  "applied": 108,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "NV": "LiM roster with start dates_NV.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": "nv_core_extras",
  "verified": true,
- "dashboard_bytes": 1077621,
+ "dashboard_bytes": 1079939,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -82,15 +92,15 @@
    "family": "academic",
    "years": {
     "2015": 441,
-    "2016": 1505,
-    "2017": 1919,
-    "2018": 1560,
-    "2019": 2127,
-    "2022": 1718,
-    "2023": 1698,
-    "2024": 1631,
-    "2025": 1647,
-    "2026": 1730
+    "2016": 1511,
+    "2017": 1925,
+    "2018": 1565,
+    "2019": 2132,
+    "2022": 1723,
+    "2023": 1703,
+    "2024": 1636,
+    "2025": 1652,
+    "2026": 1736
    }
   },
   "percent_below": {
@@ -99,13 +109,13 @@
    "family": "academic",
    "years": {
     "2015": 437,
-    "2016": 1505,
-    "2017": 1076,
-    "2018": 1560,
-    "2019": 2127,
-    "2022": 546,
-    "2023": 416,
-    "2024": 908
+    "2016": 1511,
+    "2017": 1080,
+    "2018": 1565,
+    "2019": 2132,
+    "2022": 548,
+    "2023": 417,
+    "2024": 911
    }
   },
   "standard_score": {
@@ -114,14 +124,14 @@
    "family": "academic",
    "years": {
     "2015": 438,
-    "2016": 1377,
-    "2017": 1793,
-    "2018": 1447,
-    "2019": 1994,
-    "2022": 1682,
-    "2023": 1672,
-    "2024": 1608,
-    "2025": 1627
+    "2016": 1383,
+    "2017": 1799,
+    "2018": 1452,
+    "2019": 1999,
+    "2022": 1687,
+    "2023": 1677,
+    "2024": 1613,
+    "2025": 1632
    }
   },
   "chronic_absent": {
@@ -129,11 +139,11 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2019": 1787,
-    "2022": 1664,
-    "2023": 1676,
-    "2024": 1597,
-    "2025": 1603
+    "2019": 1792,
+    "2022": 1669,
+    "2023": 1681,
+    "2024": 1602,
+    "2025": 1608
    }
   },
   "grad_rate": {
@@ -155,13 +165,13 @@
    "kind": "rows",
    "family": "academic",
    "years": {
-    "2017": 1529,
-    "2018": 1537,
-    "2019": 1989,
-    "2022": 1770,
-    "2023": 1758,
-    "2024": 1706,
-    "2025": 1721
+    "2017": 1535,
+    "2018": 1542,
+    "2019": 1994,
+    "2022": 1775,
+    "2023": 1763,
+    "2024": 1711,
+    "2025": 1726
    }
   },
   "nspf_4plus": {
@@ -249,13 +259,13 @@
    "kind": "pack",
    "family": "academic",
    "years": {
-    "2017": 590,
-    "2018": 625,
-    "2019": 633,
-    "2022": 661,
-    "2023": 668,
-    "2024": 672,
-    "2025": 671
+    "2017": 592,
+    "2018": 627,
+    "2019": 635,
+    "2022": 663,
+    "2023": 670,
+    "2024": 674,
+    "2025": 673
    }
   },
   "nspf_index_hs": {
@@ -277,13 +287,13 @@
    "kind": "pack",
    "family": "academic",
    "years": {
-    "2017": 590,
-    "2018": 625,
-    "2019": 633,
-    "2022": 661,
-    "2023": 668,
-    "2024": 672,
-    "2025": 671
+    "2017": 592,
+    "2018": 627,
+    "2019": 635,
+    "2022": 663,
+    "2023": 670,
+    "2024": 674,
+    "2025": 673
    }
   },
   "advanced_diploma": {
@@ -344,13 +354,13 @@
    "kind": "pack",
    "family": "academic",
    "years": {
-    "2017": 364,
-    "2018": 391,
-    "2019": 398,
-    "2022": 419,
-    "2023": 421,
-    "2024": 423,
-    "2025": 423
+    "2017": 365,
+    "2018": 392,
+    "2019": 399,
+    "2022": 420,
+    "2023": 422,
+    "2024": 424,
+    "2025": 424
    }
   },
   "nspf_index_ms": {
@@ -358,13 +368,13 @@
    "kind": "pack",
    "family": "academic",
    "years": {
-    "2017": 146,
-    "2018": 161,
-    "2019": 169,
-    "2022": 179,
-    "2023": 180,
-    "2024": 182,
-    "2025": 180
+    "2017": 147,
+    "2018": 162,
+    "2019": 170,
+    "2022": 180,
+    "2023": 181,
+    "2024": 183,
+    "2025": 181
    }
   },
   "credit_8th": {
@@ -375,10 +385,10 @@
     "2017": 104,
     "2018": 107,
     "2019": 109,
-    "2022": 132,
-    "2023": 114,
-    "2024": 131,
-    "2025": 124
+    "2022": 133,
+    "2023": 115,
+    "2024": 132,
+    "2025": 125
    }
   },
   "ccr_participation": {
@@ -790,7 +800,7 @@
     "from": 2015,
     "to": 2016,
     "from_mean": 81.3,
-    "to_mean": 46.9,
+    "to_mean": 47.0,
     "change": -34.4
    },
    {
@@ -814,20 +824,20 @@
    "with": {
     "y0": 2022,
     "y1": 2026,
-    "lim_n": 62,
-    "comp_n": 472,
-    "lim_change": 5.08,
-    "comp_change": 3.28,
-    "p": 0.079
+    "lim_n": 63,
+    "comp_n": 474,
+    "lim_change": 4.95,
+    "comp_change": 3.32,
+    "p": 0.11
    },
    "without": {
     "y0": 2022,
     "y1": 2026,
-    "lim_n": 46,
-    "comp_n": 472,
-    "lim_change": 5.89,
-    "comp_change": 3.28,
-    "p": 0.034
+    "lim_n": 47,
+    "comp_n": 474,
+    "lim_change": 5.69,
+    "comp_change": 3.32,
+    "p": 0.052
    },
    "schools": 18
   },
@@ -838,11 +848,11 @@
   "qualified": 20,
   "in_the_process": 19,
   "lapsed_on_the_list": 1,
-  "reviewed": 71,
+  "reviewed": 72,
   "measures": 55,
   "outcomes": 13,
   "improved_every_year": 8,
   "lapsed_longer_ago": 24
  },
- "best_schools_added": "2026-10-01"
+ "best_schools_added": "2026-11-23"
 }

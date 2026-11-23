@@ -2,11 +2,11 @@
  "state": "VT",
  "name": "Vermont",
  "folder": "vermont",
- "built": "2026-10-06",
- "seconds": 49,
+ "built": "2026-11-23",
+ "seconds": 52,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
- "lim_headline_n": 4,
+ "lim_headline_n": 5,
  "schools": 448,
  "years": [
   2015,
@@ -17,50 +17,60 @@
   "subjects": {
    "file": "Archive.zip/Subjects_Tests_FINAL (8).csv",
    "bytes": 146145669,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "roster": {
-   "file": "LIM Schools (Current_Active) (12).csv",
-   "bytes": 13445693,
-   "modified": "2026-10-06"
+   "file": "LIM Schools (Current_Active) (15).csv",
+   "bytes": 13459403,
+   "modified": "2026-11-23"
   },
   "comparison": {
    "file": "All Other Schools (Non-LiM & Exited).csv",
    "bytes": 132812308,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   },
   "mra": {
    "file": "All MRA Surveys.csv",
    "bytes": 2466245,
-   "modified": "2026-09-30"
+   "modified": "2026-09-03"
   }
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/work1/VT/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VT_A/data/Subjects_Tests_FINAL (8).csv",
    "rows": 15650
   },
   "roster": {
-   "path": "/home/claude/work1/VT/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VT_A/data/LIM Schools (Current_Active) (11).csv",
    "rows": 50
   },
   "comparison": {
-   "path": "/home/claude/work1/VT/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VT_A/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 2057
   },
   "mra": {
-   "path": "/home/claude/work1/VT/data/All MRA Surveys.csv",
+   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VT_A/data/All MRA Surveys.csv",
    "rows": 14
   }
  },
  "state_files": [
   "Attendance_VT/",
+  "LiM roster with start dates_VT.csv",
   "PULL-MANIFEST_VT.csv",
   "Postsecondary Outcomes_VT/"
  ],
+ "start_dates": {
+  "applied": 8,
+  "changed": 0,
+  "expirations_added": 0,
+  "files": {
+   "VT": "LiM roster with start dates_VT.csv"
+  },
+  "ledger": "school-start-dates-2026-11-23.csv"
+ },
  "extras_module": "vt_core_extras",
  "verified": true,
- "dashboard_bytes": 806511,
+ "dashboard_bytes": 805985,
  "latest_results": {
   "year": 2025,
   "label": "2024-25",
@@ -578,22 +588,22 @@
   "statewide_jumps": [],
   "sensitivity": {
    "with": {
-    "y0": 2022,
+    "y0": 2023,
     "y1": 2025,
-    "lim_n": 4,
-    "comp_n": 156,
-    "lim_change": 10.2,
-    "comp_change": 7.94,
-    "p": 0.491
+    "lim_n": 5,
+    "comp_n": 127,
+    "lim_change": 3.09,
+    "comp_change": 0.86,
+    "p": 0.652
    },
    "without": {
-    "y0": 2022,
+    "y0": 2023,
     "y1": 2025,
-    "lim_n": 4,
-    "comp_n": 156,
-    "lim_change": 10.2,
-    "comp_change": 7.94,
-    "p": 0.491
+    "lim_n": 5,
+    "comp_n": 127,
+    "lim_change": 3.09,
+    "comp_change": 0.86,
+    "p": 0.652
    },
    "schools": 3
   },
@@ -601,14 +611,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 2,
-  "in_the_process": 2,
+  "qualified": 1,
+  "in_the_process": 1,
   "lapsed_on_the_list": 0,
-  "reviewed": 7,
+  "reviewed": 8,
   "measures": 53,
   "outcomes": 12,
-  "improved_every_year": 2,
+  "improved_every_year": 1,
   "lapsed_longer_ago": 0
  },
- "best_schools_added": "2026-10-06"
+ "best_schools_added": "2026-11-23"
 }
