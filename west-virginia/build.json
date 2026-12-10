@@ -2,8 +2,8 @@
  "state": "WV",
  "name": "West Virginia",
  "folder": "west-virginia",
- "built": "2026-11-23",
- "seconds": 76,
+ "built": "2026-12-10",
+ "seconds": 62,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 18,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WV_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/WV/data/Subjects_Tests_FINAL (8).csv",
    "rows": 41606
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WV_A/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/tmp/work2/WV/data/LIM Schools (Current_Active) (11).csv",
    "rows": 791
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WV_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 5350
+   "path": "/tmp/work2/WV/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 5841
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WV_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/WV/data/All MRA Surveys.csv",
    "rows": 39
   }
  },
@@ -71,7 +71,7 @@
  },
  "extras_module": "wv_core_extras",
  "verified": true,
- "dashboard_bytes": 1604953,
+ "dashboard_bytes": 1610629,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -172,7 +172,8 @@
     "2022": 1879,
     "2023": 1841,
     "2024": 1786,
-    "2025": 1700
+    "2025": 1700,
+    "2026": 1631
    }
   },
   "chronic_absent": {
@@ -193,7 +194,7 @@
    "kind": "rows",
    "family": "graduation",
    "years": {
-    "2019": 396,
+    "2019": 411,
     "2022": 395,
     "2023": 398,
     "2024": 392,
@@ -748,7 +749,7 @@
   "measures": 61,
   "outcomes": 17,
   "improved_every_year": 0,
-  "lapsed_longer_ago": 47
+  "lapsed_longer_ago": 49
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

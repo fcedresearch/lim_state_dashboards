@@ -1,22 +1,29 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state TN --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/TN_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/TN_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras tn_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state TN --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/TN --data /tmp/work2/TN/data --cache /tmp/limcache --extras tn_core_extras
 reading the core for Tennessee ...
 [core] subjects: 207,449 school rows kept; dropped 53,210 rows with no school id and 5,642 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 1 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 77 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 629 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2019': 1, '2020': 1, '2022': 1, '2023': 1, '2024': 1, '2025': 1}
 [core] comparison schools: 14,015 rows
 [core] comparison: 24 rows set aside for 12 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2019': 14, '2020': 16, '2022': 18, '2023': 18, '2024': 18, '2025': 25, '2018': 11, '2021': 15, '2026': 1617}
 [core] MRA surveys: 68 rows
   newest-year like-for-like: 14 grade-test pairs not in the state's newest file; 16 rows at 4 schools left out of that year
   subject rows added from the state's own file: 19,201 (Tennessee 2025-26 TCAP results (the department's school-level assessment file))
-  subject rows 226,650 · roster rows 629 (77 schools) · comparison rows 13,991 (1817 schools) · MRA surveys 68
+  subject rows 226,650 · roster rows 635 (77 schools) · comparison rows 15,737 (1817 schools) · MRA surveys 68
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 1007, 'Stand Score MIDD': 585, 'Stand Score HIGH': 391, 'Chronic Absence': 126, 'Grad Rate': 397}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2019': 14, '2020': 16, '2022': 18, '2023': 18, '2024': 18, '2025': 25, '2018': 11, '2021': 15, '2026': 1617}
   exits: 66 of 77 roster schools carry an expiration date; 39 past it by more than 30 days (exited), 1 inside the grace window, 26 in the future, 11 undated (10 with a start date)
   1,881 schools · 146 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 984, 'Stand Score MIDD': 576, 'Stand Score HIGH': 386, 'Chronic Absence': 0, 'Grad Rate': 338}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1614}
+[core] TN roster: 629 rows -> LIM Schools (Current_Active) (11).csv
+[core] TN comparison: 15,605 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 14,511 school-years with test rows: new {'Stand Score ELEM': 984, 'Stand Score MIDD': 576, 'Stand Score HIGH': 386, 'Chronic Absence': 0, 'Grad Rate': 338}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   57,978 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 277 of 770 reviewed
   no start date: 1 schools · dated exits: 33 (school-years after an exit with rows: 88) · aggregate 'All grades' rows used 3046, skipped 83
@@ -109,15 +116,15 @@ building matched pairs, inside each band ...
   roster: 23 counted, 39 exited, 14 not counted yet, 1 not counted
 best-performing schools: 4 of 29 counted schools, 66 measures in 22 outcomes
 
-wrote tn_payload.json  (37.7 MB, 58,597 rows) · page kind full (28 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote tn_payload.json  (37.8 MB, 58,597 rows) · page kind full (28 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py tn_payload.json TN_Dashboard.html TN_Methods.html
-payload 37.7 MB -> 2.66 MB gzip
-TN_Dashboard.html: 3785 KB
-TN_Methods.html: 69 KB
+payload 37.8 MB -> 2.67 MB gzip
+TN_Dashboard.html: 3800 KB
+TN_Methods.html: 70 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state TN --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/TN_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state TN --work /tmp/work2/TN
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -212,7 +219,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.6s]
+ok   load time is workable  [0.9s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -271,9 +278,9 @@ ok   the MRA view downloads one row per school, year and measure  [1,495 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [195,753 bytes]
 ok   the pptx export is named for the state and chart  [TN_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Tennessee_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [197,935 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [198,500 bytes]
 ok   the docx export is named for the state and chart  [TN_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Tennessee_schools.docx]
-ok   the research pack downloads with its sections  [49,236 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [49,568 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [4 vs 4]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Tennessee schools like Williamson County’s, between 2022-23 and 2025-26, Leader in Me schools rose 0.8% on Meeting or]
 ok   the look-alike box reports both counts or says why not  [Schools like Williamson County’s: 4 Leader in Me schools and 217 comparison schools look like Williamson County’s 51 schools with results in these years (each m]
@@ -321,7 +328,7 @@ ok   a statewide jump is flagged on the methods page
 179 of 179 checks pass
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/tn_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/TN_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/tn_core_verify.py --work /tmp/work2/TN
 
 Tennessee's own measures
 --------------------------------------------------------------------------

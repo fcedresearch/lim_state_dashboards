@@ -3,7 +3,7 @@
  "name": "Nebraska",
  "folder": "nebraska",
  "built": "2026-12-10",
- "seconds": 48,
+ "seconds": 61,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 14,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/tmp/work/NE/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/NE/data/Subjects_Tests_FINAL (8).csv",
    "rows": 44585
   },
   "roster": {
-   "path": "/tmp/work/NE/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 234
+   "path": "/tmp/work2/NE/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 268
   },
   "comparison": {
-   "path": "/tmp/work/NE/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 7511
+   "path": "/tmp/work2/NE/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 8740
   },
   "mra": {
-   "path": "/tmp/work/NE/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/NE/data/All MRA Surveys.csv",
    "rows": 9
   }
  },
@@ -74,7 +74,7 @@
  },
  "extras_module": "ne_core_extras",
  "verified": true,
- "dashboard_bytes": 1593835,
+ "dashboard_bytes": 1602107,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -159,7 +159,8 @@
     "2022": 2582,
     "2023": 2611,
     "2024": 2175,
-    "2025": 1502
+    "2025": 1502,
+    "2026": 1576
    }
   },
   "chronic_absent": {
@@ -170,7 +171,8 @@
     "2022": 2823,
     "2023": 2794,
     "2024": 2314,
-    "2025": 1623
+    "2025": 1623,
+    "2026": 1752
    }
   },
   "grad_rate": {
@@ -184,7 +186,8 @@
     "2022": 927,
     "2023": 923,
     "2024": 734,
-    "2025": 500
+    "2025": 500,
+    "2026": 580
    }
   },
   "attendance_rate": {

@@ -1,20 +1,27 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state WY --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WY_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WY_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras wy_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state WY --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/WY --data /tmp/work2/WY/data --cache /tmp/limcache --extras wy_core_extras
 reading the core for Wyoming ...
 [core] subjects: 17,732 school rows kept; dropped 8,255 rows with no school id and 499 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 15 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 148 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2026': 15}
 [core] comparison schools: 2,521 rows
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2026': 270, '2018': 2, '2019': 3, '2020': 4, '2021': 4, '2022': 6, '2023': 6, '2024': 5, '2025': 7}
 [core] MRA surveys: 25 rows
   subject rows added from the state's own file: 1,869 (Wyoming 2025-26 WY-TOPP results (WDE Assessment Performance Results))
-  subject rows 19,601 · roster rows 148 (15 schools) · comparison rows 2,521 (306 schools) · MRA surveys 25
+  subject rows 19,601 · roster rows 163 (15 schools) · comparison rows 2,813 (306 schools) · MRA surveys 25
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 145, 'Stand Score MIDD': 76, 'Stand Score HIGH': 81, 'Chronic Absence': 0, 'Grad Rate': 37}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 270, '2018': 2, '2019': 3, '2020': 4, '2021': 4, '2022': 6, '2023': 6, '2024': 5, '2025': 7}
   exits: 14 of 15 roster schools carry an expiration date; 2 past it by more than 30 days (exited), 0 inside the grace window, 12 in the future, 1 undated (1 with a start date)
   321 schools · 50 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 144, 'Stand Score MIDD': 76, 'Stand Score HIGH': 79, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 267}
+[core] WY roster: 162 rows -> LIM Schools (Current_Active) (11).csv
+[core] WY comparison: 2,774 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 2,542 school-years with test rows: new {'Stand Score ELEM': 144, 'Stand Score MIDD': 76, 'Stand Score HIGH': 79, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   9,269 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 59 of 150 reviewed
   no start date: 0 schools · dated exits: 1 (school-years after an exit with rows: 1) · aggregate 'All grades' rows used 0, skipped 0
@@ -32,14 +39,14 @@ measures not offered (no school-year carries a value): chronic_absent
 best-performing schools: 2 of 14 counted schools, 48 measures in 8 outcomes
 
 wrote wy_payload.json  (4.9 MB, 9,269 rows) · page kind descriptive (14 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py wy_payload.json WY_Dashboard.html WY_Methods.html
 payload 4.9 MB -> 0.41 MB gzip
-WY_Dashboard.html: 851 KB
-WY_Methods.html: 47 KB
+WY_Dashboard.html: 853 KB
+WY_Methods.html: 48 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state WY --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WY_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state WY --work /tmp/work2/WY
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -134,7 +141,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.4s]
+ok   load time is workable  [0.3s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -186,9 +193,9 @@ ok   the MRA view downloads one row per school, year and measure  [702 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [143,587 bytes]
 ok   the pptx export is named for the state and chart  [WY_Meeting_or_exceeding_the_standard_levels_1_and_2_year_by_year_Wyoming_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [143,010 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [143,575 bytes]
 ok   the docx export is named for the state and chart  [WY_Meeting_or_exceeding_the_standard_levels_1_and_2_year_by_year_Wyoming_schools.docx]
-ok   the research pack downloads with its sections  [13,627 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
+ok   the research pack downloads with its sections  [13,674 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades

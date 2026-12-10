@@ -2,8 +2,8 @@
  "state": "NC",
  "name": "North Carolina",
  "folder": "north-carolina",
- "built": "2026-11-23",
- "seconds": 130,
+ "built": "2026-12-10",
+ "seconds": 133,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 141,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NC_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/NC/data/Subjects_Tests_FINAL (8).csv",
    "rows": 173498
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NC_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 2067
+   "path": "/tmp/work2/NC/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 2068
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NC_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 22697
+   "path": "/tmp/work2/NC/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 25071
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NC_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/NC/data/All MRA Surveys.csv",
    "rows": 302
   }
  },
@@ -107,7 +107,7 @@
  },
  "extras_module": "nc_core_extras",
  "verified": true,
- "dashboard_bytes": 6450915,
+ "dashboard_bytes": 6461975,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -168,7 +168,8 @@
     "2022": 8651,
     "2023": 8611,
     "2024": 8656,
-    "2025": 5754
+    "2025": 5754,
+    "2026": 5488
    }
   },
   "chronic_absent": {
@@ -507,8 +508,8 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 44,
-  "in_the_process": 43,
+  "qualified": 45,
+  "in_the_process": 44,
   "lapsed_on_the_list": 1,
   "reviewed": 143,
   "measures": 54,
@@ -516,5 +517,5 @@
   "improved_every_year": 6,
   "lapsed_longer_ago": 47
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

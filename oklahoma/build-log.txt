@@ -1,22 +1,29 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state OK --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OK_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OK_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras ok_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state OK --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/OK --data /tmp/work2/OK/data --cache /tmp/limcache --extras ok_core_extras
 reading the core for Oklahoma ...
 [core] subjects: 61,176 school rows kept; dropped 35,465 rows with no school id and 6,607 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 106 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 769 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2022': 8, '2023': 8, '2024': 8, '2025': 8, '2026': 102}
 [core] comparison schools: 9,330 rows
 [core] comparison: 3 rows set aside for 2 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2022': 309, '2023': 314, '2024': 311, '2025': 316, '2026': 1692}
 [core] MRA surveys: 118 rows
   subject rows added from the state's own file: 13,455 (Oklahoma 2025-26 OSTP and CCRA results (Oklahoma School Report Card, Academic Achievement file))
-  subject rows 74,631 · roster rows 769 (106 schools) · comparison rows 9,327 (1741 schools) · MRA surveys 118
+  subject rows 74,631 · roster rows 903 (106 schools) · comparison rows 12,135 (1741 schools) · MRA surveys 118
   identity: Cherokee Elementary School (Catoosa): 400687029891 -> 400687029754
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 624, 'Stand Score MIDD': 373, 'Stand Score HIGH': 461, 'Chronic Absence': 2942, 'Grad Rate': 461}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2022': 309, '2023': 314, '2024': 311, '2025': 316, '2026': 1692}
   exits: 99 of 106 roster schools carry an expiration date; 29 past it by more than 30 days (exited), 1 inside the grace window, 69 in the future, 7 undated (7 with a start date)
   1,844 schools · 554 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 607, 'Stand Score MIDD': 365, 'Stand Score HIGH': 455, 'Chronic Absence': 1444, 'Grad Rate': 458}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1444}
+[core] OK roster: 842 rows -> LIM Schools (Current_Active) (11).csv
+[core] OK comparison: 10,698 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 9,781 school-years with test rows: new {'Stand Score ELEM': 607, 'Stand Score MIDD': 365, 'Stand Score HIGH': 455, 'Chronic Absence': 1444, 'Grad Rate': 458}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   32,092 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 356 of 1060 reviewed
   no start date: 0 schools · dated exits: 26 (school-years after an exit with rows: 51) · aggregate 'All grades' rows used 4718, skipped 2362
@@ -29,7 +36,7 @@ applying the cleaning rules ...
   statewide jump: Math 2016->2017: 66.3 -> 39.0 (-27.3)
 folding in Oklahoma's own measures (ok_core_extras) ...
   the NCES directory's state codes:
-    NCES directory: 14,486 Oklahoma school-years (1,936 schools, 1,965 state codes) from 8 CCD files (2016-17 to 2023-24), cached
+    NCES directory: 14,486 Oklahoma school-years from the cache (8 CCD files unchanged)
   report cards (School Grade_OK):
     2018 - Report Card.csv: 2017-18, 1,691 sites (11 pseudo-sites set aside), overall grades {'C': 637, 'B': 414, 'D': 398, 'A': 87, 'F': 79, '(blank)': 76}
     2019 - Report Card.csv: 2018-19, 1,701 sites (11 pseudo-sites set aside), overall grades {'C': 619, 'D': 490, 'B': 328, 'F': 129, '(blank)': 69, 'A': 66}
@@ -40,19 +47,7 @@ folding in Oklahoma's own measures (ok_core_extras) ...
     2024 - Report Card.csv: 2023-24, 1,745 sites (11 pseudo-sites set aside), overall grades {'C': 756, 'D': 460, 'B': 391, 'F': 69, 'A': 60, '(blank)': 9}
     2025 - Report Card.csv: 2024-25, 1,753 sites (11 pseudo-sites set aside), overall grades {'C': 728, 'D': 585, 'B': 327, 'F': 67, 'A': 40, '(blank)': 6}
   academic growth archive (Academic Growth_OK):
-    growth 2017-18: reading 2018-af-academic-growth.csv (48 MB)
-      1,192 schools with a composite ({'C': 490, 'D': 290, 'B': 287, 'F': 64, 'A': 61}); value table rebuilt within a point on 98.5% of subject rows
-    growth 2018-19: reading 2019-af-academic-growth.csv (49 MB)
-      1,197 schools with a composite ({'C': 454, 'B': 346, 'D': 268, 'A': 71, 'F': 58}); value table rebuilt within a point on 100.0% of subject rows
-    growth 2021-22: reading 2022-af-academic-growth.csv (28 MB)
-      1,161 schools with a composite ({'B': 401, 'C': 354, 'D': 215, 'A': 145, 'F': 46}); value table rebuilt within a point on 100.0% of subject rows
-    growth 2022-23: reading 2023-af-academic-growth.csv (29 MB)
-      1,178 schools with a composite ({'C': 464, 'B': 391, 'D': 238, 'A': 66, 'F': 19}); value table rebuilt within a point on 100.0% of subject rows
-    growth 2023-24: reading 2024-af-academic-growth.csv (34 MB)
-      1,282 schools with a composite ({'C': 560, 'B': 377, 'D': 279, 'A': 33, 'F': 33}); value table rebuilt within a point on 99.5% of subject rows
-    growth 2024-25: reading 2025-af-academic-growth.csv (33 MB)
-      1,288 schools with a composite ({'C': 575, 'B': 384, 'D': 267, 'A': 45, 'F': 17}); value table rebuilt within a point on 99.6% of subject rows
-    growth archive: 21,897 school-subtype-years from 6 files, cached in cache/
+    growth archive: 21,897 school-subtype-years from the cache (6 files unchanged)
   postsecondary opportunities archive (CCR_OK):
     2018-af-postsecondary-opportunities.csv: 2017-18, 465 high schools, mean 41.478
     2019-af-postsecondary-opportunities.csv: 2018-19, 463 high schools, mean 45.31
@@ -61,9 +56,7 @@ folding in Oklahoma's own measures (ok_core_extras) ...
     2024-af-postsecondary-opportunities.csv: 2023-24, 472 high schools, mean 55.385
     2025-af-postsecondary-opportunities.csv: 2024-25, 472 high schools, mean 59.42
   OEIP dashboard workbooks (OEIP_OK):
-    OEIP 2022-23: reading OEIP Dashboard Data 2022-2023.xlsx (12 MB)
-    OEIP 2023-24: reading OEIP Dashboard Data 2023-2024.xlsx (30 MB)
-    OEIP: 34,128 school-measure-years from 2 workbooks, cached in cache/
+    OEIP: 34,128 school-measure-years from the cache (2 workbooks unchanged)
   OSRHE college-going (Postsecondary Enrollment_OK):
     2014-HSIR-College-Going-Rates.xlsx: class of 2014, 461 high schools, 37,427 graduates, 47.21% direct to an Oklahoma college
     2015-HSIR-College-Going-Rates.xlsx: class of 2015, 463 high schools, 39,261 graduates, 47.27% direct to an Oklahoma college
@@ -99,7 +92,7 @@ folding in Oklahoma's own measures (ok_core_extras) ...
   OSRHE college: 5,060 of 5,107 rows reach a federal id (exact 5,018, ambiguous 34, name contained, high-school site 28, generic words removed 14, unmatched 13); 12 Leader in Me high schools; 9 names counted, not guessed
   OSRHE gpa: 2,706 of 2,723 rows reach a federal id (exact 2,698, ambiguous 17, name contained, high-school site 6, generic words removed 2); 12 Leader in Me high schools; 4 names counted, not guessed
   OSRHE remediation: 3,158 of 3,178 rows reach a federal id (exact 3,150, ambiguous 20, name contained, high-school site 6, generic words removed 2); 12 Leader in Me high schools; 5 names counted, not guessed
-  DOMO's graduation rate against the report card's four-year rate: 2016-17: 27.6% of 192 equal the file labelled 2017-18 to a hundredth, -% the same-labelled file; 2021-22: 83.5% of 345 equal the file labelled 2022-23 to a hundredth, 1.2% the same-labelled file; 2022-23: 66.8% of 431 equal the file labelled 2023-24 to a hundredth, 1.6% the same-labelled file; 2023-24: 100.0% of 427 equal the file labelled 2024-25 to a hundredth, 2.6% the same-labelled file
+  DOMO's graduation rate against the report card's four-year rate: 2016-17: 27.6% of 192 equal the file labelled 2017-18 to a hundredth, -% the same-labelled file; 2021-22: 83.5% of 345 equal the file labelled 2022-23 to a hundredth, 1.2% the same-labelled file; 2022-23: 66.8% of 431 equal the file labelled 2023-24 to a hundredth, 1.6% the same-labelled file; 2023-24: 100.0% of 427 equal the file labelled 2024-25 to a hundredth, 2.6% the same-labelled file; 2024-25: -% of 0 equal the file labelled 2025-26 to a hundredth, 2.6% the same-labelled file
   graduation fill (only where DOMO has none, on the class's own year): class of 2018 from the 2018-19 file: 444 school-years DOMO lacks (0 DOMO has, kept); class of 2022 from the 2022-23 file: 101 school-years DOMO lacks (345 DOMO has, kept; 1 added rows take DOMO's export value); class of 2023 from the 2023-24 file: 26 school-years DOMO lacks (431 DOMO has, kept; 2 added rows take DOMO's export value); class of 2024 from the 2024-25 file: 32 school-years DOMO lacks (427 DOMO has, kept; 3 added rows take DOMO's export value); 2016-17 not filled (DOMO's own values that year are another source)
   chronic-absence fill (only where DOMO has none): 5,961 school-years (2017-18: 1661, 2018-19: 1666, 2021-22: 822, 2022-23: 788, 2023-24: 708, 2024-25: 316); DOMO's own values kept on 4,004; 29 added school-year-bands take DOMO's export value
   rows gain: rc_points on 12,349 school-year-bands (90 Leader in Me schools ever), growth_score on 9,381 school-year-bands (81 Leader in Me schools ever), teacher_retention on 3,893 school-year-bands (38 Leader in Me schools ever), college_going on 3,645 school-year-bands (5 Leader in Me schools ever); 112 school-years had no band to sit in
@@ -114,17 +107,17 @@ building matched pairs, inside each band ...
   MRA: 110 surveys · 60 schools · 313 sentinel values · 4 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 59, 'comp_n': 745, 'lim_change': -3.84, 'comp_change': -3.39, 'p': 0.628} · without the 7 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 55, 'comp_n': 745, 'lim_change': -3.79, 'comp_change': -3.39, 'p': 0.68}
   roster: 73 counted, 29 exited, 4 not counted yet, 0 not counted
-best-performing schools: 5 of 74 counted schools, 67 measures in 18 outcomes
+best-performing schools: 7 of 74 counted schools, 67 measures in 18 outcomes
 
-wrote ok_payload.json  (23.6 MB, 39,047 rows) · page kind full (59 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote ok_payload.json  (23.8 MB, 39,047 rows) · page kind full (59 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py ok_payload.json OK_Dashboard.html OK_Methods.html
-payload 23.6 MB -> 1.88 MB gzip
-OK_Dashboard.html: 2762 KB
-OK_Methods.html: 73 KB
+payload 23.8 MB -> 1.89 MB gzip
+OK_Dashboard.html: 2782 KB
+OK_Methods.html: 75 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state OK --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OK_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state OK --work /tmp/work2/OK
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -219,7 +212,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.5s]
+ok   load time is workable  [0.6s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -278,9 +271,9 @@ ok   the MRA view downloads one row per school, year and measure  [3,412 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [194,126 bytes]
 ok   the pptx export is named for the state and chart  [OK_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Oklahoma_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [196,129 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [196,694 bytes]
 ok   the docx export is named for the state and chart  [OK_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Oklahoma_schools.docx]
-ok   the research pack downloads with its sections  [30,390 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
+ok   the research pack downloads with its sections  [30,616 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Oklahoma schools like Edmond’s, between 2024-25 and 2025-26, Leader in Me schools rose 2.3% on Meeting or exceeding t]
 ok   the look-alike box reports both counts or says why not  [Schools like Edmond’s: 6 Leader in Me schools and 37 comparison schools look like Edmond’s 28 schools with results in these years (each matched at its first yea]
@@ -328,7 +321,7 @@ ok   a statewide jump is flagged on the methods page
 178 of 178 checks pass · 1 skipped
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/states/ok_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OK_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/ok_core_verify.py --work /tmp/work2/OK
 
 Oklahoma's own measures
 --------------------------------------------------------------------------
@@ -370,11 +363,11 @@ ok   the growth indicator stands on three or more counted Leader in Me schools  
 ok   every counted school-year with a report card carries the overall score on the rows  [0 missing]
 ok   2024-25 overall scores, growth scores, chronic absence and letter grades on the rows and in the pack equal the state's file re-read here  [79 schools compared, 0 off]
 ok   the 2024-25 file's four-year graduation rates sit in the pack on the class of 2024, equal to the file  [462 high schools compared, 0 off]
-ok   no DOMO chronic absence was overwritten by the fill (the rows carry DOMO's value wherever DOMO has one)  [4,007 DOMO school-years kept]
+ok   no DOMO chronic absence was overwritten by the fill (the rows carry DOMO's value wherever DOMO has one)  [5,451 DOMO school-years kept]
 ok   every chronic absence the page lacked and the state supplied equals the report card's own figure (the rows round to a tenth), and 2017-18 and 2018-19 are now carried  [5,866 filled school-years across [2018, 2019, 2022, 2023, 2024, 2025], 0 off]
-ok   no DOMO graduation rate was overwritten by the fill  [1,396 DOMO school-years kept]
+ok   no DOMO graduation rate was overwritten by the fill  [1,854 DOMO school-years kept]
 ok   every graduation rate the page lacked and the state supplied equals the file labelled a year later (the class's own year), and 2016-17 is not filled  [601 filled school-years across [2018, 2022, 2023, 2024], 0 off]
-ok   DOMO's graduation rate equals the file labelled a year later, to a hundredth, on the latest year both carry (the lag, established)  [2016-17 27.6% of 192; 2021-22 83.5% of 345; 2022-23 66.8% of 431; 2023-24 100.0% of 427]
+ok   DOMO's graduation rate equals the file labelled a year later, to a hundredth, on the latest year both carry (the lag, established)  [2016-17 27.6% of 192; 2021-22 83.5% of 345; 2022-23 66.8% of 431; 2023-24 100.0% of 427; 2024-25 None% of None]
 ok   teacher retention is a measure on the rows for 2022-23 and 2023-24 only, on three or more counted Leader in Me schools  [3,098 school-years, 38 Leader in Me schools]
 ok   2023-24 teacher retention on the rows equals the OEIP workbook re-read here  [1,546 schools compared, 0 off]
 ok   college-going is a measure on secondary rows only, on class years the Regents carry and never a closure class  [3,639 school-years, years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024], 5 Leader in Me high schools]

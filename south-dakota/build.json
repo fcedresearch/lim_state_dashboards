@@ -2,8 +2,8 @@
  "state": "SD",
  "name": "South Dakota",
  "folder": "south-dakota",
- "built": "2026-11-23",
- "seconds": 37,
+ "built": "2026-12-10",
+ "seconds": 44,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 5,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/SD_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/SD/data/Subjects_Tests_FINAL (8).csv",
    "rows": 38140
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/SD_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 50
+   "path": "/tmp/work2/SD/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 55
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/SD_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 4926
+   "path": "/tmp/work2/SD/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 5515
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/SD_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/SD/data/All MRA Surveys.csv",
    "rows": 12
   }
  },
@@ -71,7 +71,7 @@
  },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 1012463,
+ "dashboard_bytes": 1013231,
  "latest_results": {
   "year": 2025,
   "label": "2024-25",
@@ -525,5 +525,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 1
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

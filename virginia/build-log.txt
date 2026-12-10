@@ -1,23 +1,30 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state VA --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VA_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VA_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras va_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state VA --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/VA --data /tmp/work2/VA/data --cache /tmp/limcache --extras va_core_extras
 reading the core for Virginia ...
 [core] subjects: 162,844 school rows kept; dropped 38,487 rows with no school id and 820 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 35 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 366 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {}
 [core] comparison schools: 17,258 rows
 [core] comparison: 2 rows set aside for 1 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 2, '2019': 2, '2020': 5, '2021': 5, '2022': 6, '2023': 8, '2024': 8, '2025': 9, '2026': 1737}
 [core] MRA surveys: 45 rows
   newest-year like-for-like: 64 grade-test pairs not in the state's newest file; 75 rows at 42 schools left out of that year
   subject rows added from the state's own file: 8,917 (Virginia 2025-26 SOL reading, math and grade 5 science (Virginia Department of Education))
-  subject rows 171,761 · roster rows 366 (35 schools) · comparison rows 17,256 (1796 schools) · MRA surveys 45
+  subject rows 171,761 · roster rows 366 (35 schools) · comparison rows 19,038 (1796 schools) · MRA surveys 45
   subject labels excluded (not achievement tests): ['History (Alternate)', 'Mathematics (Alternate)', 'Science (Alternate)']
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 1816, 'Grad Rate': 333}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2018': 2, '2019': 2, '2020': 5, '2021': 5, '2022': 6, '2023': 8, '2024': 8, '2025': 9, '2026': 1737}
   exits: 23 of 35 roster schools carry an expiration date; 10 past it by more than 30 days (exited), 1 inside the grace window, 12 in the future, 12 undated (12 with a start date)
   1,830 schools · 132 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 1425, 'Grad Rate': 2}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1400}
+[core] VA roster: 366 rows -> LIM Schools (Current_Active) (11).csv
+[core] VA comparison: 18,656 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 17,255 school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 1425, 'Grad Rate': 2}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   Math 2026: 1,124 rows kept out of the combined figure (Virginia's 2025-26 grade 6-8 math is left out (the state's file groups it by the grade of the test taken), so 2025-26 math covers grades 3-5 only and would change the combined figure's make-up for middle schools; it shows on the math view for grades 3-5)
   ELA 2026: 1,658 rows kept out of the combined figure (2026 is kept out of the combined reading-and-math figure because the combined figure needs both subjects on the same grades at each end; 2025-26 reading shows on the reading view)
   75,496 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
@@ -34,17 +41,17 @@ building matched pairs, inside each band ...
   MRA: 39 surveys · 17 schools · 125 sentinel values · 5 shells
   headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 23, 'comp_n': 1712, 'lim_change': 2.27, 'comp_change': 1.67, 'p': 0.736} · without the 12 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 13, 'comp_n': 1711, 'lim_change': 1.25, 'comp_change': 1.67, 'p': 0.782}
   roster: 22 counted, 10 exited, 3 not counted yet, 0 not counted
-best-performing schools: 7 of 24 counted schools, 55 measures in 11 outcomes
+best-performing schools: 8 of 24 counted schools, 55 measures in 11 outcomes
 
 wrote va_payload.json  (40.2 MB, 75,496 rows) · page kind full (23 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py va_payload.json VA_Dashboard.html VA_Methods.html
-payload 40.2 MB -> 2.56 MB gzip
-VA_Dashboard.html: 3658 KB
-VA_Methods.html: 51 KB
+payload 40.2 MB -> 2.57 MB gzip
+VA_Dashboard.html: 3665 KB
+VA_Methods.html: 53 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state VA --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VA_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state VA --work /tmp/work2/VA
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -140,7 +147,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.8s]
+ok   load time is workable  [0.7s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -193,9 +200,9 @@ ok   the MRA view downloads one row per school, year and measure  [1,011 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [167,063 bytes]
 ok   the pptx export is named for the state and chart  [VA_Meeting_or_exceeding_the_standard_levels_2_and_3_year_by_year_Virginia_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [166,957 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [167,522 bytes]
 ok   the docx export is named for the state and chart  [VA_Meeting_or_exceeding_the_standard_levels_2_and_3_year_by_year_Virginia_schools.docx]
-ok   the research pack downloads with its sections  [37,338 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
+ok   the research pack downloads with its sections  [37,429 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
 ok   the pack's Leader in Me count for the district is the page's  [5 vs 5]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Virginia schools like Norfolk City Public Schools’, between 2021-22 and 2024-25, Leader in Me schools rose 1.8% on Me]
 ok   the look-alike box reports both counts or says why not  [Schools like Norfolk City Public Schools’: 3 Leader in Me schools and 185 comparison schools look like Norfolk City Public Schools’ 41 schools with results in t]
@@ -242,7 +249,7 @@ ok   the undated schools are listed by name in the payload
 172 of 172 checks pass
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/va_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VA_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/va_core_verify.py --work /tmp/work2/VA
 
 Virginia's own measures
 --------------------------------------------------------------------------

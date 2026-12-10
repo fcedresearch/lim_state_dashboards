@@ -2,8 +2,8 @@
  "state": "WY",
  "name": "Wyoming",
  "folder": "wyoming",
- "built": "2026-11-23",
- "seconds": 42,
+ "built": "2026-12-10",
+ "seconds": 43,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 14,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WY_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/WY/data/Subjects_Tests_FINAL (8).csv",
    "rows": 17732
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WY_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 148
+   "path": "/tmp/work2/WY/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 163
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WY_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 2521
+   "path": "/tmp/work2/WY/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 2813
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WY_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/WY/data/All MRA Surveys.csv",
    "rows": 25
   }
  },
@@ -74,7 +74,7 @@
  },
  "extras_module": "wy_core_extras",
  "verified": true,
- "dashboard_bytes": 871269,
+ "dashboard_bytes": 873853,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -187,7 +187,8 @@
     "2022": 882,
     "2023": 885,
     "2024": 885,
-    "2025": 905
+    "2025": 905,
+    "2026": 879
    }
   },
   "grad_rate": {
@@ -565,5 +566,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 1
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

@@ -1,21 +1,28 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state NJ --core /home/claude/sdf/Core --out /home/claude/bw/NJ --data /home/claude/bw/NJ/data --cache /home/claude/cache --extras nj_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state NJ --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/NJ --data /tmp/work2/NJ/data --cache /tmp/limcache --extras nj_core_extras
 reading the core for New Jersey ...
 [core] subjects: 174,895 school rows kept; dropped 105,220 rows with no school id and 4,287 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 2 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 103 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 847 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2017': 1, '2018': 2, '2019': 4, '2021': 5, '2022': 5, '2023': 8, '2024': 8, '2025': 9, '2026': 90}
 [core] comparison schools: 20,278 rows
 [core] comparison: 10 rows set aside for 5 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2017': 5, '2018': 9, '2019': 16, '2021': 33, '2022': 38, '2023': 48, '2024': 48, '2025': 54, '2026': 2101}
 [core] MRA surveys: 91 rows
   subject rows added from the state's own file: 18,486 (New Jersey 2025-26 NJSLA and NJGPA results (NJDOE school data files))
-  subject rows 193,381 · roster rows 847 (103 schools) · comparison rows 20,268 (2204 schools) · MRA surveys 91
+  subject rows 193,381 · roster rows 979 (103 schools) · comparison rows 22,488 (2204 schools) · MRA surveys 91
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 1326, 'Stand Score MIDD': 735, 'Stand Score HIGH': 432, 'Chronic Absence': 249, 'Grad Rate': 15}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2017': 5, '2018': 9, '2019': 16, '2021': 33, '2022': 38, '2023': 48, '2024': 48, '2025': 54, '2026': 2101}
   exits: 92 of 103 roster schools carry an expiration date; 55 past it by more than 30 days (exited), 0 inside the grace window, 37 in the future, 11 undated (9 with a start date)
   2,302 schools · 669 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 1300, 'Stand Score MIDD': 715, 'Stand Score HIGH': 420, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 2061}
+[core] NJ roster: 903 rows -> LIM Schools (Current_Active) (11).csv
+[core] NJ comparison: 22,273 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 21,119 school-years with test rows: new {'Stand Score ELEM': 1300, 'Stand Score MIDD': 715, 'Stand Score HIGH': 420, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   70,664 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 330 of 1030 reviewed
   no start date: 2 schools · dated exits: 35 (school-years after an exit with rows: 81) · aggregate 'All grades' rows used 0, skipped 0
@@ -26,7 +33,7 @@ folding in New Jersey's own measures (nj_core_extras) ...
     set aside: Database_SchoolDetail_2020-2021.xlsx: every value in the 2020-21 workbook describes a closure year or restates an earlier file
     set aside: 2021_22_Relative_School_Improvement_Measure_RSIM_EnglishLanguageArts.xlsx: the student-group table with no all-students row; the cross-tabulated workbook carries the school's own score
     set aside: 2021_22_Relative_School_Improvement_Measure_RSIM_Mathematics.xlsx: the student-group table with no all-students row; the cross-tabulated workbook carries the school's own score
-    NCES directory: 2,746 federal-to-state id pairs for New Jersey from 8 CCD files (2016-17 to 2023-24), cached
+    NCES directory: 2,746 federal-to-state id pairs from the cache (8 CCD files unchanged)
     2015PRDATABASE_2014-2015.xlsx: 14,963 values
     Database_SchoolDetail_2015-2016.xlsx: 22,604 values
     Database_SchoolDetail_2016-2017.xlsx: 50,739 values
@@ -37,17 +44,7 @@ folding in New Jersey's own measures (nj_core_extras) ...
     Database_SchoolDetail_2022-2023.xlsx: 61,720 values
     Database_SchoolDetail_2023-2024.xlsx: 68,743 values
     Database_SchoolDetail_2024-2025.xlsx: 113,303 values
-    growth 2018-19 Median Student Growth Percentiles - ELA.xlsx: 442,828 rows, 1,750 all-students school rows
-    growth 2018-19 Median Student Growth Percentiles - Math.xlsx: 441,316 rows, 1,743 all-students school rows
-    growth 2021_22_Relative_School_Improvement_Measure_CrossTabulated_by_Student_Group_English_Language_Arts.xlsx: 339,823 rows, 1,798 all-students school rows
-    growth 2021_22_Relative_School_Improvement_Measure_CrossTabulated_by_Student_Group_Mathematics.xlsx: 339,823 rows, 1,798 all-students school rows
-    growth 2022_23_Median_Student_Growth_Percentile_MSGP_CrossTabulated_by_Student_Group_English_Language_Arts.xlsx: 434,953 rows, 1,726 all-students school rows
-    growth 2022_23_Median_Student_Growth_Percentile_MSGP_CrossTabulated_by_Student_Group_Mathematics.xlsx: 434,953 rows, 1,726 all-students school rows
-    growth 2023_24_Median_Student_Growth_Percentile_MSGP_CrossTabulated_by_Student_Group_English_Language_Arts.xlsx: 434,449 rows, 1,724 all-students school rows
-    growth 2023_24_Median_Student_Growth_Percentile_MSGP_CrossTabulated_by_Student_Group_Mathematics.xlsx: 434,449 rows, 1,724 all-students school rows
-    growth 2024_25_Median_Student_Growth_Percentile_MSGP_CrossTabulated_by_Student_Group_English_Language_Arts.xlsx: 434,197 rows, 1,723 all-students school rows
-    growth 2024_25_Median_Student_Growth_Percentile_MSGP_CrossTabulated_by_Student_Group_Mathematics.xlsx: 434,197 rows, 1,723 all-students school rows
-    extraction: 563,284 values from 10 report databases, 10 growth workbooks and 2 postsecondary workbooks (each cached in cache/ keyed on the file)
+    extraction: 563,284 values from 10 report databases, 10 growth workbooks and 2 postsecondary workbooks (each cached in modcache/ keyed on the file)
     consolidated: 424,161 school values on 2,661 state codes, 36 keys, 2014-15 to 2024-25; 20 shares above 100 and 111 reporting-gap zeros set aside
   crosswalk: NCES's county-district-school code for each federal id, audited against the state files' own names
     2,286 of 2,302 schools carry a state code in NCES's directory; Leader in Me 103 of 103, comparison 2,183 of 2,199; 2,284 appear in at least one New Jersey file
@@ -69,15 +66,15 @@ building matched pairs, inside each band ...
   roster: 39 counted, 55 exited, 7 not counted yet, 2 not counted
 best-performing schools: 6 of 57 counted schools, 61 measures in 18 outcomes
 
-wrote nj_payload.json  (44.7 MB, 72,092 rows) · page kind full (45 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote nj_payload.json  (44.8 MB, 72,092 rows) · page kind full (45 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py nj_payload.json NJ_Dashboard.html NJ_Methods.html
-payload 44.7 MB -> 3.06 MB gzip
-NJ_Dashboard.html: 4304 KB
-NJ_Methods.html: 67 KB
+payload 44.8 MB -> 3.06 MB gzip
+NJ_Dashboard.html: 4303 KB
+NJ_Methods.html: 69 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state NJ --work /home/claude/bw/NJ
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state NJ --work /tmp/work2/NJ
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -165,7 +162,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.3s]
+ok   load time is workable  [0.7s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -220,11 +217,11 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [2,394 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [198,934 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [195,217 bytes]
 ok   the pptx export is named for the state and chart  [NJ_Percent_meeting_the_standard_year_by_year_New_Jersey_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [201,231 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [198,079 bytes]
 ok   the docx export is named for the state and chart  [NJ_Percent_meeting_the_standard_year_by_year_New_Jersey_schools.docx]
-ok   the research pack downloads with its sections  [15,330 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
+ok   the research pack downloads with its sections  [15,376 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
 ok   the pack's Leader in Me count for the district is the page's  [12 vs 12]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In New Jersey schools like Newark Public School District’s, between 2021-22 and 2025-26, Leader in Me schools rose 5.7% ]
 ok   the look-alike box reports both counts or says why not  [Schools like Newark Public School District’s: 31 Leader in Me schools and 288 comparison schools look like Newark Public School District’s 59 schools with resul]
@@ -270,7 +267,7 @@ ok   the undated schools are listed by name in the payload
 168 of 168 checks pass
 ==========================================================================
 
-$ python3 /home/claude/sdf/Build/states/nj_core_verify.py --work /home/claude/bw/NJ
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/nj_core_verify.py --work /tmp/work2/NJ
 
 New Jersey's own measures
 --------------------------------------------------------------------------

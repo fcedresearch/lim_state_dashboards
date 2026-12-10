@@ -2,8 +2,8 @@
  "state": "WA",
  "name": "Washington",
  "folder": "washington",
- "built": "2026-11-23",
- "seconds": 80,
+ "built": "2026-12-10",
+ "seconds": 92,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 25,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WA_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/WA/data/Subjects_Tests_FINAL (8).csv",
    "rows": 152783
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WA_A/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/tmp/work2/WA/data/LIM Schools (Current_Active) (11).csv",
    "rows": 431
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WA_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 18000
+   "path": "/tmp/work2/WA/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 19975
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WA_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/WA/data/All MRA Surveys.csv",
    "rows": 36
   }
  },
@@ -78,7 +78,7 @@
  },
  "extras_module": "wa_core_extras",
  "verified": true,
- "dashboard_bytes": 4506795,
+ "dashboard_bytes": 4514711,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -123,7 +123,8 @@
     "2022": 6306,
     "2023": 6279,
     "2024": 6248,
-    "2025": 6241
+    "2025": 6241,
+    "2026": 5834
    }
   },
   "chronic_absent": {
@@ -1801,5 +1802,5 @@
   "improved_every_year": 1,
   "lapsed_longer_ago": 10
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

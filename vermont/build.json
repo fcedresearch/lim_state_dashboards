@@ -3,7 +3,7 @@
  "name": "Vermont",
  "folder": "vermont",
  "built": "2026-12-10",
- "seconds": 38,
+ "seconds": 45,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 6,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/tmp/work/VT/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/VT/data/Subjects_Tests_FINAL (8).csv",
    "rows": 15650
   },
   "roster": {
-   "path": "/tmp/work/VT/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 50
+   "path": "/tmp/work2/VT/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 61
   },
   "comparison": {
-   "path": "/tmp/work/VT/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 2057
+   "path": "/tmp/work2/VT/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 2920
   },
   "mra": {
-   "path": "/tmp/work/VT/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/VT/data/All MRA Surveys.csv",
    "rows": 14
   }
  },
@@ -72,7 +72,7 @@
  },
  "extras_module": "vt_core_extras",
  "verified": true,
- "dashboard_bytes": 860725,
+ "dashboard_bytes": 865829,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -181,7 +181,8 @@
     "2022": 677,
     "2023": 490,
     "2024": 731,
-    "2025": 717
+    "2025": 717,
+    "2026": 872
    }
   },
   "chronic_absent": {
@@ -189,11 +190,12 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2018": 328,
-    "2019": 526,
-    "2022": 368,
-    "2023": 290,
-    "2024": 371
+    "2018": 441,
+    "2019": 694,
+    "2022": 430,
+    "2023": 337,
+    "2024": 484,
+    "2025": 392
    }
   },
   "grad_rate": {
@@ -209,7 +211,8 @@
     "2022": 177,
     "2023": 112,
     "2024": 213,
-    "2025": 185
+    "2025": 185,
+    "2026": 229
    }
   },
   "attendance_rate": {

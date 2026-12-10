@@ -2,8 +2,8 @@
  "state": "NJ",
  "name": "New Jersey",
  "folder": "new-jersey",
- "built": "2026-11-23",
- "seconds": 488,
+ "built": "2026-12-10",
+ "seconds": 136,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 45,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/bw/NJ/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/NJ/data/Subjects_Tests_FINAL (8).csv",
    "rows": 174895
   },
   "roster": {
-   "path": "/home/claude/bw/NJ/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 847
+   "path": "/tmp/work2/NJ/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 979
   },
   "comparison": {
-   "path": "/home/claude/bw/NJ/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 20268
+   "path": "/tmp/work2/NJ/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 22488
   },
   "mra": {
-   "path": "/home/claude/bw/NJ/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/NJ/data/All MRA Surveys.csv",
    "rows": 91
   }
  },
@@ -77,7 +77,7 @@
  },
  "extras_module": "nj_core_extras",
  "verified": true,
- "dashboard_bytes": 4407091,
+ "dashboard_bytes": 4406515,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -139,7 +139,8 @@
     "2022": 7678,
     "2023": 7684,
     "2024": 7620,
-    "2025": 7704
+    "2025": 7704,
+    "2026": 7497
    }
   },
   "chronic_absent": {
@@ -752,5 +753,5 @@
   "improved_every_year": 2,
   "lapsed_longer_ago": 35
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

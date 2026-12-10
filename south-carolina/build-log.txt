@@ -1,16 +1,18 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state SC --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/SC_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/SC_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras sc_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state SC --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/SC --data /tmp/work2/SC/data --cache /tmp/limcache --extras sc_core_extras
 reading the core for South Carolina ...
 [core] subjects: 97,269 school rows kept; dropped 19,323 rows with no school id and 2,126 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 1 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 240 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 2,270 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 3, '2019': 3, '2020': 3, '2021': 4, '2022': 4, '2023': 4, '2024': 4, '2025': 2, '2026': 2}
 [core] comparison schools: 8,844 rows
 [core] comparison: 49 rows set aside for 25 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 18, '2019': 17, '2020': 24, '2021': 28, '2022': 30, '2023': 32, '2024': 32, '2025': 32, '2026': 884}
 [core] MRA surveys: 283 rows
   newest-year like-for-like: 4 grade-test pairs not in the state's newest file; 827 rows at 242 schools left out of that year
   subject rows added from the state's own file: 5,822 (South Carolina 2025-26 SC READY reading and math (SC Department of Education))
-  subject rows 103,091 · roster rows 2,270 (240 schools) · comparison rows 8,795 (1081 schools) · MRA surveys 283
+  subject rows 103,091 · roster rows 2,299 (240 schools) · comparison rows 9,863 (1081 schools) · MRA surveys 283
   identity: Brookdale Elementary (Orangeburg): 450321000866 -> 450391000866
   identity: Denmark-Olar Elementary (Denmark): 450391601426 -> 450096001426
   identity: Elloree Elementary (Elloree): 450315000877 -> 450391000877
@@ -24,6 +26,7 @@ reading the core for South Carolina ...
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 634, 'Stand Score MIDD': 329, 'Stand Score HIGH': 247, 'Chronic Absence': 1318, 'Grad Rate': 309}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2018': 18, '2019': 17, '2020': 24, '2021': 28, '2022': 30, '2023': 32, '2024': 32, '2025': 32, '2026': 884}
   state files (resolved by pattern; the log names the file each year came from):
     researcher 2017-18: ReportCardData_forResearchers2018.XLSx (Report Card Data_SC/)
     researcher 2018-19: ReportCardData_forResearchers2019.XLSx (Report Card Data_SC/)
@@ -54,7 +57,7 @@ reading the core for South Carolina ...
     access 2024-25: ACCESS 2025.xlsx
     access 2025-26: ACCESS 2026.xlsx
   report-card directory: 1,410 schools, 2017-18 to 2025-26
-    NCES directory: 1,468 federal-to-state id pairs for South Carolina from 8 CCD files (2016-17 to 2023-24), cached
+    NCES directory: 1,468 federal-to-state id pairs from the cache (8 CCD files unchanged)
     columns absent in some years (left missing): ['2018:life_scholar:LIFEScholar_PctSnrEligCurrYr', '2019:life_scholar:LIFEScholar_PctSnrEligCurrYr', '2020:par_safe:PAR_ChildFeelsSafe', '2020:par_sat_env:PAR_SatWithLearningEnvironPct', '2020:par_sat_home:PAR_SatWithSchlHomeRelationPct', '2020:stu_sat_env:STU_SatWithLearningEnvironPct', '2020:tch_rules:TCH_RulesEnforced', '2020:tch_safe:TCH_IFeelSafe', '2020:tch_sat_env:TCH_SatWithLearningEnvironPct', '2024:college_enrolled:COLLEGE_PctEnrolledCurrYr']
   measures: 172,142 school-year values, 1,417 schools, 24 measures, 2017-18 to 2025-26
   crosswalk: NCES's state id for each federal id, followed across renumberings by name; the August name-and-district join as the audit and the fallback
@@ -80,6 +83,10 @@ reading the core for South Carolina ...
   exits: 223 of 240 roster schools carry an expiration date; 59 past it by more than 30 days (exited), 0 inside the grace window, 164 in the future, 17 undated (16 with a start date)
   1,286 schools · 95 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 602, 'Stand Score MIDD': 312, 'Stand Score HIGH': 44, 'Chronic Absence': 845, 'Grad Rate': 39}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 683}
+[core] SC roster: 2,271 rows -> LIM Schools (Current_Active) (11).csv
+[core] SC comparison: 9,477 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 10,529 school-years with test rows: new {'Stand Score ELEM': 602, 'Stand Score MIDD': 312, 'Stand Score HIGH': 44, 'Chronic Absence': 845, 'Grad Rate': 39}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   Math 2026: 732 rows kept out of the combined figure (South Carolina reset its mathematics cut scores in 2026, so the 2026 mathematics score is a new baseline and is not comparable to prior years)
   ELA 2026: 919 rows kept out of the combined figure (2026 is kept out of the combined reading-and-math figure because mathematics reset its cut scores that year and the combined figure needs both subjects; 2025-26 reading still shows on the reading view, where its 2025 cut scores make it comparable)
   43,942 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
@@ -91,7 +98,7 @@ applying the cleaning rules ...
 folding in South Carolina's own measures (sc_core_extras) ...
   rows gain: suspension on 1,243 schools, 7,663 school-year-bands (7,663 with an out-of-school rate); 0 school-years had no band to sit in
   card: 15 South Carolina measures, each group on each year's own membership
-  chronic absence, the state's report card against DOMO's value on the same school-years (an independent check of the crosswalk): r = 1.0 across 6,132 school-years, 100.0% within a point
+  chronic absence, the state's report card against DOMO's value on the same school-years (an independent check of the crosswalk): r = 1.0 across 6,977 school-years, 100.0% within a point
   per-school report-card records for the pack: 10,215
   South Carolina's measures on 7,663 school-year-bands: 6,922 joined to existing rows, 741 school-year-bands added with no test rows of their own
   school type from NCES: Title I on 1,246 schools (618 yes), charter 125, magnet 121, alternative 1; Title I published 2017-2022, carried forward after
@@ -101,18 +108,18 @@ building matched pairs, inside each band ...
   MRA: 263 surveys · 110 schools · 960 sentinel values · 12 shells
   headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 116, 'comp_n': 860, 'lim_change': 9.7, 'comp_change': 8.59, 'p': 0.193} · without the 16 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 102, 'comp_n': 860, 'lim_change': 9.8, 'comp_change': 8.59, 'p': 0.196}
   roster: 135 counted, 59 exited, 45 not counted yet, 1 not counted
-best-performing schools: 15 of 148 counted schools, 69 measures in 27 outcomes
+best-performing schools: 16 of 148 counted schools, 69 measures in 27 outcomes
 payload carried NaN or infinite values; written as null
 
-wrote sc_payload.json  (27.7 MB, 44,683 rows) · page kind full (116 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote sc_payload.json  (27.9 MB, 44,683 rows) · page kind full (116 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py sc_payload.json SC_Dashboard.html SC_Methods.html
-payload 27.7 MB -> 2.22 MB gzip
-SC_Dashboard.html: 3210 KB
-SC_Methods.html: 65 KB
+payload 27.9 MB -> 2.23 MB gzip
+SC_Dashboard.html: 3224 KB
+SC_Methods.html: 66 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state SC --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/SC_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state SC --work /tmp/work2/SC
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -208,7 +215,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.5s]
+ok   load time is workable  [0.7s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -265,9 +272,9 @@ ok   the MRA view downloads one row per school, year and measure  [7,594 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [213,576 bytes]
 ok   the pptx export is named for the state and chart  [SC_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_South_Carolina_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [214,889 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [215,454 bytes]
 ok   the docx export is named for the state and chart  [SC_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_South_Carolina_schools.docx]
-ok   the research pack downloads with its sections  [54,333 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [54,475 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [7 vs 7]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In South Carolina schools like Horry 01’s, between 2021-22 and 2024-25, Leader in Me schools rose 5.6% on Meeting or exc]
 ok   the look-alike box reports both counts or says why not  [Schools like Horry 01’s: 15 Leader in Me schools and 121 comparison schools look like Horry 01’s 50 schools with results in these years (each matched at its fir]
@@ -315,7 +322,7 @@ ok   the undated schools are listed by name in the payload
 177 of 177 checks pass
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/states/sc_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/SC_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/sc_core_verify.py --work /tmp/work2/SC
 
 South Carolina's own measures
 --------------------------------------------------------------------------
@@ -329,7 +336,7 @@ ok   the Leader in Me schools the crosswalk cannot reach are named on the page
 ok   the poverty index on the page equals the 2025-26 financial page for Leader in Me schools (one state id)  [187 of 187 within a tenth of a point (older latest values excepted)]
 ok   Students meeting growth: the latest Leader in Me point recomputes from the state's table and the membership file  [2026: payload 45.73 (n=133) vs offline 45.73 (n=133)]
 ok   Teachers returning: the latest Leader in Me point recomputes from the state's table and the membership file  [2026: payload 84.69 (n=146) vs offline 84.69 (n=146)]
-ok   DOMO's chronic absence is the state's own rate on the crosswalked school-years (an independent check of the join)  [r = 1.0 across 6,132 school-years, 100.0% within a point]
+ok   DOMO's chronic absence is the state's own rate on the crosswalked school-years (an independent check of the join)  [r = 1.0 across 6,977 school-years, 100.0% within a point]
 ok   suspension is a measure in the rows  [22,633 rows carry an out-of-school rate]
 ok   the rows carry the report card's own suspension rate  [6,674 of 6,674 agree]
 ok   suspension rows sit in the years the workbooks carry the counts (2018-19, then 2021-22 on)  [[2019, 2022, 2023, 2024, 2025, 2026]]

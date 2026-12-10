@@ -2,8 +2,8 @@
  "state": "RI",
  "name": "Rhode Island",
  "folder": "rhode-island",
- "built": "2026-11-23",
- "seconds": 77,
+ "built": "2026-12-10",
+ "seconds": 52,
  "builder": "build_payload_core.py",
  "page_kind": "territory",
  "lim_headline_n": 0,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/RI_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/RI/data/Subjects_Tests_FINAL (8).csv",
    "rows": 19917
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/RI_A/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/tmp/work2/RI/data/LIM Schools (Current_Active) (11).csv",
    "rows": 0
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/RI_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 2761
+   "path": "/tmp/work2/RI/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 3040
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/RI_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/RI/data/All MRA Surveys.csv",
    "rows": 0
   }
  },
@@ -75,7 +75,7 @@
  },
  "extras_module": "ri_core_extras",
  "verified": true,
- "dashboard_bytes": 1010211,
+ "dashboard_bytes": 1013391,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -180,7 +180,8 @@
     "2022": 756,
     "2023": 772,
     "2024": 774,
-    "2025": 787
+    "2025": 787,
+    "2026": 791
    }
   },
   "chronic_absent": {
@@ -208,7 +209,7 @@
     "2022": 163,
     "2023": 162,
     "2024": 162,
-    "2025": 164
+    "2025": 170
    }
   },
   "attendance_rate": {
@@ -883,5 +884,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 0
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

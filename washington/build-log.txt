@@ -1,22 +1,29 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state WA --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WA_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WA_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras wa_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state WA --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/WA --data /tmp/work2/WA/data --cache /tmp/limcache --extras wa_core_extras
 reading the core for Washington ...
 [core] subjects: 152,783 school rows kept; dropped 45,999 rows with no school id and 3,601 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 3 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 47 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 431 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {}
 [core] comparison schools: 18,006 rows
 [core] comparison: 6 rows set aside for 3 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2016': 6, '2017': 6, '2018': 8, '2019': 7, '2020': 10, '2021': 10, '2022': 21, '2023': 25, '2024': 27, '2025': 39, '2026': 1816}
 [core] MRA surveys: 36 rows
   subject rows added from the state's own file: 18,077 (Washington 2025-26 Smarter Balanced and WCAS results (OSPI Report Card))
-  subject rows 170,860 · roster rows 431 (47 schools) · comparison rows 18,000 (2115 schools) · MRA surveys 36
+  subject rows 170,860 · roster rows 431 (47 schools) · comparison rows 19,975 (2115 schools) · MRA surveys 36
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
-  exits: 33 of 47 roster schools carry an expiration date; 9 past it by more than 30 days (exited), 0 inside the grace window, 24 in the future, 14 undated (11 with a start date)
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 1104, 'Stand Score MIDD': 513, 'Stand Score HIGH': 391, 'Chronic Absence': 0, 'Grad Rate': 159}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2016': 6, '2017': 6, '2018': 8, '2019': 7, '2020': 10, '2021': 10, '2022': 21, '2023': 25, '2024': 27, '2025': 39, '2026': 1816}
+  exits: 33 of 47 roster schools carry an expiration date; 9 past it by more than 30 days (exited), 1 inside the grace window, 23 in the future, 14 undated (11 with a start date)
   2,158 schools · 296 districts
   1 roster schools have comparison-export rows after their roster years (DOMO's own flag says they left): read as exited after [2016]
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 1097, 'Stand Score MIDD': 511, 'Stand Score HIGH': 389, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1815}
+[core] WA roster: 431 rows -> LIM Schools (Current_Active) (11).csv
+[core] WA comparison: 19,815 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 18,418 school-years with test rows: new {'Stand Score ELEM': 1097, 'Stand Score MIDD': 511, 'Stand Score HIGH': 389, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   62,735 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 189 of 470 reviewed
   no start date: 3 schools · dated exits: 10 (school-years after an exit with rows: 36) · aggregate 'All grades' rows used 61, skipped 147
@@ -33,13 +40,13 @@ folding in Washington's own measures (wa_core_extras) ...
     pathways: 1 files
     enroll: 2 files (1 full exports set aside for their extracts)
     outcomes: 5 files (2 full exports set aside for their extracts)
-    NCES directory: 2,750 federal-to-state id triples for Washington from 8 CCD files (2016-17 to 2023-24), cached
-    SQSS (attendance, ninth grade on track, dual credit): 77,697 rows read from 11 files, cached in cache/
-    discipline: 25,909 rows read from 11 files, cached in cache/
-    growth: 27,663 rows read from 8 files, cached in cache/
-    school improvement framework: 17,119 rows read from 7 files, cached in cache/
-    graduation pathways: 30,401 rows read from 1 files, cached in cache/
-    graduate outcomes (Education Research and Data Center): 66,632 rows read from 7 files, cached in cache/
+    NCES directory: 2,750 federal-to-state id triples from the cache (8 CCD files unchanged)
+    SQSS (attendance, ninth grade on track, dual credit): 77,697 rows from the cache (11 files unchanged)
+    discipline: 25,909 rows from the cache (11 files unchanged)
+    growth: 27,663 rows from the cache (8 files unchanged)
+    school improvement framework: 17,119 rows from the cache (7 files unchanged)
+    graduation pathways: 30,401 rows from the cache (1 files unchanged)
+    graduate outcomes (Education Research and Data Center): 66,632 rows from the cache (7 files unchanged)
   attendance year to year (same schools): 2015-2016 r=0.919 (84.6->84.2); 2016-2017 r=0.915 (84.2->83.8); 2017-2018 r=0.901 (83.9->84.0); 2018-2019 r=0.915 (84.0->84.0); 2019-2020 r=0.888 (84.1->90.2); 2020-2021 r=0.625 (90.3->79.8); 2021-2022 r=0.647 (80.1->64.3); 2022-2023 r=0.787 (64.8->68.5); 2023-2024 r=0.845 (68.5->72.2); 2024-2025 r=0.874 (72.2->72.3)
   crosswalk: NCES's state district and school codes for each federal id, audited against the state files' own names
     2,153 of 2,158 schools carry a state id in NCES's directory; Leader in Me 47 of 47, comparison 2,106 of 2,111; 2,153 appear in at least one Washington file
@@ -61,15 +68,15 @@ building matched pairs, inside each band ...
 measures not offered (no school-year carries a value): percent_below
 best-performing schools: 3 of 27 counted schools, 48 measures in 13 outcomes
 
-wrote wa_payload.json  (43.6 MB, 64,780 rows) · page kind full (25 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote wa_payload.json  (43.7 MB, 64,780 rows) · page kind full (25 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py wa_payload.json WA_Dashboard.html WA_Methods.html
-payload 43.6 MB -> 3.13 MB gzip
-WA_Dashboard.html: 4401 KB
-WA_Methods.html: 69 KB
+payload 43.7 MB -> 3.14 MB gzip
+WA_Dashboard.html: 4409 KB
+WA_Methods.html: 71 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state WA --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WA_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state WA --work /tmp/work2/WA
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -93,7 +100,7 @@ ok   the roster's '% White' is a count, not a percentage
 ok   one expiration date per roster school
 ok   every expiration date parsed
 ok   an expiration date that precedes the school's start date is set aside as stale, and counted  [0 stale]
-ok   the exit rule's counts recompute from the roster  [9 exited, 0 in grace, 24 future]
+ok   the exit rule's counts recompute from the roster  [9 exited, 1 in grace, 23 future]
 ok   the grace window is the 30 days Eve set
 ok   MRA exact-100 values were counted as sentinels  [4 composite cells at 100, 0 in 90-99.9]
 ok   name-and-city collisions between the two groups were handled (folded or kept apart)  [0 collisions]
@@ -158,7 +165,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.5s]
+ok   load time is workable  [0.7s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -210,9 +217,9 @@ ok   the MRA view downloads one row per school, year and measure  [862 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [174,633 bytes]
 ok   the pptx export is named for the state and chart  [WA_Percent_meeting_the_standard_year_by_year_Washington_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [176,620 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [177,185 bytes]
 ok   the docx export is named for the state and chart  [WA_Percent_meeting_the_standard_year_by_year_Washington_schools.docx]
-ok   the research pack downloads with its sections  [6,514 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [6,540 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Washington schools like Seattle School District No. 1’s, between 2021-22 and 2025-26, Leader in Me schools rose 2.6% ]
 ok   the look-alike box reports both counts or says why not  [Schools like Seattle School District No. 1’s: 10 Leader in Me schools and 385 comparison schools look like Seattle School District No. 1’s 101 schools with resu]
@@ -259,7 +266,7 @@ ok   a statewide jump is flagged on the methods page
 164 of 164 checks pass · 1 skipped
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/wa_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WA_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/wa_core_verify.py --work /tmp/work2/WA
 
 Washington's own measures
 --------------------------------------------------------------------------

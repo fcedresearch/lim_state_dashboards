@@ -2,8 +2,8 @@
  "state": "NH",
  "name": "New Hampshire",
  "folder": "new-hampshire",
- "built": "2026-11-23",
- "seconds": 43,
+ "built": "2026-12-10",
+ "seconds": 50,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 4,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NH_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/NH/data/Subjects_Tests_FINAL (8).csv",
    "rows": 31629
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NH_A/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/tmp/work2/NH/data/LIM Schools (Current_Active) (11).csv",
    "rows": 146
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NH_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 3791
+   "path": "/tmp/work2/NH/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 4187
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NH_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/NH/data/All MRA Surveys.csv",
    "rows": 6
   }
  },
@@ -69,7 +69,7 @@
  },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 914145,
+ "dashboard_bytes": 918041,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -174,7 +174,8 @@
     "2022": 1281,
     "2023": 1293,
     "2024": 1272,
-    "2025": 1234
+    "2025": 1236,
+    "2026": 1240
    }
   },
   "grad_rate": {
@@ -189,7 +190,8 @@
     "2022": 250,
     "2023": 246,
     "2024": 253,
-    "2025": 245
+    "2025": 245,
+    "2026": 249
    }
   }
  },
@@ -528,5 +530,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 9
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

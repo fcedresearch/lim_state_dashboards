@@ -2,8 +2,8 @@
  "state": "NM",
  "name": "New Mexico",
  "folder": "new-mexico",
- "built": "2026-11-23",
- "seconds": 42,
+ "built": "2026-12-10",
+ "seconds": 52,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 7,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NM_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/NM/data/Subjects_Tests_FINAL (8).csv",
    "rows": 52695
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NM_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 224
+   "path": "/tmp/work2/NM/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 229
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NM_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 6912
+   "path": "/tmp/work2/NM/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 7629
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NM_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/NM/data/All MRA Surveys.csv",
    "rows": 28
   }
  },
@@ -70,7 +70,7 @@
  },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 1053279,
+ "dashboard_bytes": 1057311,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -127,7 +127,8 @@
     "2022": 2261,
     "2023": 1576,
     "2024": 1956,
-    "2025": 1837
+    "2025": 1837,
+    "2026": 1825
    }
   },
   "grad_rate": {
@@ -250,5 +251,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 15
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

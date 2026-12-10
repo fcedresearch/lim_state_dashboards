@@ -2,7 +2,7 @@
  "state": "VA",
  "name": "Virginia",
  "folder": "virginia",
- "built": "2026-11-23",
+ "built": "2026-12-10",
  "seconds": 79,
  "builder": "build_payload_core.py",
  "page_kind": "full",
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VA_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/VA/data/Subjects_Tests_FINAL (8).csv",
    "rows": 162844
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VA_A/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/tmp/work2/VA/data/LIM Schools (Current_Active) (11).csv",
    "rows": 366
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VA_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 17256
+   "path": "/tmp/work2/VA/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 19038
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VA_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/VA/data/All MRA Surveys.csv",
    "rows": 45
   }
  },
@@ -71,7 +71,7 @@
  },
  "extras_module": "va_core_extras",
  "verified": true,
- "dashboard_bytes": 3746099,
+ "dashboard_bytes": 3753443,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -180,7 +180,8 @@
     "2022": 7283,
     "2023": 7947,
     "2024": 7576,
-    "2025": 7516
+    "2025": 7516,
+    "2026": 3831
    }
   },
   "grad_rate": {
@@ -193,7 +194,8 @@
     "2022": 1680,
     "2023": 1681,
     "2024": 1608,
-    "2025": 1586
+    "2025": 1586,
+    "2026": 1
    }
   }
  },
@@ -981,8 +983,8 @@
   ]
  },
  "best_schools": {
-  "qualified": 7,
-  "in_the_process": 6,
+  "qualified": 8,
+  "in_the_process": 7,
   "lapsed_on_the_list": 1,
   "reviewed": 24,
   "measures": 55,
@@ -990,5 +992,5 @@
   "improved_every_year": 2,
   "lapsed_longer_ago": 8
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

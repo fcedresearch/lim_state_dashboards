@@ -2,8 +2,8 @@
  "state": "NY",
  "name": "New York",
  "folder": "new-york",
- "built": "2026-11-23",
- "seconds": 132,
+ "built": "2026-12-10",
+ "seconds": 154,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 191,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NY_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/NY/data/Subjects_Tests_FINAL (8).csv",
    "rows": 378206
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NY_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 3287
+   "path": "/tmp/work2/NY/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 3629
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NY_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 38658
+   "path": "/tmp/work2/NY/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 42843
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NY_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/NY/data/All MRA Surveys.csv",
    "rows": 437
   }
  },
@@ -74,7 +74,7 @@
  },
  "extras_module": "ny_core_extras",
  "verified": true,
- "dashboard_bytes": 11565859,
+ "dashboard_bytes": 11566571,
  "latest_results": {
   "year": 2025,
   "label": "2024-25",
@@ -1636,5 +1636,5 @@
   "improved_every_year": 6,
   "lapsed_longer_ago": 116
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

@@ -2,8 +2,8 @@
  "state": "ND",
  "name": "North Dakota",
  "folder": "north-dakota",
- "built": "2026-11-23",
- "seconds": 35,
+ "built": "2026-12-10",
+ "seconds": 38,
  "builder": "build_payload_core.py",
  "page_kind": "territory",
  "lim_headline_n": 1,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ND_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/ND/data/Subjects_Tests_FINAL (8).csv",
    "rows": 36889
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ND_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 37
+   "path": "/tmp/work2/ND/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 41
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ND_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 3577
+   "path": "/tmp/work2/ND/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 3983
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ND_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/ND/data/All MRA Surveys.csv",
    "rows": 0
   }
  },
@@ -77,7 +77,7 @@
  },
  "extras_module": "nd_core_extras",
  "verified": true,
- "dashboard_bytes": 785127,
+ "dashboard_bytes": 785819,
  "latest_results": {
   "year": 2025,
   "label": "2024-25",
@@ -883,5 +883,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 2
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

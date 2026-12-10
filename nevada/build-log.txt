@@ -1,22 +1,29 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state NV --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NV_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NV_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras nv_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state NV --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/NV --data /tmp/work2/NV/data --cache /tmp/limcache --extras nv_core_extras
 reading the core for Nevada ...
 [core] subjects: 41,155 school rows kept; dropped 3,022 rows with no school id and 1,617 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 2 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 108 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 892 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2019': 1, '2020': 1, '2021': 6, '2022': 5, '2023': 7, '2024': 8, '2025': 8, '2026': 12}
 [core] comparison schools: 4,419 rows
 [core] comparison: 14 rows set aside for 7 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2019': 3, '2020': 21, '2021': 51, '2022': 59, '2023': 64, '2024': 67, '2025': 86, '2026': 555}
 [core] MRA surveys: 79 rows
   subject rows added from SchoolDigger's bulk file: 5,081 (Nevada 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
-  subject rows 46,236 · roster rows 892 (108 schools) · comparison rows 4,405 (581 schools) · MRA surveys 79
+  subject rows 46,236 · roster rows 940 (108 schools) · comparison rows 5,263 (581 schools) · MRA surveys 79
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
-  exits: 88 of 108 roster schools carry an expiration date; 29 past it by more than 30 days (exited), 2 inside the grace window, 57 in the future, 20 undated (18 with a start date)
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 372, 'Stand Score MIDD': 144, 'Stand Score HIGH': 102, 'Chronic Absence': 963, 'Grad Rate': 173}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2019': 3, '2020': 21, '2021': 51, '2022': 59, '2023': 64, '2024': 67, '2025': 86, '2026': 555}
+  exits: 88 of 108 roster schools carry an expiration date; 30 past it by more than 30 days (exited), 1 inside the grace window, 57 in the future, 20 undated (18 with a start date)
   681 schools · 20 districts
   1 roster schools have comparison-export rows after their roster years (DOMO's own flag says they left): read as exited after [2017]
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 355, 'Stand Score MIDD': 135, 'Stand Score HIGH': 100, 'Chronic Absence': 584, 'Grad Rate': 66}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 522}
+[core] NV roster: 900 rows -> LIM Schools (Current_Active) (11).csv
+[core] NV comparison: 4,919 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 5,118 school-years with test rows: new {'Stand Score ELEM': 355, 'Stand Score MIDD': 135, 'Stand Score HIGH': 100, 'Chronic Absence': 584, 'Grad Rate': 66}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   16,024 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 435 of 1080 reviewed
   no start date: 2 schools · dated exits: 24 (school-years after an exit with rows: 63) · aggregate 'All grades' rows used 43, skipped 55
@@ -37,7 +44,7 @@ folding in Nevada's own measures (nv_core_extras) ...
   index carried: 2015-16: 0 of 754 levels; 2016-17: 506 of 752 levels; 2017-18: 678 of 805 levels; 2018-19: 719 of 812 levels; 2019-20: 0 of 825 levels; 2020-21: 0 of 839 levels; 2021-22: 755 of 851 levels; 2022-23: 761 of 863 levels; 2023-24: 775 of 857 levels; 2024-25: 775 of 857 levels; 2021-22 rule keeps 755 levels and leaves 54 off
   rows gain: the NSPF index on 4,613 school-year-bands (86 Leader in Me schools ever), 2016-17 to 2024-25
   value checks: the state's chronic absenteeism against DOMO's chronic absence on the same school-years: 2018-19 r=0.966, state 17.1 vs DOMO 19.8, 8.5% within half a point; 2021-22 r=0.971, state 29.6 vs DOMO 34.6, 1.5% within half a point; 2022-23 r=0.958, state 26.4 vs DOMO 32.9, 0.4% within half a point; 2023-24 r=0.964, state 22.1 vs DOMO 28.6, 0.6% within half a point; 2024-25 r=0.965, state 19.8 vs DOMO 24.2, 3.3% within half a point
-  DOMO's graduation rate against the file's four-year rate: 2015-16: 100.0% within half a point of the file labelled 2016-17 (6), -% of the same-labelled file; 2016-17: 100.0% within half a point of the file labelled 2017-18 (78), 1.4% of the same-labelled file; 2017-18: 100.0% within half a point of the file labelled 2018-19 (65), 16.9% of the same-labelled file; 2018-19: -% within half a point of the file labelled 2019-20 (0), 17.9% of the same-labelled file; 2021-22: 100.0% within half a point of the file labelled 2022-23 (63), 13.6% of the same-labelled file; 2022-23: 100.0% within half a point of the file labelled 2023-24 (58), 17.9% of the same-labelled file; 2023-24: 100.0% within half a point of the file labelled 2024-25 (66), 19.0% of the same-labelled file
+  DOMO's graduation rate against the file's four-year rate: 2015-16: 100.0% within half a point of the file labelled 2016-17 (6), -% of the same-labelled file; 2016-17: 100.0% within half a point of the file labelled 2017-18 (78), 1.4% of the same-labelled file; 2017-18: 100.0% within half a point of the file labelled 2018-19 (65), 16.9% of the same-labelled file; 2018-19: -% within half a point of the file labelled 2019-20 (0), 17.9% of the same-labelled file; 2021-22: 100.0% within half a point of the file labelled 2022-23 (63), 13.6% of the same-labelled file; 2022-23: 100.0% within half a point of the file labelled 2023-24 (58), 17.9% of the same-labelled file; 2023-24: 100.0% within half a point of the file labelled 2024-25 (66), 19.0% of the same-labelled file; 2024-25: -% within half a point of the file labelled 2025-26 (0), 22.6% of the same-labelled file
   graduation fill (only where DOMO has none, on the class's own year): class of 2016 from the 2016-17 file, 98 school-years DOMO lacks, 5 of them on a secondary row the page carries; class of 2017 from the 2017-18 file, 14 school-years DOMO lacks, 2 of them on a secondary row the page carries; class of 2018 from the 2018-19 file, 26 school-years DOMO lacks, 18 of them on a secondary row the page carries; class of 2022 from the 2022-23 file, 30 school-years DOMO lacks, 21 of them on a secondary row the page carries; class of 2023 from the 2023-24 file, 31 school-years DOMO lacks, 22 of them on a secondary row the page carries; class of 2024 from the 2024-25 file, 29 school-years DOMO lacks, 24 of them on a secondary row the page carries
   card: 7 Nevada measures, each group on each year's own membership
   per-school framework records for the pack: 4,643 school-years; state codes for 680 schools
@@ -49,18 +56,18 @@ building matched pairs, inside each band ...
   pairs 62  by band {'Primary': {'pairs': 45, 'unmatched': 1}, 'Secondary': {'pairs': 17, 'unmatched': 1}}
   MRA: 71 surveys · 33 schools · 208 sentinel values · 7 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 63, 'comp_n': 474, 'lim_change': 4.95, 'comp_change': 3.32, 'p': 0.11} · without the 18 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 47, 'comp_n': 474, 'lim_change': 5.69, 'comp_change': 3.32, 'p': 0.052}
-  roster: 66 counted, 30 exited, 10 not counted yet, 2 not counted
-best-performing schools: 20 of 72 counted schools, 55 measures in 13 outcomes
+  roster: 66 counted, 31 exited, 9 not counted yet, 2 not counted
+best-performing schools: 18 of 72 counted schools, 55 measures in 13 outcomes
 
-wrote nv_payload.json  (8.9 MB, 16,497 rows) · page kind full (63 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote nv_payload.json  (9.0 MB, 16,497 rows) · page kind full (63 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py nv_payload.json NV_Dashboard.html NV_Methods.html
-payload 8.9 MB -> 0.56 MB gzip
-NV_Dashboard.html: 1055 KB
-NV_Methods.html: 63 KB
+payload 9.0 MB -> 0.57 MB gzip
+NV_Dashboard.html: 1061 KB
+NV_Methods.html: 64 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state NV --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NV_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state NV --work /tmp/work2/NV
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -84,7 +91,7 @@ ok   the roster's '% White' is a count, not a percentage
 ok   one expiration date per roster school
 ok   every expiration date parsed
 ok   an expiration date that precedes the school's start date is set aside as stale, and counted  [0 stale]
-ok   the exit rule's counts recompute from the roster  [29 exited, 2 in grace, 57 future]
+ok   the exit rule's counts recompute from the roster  [30 exited, 1 in grace, 57 future]
 ok   the grace window is the 30 days Eve set
 ok   MRA exact-100 values were counted as sentinels  [20 composite cells at 100, 0 in 90-99.9]
 ok   name-and-city collisions between the two groups were handled (folded or kept apart)  [0 collisions]
@@ -107,10 +114,10 @@ ok   schools with no start date appear in neither group  [2 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
 ok   exited schools keep their true Leader in Me years  [29 exited schools with counted years]
-ok   the exit counts on the methods page match the rule  [30 exited (1 from DOMO's flags)]
+ok   the exit counts on the methods page match the rule  [31 exited (1 from DOMO's flags)]
 ok   lim_exit carries every exited school and nothing else
 ok   the roster section lists every roster school once
-ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 66, 'exited': 30, 'not counted yet': 10, 'not counted': 2}]
+ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 66, 'exited': 31, 'not counted yet': 9, 'not counted': 2}]
 ok   an exited school's reason names its expiration and the grace rule, or DOMO's own flag
 ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
@@ -148,7 +155,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.3s]
+ok   load time is workable  [1.0s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -179,7 +186,7 @@ ok   the matched toggle re-renders the headline  [In Nevada schools (matched to 
 ok   the matched view shrinks or equals the Leader in Me count  [40 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Clark County generates cards or says there is nothing to report  [5 cards]
+ok   Clark County generates cards or says there is nothing to report  [7 cards]
 ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.11065490291073021, 'n1': 63, 'n2': 474}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
@@ -201,9 +208,9 @@ ok   the MRA view downloads one row per school, year and measure  [2,109 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [188,275 bytes]
 ok   the pptx export is named for the state and chart  [NV_Percent_meeting_the_standard_year_by_year_Nevada_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [189,798 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [190,363 bytes]
 ok   the docx export is named for the state and chart  [NV_Percent_meeting_the_standard_year_by_year_Nevada_schools.docx]
-ok   the research pack downloads with its sections  [63,101 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [63,854 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [38 vs 38]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Nevada schools like Washoe County’s, between 2021-22 and 2025-26, Leader in Me schools rose 5.1% on Percent meeting t]
 ok   the look-alike box reports both counts or says why not  [Schools like Washoe County’s: 48 Leader in Me schools and 193 comparison schools look like Washoe County’s 109 schools with results in these years (each matched]
@@ -250,7 +257,7 @@ ok   a statewide jump is flagged on the methods page
 165 of 165 checks pass
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/states/nv_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NV_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/nv_core_verify.py --work /tmp/work2/NV
 
 Nevada's own measures
 --------------------------------------------------------------------------
@@ -279,11 +286,11 @@ ok   the index stands on three or more counted Leader in Me schools  [86 Leader 
 ok   2024-25 index scores on the rows and in the pack, and the stars in the pack, equal the state's file re-read here  [59 school-levels compared, 0 off]
 ok   the 2024-25 file's four-year graduation rates sit in the pack on the class of 2024, equal to the file  [94 high schools compared, 0 off]
 ok   the state's '>95' graduation mark reaches neither the pack nor the rows as a number  [50 marked >95]
-ok   no DOMO graduation rate was overwritten by the fill (the core's own rows carry DOMO's value wherever DOMO has one)  [416 DOMO school-years kept]
+ok   no DOMO graduation rate was overwritten by the fill (the core's own rows carry DOMO's value wherever DOMO has one)  [482 DOMO school-years kept]
 ok   a school-year-band the index added carries DOMO's own graduation rate wherever DOMO's export has one (the core lays DOMO's value there before the state's fill)  [7 added school-year-bands carry DOMO's value]
 ok   every graduation rate the page lacked and the state supplied equals the file's rate for the class's own year (the file labelled a year later)  [85 filled school-years across [2016, 2017, 2018, 2022, 2023, 2024] (76 on school-year-bands the index added), 0 off]
 ok   DOMO's graduation rate equals the file labelled a year later on every year both carry (the lag, established)  [2015-16 100.0% of 6; 2016-17 100.0% of 78; 2017-18 100.0% of 65; 2021-22 100.0% of 63; 2022-23 100.0% of 58; 2023-24 100.0% of 66]
-ok   the core's chronic absence column is DOMO's alone (never filled from the state's different count)  [2,723 school-years, 0 not DOMO's]
+ok   the core's chronic absence column is DOMO's alone (never filled from the state's different count)  [3,307 school-years, 0 not DOMO's]
 ok   the state's chronic absenteeism is a different count from DOMO's (correlated, seldom within half a point), so it stays off the core column  [2018-19 r=0.966 8.5%; 2021-22 r=0.971 1.5%; 2022-23 r=0.958 0.4%; 2023-24 r=0.964 0.6%; 2024-25 r=0.965 3.3%]
 ok   the card carries the Nevada measures  [['agp_ela', 'agp_math', 'nspf_4plus', 'nspf_chronic', 'nspf_grad', 'nspf_index', 'nspf_stars']]
 ok   card line 'nspf_4plus' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each, no closure year  [2017 l 21.05 (n=19); 2017 c 30.99 (n=455); 2018 l 25.27 (n=31); 2018 c 29.09 (n=577); 2019 l 27.62 (n=35); 2019 c 30.6 (n=580); 2023 l 20.26 (n=65); 2023 c 19.63 (n=574); 2024 l 17.68 (n=66); 2024 c 22.9 (n=575); 2025 l 32.16 (n=71); 2025 c 32.07 (n=566)]

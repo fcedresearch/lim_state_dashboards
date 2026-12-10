@@ -1,21 +1,28 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state NH --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NH_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NH_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state NH --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/NH --data /tmp/work2/NH/data --cache /tmp/limcache
 reading the core for New Hampshire ...
 [core] subjects: 31,629 school rows kept; dropped 22,400 rows with no school id and 1,223 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 16 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 146 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {}
 [core] comparison schools: 3,793 rows
 [core] comparison: 2 rows set aside for 1 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2017': 1, '2018': 1, '2019': 1, '2020': 1, '2021': 1, '2022': 1, '2023': 2, '2024': 2, '2025': 3, '2026': 383}
 [core] MRA surveys: 6 rows
   subject rows added from SchoolDigger's bulk file: 3,975 (New Hampshire 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
-  subject rows 35,604 · roster rows 146 (16 schools) · comparison rows 3,791 (442 schools) · MRA surveys 6
+  subject rows 35,604 · roster rows 146 (16 schools) · comparison rows 4,187 (442 schools) · MRA surveys 6
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 225, 'Stand Score MIDD': 136, 'Stand Score HIGH': 87, 'Chronic Absence': 0, 'Grad Rate': 102}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2017': 1, '2018': 1, '2019': 1, '2020': 1, '2021': 1, '2022': 1, '2023': 2, '2024': 2, '2025': 3, '2026': 383}
   exits: 12 of 16 roster schools carry an expiration date; 10 past it by more than 30 days (exited), 0 inside the grace window, 2 in the future, 4 undated (4 with a start date)
   457 schools · 198 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 221, 'Stand Score MIDD': 134, 'Stand Score HIGH': 85, 'Chronic Absence': 0, 'Grad Rate': 86}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 382}
+[core] NH roster: 146 rows -> LIM Schools (Current_Active) (11).csv
+[core] NH comparison: 4,173 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 3,952 school-years with test rows: new {'Stand Score ELEM': 221, 'Stand Score MIDD': 134, 'Stand Score HIGH': 85, 'Chronic Absence': 0, 'Grad Rate': 86}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   12,713 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 66 of 160 reviewed
   no start date: 0 schools · dated exits: 9 (school-years after an exit with rows: 20) · aggregate 'All grades' rows used 12, skipped 57
@@ -32,14 +39,14 @@ measures not offered (no school-year carries a value): chronic_absent
 best-performing schools: 0 of 6 counted schools, 45 measures in 8 outcomes
 
 wrote nh_payload.json  (6.5 MB, 12,713 rows) · page kind descriptive (4 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py nh_payload.json NH_Dashboard.html NH_Methods.html
 payload 6.5 MB -> 0.44 MB gzip
-NH_Dashboard.html: 893 KB
-NH_Methods.html: 46 KB
+NH_Dashboard.html: 897 KB
+NH_Methods.html: 47 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state NH --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NH_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state NH --work /tmp/work2/NH
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -133,7 +140,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.3s]
+ok   load time is workable  [0.7s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -183,9 +190,9 @@ ok   the MRA view downloads one row per school, year and measure  [161 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [120,782 bytes]
 ok   the pptx export is named for the state and chart  [NH_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_New_Hampshire_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [120,294 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [120,859 bytes]
 ok   the docx export is named for the state and chart  [NH_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_New_Hampshire_schools.docx]
-ok   the research pack downloads with its sections  [19,540 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
+ok   the research pack downloads with its sections  [19,600 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
 ok   the pack's Leader in Me count for the district is the page's  [3 vs 3]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades

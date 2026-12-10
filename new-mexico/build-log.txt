@@ -1,22 +1,29 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state NM --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NM_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NM_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state NM --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/NM --data /tmp/work2/NM/data --cache /tmp/limcache
 reading the core for New Mexico ...
 [core] subjects: 52,695 school rows kept; dropped 16,294 rows with no school id and 2,085 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 25 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 224 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2020': 1, '2021': 1, '2022': 1, '2023': 1, '2025': 1}
 [core] comparison schools: 6,916 rows
 [core] comparison: 4 rows set aside for 2 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2020': 21, '2021': 24, '2022': 12, '2023': 20, '2025': 43, '2018': 7, '2019': 1, '2024': 18, '2026': 576}
 [core] MRA surveys: 28 rows
   subject rows added from SchoolDigger's bulk file: 5,064 (New Mexico 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
-  subject rows 57,759 · roster rows 224 (25 schools) · comparison rows 6,912 (865 schools) · MRA surveys 28
+  subject rows 57,759 · roster rows 229 (25 schools) · comparison rows 7,629 (865 schools) · MRA surveys 28
   subject labels excluded (not achievement tests): ['Early Lit']
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 345, 'Stand Score MIDD': 190, 'Stand Score HIGH': 131, 'Chronic Absence': 0, 'Grad Rate': 146}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2020': 21, '2021': 24, '2022': 12, '2023': 20, '2025': 43, '2018': 7, '2019': 1, '2024': 18, '2026': 576}
   exits: 25 of 25 roster schools carry an expiration date; 17 past it by more than 30 days (exited), 0 inside the grace window, 8 in the future, 0 undated (0 with a start date)
   888 schools · 175 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 336, 'Stand Score MIDD': 189, 'Stand Score HIGH': 131, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 576}
+[core] NM roster: 224 rows -> LIM Schools (Current_Active) (11).csv
+[core] NM comparison: 7,488 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 7,609 school-years with test rows: new {'Stand Score ELEM': 336, 'Stand Score MIDD': 189, 'Stand Score HIGH': 131, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   26,722 school-year-band-subject rows · years [2014, 2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 67 of 275 reviewed
   no start date: 0 schools · dated exits: 15 (school-years after an exit with rows: 25) · aggregate 'All grades' rows used 1808, skipped 623
@@ -35,15 +42,15 @@ building matched pairs, inside each band ...
 measures not offered (no school-year carries a value): chronic_absent
 best-performing schools: 0 of 8 counted schools, 42 measures in 8 outcomes
 
-wrote nm_payload.json  (11.4 MB, 26,722 rows) · page kind descriptive (7 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote nm_payload.json  (11.5 MB, 26,722 rows) · page kind descriptive (7 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py nm_payload.json NM_Dashboard.html NM_Methods.html
-payload 11.4 MB -> 0.54 MB gzip
-NM_Dashboard.html: 1029 KB
-NM_Methods.html: 46 KB
+payload 11.5 MB -> 0.55 MB gzip
+NM_Dashboard.html: 1033 KB
+NM_Methods.html: 48 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state NM --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NM_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state NM --work /tmp/work2/NM
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -181,9 +188,9 @@ ok   the MRA view downloads one row per school, year and measure  [738 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [136,938 bytes]
 ok   the pptx export is named for the state and chart  [NM_Percent_meeting_the_standard_year_by_year_New_Mexico_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [136,419 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [136,984 bytes]
 ok   the docx export is named for the state and chart  [NM_Percent_meeting_the_standard_year_by_year_New_Mexico_schools.docx]
-ok   the research pack downloads with its sections  [8,422 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
+ok   the research pack downloads with its sections  [8,476 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
 ok   the pack's Leader in Me count for the district is the page's  [5 vs 5]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades

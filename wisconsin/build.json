@@ -2,8 +2,8 @@
  "state": "WI",
  "name": "Wisconsin",
  "folder": "wisconsin",
- "built": "2026-11-23",
- "seconds": 115,
+ "built": "2026-12-10",
+ "seconds": 126,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 34,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WI_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/WI/data/Subjects_Tests_FINAL (8).csv",
    "rows": 146103
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WI_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 496
+   "path": "/tmp/work2/WI/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 550
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WI_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 18057
+   "path": "/tmp/work2/WI/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 20125
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WI_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/WI/data/All MRA Surveys.csv",
    "rows": 143
   }
  },
@@ -77,7 +77,7 @@
  },
  "extras_module": "wi_core_extras",
  "verified": true,
- "dashboard_bytes": 6941937,
+ "dashboard_bytes": 6964277,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -183,7 +183,8 @@
     "2022": 8215,
     "2023": 8345,
     "2024": 8433,
-    "2025": 8322
+    "2025": 8322,
+    "2026": 8579
    }
   },
   "chronic_absent": {
@@ -1543,5 +1544,5 @@
   "improved_every_year": 1,
   "lapsed_longer_ago": 15
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

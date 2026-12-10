@@ -2,8 +2,8 @@
  "state": "OR",
  "name": "Oregon",
  "folder": "oregon",
- "built": "2026-11-23",
- "seconds": 99,
+ "built": "2026-12-10",
+ "seconds": 105,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 3,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OR_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/OR/data/Subjects_Tests_FINAL (8).csv",
    "rows": 89746
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OR_A/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/tmp/work2/OR/data/LIM Schools (Current_Active) (11).csv",
    "rows": 50
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OR_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 11316
+   "path": "/tmp/work2/OR/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 12748
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/OR_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/OR/data/All MRA Surveys.csv",
    "rows": 6
   }
  },
@@ -75,7 +75,7 @@
  },
  "extras_module": "or_core_extras",
  "verified": true,
- "dashboard_bytes": 3243823,
+ "dashboard_bytes": 3260471,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -190,7 +190,8 @@
     "2022": 3885,
     "2023": 3960,
     "2024": 3973,
-    "2025": 3961
+    "2025": 3961,
+    "2026": 3956
    }
   },
   "chronic_absent": {
@@ -204,7 +205,8 @@
     "2022": 4222,
     "2023": 4247,
     "2024": 4271,
-    "2025": 4231
+    "2025": 4231,
+    "2026": 4126
    }
   },
   "grad_rate": {
@@ -873,5 +875,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 2
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

@@ -1,21 +1,28 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state WI --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WI_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WI_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras wi_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state WI --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/WI --data /tmp/work2/WI/data --cache /tmp/limcache --extras wi_core_extras
 reading the core for Wisconsin ...
 [core] subjects: 146,103 school rows kept; dropped 80,839 rows with no school id and 2,953 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 54 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 496 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2023': 2, '2024': 2, '2025': 2, '2026': 48}
 [core] comparison schools: 18,061 rows
 [core] comparison: 4 rows set aside for 2 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2023': 41, '2024': 39, '2025': 56, '2026': 1870, '2016': 8, '2017': 9, '2018': 11, '2019': 13, '2020': 22, '2021': 22, '2022': 31}
 [core] MRA surveys: 143 rows
   subject rows added from the state's own file: 15,042 (Wisconsin 2025-26 Forward Exam and ACT results (DPI WISEdash certified files))
-  subject rows 161,145 · roster rows 496 (54 schools) · comparison rows 18,057 (2019 schools) · MRA surveys 143
+  subject rows 161,145 · roster rows 550 (54 schools) · comparison rows 20,125 (2019 schools) · MRA surveys 143
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 1029, 'Stand Score MIDD': 632, 'Stand Score HIGH': 505, 'Chronic Absence': 251, 'Grad Rate': 137}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2023': 41, '2024': 39, '2025': 56, '2026': 1870, '2016': 8, '2017': 9, '2018': 11, '2019': 13, '2020': 22, '2021': 22, '2022': 31}
   exits: 50 of 54 roster schools carry an expiration date; 18 past it by more than 30 days (exited), 0 inside the grace window, 32 in the future, 4 undated (4 with a start date)
   2,071 schools · 462 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 1023, 'Stand Score MIDD': 629, 'Stand Score HIGH': 501, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1859}
+[core] WI roster: 533 rows -> LIM Schools (Current_Active) (11).csv
+[core] WI comparison: 19,879 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 18,576 school-years with test rows: new {'Stand Score ELEM': 1023, 'Stand Score MIDD': 629, 'Stand Score HIGH': 501, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   85,659 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 215 of 540 reviewed
   no start date: 0 schools · dated exits: 15 (school-years after an exit with rows: 21) · aggregate 'All grades' rows used 0, skipped 0
@@ -65,15 +72,15 @@ building matched pairs, inside each band ...
   roster: 34 counted, 18 exited, 2 not counted yet, 0 not counted
 best-performing schools: 8 of 37 counted schools, 66 measures in 17 outcomes
 
-wrote wi_payload.json  (64.1 MB, 87,512 rows) · page kind full (34 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote wi_payload.json  (64.3 MB, 87,512 rows) · page kind full (34 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py wi_payload.json WI_Dashboard.html WI_Methods.html
-payload 64.1 MB -> 4.96 MB gzip
-WI_Dashboard.html: 6779 KB
-WI_Methods.html: 70 KB
+payload 64.3 MB -> 4.98 MB gzip
+WI_Dashboard.html: 6801 KB
+WI_Methods.html: 71 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state WI --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WI_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state WI --work /tmp/work2/WI
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -229,9 +236,9 @@ ok   the MRA view downloads one row per school, year and measure  [4,061 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [150,463 bytes]
 ok   the pptx export is named for the state and chart  [WI_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Wisconsin_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [153,094 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [153,659 bytes]
 ok   the docx export is named for the state and chart  [WI_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Wisconsin_schools.docx]
-ok   the research pack downloads with its sections  [44,922 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [44,984 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Wisconsin schools like Milwaukee School District’s, between 2021-22 and 2025-26, Leader in Me schools rose 1.5% on Me]
 ok   the look-alike box reports both counts or says why not  [Schools like Milwaukee School District’s: 5 Leader in Me schools and 174 comparison schools look like Milwaukee School District’s 143 schools with results in th]
@@ -279,7 +286,7 @@ ok   a statewide jump is flagged on the methods page
 180 of 180 checks pass · 1 skipped
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/wi_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/WI_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/wi_core_verify.py --work /tmp/work2/WI
 
 Wisconsin's own measures
 --------------------------------------------------------------------------

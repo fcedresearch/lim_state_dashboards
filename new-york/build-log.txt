@@ -1,21 +1,28 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state NY --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NY_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NY_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras ny_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state NY --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/NY --data /tmp/work2/NY/data --cache /tmp/limcache --extras ny_core_extras
 reading the core for New York ...
 [core] subjects: 378,206 school rows kept; dropped 156,903 rows with no school id and 4,179 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 7 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 361 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 3,287 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2026': 342}
 [core] comparison schools: 38,688 rows
 [core] comparison: 30 rows set aside for 15 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2026': 4292, '2018': 25, '2019': 25, '2020': 32, '2021': 30, '2022': 29, '2023': 27, '2024': 28, '2025': 39}
 [core] MRA surveys: 437 rows
-  subject rows 378,206 · roster rows 3,287 (361 schools) · comparison rows 38,658 (4303 schools) · MRA surveys 437
+  subject rows 378,206 · roster rows 3,629 (361 schools) · comparison rows 42,843 (4303 schools) · MRA surveys 437
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
-  exits: 301 of 361 roster schools carry an expiration date; 131 past it by more than 30 days (exited), 1 inside the grace window, 169 in the future, 60 undated (56 with a start date)
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 2431, 'Stand Score MIDD': 1503, 'Stand Score HIGH': 1252, 'Chronic Absence': 121, 'Grad Rate': 235}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 4292, '2018': 25, '2019': 25, '2020': 32, '2021': 30, '2022': 29, '2023': 27, '2024': 28, '2025': 39}
+  exits: 301 of 361 roster schools carry an expiration date; 132 past it by more than 30 days (exited), 1 inside the grace window, 168 in the future, 60 undated (56 with a start date)
   4,646 schools · 1068 districts
   3 roster schools have comparison-export rows after their roster years (DOMO's own flag says they left): read as exited after [2015, 2016]
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {}
+[core] NY roster: 3,287 rows -> LIM Schools (Current_Active) (11).csv
+[core] NY comparison: 38,658 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 38,254 school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   163,355 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]
   Leader in Me school-years counted: 1244 of 3249 reviewed
   no start date: 7 schools · dated exits: 83 (school-years after an exit with rows: 181) · aggregate 'All grades' rows used 0, skipped 0
@@ -60,18 +67,18 @@ building matched pairs, inside each band ...
   pairs 227  by band {'Primary': {'pairs': 146, 'unmatched': 0}, 'Secondary': {'pairs': 81, 'unmatched': 0}}
   MRA: 391 surveys · 163 schools · 1236 sentinel values · 42 shells
   headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 191, 'comp_n': 3899, 'lim_change': 10.46, 'comp_change': 8.43, 'p': 0.012} · without the 56 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 141, 'comp_n': 3898, 'lim_change': 10.61, 'comp_change': 8.44, 'p': 0.017}
-  roster: 150 counted, 134 exited, 70 not counted yet, 7 not counted
+  roster: 149 counted, 135 exited, 70 not counted yet, 7 not counted
 best-performing schools: 41 of 162 counted schools, 60 measures in 14 outcomes
 
 wrote ny_payload.json  (113.2 MB, 166,061 rows) · page kind full (191 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py ny_payload.json NY_Dashboard.html NY_Methods.html
 payload 113.2 MB -> 8.43 MB gzip
 NY_Dashboard.html: 11295 KB
-NY_Methods.html: 70 KB
+NY_Methods.html: 71 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state NY --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NY_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state NY --work /tmp/work2/NY
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -95,7 +102,7 @@ ok   the roster's '% White' is a count, not a percentage
 ok   one expiration date per roster school
 ok   every expiration date parsed
 ok   an expiration date that precedes the school's start date is set aside as stale, and counted  [1 stale]
-ok   the exit rule's counts recompute from the roster  [131 exited, 1 in grace, 169 future]
+ok   the exit rule's counts recompute from the roster  [132 exited, 1 in grace, 168 future]
 ok   the grace window is the 30 days Eve set
 ok   MRA exact-100 values were counted as sentinels  [117 composite cells at 100, 5 in 90-99.9]
 ok   name-and-city collisions between the two groups were handled (folded or kept apart)  [0 collisions]
@@ -117,11 +124,11 @@ ok   Year 0 rows carry no years-in-process credit  [318 Year 0 rows]
 ok   schools with no start date appear in neither group  [7 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
-ok   exited schools keep their true Leader in Me years  [120 exited schools with counted years]
-ok   the exit counts on the methods page match the rule  [134 exited (3 from DOMO's flags)]
+ok   exited schools keep their true Leader in Me years  [121 exited schools with counted years]
+ok   the exit counts on the methods page match the rule  [135 exited (3 from DOMO's flags)]
 ok   lim_exit carries every exited school and nothing else
 ok   the roster section lists every roster school once
-ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 150, 'exited': 134, 'not counted yet': 70, 'not counted': 7}]
+ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 149, 'exited': 135, 'not counted yet': 70, 'not counted': 7}]
 ok   an exited school's reason names its expiration and the grace rule, or DOMO's own flag
 ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
@@ -166,7 +173,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.2s]
+ok   load time is workable  [1.6s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -224,9 +231,9 @@ ok   the MRA view downloads one row per school, year and measure  [11,226 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [196,751 bytes]
 ok   the pptx export is named for the state and chart  [NY_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_New_York_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [198,706 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [199,271 bytes]
 ok   the docx export is named for the state and chart  [NY_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_New_York_schools.docx]
-ok   the research pack downloads with its sections  [65,719 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
+ok   the research pack downloads with its sections  [65,723 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
 ok   the pack's Leader in Me count for the district is the page's  [11 vs 11]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In New York schools like New York City Geographic District # 2’s, between 2021-22 and 2024-25, Leader in Me schools rose]
 ok   the look-alike box reports both counts or says why not  [Schools like New York City Geographic District # 2’s: 54 Leader in Me schools and 745 comparison schools look like New York City Geographic District # 2’s 107 s]
@@ -274,7 +281,7 @@ ok   a statewide jump is flagged on the methods page
 178 of 178 checks pass
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/ny_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NY_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/ny_core_verify.py --work /tmp/work2/NY
 
 New York's own measures
 --------------------------------------------------------------------------
