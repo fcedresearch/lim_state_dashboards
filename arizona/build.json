@@ -2,8 +2,8 @@
  "state": "AZ",
  "name": "Arizona",
  "folder": "arizona",
- "built": "2026-11-23",
- "seconds": 63,
+ "built": "2026-12-10",
+ "seconds": 66,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 79,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AZ_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work/AZ/data/Subjects_Tests_FINAL (8).csv",
    "rows": 151415
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AZ_A/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/tmp/work/AZ/data/LIM Schools (Current_Active) (11).csv",
    "rows": 1043
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AZ_A/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/tmp/work/AZ/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 15083
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AZ_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work/AZ/data/All MRA Surveys.csv",
    "rows": 126
   }
  },
@@ -71,7 +71,7 @@
  },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 1922849,
+ "dashboard_bytes": 1922665,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -101,7 +101,7 @@
     "2023": 8252,
     "2024": 5462,
     "2025": 5422,
-    "2026": 4179
+    "2026": 4183
    }
   },
   "percent_below": {
@@ -147,7 +147,7 @@
  },
  "audits": {
   "levels": {
-   "rows": 142683,
+   "rows": 142696,
    "levels 3 and 4": 11.4,
    "levels 2, 3 and 4": 0.1,
    "level 4 alone": 0.1,
@@ -200,15 +200,17 @@
     "2023-24 Science",
     "2024-25 ELA",
     "2024-25 Math",
-    "2024-25 Science"
+    "2024-25 Science",
+    "2025-26 ELA",
+    "2025-26 Math"
    ],
    "latest_year_ok": false,
    "reason": "the levels add up on too few rows to stand as measures",
    "combination_shares": {
-    "levels 3 and 4": 85.1,
-    "levels 2, 3 and 4": 6.4,
+    "levels 3 and 4": 84.2,
+    "levels 2, 3 and 4": 7.3,
     "levels 1 and 2 (1 the top)": 1.7,
-    "levels 1, 2 and 3 (1 the top)": 1.2
+    "levels 1, 2 and 3 (1 the top)": 1.1
    },
    "cells": [
     {
@@ -502,19 +504,19 @@
     {
      "year": 2026,
      "subject": "ELA",
-     "rows": 4772,
-     "level_rows": 0,
-     "sum_to_100": 0.0,
-     "match": 0.0,
+     "rows": 4782,
+     "level_rows": 2372,
+     "sum_to_100": 47.0,
+     "match": 73.1,
      "ok": false
     },
     {
      "year": 2026,
      "subject": "Math",
-     "rows": 4068,
-     "level_rows": 0,
-     "sum_to_100": 0.0,
-     "match": 0.0,
+     "rows": 4071,
+     "level_rows": 3196,
+     "sum_to_100": 41.4,
+     "match": 58.5,
      "ok": false
     }
    ],
@@ -543,7 +545,7 @@
     "y1": 2026,
     "lim_n": 79,
     "comp_n": 1266,
-    "lim_change": 3.24,
+    "lim_change": 3.25,
     "comp_change": 1.42,
     "p": 0.047
    },
@@ -552,9 +554,9 @@
     "y1": 2026,
     "lim_n": 69,
     "comp_n": 1266,
-    "lim_change": 2.94,
+    "lim_change": 2.95,
     "comp_change": 1.42,
-    "p": 0.125
+    "p": 0.124
    },
    "schools": 11
   },
@@ -562,14 +564,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 4,
+  "qualified": 3,
   "in_the_process": 3,
-  "lapsed_on_the_list": 1,
+  "lapsed_on_the_list": 0,
   "reviewed": 88,
   "measures": 45,
   "outcomes": 8,
-  "improved_every_year": 2,
+  "improved_every_year": 1,
   "lapsed_longer_ago": 26
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

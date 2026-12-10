@@ -1,5 +1,5 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state NE --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NE_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NE_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras ne_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state NE --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work/NE --data /tmp/work/NE/data --cache /tmp/limcache --extras ne_core_extras
 reading the core for Nebraska ...
 [core] subjects: 44,585 school rows kept; dropped 27,271 rows with no school id and 1,530 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
@@ -8,19 +8,20 @@ reading the core for Nebraska ...
 [core] comparison schools: 7,513 rows
 [core] comparison: 2 rows set aside for 1 schools the roster now carries in the same years (joined after the comparison export)
 [core] MRA surveys: 9 rows
-  subject rows 44,585 · roster rows 234 (25 schools) · comparison rows 7,511 (909 schools) · MRA surveys 9
+  subject rows added from SchoolDigger's bulk file: 3,261 (Nebraska 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
+  subject rows 47,846 · roster rows 234 (25 schools) · comparison rows 7,511 (909 schools) · MRA surveys 9
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   exits: 24 of 25 roster schools carry an expiration date; 2 past it by more than 30 days (exited), 0 inside the grace window, 22 in the future, 1 undated (1 with a start date)
-  933 schools · 246 districts
+  933 schools · 249 districts
 applying the cleaning rules ...
-  23,110 school-year-band-subject rows · years [2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]
-  Leader in Me school-years counted: 22 of 200 reviewed
-  no start date: 0 schools · dated exits: 1 (school-years after an exit with rows: 4) · aggregate 'All grades' rows used 8, skipped 5
-  achievement levels as measures: yes (three levels, numbered from the bottom; proficiency is the top 2; 68.1% of rows in years and subjects whose levels add up)
+  25,113 school-year-band-subject rows · years [2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+  Leader in Me school-years counted: 38 of 225 reviewed
+  no start date: 0 schools · dated exits: 1 (school-years after an exit with rows: 5) · aggregate 'All grades' rows used 8, skipped 5
+  achievement levels as measures: yes (three levels, numbered from the bottom; proficiency is the top 2; 70.5% of rows in years and subjects whose levels add up)
   level values blanked on 10 year-subject cells that do not add up: 2016-17 ELA, 2016-17 Math, 2016-17 Science, 2017-18 Science, 2018-19 Science, 2021-22 Science, 2022-23 Science, 2023-24 ELA ...
-  proficiency = levels 2, 3 and 4 on 64.0% of rows
+  proficiency = levels 2, 3 and 4 on 66.7% of rows
   statewide jump: ELA 2016->2017: 82.5 -> 49.5 (-33.0)
   statewide jump: Math 2016->2017: 73.7 -> 65.2 (-8.5)
   statewide jump: Math 2017->2018: 65.2 -> 48.5 (-16.7)
@@ -31,12 +32,8 @@ folding in Nebraska's own measures (ne_core_extras) ...
     aquestt: 2017-18 (AQuESTT_Classifications_20172018.csv), 2018-19 (AQuESTT_Classifications_20182019.csv), 2021-22 (AQuESTT_Classifications_20212022.csv), 2022-23 (AQuESTT_Classifications_20222023.csv), 2023-24 (AQuESTT_Classifications_20232024.csv), 2024-25 (AQuESTT_Classifications_20242025.csv)
     discipline: 2023-24 (StudentDiscipline_20232024.csv), 2024-25 (StudentDiscipline_20242025.csv)
     college: 2017-18 (CollegeGoingRate_20172018.csv), 2018-19 (CollegeGoingRate_20182019.csv), 2019-20 (CollegeGoingRate_20192020.csv), 2020-21 (CollegeGoingRate_20202021.csv), 2021-22 (CollegeGoingRate_20212022.csv), 2022-23 (CollegeGoingRate_20222023.csv), 2023-24 (CollegeGoingRate_20232024.csv), 2024-25 (CollegeGoingRate_20242025.csv)
-    NCES directory: 1,230 federal-to-state id pairs for Nebraska from 8 CCD files (2016-17 to 2023-24), cached
-    reading 10 attendance files ...
-    reading 6 AQuESTT files ...
-    reading 2 discipline files ...
-    reading 8 college-going files ...
-    Nebraska files: 81,612 attendance rows, 6,613 aquestt rows, 3,986 discipline rows, 7,375 college rows, cached in cache/
+    NCES directory: 1,230 federal-to-state id pairs from the cache (8 CCD files unchanged)
+    Nebraska files: 81,612 attendance rows, 6,613 aquestt rows, 3,986 discipline rows, 7,375 college rows from the cache (files unchanged)
   Nebraska measures per school-year: 7,681 school-years; attendance_rate 2016-2025 (7,497 values); growth 2019-2025 (3,914 values); science_prof 2018-2025 (4,910 values); pct_suspended 2024-2025 (1,879 values); classification 2018-2025 (5,614 values); college_going 2016-2023 (1,347 values); pct_disciplined 2023-2025 (1,176 values)
     AQuESTT 2018-19 carries no school code: 1103 of 1106 rows joined by name within district (3 ambiguous, 0 unjoined: )
     attendance: 17,140 school-years, 16,189 in more than one cumulative file, 0 revised by more than a tenth of a point; 288 sentinels (-1) and 3 rate over 100 set aside
@@ -54,7 +51,7 @@ folding in Nebraska's own measures (ne_core_extras) ...
   membership: Leader in Me schools counted per year on the cards {2017: 1, 2018: 2, 2019: 3, 2022: 4, 2023: 4, 2024: 4, 2025: 4} (the core's own status)
   value check of the join (files the map was not built from): the state's attendance rate against DOMO's chronic absence on 2,637 school-years, r = -0.947; AQuESTT's status score against DOMO's proficiency on 4,458, r = 0.868
   fills: AQuESTT's four-year graduation against DOMO's on 1203 school-years, median difference 3.0 pts (24.4% within a point) -> not the same measure, nothing filled; the AQuESTT chronic absenteeism score against DOMO's chronic absence: 2021-22: r = 0.982, median difference 0.26; 2022-23: r = 0.019, median difference 8.75; 2023-24: r = -0.043, median difference 8.0; 2024-25: r = 0.079, median difference 6.7 -> a level in 2021-22 and an improvement score elsewhere, excluded by name; DOMO carries chronic absence and graduation for every state-file year, nothing filled
-  rows gain: attendance_rate on 9,409 school-year-bands (4 Leader in Me schools ever), pct_suspended on 2,370 school-year-bands (4 Leader in Me schools ever), growth on 3,829 school-year-bands (4 Leader in Me schools ever), science_prof on 4,878 school-year-bands (4 Leader in Me schools ever); 11 school-years had no band to sit in
+  rows gain: attendance_rate on 9,429 school-year-bands (4 Leader in Me schools ever), pct_suspended on 2,376 school-year-bands (4 Leader in Me schools ever), growth on 3,829 school-year-bands (4 Leader in Me schools ever), science_prof on 4,878 school-year-bands (4 Leader in Me schools ever); 11 school-years had no band to sit in
   card: 5 Nebraska measures, each group on each year's own membership
     card line attendance_rate: 5 Leader in Me points, latest 2025 n=4 (93.4); not drawn (under three): {2017: 1, 2018: 2}
     card line growth: 5 Leader in Me points, latest 2025 n=4 (59.43)
@@ -62,25 +59,25 @@ folding in Nebraska's own measures (ne_core_extras) ...
     card line pct_suspended: 2 Leader in Me points, latest 2025 n=4 (5.74)
     card line classification: 5 Leader in Me points, latest 2025 n=4 (2.5); not drawn (under three): {2018: 2}
   per-school Nebraska records for the pack: 7,037 (15 columns)
-  Nebraska's measures on 9,427 school-year-bands: 7,681 joined to existing rows, 1,746 school-year-bands added with no test rows of their own
-  school type from NCES: Title I on 906 schools (423 yes), charter 0, magnet 0, alternative 0; Title I published 2017-2022, carried forward after
+  Nebraska's measures on 9,442 school-year-bands: 7,681 joined to existing rows, 1,761 school-year-bands added with no test rows of their own
+  school type from NCES: Title I on 918 schools (432 yes), charter 0, magnet 0, alternative 0; Title I published 2017-2022, carried forward after
   funders: 19 Nebraska schools carry a funding source (19 on the page; Kern 18, 18 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
   pairs 4  by band {'Primary': {'pairs': 2, 'unmatched': 0}, 'Secondary': {'pairs': 2, 'unmatched': 1}}
   MRA: 9 surveys · 3 schools · 40 sentinel values · 0 shells
-  headline 2021-22 to 2023-24: {'y0': 2022, 'y1': 2024, 'lim_n': 4, 'comp_n': 712, 'lim_change': 17.65, 'comp_change': 13.34, 'p': 0.263} · without the 1 undated schools {'y0': 2022, 'y1': 2024, 'lim_n': 3, 'comp_n': 712, 'lim_change': 19.85, 'comp_change': 13.34, 'p': 0.175}
-  roster: 4 counted, 2 exited, 19 not counted yet, 0 not counted
-best-performing schools: 1 of 4 counted schools, 60 measures in 13 outcomes
+  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 14, 'comp_n': 623, 'lim_change': 15.49, 'comp_change': 14.58, 'p': 0.701} · without the 1 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 13, 'comp_n': 623, 'lim_change': 14.94, 'comp_change': 14.58, 'p': 0.885}
+  roster: 15 counted, 2 exited, 8 not counted yet, 0 not counted
+best-performing schools: 1 of 15 counted schools, 60 measures in 13 outcomes
 
-wrote ne_payload.json  (13.3 MB, 24,856 rows) · page kind descriptive (4 Leader in Me schools on the headline)
+wrote ne_payload.json  (14.1 MB, 26,874 rows) · page kind descriptive (14 Leader in Me schools on the headline)
 build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
 
 $ python3 build2.py ne_payload.json NE_Dashboard.html NE_Methods.html
-payload 13.3 MB -> 0.88 MB gzip
-NE_Dashboard.html: 1462 KB
-NE_Methods.html: 61 KB
+payload 14.1 MB -> 0.95 MB gzip
+NE_Dashboard.html: 1556 KB
+NE_Methods.html: 62 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state NE --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NE_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state NE --work /tmp/work/NE
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -118,12 +115,11 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
-note the headline window settles on 2022-2024 (the window's edges are 2022-2025)
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 0 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 19 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [0 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [19 Year 0 rows]
 ok   schools with no start date appear in neither group  [0 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -131,7 +127,7 @@ ok   exited schools keep their true Leader in Me years  [0 exited schools with c
 ok   the exit counts on the methods page match the rule  [2 exited (0 from DOMO's flags)]
 ok   lim_exit carries every exited school and nothing else
 ok   the roster section lists every roster school once
-ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'not counted yet': 19, 'counted': 4, 'exited': 2}]
+ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 15, 'not counted yet': 8, 'exited': 2}]
 ok   an exited school's reason names its expiration and the grace rule, or DOMO's own flag
 ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
@@ -139,10 +135,10 @@ ok   the poverty share rides on most rows for the look-alike caliper  [100%]
 ok   every offered measure is carried by at least one school-year
 ok   the composite flag keeps science, social studies and writing out of the no-filter view
 ok   the grade table lists tested grades in order and every school in it has a name
-ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [252 schools]
+ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [296 schools]
 ok   the grade table carries no school-year the rules dropped
 ok   the 3 achievement levels are measures of their own  [percent_below, percent_level2, percent_level3]
-ok   the level shares sum to 100 on the grade rows that carry them  [22,581 grade rows, 100.0% within 1.5 points]
+ok   the level shares sum to 100 on the grade rows that carry them  [25,391 grade rows, 100.0% within 1.5 points]
 ok   the levels from the proficiency cut up add up to the proficiency rate  [cut at canonical level 2 of 3; 100.0% of grade rows within 1.5]
 ok   the grade table carries the level columns
 ok   the level labels carry the state's own numbering  [Level 1: below the standard; Level 2: meeting the standard; Level 3: exceeding the standard]
@@ -153,10 +149,10 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [544 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [546 rows]
 ok   Lighthouse schools are inside the Leader in Me family
-ok   combined-grade schools appear in both bands  [312 schools]
-ok   the school count never exceeds the band-slice count  [716 schools vs 874 band slices]
+ok   combined-grade schools appear in both bands  [316 schools]
+ok   the school count never exceeds the band-slice count  [644 schools vs 748 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
@@ -170,7 +166,7 @@ ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'established', 'lighthouse'] absent=['early']]
 ok   movers are built on ten or more schools each
-  demo district: Wood River Rural Schools · prospect district: Lincoln Public Schools
+  demo district: Kearney Public Schools · prospect district: Lincoln Public Schools
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
@@ -186,15 +182,15 @@ ok   the incidents card shows exactly when the payload carries an incident trend
 ok   the state extras card shows exactly when the payload carries state measures  [5 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.2606 scipy 0.2606 · window 2022-2024 · LiM n=4 mean +17.67 · comparison n=712 mean +13.34]
-ok   the headline counts schools, not band slices  [page 716 vs offline 716 on 2022-2024]
-ok   the page's Leader in Me count is the builder's  [4 vs 4]
+ok   the headline p recomputes offline  [page 0.7006 scipy 0.7006 · window 2022-2026 · LiM n=14 mean +15.49 · comparison n=623 mean +14.58]
+ok   the headline counts schools, not band slices  [page 637 vs offline 637 on 2022-2026]
+ok   the page's Leader in Me count is the builder's  [14 vs 14]
 ok   the district filter re-renders the headline  [Not enough schools match these filters to compare anything yet. Remove a filter on the lef]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [415 of 927 schools; In Nebraska Title I schools, between 2021-22 and 2023-24, Leader in Me schools r]
+ok   choosing 'Title I schools' narrows the view and names it  [424 of 949 schools; In Nebraska Title I schools, between 2021-22 and 2025-26, Leader in Me schools r]
 ok   every school in the 'Title I schools' view carries that attribute
 ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [Not enough schools match these filters to compare anything yet. Remove a filter on the left and it w]
-ok   Title I status is known for most schools on the page  [97.7%]
+ok   Title I status is known for most schools on the page  [96.7%]
 ok   the Primary band filter re-renders without error
 ok   the Secondary band filter re-renders without error
 ok   measure 'percent_proficient' either draws or says why
@@ -212,8 +208,8 @@ ok   the matched toggle re-renders the headline  [In Nebraska schools (matched t
 ok   the matched view shrinks or equals the Leader in Me count  [3 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Wood River Rural Schools generates cards or says there is nothing to report  [4 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.2605978184175969, 'n1': 4, 'n2': 712}]
+ok   Kearney Public Schools generates cards or says there is nothing to report  [6 cards]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.7005616544367308, 'n1': 14, 'n2': 623}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -230,11 +226,11 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [272 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [162,873 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [175,507 bytes]
 ok   the pptx export is named for the state and chart  [NE_Meeting_or_exceeding_the_standard_levels_2_and_3_year_by_year_Nebraska_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [164,219 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [177,267 bytes]
 ok   the docx export is named for the state and chart  [NE_Meeting_or_exceeding_the_standard_levels_2_and_3_year_by_year_Nebraska_schools.docx]
-ok   the research pack downloads with its sections  [9,198 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [8,674 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'report_card_school', 'roster']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
@@ -270,13 +266,13 @@ ok   the undated schools are listed by name in the payload
 ok   a statewide jump is flagged on the methods page
 ok   a descriptive page says so on the methods page
 
-  HEADLINE (statewide, 2022-2024, no filters): Leader in Me +17.67 pts (n=4) vs comparison +13.34 pts (n=712), p=0.2606 -> not significant
+  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +15.49 pts (n=14) vs comparison +14.58 pts (n=623), p=0.7006 -> not significant
 
 ==========================================================================
 165 of 165 checks pass · 5 skipped
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/states/ne_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NE_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/ne_core_verify.py --work /tmp/work/NE
 
 Nebraska's own measures
 --------------------------------------------------------------------------
@@ -289,18 +285,18 @@ ok   AQuESTT's status score tracks DOMO's proficiency on the crosswalked schools
 ok   no school code is on two schools  [924 pairs, 924 schools]
 ok   the Leader in Me schools the crosswalk cannot reach are named on the page, or every one is reached and the page says so
 ok   the join note on the card carries the reach
-ok   each Leader in Me school's NDE code sits in the pack's state ids  [4 Leader in Me schools]
+ok   each Leader in Me school's NDE code sits in the pack's state ids  [15 Leader in Me schools]
 ok   the 2018-19 AQuESTT file, which carries no school code, joined by name within district on nearly every row and the page says so  [1103 of 1106; 3 ambiguous, 0 unjoined]
-ok   Leader in Me schools carry a 2018-19 classification through the name join  [4 Leader in Me schools]
-ok   attendance 2024-25: the pack's attendance_rate is the file's own value re-read from the csv  [882 of 882 agree (need 700); 4 Leader in Me schools among them]
-ok   attendance 2024-25: the rows' attendance rate equals the pack's value  [1179 of 1179]
-ok   AQuESTT growth 2024-25 (mean of the school's grade spans): the pack's growth is the file's own value re-read from the csv  [753 of 753 agree (need 600); 4 Leader in Me schools among them]
-ok   AQuESTT science 2024-25: the pack's science_prof is the file's own value re-read from the csv  [816 of 816 agree (need 700); 4 Leader in Me schools among them]
-ok   AQuESTT suspended or expelled 2024-25 (100 minus the not-suspended score): the pack's pct_suspended is the file's own value re-read from the csv  [882 of 882 agree (need 700); 4 Leader in Me schools among them]
-ok   AQuESTT classification 2024-25: the pack's classification is the file's own value re-read from the csv  [882 of 882 agree (need 700); 4 Leader in Me schools among them]
+ok   Leader in Me schools carry a 2018-19 classification through the name join  [15 Leader in Me schools]
+ok   attendance 2024-25: the pack's attendance_rate is the file's own value re-read from the csv  [882 of 882 agree (need 700); 15 Leader in Me schools among them]
+ok   attendance 2024-25: the rows' attendance rate equals the pack's value  [1182 of 1182]
+ok   AQuESTT growth 2024-25 (mean of the school's grade spans): the pack's growth is the file's own value re-read from the csv  [753 of 753 agree (need 600); 15 Leader in Me schools among them]
+ok   AQuESTT science 2024-25: the pack's science_prof is the file's own value re-read from the csv  [816 of 816 agree (need 700); 15 Leader in Me schools among them]
+ok   AQuESTT suspended or expelled 2024-25 (100 minus the not-suspended score): the pack's pct_suspended is the file's own value re-read from the csv  [882 of 882 agree (need 700); 15 Leader in Me schools among them]
+ok   AQuESTT classification 2024-25: the pack's classification is the file's own value re-read from the csv  [882 of 882 agree (need 700); 15 Leader in Me schools among them]
 ok   AQuESTT four-year graduation 2024-25 (high school rows): the pack's grad_4yr is the file's own value re-read from the csv  [257 of 257 agree (need 150); 0 Leader in Me schools among them]
 ok   growth 2024-25: the rows carry the elementary score on the primary band and the middle score on the secondary band  [757 of 757]
-ok   discipline file 2024-25: the pack's pct_disciplined is the file's own value re-read from the csv  [386 of 386 agree (need 300); 3 Leader in Me schools among them]
+ok   discipline file 2024-25: the pack's pct_disciplined is the file's own value re-read from the csv  [386 of 386 agree (need 300); 11 Leader in Me schools among them]
 ok   college-going, class of 2023 (the latest file): the pack's college_going is the file's own value re-read from the csv  [221 of 221 agree (need 150); 0 Leader in Me schools among them]
 ok   no core measure was filled from the state's files (the audit found AQuESTT's graduation a different measure and its chronic absenteeism column two measures)  [fill_measures {}]
 ok   chronic absence on the rows is DOMO's own value on every school-year (never overwritten, never filled)  [2642 of 2642]
@@ -313,7 +309,7 @@ ok   Science proficiency (AQuESTT status): the latest Leader in Me point recompu
 ok   Students suspended out of school or expelled: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 5.74 (n=4) vs offline 5.74 (n=4)]
 ok   AQuESTT classification (1 to 4): the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 2.5 (n=4) vs offline 2.5 (n=4)]
 ok   the closure years are on no Nebraska card  [[2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]]
-ok   no card year sits past the core's last year  [2025 vs 2025]
+ok   no card year sits past the core's last year  [2025 vs 2026]
 ok   attendance_rate sits in no closure year on the rows  [[2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]]
 ok   growth sits in no closure year on the rows  [[2019, 2022, 2023, 2024, 2025]]
 ok   science_prof sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025]]
@@ -328,7 +324,7 @@ ok   every exclusion is counted on the cleaning audit
 ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 7,028 school-years]
 ok   no Leader in Me card member is a school-year the core dropped  [22 Leader in Me school-years on the cards]
 ok   every Leader in Me card member is a school the headline's roster counts  [4 schools]
-ok   no card member sits past the core's last year  [2025 vs 2025]
+ok   no card member sits past the core's last year  [2025 vs 2026]
 ok   Attendance rate: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=4]
 ok   AQuESTT growth: assessments holding or raising their percentile rank: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=4]
 ok   Science proficiency (AQuESTT status): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=4]
@@ -341,11 +337,11 @@ ok   the years a Leader in Me point would rest on fewer than three schools are n
 ok   the attendance rate, growth, science and the share suspended are measures in the rows with Leader in Me school-years behind them  [22 Leader in Me attendance school-years]
 ok   the attendance rate on the rows reaches back to 2015-16
 ok   the research pack's per-school Nebraska values are keyed to schools on the page  [7,037 records]
-ok   every school with an NDE code on the page has it in the pack  [922 of 927]
+ok   every school with an NDE code on the page has it in the pack  [922 of 949]
 ok   the research pack carries the AQuESTT families with the source in the label
 ok   look-alike mode names the attendance rate as its behavior measure
 ok   the banner names the attendance, AQuESTT, discipline and college-going files
-ok   the methods page owns the descriptive limit for Nebraska's cards  [headline n = 4]
+ok   the methods page owns the descriptive limit for Nebraska's cards  [headline n = 14]
 ok   the methods page says no DOMO value is overwritten or filled and names the attendance rate as its own measure
 ok   the measures the card can carry are on it  [5 on the card]
 

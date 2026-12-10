@@ -2,8 +2,8 @@
  "state": "DC",
  "name": "District of Columbia",
  "folder": "district-of-columbia",
- "built": "2026-11-23",
- "seconds": 102,
+ "built": "2026-12-10",
+ "seconds": 46,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 5,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DC_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work/DC/data/Subjects_Tests_FINAL (8).csv",
    "rows": 12429
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DC_A/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/tmp/work/DC/data/LIM Schools (Current_Active) (11).csv",
    "rows": 64
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DC_A/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/tmp/work/DC/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 1683
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DC_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work/DC/data/All MRA Surveys.csv",
    "rows": 6
   }
  },
@@ -72,19 +72,18 @@
  },
  "extras_module": "dc_core_extras",
  "verified": true,
- "dashboard_bytes": 651415,
+ "dashboard_bytes": 653519,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
-  "status": "partial",
+  "status": "complete",
   "subjects": [
    "ELA",
-   "Math"
-  ],
-  "missing": [
+   "Math",
    "Science"
   ],
-  "rows_share_of_prior": 0.83,
+  "missing": [],
+  "rows_share_of_prior": 1.06,
   "prior_year": 2025
  },
  "measure_years": {
@@ -103,7 +102,7 @@
     "2023": 499,
     "2024": 605,
     "2025": 599,
-    "2026": 500
+    "2026": 636
    }
   },
   "percent_below": {
@@ -183,7 +182,7 @@
     "2023": 574,
     "2024": 628,
     "2025": 680,
-    "2026": 553
+    "2026": 686
    }
   },
   "chronic_absenteeism": {
@@ -798,13 +797,13 @@
  },
  "audits": {
   "levels": {
-   "rows": 13981,
-   "levels 3 and 4": 11.6,
-   "levels 2, 3 and 4": 0.8,
-   "level 4 alone": 22.8,
+   "rows": 14153,
+   "levels 3 and 4": 11.4,
+   "levels 2, 3 and 4": 0.7,
+   "level 4 alone": 22.5,
    "100 minus level 1": 0.2,
    "best": "level 4 alone",
-   "levels_sum_to_100_share": 34.2,
+   "levels_sum_to_100_share": 33.8,
    "structure": "no combination of the reported levels reproduces the proficiency rate",
    "n_levels": null,
    "proficient_from": null,
@@ -892,5 +891,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 4
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

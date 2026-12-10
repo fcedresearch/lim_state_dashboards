@@ -2,8 +2,8 @@
  "state": "DE",
  "name": "Delaware",
  "folder": "delaware",
- "built": "2026-11-23",
- "seconds": 48,
+ "built": "2026-12-03",
+ "seconds": 54,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 16,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DE_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work/DE/data/Subjects_Tests_FINAL (8).csv",
    "rows": 11474
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DE_A/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/tmp/work/DE/data/LIM Schools (Current_Active) (11).csv",
    "rows": 374
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DE_A/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/tmp/work/DE/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 1312
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/DE_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work/DE/data/All MRA Surveys.csv",
    "rows": 82
   }
  },
@@ -61,6 +61,8 @@
   "PULL-MANIFEST_DE.csv",
   "Proficiency_DE_2026/",
   "Teacher Retention_DE/",
+  "de_2026_sci_soc_subjects.csv",
+  "de_2026_sci_soc_subjects_audit.json",
   "de_2026_subjects.csv",
   "de_2026_subjects_audit.json"
  ],
@@ -75,20 +77,19 @@
  },
  "extras_module": "de_core_extras",
  "verified": true,
- "dashboard_bytes": 840827,
+ "dashboard_bytes": 849199,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
-  "status": "partial",
+  "status": "complete",
   "subjects": [
    "ELA",
-   "Math"
-  ],
-  "missing": [
+   "Math",
    "Science",
    "Social Studies"
   ],
-  "rows_share_of_prior": 0.38,
+  "missing": [],
+  "rows_share_of_prior": 0.87,
   "prior_year": 2025
  },
  "measure_years": {
@@ -106,7 +107,7 @@
     "2023": 599,
     "2024": 650,
     "2025": 759,
-    "2026": 292
+    "2026": 660
    }
   },
   "percent_below": {
@@ -864,18 +865,18 @@
  },
  "audits": {
   "levels": {
-   "rows": 11458,
-   "levels 3 and 4": 28.8,
+   "rows": 12081,
+   "levels 3 and 4": 27.3,
    "levels 2, 3 and 4": 0.0,
    "level 4 alone": 0.1,
    "100 minus level 1": 0.0,
    "best": "levels 3 and 4",
-   "levels_sum_to_100_share": 28.9,
+   "levels_sum_to_100_share": 27.4,
    "structure": "four levels, numbered from the bottom; proficiency is the top 2",
    "n_levels": 4,
    "proficient_from": 3,
    "reversed_numbering": false,
-   "coverage": 29.9,
+   "coverage": 28.3,
    "years_ok": [
     2015,
     2016,
@@ -1199,6 +1200,24 @@
      "sum_to_100": 0.0,
      "match": 0.0,
      "ok": false
+    },
+    {
+     "year": 2026,
+     "subject": "Science",
+     "rows": 199,
+     "level_rows": 0,
+     "sum_to_100": 0.0,
+     "match": 0.0,
+     "ok": false
+    },
+    {
+     "year": 2026,
+     "subject": "Social Studies",
+     "rows": 424,
+     "level_rows": 0,
+     "sum_to_100": 0.0,
+     "match": 0.0,
+     "ok": false
     }
    ],
    "levels_as_measures": false
@@ -1250,11 +1269,11 @@
   "qualified": 2,
   "in_the_process": 2,
   "lapsed_on_the_list": 0,
-  "reviewed": 17,
+  "reviewed": 18,
   "measures": 56,
   "outcomes": 16,
   "improved_every_year": 0,
   "lapsed_longer_ago": 17
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-03"
 }

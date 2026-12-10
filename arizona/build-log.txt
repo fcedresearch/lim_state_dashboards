@@ -1,5 +1,5 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state AZ --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AZ_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AZ_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state AZ --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work/AZ --data /tmp/work/AZ/data --cache /tmp/limcache
 reading the core for Arizona ...
 [core] subjects: 151,415 school rows kept; dropped 65,789 rows with no school id and 3,981 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 4 with no date, 0 not in the ledger
@@ -9,31 +9,31 @@ reading the core for Arizona ...
 [core] comparison: 4 rows set aside for 2 schools the roster now carries in the same years (joined after the comparison export)
 [core] MRA surveys: 126 rows
   newest-year like-for-like: 3 grade-test pairs not in the state's newest file; 0 rows at 0 schools left out of that year
-  subject rows added from SchoolDigger's API: 8,840 (Arizona 2025-26 results (SchoolDigger API, the source of DOMO's subject file))
-  subject rows 160,255 · roster rows 1,043 (124 schools) · comparison rows 15,083 (1973 schools) · MRA surveys 126
+  subject rows added from SchoolDigger's bulk file: 8,853 (Arizona 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
+  subject rows 160,268 · roster rows 1,043 (124 schools) · comparison rows 15,083 (1973 schools) · MRA surveys 126
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
-  exits: 109 of 124 roster schools carry an expiration date; 38 past it by more than 30 days (exited), 0 inside the grace window, 71 in the future, 15 undated (11 with a start date)
+  exits: 109 of 124 roster schools carry an expiration date; 38 past it by more than 30 days (exited), 1 inside the grace window, 70 in the future, 15 undated (11 with a start date)
   2,095 schools · 637 districts
 applying the cleaning rules ...
-  64,254 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+  64,258 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 538 of 1240 reviewed
   no start date: 4 schools · dated exits: 27 (school-years after an exit with rows: 58) · aggregate 'All grades' rows used 47, skipped 28
   achievement levels as measures: no (four levels, numbered from the bottom; proficiency is the top 2; 16.3% of rows in years and subjects whose levels add up; not offered because the levels add up on too few rows to stand as measures)
-  level values blanked on 27 year-subject cells that do not add up: 2014-15 Math (end-of-course), 2015-16 ELA, 2015-16 Math (end-of-course), 2015-16 Math, 2015-16 Science, 2016-17 ELA, 2016-17 Math (end-of-course), 2016-17 Math ...
+  level values blanked on 29 year-subject cells that do not add up: 2014-15 Math (end-of-course), 2015-16 ELA, 2015-16 Math (end-of-course), 2015-16 Math, 2015-16 Science, 2016-17 ELA, 2016-17 Math (end-of-course), 2016-17 Math ...
   proficiency = levels 3 and 4 on 11.4% of rows
   school type from NCES: Title I on 2,035 schools (1,092 yes), charter 598, magnet 0, alternative 42; Title I published 2017-2022, carried forward after
   funders: 59 Arizona schools carry a funding source (56 on the page; Kern 31, 30 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
   pairs 70  by band {'Primary': {'pairs': 38, 'unmatched': 1}, 'Secondary': {'pairs': 32, 'unmatched': 1}}
   MRA: 114 surveys · 49 schools · 348 sentinel values · 10 shells
-  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 79, 'comp_n': 1266, 'lim_change': 3.24, 'comp_change': 1.42, 'p': 0.047} · without the 11 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 69, 'comp_n': 1266, 'lim_change': 2.94, 'comp_change': 1.42, 'p': 0.125}
+  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 79, 'comp_n': 1266, 'lim_change': 3.25, 'comp_change': 1.42, 'p': 0.047} · without the 11 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 69, 'comp_n': 1266, 'lim_change': 2.95, 'comp_change': 1.42, 'p': 0.124}
   roster: 80 counted, 38 exited, 2 not counted yet, 4 not counted
 measures not offered (no school-year carries a value): chronic_absent
-best-performing schools: 4 of 88 counted schools, 45 measures in 8 outcomes
+best-performing schools: 3 of 88 counted schools, 45 measures in 8 outcomes
 
-wrote az_payload.json  (27.4 MB, 64,254 rows) · page kind full (79 Leader in Me schools on the headline)
+wrote az_payload.json  (27.4 MB, 64,258 rows) · page kind full (79 Leader in Me schools on the headline)
 build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
 
 $ python3 build2.py az_payload.json AZ_Dashboard.html AZ_Methods.html
@@ -41,7 +41,7 @@ payload 27.4 MB -> 1.20 MB gzip
 AZ_Dashboard.html: 1878 KB
 AZ_Methods.html: 48 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state AZ --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AZ_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state AZ --work /tmp/work/AZ
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -65,7 +65,7 @@ ok   the roster's '% White' is a count, not a percentage
 ok   one expiration date per roster school
 ok   every expiration date parsed
 ok   an expiration date that precedes the school's start date is set aside as stale, and counted  [0 stale]
-ok   the exit rule's counts recompute from the roster  [38 exited, 0 in grace, 71 future]
+ok   the exit rule's counts recompute from the roster  [38 exited, 1 in grace, 70 future]
 ok   the grace window is the 30 days Eve set
 ok   MRA exact-100 values were counted as sentinels  [22 composite cells at 100, 0 in 90-99.9]
 ok   name-and-city collisions between the two groups were handled (folded or kept apart)  [0 collisions]
@@ -100,7 +100,7 @@ ok   every offered measure is carried by at least one school-year
 ok   a measure no school-year carries is named on the methods page as not offered  [Chronic absence]
 ok   the composite flag keeps science, social studies and writing out of the no-filter view
 ok   the grade table lists tested grades in order and every school in it has a name
-ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [920 schools]
+ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [921 schools]
 ok   the grade table carries no school-year the rules dropped
 ok   no level measure is offered when the level structure is unconfirmed  [the levels add up on too few rows to stand as measures]
 ok   school names and start dates are in the payload for the pack
@@ -130,7 +130,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.5s]
+ok   load time is workable  [0.4s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -139,7 +139,7 @@ ok   the discipline card shows exactly when the payload carries a discipline tre
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has no incidents]
 ok   the state extras card shows exactly when the payload carries state measures  [no state files]
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.0470 scipy 0.0470 · window 2022-2026 · LiM n=79 mean +3.24 · comparison n=1266 mean +1.41]
+ok   the headline p recomputes offline  [page 0.0464 scipy 0.0464 · window 2022-2026 · LiM n=79 mean +3.25 · comparison n=1266 mean +1.42]
 ok   the headline counts schools, not band slices  [page 1345 vs offline 1345 on 2022-2026]
 ok   the page's Leader in Me count is the builder's  [79 vs 79]
 ok   the district filter re-renders the headline  [In Chandler Unified District #80 schools, between 2021-22 and 2025-26, Leader in Me school]
@@ -159,7 +159,7 @@ ok   the matched view shrinks or equals the Leader in Me count  [37 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
 ok   Chandler Unified District #80 generates cards or says there is nothing to report  [5 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.04703013974222721, 'n1': 79, 'n2': 1266}]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.04639331324988742, 'n1': 79, 'n2': 1266}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -178,9 +178,9 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [3,238 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [174,632 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [174,458 bytes]
 ok   the pptx export is named for the state and chart  [AZ_Percent_meeting_the_standard_year_by_year_Arizona_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [174,440 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [174,280 bytes]
 ok   the docx export is named for the state and chart  [AZ_Percent_meeting_the_standard_year_by_year_Arizona_schools.docx]
 ok   the research pack downloads with its sections  [10,317 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
 ok   the pack's Leader in Me count for the district is the page's  [3 vs 3]
@@ -188,7 +188,7 @@ ok   look-alike mode rewrites the headline around the anchor district, or says n
 ok   the look-alike box reports both counts or says why not  [Schools like Gilbert Unified District’s: 18 Leader in Me schools and 225 comparison schools look like Gilbert Unified District’s 37 schools with results in thes]
 ok   the matched switch is disabled while an anchor is set
 ok   no console errors in look-alike mode
-ok   the look-alike headline p recomputes offline  [p=0.9869]
+ok   the look-alike headline p recomputes offline  [p=0.9742]
 ok   the anchor's own schools are never inside the look-alike groups
 ok   the school list downloads with one row per school  [55 rows, 0 same-name pairs]
 ok   the school list carries traits and change columns
@@ -222,7 +222,7 @@ ok   the methods page carries the exit-dating box
 ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 
-  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +3.24 pts (n=79) vs comparison +1.41 pts (n=1266), p=0.0470 -> significant
+  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +3.25 pts (n=79) vs comparison +1.42 pts (n=1266), p=0.0464 -> significant
 
 ==========================================================================
 162 of 162 checks pass

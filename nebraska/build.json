@@ -2,15 +2,15 @@
  "state": "NE",
  "name": "Nebraska",
  "folder": "nebraska",
- "built": "2026-11-23",
- "seconds": 56,
+ "built": "2026-12-10",
+ "seconds": 48,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
- "lim_headline_n": 4,
- "schools": 927,
+ "lim_headline_n": 14,
+ "schools": 949,
  "years": [
   2016,
-  2025
+  2026
  ],
  "lim_roster_schools": 25,
  "core_exports": {
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NE_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work/NE/data/Subjects_Tests_FINAL (8).csv",
    "rows": 44585
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NE_A/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/tmp/work/NE/data/LIM Schools (Current_Active) (11).csv",
    "rows": 234
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NE_A/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/tmp/work/NE/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 7511
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/NE_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work/NE/data/All MRA Surveys.csv",
    "rows": 9
   }
  },
@@ -59,7 +59,9 @@
   "Discipline_NE/",
   "LiM roster with start dates_NE.csv",
   "PULL-MANIFEST_NE.csv",
-  "Postsecondary Enrollment_NE/"
+  "Postsecondary Enrollment_NE/",
+  "sd_newest_audit.json",
+  "sd_newest_subjects.csv"
  ],
  "start_dates": {
   "applied": 25,
@@ -72,19 +74,19 @@
  },
  "extras_module": "ne_core_extras",
  "verified": true,
- "dashboard_bytes": 1497395,
+ "dashboard_bytes": 1593835,
  "latest_results": {
-  "year": 2025,
-  "label": "2024-25",
-  "status": "partial",
+  "year": 2026,
+  "label": "2025-26",
+  "status": "complete",
   "subjects": [
    "ELA",
    "Math",
    "Science"
   ],
   "missing": [],
-  "rows_share_of_prior": 0.68,
-  "prior_year": 2024
+  "rows_share_of_prior": 1.2,
+  "prior_year": 2025
  },
  "measure_years": {
   "percent_proficient": {
@@ -99,7 +101,8 @@
     "2022": 2966,
     "2023": 2999,
     "2024": 2473,
-    "2025": 1674
+    "2025": 1674,
+    "2026": 2003
    }
   },
   "percent_level3": {
@@ -112,7 +115,8 @@
     "2019": 1792,
     "2022": 1773,
     "2023": 1782,
-    "2025": 1674
+    "2025": 1674,
+    "2026": 2003
    }
   },
   "percent_level2": {
@@ -125,7 +129,8 @@
     "2019": 1792,
     "2022": 1773,
     "2023": 1782,
-    "2025": 1674
+    "2025": 1674,
+    "2026": 2003
    }
   },
   "percent_below": {
@@ -138,7 +143,8 @@
     "2019": 1792,
     "2022": 1773,
     "2023": 1782,
-    "2025": 1674
+    "2025": 1674,
+    "2026": 2003
    }
   },
   "standard_score": {
@@ -146,7 +152,7 @@
    "kind": "rows",
    "family": "academic",
    "years": {
-    "2016": 3421,
+    "2016": 3422,
     "2017": 2655,
     "2018": 2598,
     "2019": 2641,
@@ -161,10 +167,10 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2022": 2822,
-    "2023": 2793,
-    "2024": 2313,
-    "2025": 1622
+    "2022": 2823,
+    "2023": 2794,
+    "2024": 2314,
+    "2025": 1623
    }
   },
   "grad_rate": {
@@ -186,14 +192,14 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2016": 3985,
-    "2017": 3220,
-    "2018": 3170,
-    "2019": 3175,
-    "2022": 3126,
-    "2023": 3166,
-    "2024": 2765,
-    "2025": 2199
+    "2016": 3987,
+    "2017": 3222,
+    "2018": 3172,
+    "2019": 3177,
+    "2022": 3129,
+    "2023": 3169,
+    "2024": 2768,
+    "2025": 2202
    }
   },
   "growth": {
@@ -226,8 +232,8 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2024": 2765,
-    "2025": 2199
+    "2024": 2768,
+    "2025": 2202
    }
   },
   "classification": {
@@ -367,25 +373,26 @@
  },
  "audits": {
   "levels": {
-   "rows": 40171,
+   "rows": 43432,
    "levels 3 and 4": 0.1,
-   "levels 2, 3 and 4": 64.0,
+   "levels 2, 3 and 4": 66.7,
    "level 4 alone": 0.0,
-   "100 minus level 1": 56.7,
+   "100 minus level 1": 59.9,
    "best": "levels 2, 3 and 4",
-   "levels_sum_to_100_share": 64.0,
+   "levels_sum_to_100_share": 66.7,
    "structure": "three levels, numbered from the bottom; proficiency is the top 2",
    "n_levels": 3,
    "proficient_from": 2,
    "reversed_numbering": false,
-   "coverage": 68.1,
+   "coverage": 70.5,
    "years_ok": [
     2016,
     2018,
     2019,
     2022,
     2023,
-    2025
+    2025,
+    2026
    ],
    "years_out": [
     2017,
@@ -406,9 +413,9 @@
    "latest_year_ok": true,
    "reason": null,
    "combination_shares": {
-    "levels 3 and 4": 7.9,
-    "levels 2, 3 and 4": 89.5,
-    "levels 1 and 2 (1 the top)": 3.0,
+    "levels 3 and 4": 7.3,
+    "levels 2, 3 and 4": 90.3,
+    "levels 1 and 2 (1 the top)": 3.2,
     "levels 1, 2 and 3 (1 the top)": 1.2
    },
    "cells": [
@@ -636,6 +643,33 @@
      "sum_to_100": 100.0,
      "match": 100.0,
      "ok": true
+    },
+    {
+     "year": 2026,
+     "subject": "ELA",
+     "rows": 1509,
+     "level_rows": 1509,
+     "sum_to_100": 100.0,
+     "match": 100.0,
+     "ok": true
+    },
+    {
+     "year": 2026,
+     "subject": "Math",
+     "rows": 1308,
+     "level_rows": 1308,
+     "sum_to_100": 100.0,
+     "match": 100.0,
+     "ok": true
+    },
+    {
+     "year": 2026,
+     "subject": "Science",
+     "rows": 444,
+     "level_rows": 444,
+     "sum_to_100": 100.0,
+     "match": 100.0,
+     "ok": true
     }
    ],
    "levels_as_measures": true
@@ -693,21 +727,21 @@
   "sensitivity": {
    "with": {
     "y0": 2022,
-    "y1": 2024,
-    "lim_n": 4,
-    "comp_n": 712,
-    "lim_change": 17.65,
-    "comp_change": 13.34,
-    "p": 0.263
+    "y1": 2026,
+    "lim_n": 14,
+    "comp_n": 623,
+    "lim_change": 15.49,
+    "comp_change": 14.58,
+    "p": 0.701
    },
    "without": {
     "y0": 2022,
-    "y1": 2024,
-    "lim_n": 3,
-    "comp_n": 712,
-    "lim_change": 19.85,
-    "comp_change": 13.34,
-    "p": 0.175
+    "y1": 2026,
+    "lim_n": 13,
+    "comp_n": 623,
+    "lim_change": 14.94,
+    "comp_change": 14.58,
+    "p": 0.885
    },
    "schools": 1
   },
@@ -718,11 +752,11 @@
   "qualified": 1,
   "in_the_process": 1,
   "lapsed_on_the_list": 0,
-  "reviewed": 4,
+  "reviewed": 15,
   "measures": 60,
   "outcomes": 13,
   "improved_every_year": 0,
   "lapsed_longer_ago": 1
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

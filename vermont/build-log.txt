@@ -1,5 +1,5 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state VT --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VT_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VT_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras vt_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state VT --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work/VT --data /tmp/work/VT/data --cache /tmp/limcache --extras vt_core_extras
 reading the core for Vermont ...
 [core] subjects: 15,650 school rows kept; dropped 2,598 rows with no school id and 772 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
@@ -7,7 +7,8 @@ reading the core for Vermont ...
 [core] Leader in Me roster: 50 rows
 [core] comparison schools: 2,057 rows
 [core] MRA surveys: 14 rows
-  subject rows 15,650 · roster rows 50 (8 schools) · comparison rows 2,057 (443 schools) · MRA surveys 14
+  subject rows added from SchoolDigger's bulk file: 1,933 (Vermont 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
+  subject rows 17,583 · roster rows 50 (8 schools) · comparison rows 2,057 (443 schools) · MRA surveys 14
   identity: Randolph Elementary School (Randolph): 500672000443 -> 500040000443
   identity: Richford Elementary School (Richford): 500681000255 -> 500044400255
   identity: Windsor School (Windsor): 500930000539 -> 500044200539
@@ -15,13 +16,13 @@ reading the core for Vermont ...
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   exits: 5 of 8 roster schools carry an expiration date; 0 past it by more than 30 days (exited), 1 inside the grace window, 4 in the future, 3 undated (3 with a start date)
-  448 schools · 254 districts
+  448 schools · 258 districts
 applying the cleaning rules ...
-  7,970 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]
-  Leader in Me school-years counted: 26 of 72 reviewed
+  9,059 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+  Leader in Me school-years counted: 34 of 80 reviewed
   no start date: 0 schools · dated exits: 0 (school-years after an exit with rows: 0) · aggregate 'All grades' rows used 0, skipped 0
-  achievement levels as measures: yes (four levels, numbered from the bottom; proficiency is the top 2; 65.4% of rows in years and subjects whose levels add up)
-  proficiency = levels 3 and 4 on 60.8% of rows
+  achievement levels as measures: yes (four levels, numbered from the bottom; proficiency is the top 2; 69.6% of rows in years and subjects whose levels add up)
+  proficiency = levels 3 and 4 on 65.5% of rows
 folding in Vermont's own measures (vt_core_extras) ...
   state files (resolved by pattern):
     dashboard: Vermont_Education_Dashboard-_Student_Information_fjrz-5mmw.csv; postsecondary workbook: edu-data-postsecondary-enrollment-data.xlsx
@@ -49,32 +50,32 @@ folding in Vermont's own measures (vt_core_extras) ...
   membership: Leader in Me schools counted per year on the cards {2019: 1, 2022: 3, 2023: 6, 2024: 8, 2025: 8} (the core's own status)
   value check of the join (files the map was not built from): the dashboard's four-year graduation rate against DOMO's on 225 school-years, median difference 0.0 pts, 100.0% within a point (100.0% to the decimal) -> the same measure; the attendance rate against DOMO's chronic absence on 449, r = -0.714
   fill: graduation from the dashboard on 269 secondary school-years DOMO lacks ({'2015': 58, '2016': 37, '2017': 37, '2018': 26, '2019': 16, '2022': 11, '2023': 31, '2024': 3, '2025': 50}); DOMO's 232 values stand
-  rows gain: attendance_rate on 3,581 school-year-bands (8 Leader in Me schools ever); 1 school-years had no band to sit in
+  rows gain: attendance_rate on 3,612 school-year-bands (8 Leader in Me schools ever); 1 school-years had no band to sit in
   card: 3 Vermont measures, each group on each year's own membership
     card line attendance_rate: 4 Leader in Me points, latest 2025 n=8 (93.05); not drawn (under three): {2019: 1}
     card line truancy_rate: 3 Leader in Me points, latest 2025 n=5 (16.01); not drawn (under three): {2022: 1}
     card line promotion_rate: 4 Leader in Me points, latest 2025 n=7 (87.83)
   per-school Vermont records for the pack: 2,330 (7 columns)
-  Vermont's measures on 3,581 school-year-bands: 2,624 joined to existing rows, 957 school-year-bands added with no test rows of their own
+  Vermont's measures on 3,612 school-year-bands: 2,624 joined to existing rows, 988 school-year-bands added with no test rows of their own
   core measures filled from Vermont's own files where DOMO had none: grad_rate 902 rows
-  school type from NCES: Title I on 424 schools (328 yes), charter 0, magnet 2, alternative 0; Title I published 2017-2022, carried forward after
+  school type from NCES: Title I on 439 schools (340 yes), charter 0, magnet 2, alternative 0; Title I published 2017-2022, carried forward after
   funders: 3 Vermont schools carry a funding source (3 on the page; Kern 0, 0 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
   pairs 1  by band {'Primary': {'pairs': 1, 'unmatched': 0}, 'Secondary': {'pairs': 0, 'unmatched': 0}}
   MRA: 13 surveys · 4 schools · 56 sentinel values · 1 shells
-  headline 2022-23 to 2024-25: {'y0': 2023, 'y1': 2025, 'lim_n': 5, 'comp_n': 127, 'lim_change': 3.09, 'comp_change': 0.86, 'p': 0.652} · without the 3 undated schools {'y0': 2023, 'y1': 2025, 'lim_n': 5, 'comp_n': 127, 'lim_change': 3.09, 'comp_change': 0.86, 'p': 0.652}
+  headline 2022-23 to 2025-26: {'y0': 2023, 'y1': 2026, 'lim_n': 6, 'comp_n': 137, 'lim_change': 1.05, 'comp_change': 1.88, 'p': 0.899} · without the 3 undated schools {'y0': 2023, 'y1': 2026, 'lim_n': 5, 'comp_n': 137, 'lim_change': 4.65, 'comp_change': 1.88, 'p': 0.68}
   roster: 8 counted, 0 exited, 0 not counted yet, 0 not counted
-best-performing schools: 1 of 8 counted schools, 53 measures in 12 outcomes
+best-performing schools: 2 of 8 counted schools, 53 measures in 12 outcomes
 
-wrote vt_payload.json  (4.6 MB, 8,927 rows) · page kind descriptive (5 Leader in Me schools on the headline)
+wrote vt_payload.json  (5.1 MB, 10,047 rows) · page kind descriptive (6 Leader in Me schools on the headline)
 build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
 
 $ python3 build2.py vt_payload.json VT_Dashboard.html VT_Methods.html
-payload 4.6 MB -> 0.36 MB gzip
-VT_Dashboard.html: 787 KB
-VT_Methods.html: 56 KB
+payload 5.1 MB -> 0.40 MB gzip
+VT_Dashboard.html: 841 KB
+VT_Methods.html: 58 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state VT --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VT_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state VT --work /tmp/work/VT
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -112,7 +113,7 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
-note the headline window settles on 2023-2025 (the window's edges are 2022-2025)
+note the headline window settles on 2023-2026 (the window's edges are 2022-2026)
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
 ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 5 Year 0 rows]
@@ -132,10 +133,10 @@ ok   the poverty share rides on most rows for the look-alike caliper  [99%]
 ok   every offered measure is carried by at least one school-year
 ok   the composite flag keeps science, social studies and writing out of the no-filter view
 ok   the grade table lists tested grades in order and every school in it has a name
-ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [108 schools]
+ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [153 schools]
 ok   the grade table carries no school-year the rules dropped
 ok   the 4 achievement levels are measures of their own  [percent_below, percent_level2, percent_level3, percent_level4]
-ok   the level shares sum to 100 on the grade rows that carry them  [5,482 grade rows, 100.0% within 1.5 points]
+ok   the level shares sum to 100 on the grade rows that carry them  [7,130 grade rows, 100.0% within 1.5 points]
 ok   the levels from the proficiency cut up add up to the proficiency rate  [cut at canonical level 3 of 4; 100.0% of grade rows within 1.5]
 ok   the grade table carries the level columns
 ok   the level labels carry the state's own numbering  [Level 1: below the standard; Level 2: approaching the standard; Level 3: meeting the standard; Level 4: exceeding the standard]
@@ -147,8 +148,8 @@ ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
 ok   a Leader in Me school's years before launch count in the comparison group  [185 rows]
 ok   Lighthouse schools are inside the Leader in Me family
-ok   combined-grade schools appear in both bands  [250 schools]
-ok   the school count never exceeds the band-slice count  [132 schools vs 176 band slices]
+ok   combined-grade schools appear in both bands  [258 schools]
+ok   the school count never exceeds the band-slice count  [143 schools vs 200 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
@@ -165,7 +166,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.3s]
+ok   load time is workable  [0.2s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -175,12 +176,12 @@ ok   the incidents card shows exactly when the payload carries an incident trend
 ok   the state extras card shows exactly when the payload carries state measures  [3 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.6516 scipy 0.6516 · window 2023-2025 · LiM n=5 mean +3.09 · comparison n=127 mean +0.86]
-ok   the headline counts schools, not band slices  [page 132 vs offline 132 on 2023-2025]
-ok   the page's Leader in Me count is the builder's  [5 vs 5]
+ok   the headline p recomputes offline  [page 0.9000 scipy 0.9000 · window 2023-2026 · LiM n=6 mean +1.06 · comparison n=137 mean +1.88]
+ok   the headline counts schools, not band slices  [page 143 vs offline 143 on 2023-2026]
+ok   the page's Leader in Me count is the builder's  [6 vs 6]
 ok   the district filter re-renders the headline  [Not enough schools match these filters to compare anything yet. Remove a filter on the lef]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I]
-ok   choosing 'Title I schools' narrows the view and names it  [209 of 448 schools; In Vermont Title I schools, between 2022-23 and 2024-25, Leader in Me schools ro]
+ok   choosing 'Title I schools' narrows the view and names it  [221 of 464 schools; In Vermont Title I schools, between 2022-23 and 2025-26, Leader in Me schools ro]
 ok   every school in the 'Title I schools' view carries that attribute
 ok   Title I status is known for most schools on the page  [94.6%]
 ok   the Primary band filter re-renders without error
@@ -197,8 +198,8 @@ ok   measure 'attendance_rate' either draws or says why
 skip matched view  [fewer than three pairs, or a territory page]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Hartland School District generates cards or says there is nothing to report  [5 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.6516227794118971, 'n1': 5, 'n2': 127}]
+ok   Hartland School District generates cards or says there is nothing to report  [3 cards]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.9000227119345834, 'n1': 6, 'n2': 137}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -217,15 +218,15 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [389 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [117,997 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [125,965 bytes]
 ok   the pptx export is named for the state and chart  [VT_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Vermont_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [119,072 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [127,454 bytes]
 ok   the docx export is named for the state and chart  [VT_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Vermont_schools.docx]
-ok   the research pack downloads with its sections  [8,057 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [9,597 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In Vermont grade 4 results, between 2023-24 and 2024-25, Leader in Me schools rose 7.4% on Meeting o]
+ok   choosing a grade re-renders the headline and names the grade  [In Vermont grade 4 results, between 2023-24 and 2025-26, Leader in Me schools rose 16.0% on Meeting ]
 ok   the level measures stay on while a grade is chosen
 ok   whole-school measures switch off while a grade is chosen  [4 whole-school measures in the payload]
 ok   dark mode re-renders without errors
@@ -256,13 +257,13 @@ ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 ok   a descriptive page says so on the methods page
 
-  HEADLINE (statewide, 2023-2025, no filters): Leader in Me +3.09 pts (n=5) vs comparison +0.86 pts (n=127), p=0.6516 -> not significant
+  HEADLINE (statewide, 2023-2026, no filters): Leader in Me +1.06 pts (n=6) vs comparison +1.88 pts (n=137), p=0.9000 -> not significant
 
 ==========================================================================
 159 of 159 checks pass · 3 skipped
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/states/vt_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/VT_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/vt_core_verify.py --work /tmp/work/VT
 
 Vermont's own measures
 --------------------------------------------------------------------------
@@ -278,7 +279,7 @@ ok   the join note on the card carries the reach
 ok   each Leader in Me school's Agency code sits in the pack's state ids  [8 Leader in Me schools]
 ok   the page names the split ids as a limit of DOMO's export
 ok   attendance 2024-25: the pack's attendance_rate is the file's own value re-read from the export  [263 of 263 agree (need 200); 8 Leader in Me schools among them]
-ok   attendance 2024-25: the rows' attendance rate equals the pack's value  [405 of 405]
+ok   attendance 2024-25: the rows' attendance rate equals the pack's value  [409 of 409]
 ok   attendance 2015-16 (the old ids): the pack's attendance_rate is the file's own value re-read from the export  [265 of 265 agree (need 200); 8 Leader in Me schools among them]
 ok   truancy 2024-25: the pack's truancy_rate is the file's own value re-read from the export  [146 of 146 agree (need 100); 5 Leader in Me schools among them]
 ok   promotion 2024-25: the pack's promotion_rate is the file's own value re-read from the export  [170 of 170 agree (need 120); 7 Leader in Me schools among them]
@@ -296,7 +297,7 @@ ok   Attendance rate: the latest Leader in Me point recomputes from the long tab
 ok   Truancy rate (2021-22 on): the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 16.01 (n=5) vs offline 16.01 (n=5)]
 ok   Promotion rate (2021-22 on): the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 87.83 (n=7) vs offline 87.83 (n=7)]
 ok   the closure years are on no Vermont card  [[2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]]
-ok   no card year sits past the core's last year  [2025 vs 2025]
+ok   no card year sits past the core's last year  [2025 vs 2026]
 ok   the attendance rate sits in no closure year on the rows and reaches back to 2014-15  [[2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]]
 ok   the pack carries no closure year, nothing before 2014-15 and nothing past the page's last year  [[2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]]
 ok   no attendance rate of exactly 100 or 0 reaches the pack or the rows, and the count is named  [{'2018': 51, '2019': 11, '2024': 2}]
@@ -308,7 +309,7 @@ ok   every exclusion is counted on the cleaning audit
 ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 2,396 school-years]
 ok   no Leader in Me card member is a school-year the core dropped  [26 Leader in Me school-years on the cards]
 ok   every Leader in Me card member is a school the headline's roster counts  [8 schools]
-ok   no card member sits past the core's last year  [2025 vs 2025]
+ok   no card member sits past the core's last year  [2025 vs 2026]
 ok   Attendance rate: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=8]
 ok   Truancy rate (2021-22 on): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=5]
 ok   Promotion rate (2021-22 on): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=7]
@@ -318,10 +319,10 @@ ok   a line the Leader in Me side cannot fill is off the card and explained in t
 ok   a year where a Leader in Me point would rest on fewer than three schools is not drawn and is named in the note  [{'attendance_rate': {'2019': 1}, 'truancy_rate': {'2022': 1}}]
 ok   the attendance rate is a measure in the rows with Leader in Me school-years behind it  [26 Leader in Me attendance school-years]
 ok   the research pack's per-school Vermont values are keyed to schools on the page  [2,330 records]
-ok   every school with an Agency code on the page has it in the pack  [427 of 448]
+ok   every school with an Agency code on the page has it in the pack  [427 of 464]
 ok   look-alike mode names the attendance rate as its behavior measure
 ok   the banner names the dashboard export and the postsecondary workbook
-ok   the methods page owns the descriptive limit for Vermont's cards  [headline n = 5]
+ok   the methods page owns the descriptive limit for Vermont's cards  [headline n = 6]
 ok   the methods page carries the graduation fill rule and the attendance artefact
 ok   the measures the card can carry are on it  [3 on the card]
 
