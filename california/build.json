@@ -2,8 +2,8 @@
  "state": "CA",
  "name": "California",
  "folder": "california",
- "built": "2026-11-23",
- "seconds": 399,
+ "built": "2026-12-10",
+ "seconds": 349,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 396,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/bw/CA/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/home/claude/sdf/work/CA/data/Subjects_Tests_FINAL (8).csv",
    "rows": 732996
   },
   "roster": {
-   "path": "/home/claude/bw/CA/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 5981
+   "path": "/home/claude/sdf/work/CA/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 6722
   },
   "comparison": {
-   "path": "/home/claude/bw/CA/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 78411
+   "path": "/home/claude/sdf/work/CA/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 88761
   },
   "mra": {
-   "path": "/home/claude/bw/CA/data/All MRA Surveys.csv",
+   "path": "/home/claude/sdf/work/CA/data/All MRA Surveys.csv",
    "rows": 657
   }
  },
@@ -77,7 +77,7 @@
  },
  "extras_module": "ca_core_extras",
  "verified": true,
- "dashboard_bytes": 22220735,
+ "dashboard_bytes": 22342519,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -192,7 +192,8 @@
     "2022": 31955,
     "2023": 32081,
     "2024": 32026,
-    "2025": 31928
+    "2025": 31928,
+    "2026": 20581
    }
   },
   "chronic_absent": {
@@ -206,7 +207,8 @@
     "2022": 32253,
     "2023": 36950,
     "2024": 36878,
-    "2025": 36611
+    "2025": 36611,
+    "2026": 22199
    }
   },
   "grad_rate": {
@@ -220,7 +222,8 @@
     "2022": 7557,
     "2023": 7720,
     "2024": 7714,
-    "2025": 6214
+    "2025": 6229,
+    "2026": 4133
    }
   },
   "pct_suspended": {
@@ -840,14 +843,14 @@
   ]
  },
  "best_schools": {
-  "qualified": 88,
-  "in_the_process": 75,
-  "lapsed_on_the_list": 13,
+  "qualified": 92,
+  "in_the_process": 78,
+  "lapsed_on_the_list": 14,
   "reviewed": 408,
   "measures": 58,
   "outcomes": 15,
-  "improved_every_year": 24,
+  "improved_every_year": 28,
   "lapsed_longer_ago": 190
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

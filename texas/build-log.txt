@@ -1,14 +1,16 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state TX --core /home/claude/sdf/Core --out /home/claude/bw/TX --data /home/claude/bw/TX/data --cache /home/claude/cache --extras tx_core_extras
+$ python3 /home/claude/sdf/Build/build_payload_core.py --state TX --core /home/claude/sdf/Core --out /home/claude/sdf/work/TX --data /home/claude/sdf/work/TX/data --cache /home/claude/sdf/cache --extras tx_core_extras
 reading the core for Texas ...
 [core] subjects: 587,883 school rows kept; dropped 223,571 rows with no school id and 15,292 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 7 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 636 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 5,753 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {}
 [core] comparison schools: 71,233 rows
 [core] comparison: 78 rows set aside for 26 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 3, '2019': 19, '2020': 20, '2021': 22, '2022': 21, '2023': 25, '2024': 34, '2025': 35, '2026': 15}
 [core] MRA surveys: 961 rows
-  subject rows 587,883 · roster rows 5,753 (636 schools) · comparison rows 71,155 (8209 schools) · MRA surveys 961
+  subject rows 587,883 · roster rows 5,753 (636 schools) · comparison rows 71,349 (8209 schools) · MRA surveys 961
   identity: Godley Middle (Godley): 482096022868 -> 482096006111
   identity: Joslin Elementary (Austin): 480894000325 -> 480894014106
   identity: Snyder J H (Snyder): 484065004602 -> 484065014034
@@ -20,10 +22,15 @@ reading the core for Texas ...
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
-  exits: 544 of 636 roster schools carry an expiration date; 278 past it by more than 30 days (exited), 0 inside the grace window, 266 in the future, 92 undated (85 with a start date)
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 11, 'Stand Score MIDD': 17, 'Stand Score HIGH': 43, 'Chronic Absence': 0, 'Grad Rate': 2008}; revised since the exports {'Stand Score ELEM': 4555, 'Stand Score MIDD': 2325, 'Stand Score HIGH': 1956, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2018': 3, '2019': 19, '2020': 20, '2021': 22, '2022': 21, '2023': 25, '2024': 34, '2025': 35, '2026': 15}
+  exits: 544 of 636 roster schools carry an expiration date; 278 past it by more than 30 days (exited), 2 inside the grace window, 264 in the future, 92 undated (85 with a start date)
   8,811 schools · 1230 districts
   5 roster schools have comparison-export rows after their roster years (DOMO's own flag says they left): read as exited after [2017]
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 11, 'Stand Score MIDD': 16, 'Stand Score HIGH': 28, 'Chronic Absence': 0, 'Grad Rate': 1812}; revised {'Stand Score ELEM': 4404, 'Stand Score MIDD': 2273, 'Stand Score HIGH': 1935, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {}
+[core] TX roster: 5,753 rows -> LIM Schools (Current_Active) (11).csv
+[core] TX comparison: 71,155 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 68,529 school-years with test rows: new {'Stand Score ELEM': 11, 'Stand Score MIDD': 16, 'Stand Score HIGH': 28, 'Chronic Absence': 0, 'Grad Rate': 1812}; revised {'Stand Score ELEM': 4404, 'Stand Score MIDD': 2273, 'Stand Score HIGH': 1935, 'Chronic Absence': 0, 'Grad Rate': 0}
   278,660 school-year-band-subject rows · years [2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 2524 of 5724 reviewed
   no start date: 7 schools · dated exits: 211 (school-years after an exit with rows: 575) · aggregate 'All grades' rows used 0, skipped 0
@@ -35,7 +42,7 @@ applying the cleaning rules ...
 folding in Texas's own measures (tx_core_extras) ...
   Texas's files (read through Build/cache; the audit file names every column read):
     NCES directory: 10,609 federal-to-campus id pairs for Texas from 8 CCD files (2016-17 to 2023-24), cached
-    TAPR: 393,708 campus-measure-years from 32 downloads, cached in cache/
+    TAPR: 393,708 campus-measure-years from 32 downloads, cached in modcache/
     accountability: 97,794 campus-years from 11 files (2015 to 2026), cached
     discipline: 77,155 campus-years from 9 files, cached
     campus names: 10,519 campuses from the reference sets and accountability files, cached
@@ -60,15 +67,15 @@ building matched pairs, inside each band ...
   roster: 294 counted, 283 exited, 52 not counted yet, 7 not counted
 best-performing schools: 46 of 366 counted schools, 61 measures in 17 outcomes
 
-wrote tx_payload.json  (200.1 MB, 283,993 rows) · page kind full (340 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote tx_payload.json  (200.3 MB, 283,993 rows) · page kind full (340 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py tx_payload.json TX_Dashboard.html TX_Methods.html
-payload 200.1 MB -> 14.21 MB gzip
-TX_Dashboard.html: 18818 KB
-TX_Methods.html: 73 KB
+payload 200.3 MB -> 14.22 MB gzip
+TX_Dashboard.html: 18831 KB
+TX_Methods.html: 74 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state TX --work /home/claude/bw/TX
+$ python3 /home/claude/sdf/Build/verify_core.py --state TX --work /home/claude/sdf/work/TX
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -92,7 +99,7 @@ ok   the roster's '% White' is a count, not a percentage
 ok   one expiration date per roster school
 ok   every expiration date parsed
 ok   an expiration date that precedes the school's start date is set aside as stale, and counted  [0 stale]
-ok   the exit rule's counts recompute from the roster  [278 exited, 0 in grace, 266 future]
+ok   the exit rule's counts recompute from the roster  [278 exited, 2 in grace, 264 future]
 ok   the grace window is the 30 days Eve set
 ok   MRA exact-100 values were counted as sentinels  [156 composite cells at 100, 14 in 90-99.9]
 ok   name-and-city collisions between the two groups were handled (folded or kept apart)  [8 collisions]
@@ -163,7 +170,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [3.3s]
+ok   load time is workable  [3.1s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -222,9 +229,9 @@ ok   the MRA view downloads one row per school, year and measure  [25,599 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [195,732 bytes]
 ok   the pptx export is named for the state and chart  [TX_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Texas_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [197,760 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [198,325 bytes]
 ok   the docx export is named for the state and chart  [TX_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Texas_schools.docx]
-ok   the research pack downloads with its sections  [132,107 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [132,167 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [8 vs 8]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Texas schools like Frisco Independent School District (Isd)’s, between 2021-22 and 2025-26, Leader in Me schools fell]
 ok   the look-alike box reports both counts or says why not  [Schools like Frisco Independent School District (Isd)’s: 24 Leader in Me schools and 268 comparison schools look like Frisco Independent School District (Isd)’s]
@@ -272,7 +279,7 @@ ok   a statewide jump is flagged on the methods page
 179 of 179 checks pass
 ==========================================================================
 
-$ python3 /home/claude/sdf/Build/states/tx_core_verify.py --work /home/claude/bw/TX
+$ python3 /home/claude/sdf/Build/states/tx_core_verify.py --work /home/claude/sdf/work/TX
 
 Texas's own measures
 --------------------------------------------------------------------------

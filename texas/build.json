@@ -2,8 +2,8 @@
  "state": "TX",
  "name": "Texas",
  "folder": "texas",
- "built": "2026-11-23",
- "seconds": 298,
+ "built": "2026-12-10",
+ "seconds": 252,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 340,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/bw/TX/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/home/claude/sdf/work/TX/data/Subjects_Tests_FINAL (8).csv",
    "rows": 587883
   },
   "roster": {
-   "path": "/home/claude/bw/TX/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/home/claude/sdf/work/TX/data/LIM Schools (Current_Active) (11).csv",
    "rows": 5753
   },
   "comparison": {
-   "path": "/home/claude/bw/TX/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 71155
+   "path": "/home/claude/sdf/work/TX/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 71349
   },
   "mra": {
-   "path": "/home/claude/bw/TX/data/All MRA Surveys.csv",
+   "path": "/home/claude/sdf/work/TX/data/All MRA Surveys.csv",
    "rows": 961
   }
  },
@@ -74,7 +74,7 @@
  },
  "extras_module": "tx_core_extras",
  "verified": true,
- "dashboard_bytes": 19269829,
+ "dashboard_bytes": 19283137,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -181,7 +181,7 @@
     "2023": 31927,
     "2024": 32280,
     "2025": 31907,
-    "2026": 25547
+    "2026": 25588
    }
   },
   "chronic_absent": {
@@ -204,7 +204,8 @@
     "2019": 8665,
     "2022": 8695,
     "2023": 8859,
-    "2024": 8889
+    "2024": 8889,
+    "2025": 9010
    }
   },
   "attendance_rate": {
@@ -1519,5 +1520,5 @@
   "improved_every_year": 8,
   "lapsed_longer_ago": 210
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

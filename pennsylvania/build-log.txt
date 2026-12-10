@@ -1,19 +1,26 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state PA --core /home/claude/sdf/Core --out /home/claude/bw/PA --data /home/claude/bw/PA/data --cache /home/claude/cache --extras pa_core_extras
+$ python3 /home/claude/sdf/Build/build_payload_core.py --state PA --core /home/claude/sdf/Core --out /home/claude/sdf/work/PA --data /home/claude/sdf/work/PA/data --cache /home/claude/sdf/cache --extras pa_core_extras
 reading the core for Pennsylvania ...
 [core] subjects: 243,376 school rows kept; dropped 28,534 rows with no school id and 6,128 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 5 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 134 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 1,269 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {}
 [core] comparison schools: 24,753 rows
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2020': 1, '2021': 1, '2022': 1, '2023': 1, '2024': 1, '2025': 4}
 [core] MRA surveys: 201 rows
-  subject rows 243,376 · roster rows 1,269 (134 schools) · comparison rows 24,753 (2777 schools) · MRA surveys 201
+  subject rows 243,376 · roster rows 1,269 (134 schools) · comparison rows 24,762 (2777 schools) · MRA surveys 201
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 9}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2020': 1, '2021': 1, '2022': 1, '2023': 1, '2024': 1, '2025': 4}
   exits: 108 of 134 roster schools carry an expiration date; 43 past it by more than 30 days (exited), 0 inside the grace window, 65 in the future, 26 undated (21 with a start date)
   2,911 schools · 734 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {}
+[core] PA roster: 1,269 rows -> LIM Schools (Current_Active) (11).csv
+[core] PA comparison: 24,753 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 23,459 school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   87,730 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]
   Leader in Me school-years counted: 541 of 1206 reviewed
   no start date: 5 schools · dated exits: 30 (school-years after an exit with rows: 81) · aggregate 'All grades' rows used 0, skipped 2
@@ -29,8 +36,24 @@ folding in Pennsylvania's own measures (pa_core_extras) ...
     Future Ready PA 2022-23: Datafile_20222023.xlsx
     Future Ready PA 2023-24: Datafile_20232024.xlsx
     Future Ready PA 2024-25: Datafile_20242025.xlsx
-    NCES directory: 3,190 federal-to-state id pairs from the cache (8 CCD files unchanged)
-    Future Ready PA files: 714,092 values for 8 years from the cache (workbooks unchanged)
+    NCES directory: 3,190 federal-to-state id pairs for Pennsylvania from 8 CCD files (2016-17 to 2023-24), cached
+    reading Datafile_20172018.xlsx (34.8 MB, long layout)
+      1,177,655 rows, 2,984 schools, 87,764 values kept, 0 rows with no id dropped
+    reading Datafile_20182019.xlsx (37.1 MB, long layout)
+      1,251,289 rows, 2,966 schools, 94,876 values kept, 0 rows with no id dropped
+    reading Datafile_20192020.xlsx (35.5 MB, long layout)
+      1,301,220 rows, 2,952 schools, 94,874 values kept, 0 rows with no id dropped
+    reading Datafile_20202021.xlsx (22.3 MB, long layout)
+      782,306 rows, 2,941 schools, 62,743 values kept, 0 rows with no id dropped
+    reading Datafile_20212022.xlsx (4.8 MB, wide layout)
+      8,805 rows, 2,935 schools, 86,717 values kept, 0 rows with no id dropped, empty columns: 5
+    reading Datafile_20222023.xlsx (4.9 MB, wide layout)
+      8,793 rows, 2,931 schools, 97,632 values kept, 0 rows with no id dropped
+    reading Datafile_20232024.xlsx (4.9 MB, wide layout)
+      8,751 rows, 2,917 schools, 98,517 values kept, 4 rows with no id dropped
+    reading Datafile_20242025.xlsx (5.1 MB, wide layout)
+      8,763 rows, 2,921 schools, 90,969 values kept, 0 rows with no id dropped, empty columns: 12
+    Future Ready PA files: 714,092 values for 8 years, cached in modcache/
     designations ATSI: atsi schools.xlsx (251 rows, 169 schools)
     designations CSI: csi schools.xlsx (160 rows, 160 schools)
     designations TSI: tsi schools.xlsx (589 rows, 382 schools)
@@ -65,17 +88,17 @@ building matched pairs, inside each band ...
   MRA: 193 surveys · 77 schools · 558 sentinel values · 6 shells
   headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 83, 'comp_n': 2413, 'lim_change': -0.82, 'comp_change': -1.45, 'p': 0.502} · without the 21 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 65, 'comp_n': 2413, 'lim_change': -1.81, 'comp_change': -1.45, 'p': 0.753}
   roster: 74 counted, 43 exited, 12 not counted yet, 5 not counted
-best-performing schools: 14 of 83 counted schools, 65 measures in 18 outcomes
+best-performing schools: 14 of 80 counted schools, 65 measures in 18 outcomes
 
 wrote pa_payload.json  (64.6 MB, 88,627 rows) · page kind full (83 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py pa_payload.json PA_Dashboard.html PA_Methods.html
 payload 64.6 MB -> 5.87 MB gzip
-PA_Dashboard.html: 7964 KB
-PA_Methods.html: 65 KB
+PA_Dashboard.html: 7965 KB
+PA_Methods.html: 66 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state PA --work /home/claude/bw/PA
+$ python3 /home/claude/sdf/Build/verify_core.py --state PA --work /home/claude/sdf/work/PA
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -169,7 +192,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.6s]
+ok   load time is workable  [1.2s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -229,9 +252,9 @@ ok   the MRA view downloads one row per school, year and measure  [5,628 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [178,874 bytes]
 ok   the pptx export is named for the state and chart  [PA_Meeting_or_exceeding_the_standard_levels_1_and_2_year_by_year_Pennsylvania_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [181,083 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [181,648 bytes]
 ok   the docx export is named for the state and chart  [PA_Meeting_or_exceeding_the_standard_levels_1_and_2_year_by_year_Pennsylvania_schools.docx]
-ok   the research pack downloads with its sections  [114,318 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'report_card_school', 'report_card_subgroup']]
+ok   the research pack downloads with its sections  [114,322 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'report_card_school', 'report_card_subgroup']]
 ok   the pack's Leader in Me count for the district is the page's  [3 vs 3]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Pennsylvania schools like Pittsburgh School District’s, between 2021-22 and 2024-25, Leader in Me schools rose 1.8% o]
 ok   the look-alike box reports both counts or says why not  [Schools like Pittsburgh School District’s: 12 Leader in Me schools and 432 comparison schools look like Pittsburgh School District’s 51 schools with results in ]
@@ -278,7 +301,7 @@ ok   the undated schools are listed by name in the payload
 178 of 178 checks pass
 ==========================================================================
 
-$ python3 /home/claude/sdf/Build/states/pa_core_verify.py --work /home/claude/bw/PA
+$ python3 /home/claude/sdf/Build/states/pa_core_verify.py --work /home/claude/sdf/work/PA
 
 Pennsylvania's own measures
 --------------------------------------------------------------------------

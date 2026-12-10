@@ -1,16 +1,18 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state CA --core /home/claude/sdf/Core --out /home/claude/bw/CA --data /home/claude/bw/CA/data --cache /home/claude/cache --extras ca_core_extras
+$ python3 /home/claude/sdf/Build/build_payload_core.py --state CA --core /home/claude/sdf/Core --out /home/claude/sdf/work/CA --data /home/claude/sdf/work/CA/data --cache /home/claude/sdf/cache --extras ca_core_extras
 reading the core for California ...
 [core] subjects: 732,996 school rows kept; dropped 131,754 rows with no school id and 7,242 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 25 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 726 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 5,981 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2017': 1, '2018': 1, '2019': 1, '2020': 1, '2021': 3, '2022': 3, '2023': 4, '2024': 5, '2025': 10, '2026': 712}
 [core] comparison schools: 78,491 rows
 [core] comparison: 80 rows set aside for 40 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2017': 30, '2018': 38, '2019': 45, '2020': 36, '2021': 96, '2022': 83, '2023': 149, '2024': 165, '2025': 516, '2026': 9933}
 [core] MRA surveys: 657 rows
   newest-year like-for-like: 25 grade-test pairs not in the state's newest file; 1,004 rows at 298 schools left out of that year
   subject rows added from the state's own file: 75,202 (California 2025-26 CAASPP Smarter Balanced results (CDE research file))
-  subject rows 808,198 · roster rows 5,981 (726 schools) · comparison rows 78,411 (9970 schools) · MRA surveys 657
+  subject rows 808,198 · roster rows 6,722 (726 schools) · comparison rows 88,761 (9970 schools) · MRA surveys 657
   subject labels excluded (not achievement tests): ['Listening', 'Overall', 'Speaking']
   identity: Alliance College-Ready Middle Academy 4 (Los Angeles): 060186512528 -> 062271012528
   identity: Animo Pat Brown (Los Angeles): 060225710849 -> 062271010849
@@ -57,9 +59,14 @@ reading the core for California ...
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 5796, 'Stand Score MIDD': 2725, 'Stand Score HIGH': 2120, 'Chronic Absence': 10036, 'Grad Rate': 2776}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2017': 30, '2018': 38, '2019': 45, '2020': 36, '2021': 96, '2022': 83, '2023': 149, '2024': 165, '2025': 516, '2026': 9933}
   exits: 634 of 726 roster schools carry an expiration date; 249 past it by more than 30 days (exited), 0 inside the grace window, 385 in the future, 92 undated (67 with a start date)
   10,615 schools · 1957 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 5641, 'Stand Score MIDD': 2649, 'Stand Score HIGH': 2087, 'Chronic Absence': 8208, 'Grad Rate': 1797}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2025': 3, '2026': 8904}
+[core] CA roster: 6,480 rows -> LIM Schools (Current_Active) (11).csv
+[core] CA comparison: 86,819 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 89,859 school-years with test rows: new {'Stand Score ELEM': 5641, 'Stand Score MIDD': 2649, 'Stand Score HIGH': 2087, 'Chronic Absence': 8208, 'Grad Rate': 1797}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   323,963 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 2449 of 7260 reviewed
   no start date: 25 schools · dated exits: 192 (school-years after an exit with rows: 414) · aggregate 'All grades' rows used 256, skipped 328
@@ -154,7 +161,7 @@ folding in California's own measures (ca_core_extras) ...
     set aside: cgr16mo21.txt: the full file beside its trimmed extract cgr16mo21_school-level.txt, not read twice
     set aside: cgr16mo22.txt: the full file beside its trimmed extract cgr16mo22_school-level.txt, not read twice
     set aside: cgr16mo23.txt: the full file beside its trimmed extract cgr16mo23_school-level.txt, not read twice
-    NCES directory: 11,987 federal-to-state id triples for California from 8 CCD files (2016-17 to 2023-24), cached
+    NCES directory: 11,987 federal-to-state id triples from the cache (8 CCD files unchanged)
     suspension 2015: 10,032 schools (duplicate All rows dropped; 511 district-office and non-public rows out; 126 suppressed '*'); the rate rebuilds from the counts on 99.8% of rows; statewide 3.8%
     suspension 2016: 10,053 schools (duplicate All rows dropped; 513 district-office and non-public rows out; 116 suppressed '*'); the rate rebuilds from the counts on 99.7% of rows; statewide 3.7%
     suspension 2017: 10,056 schools (duplicate All rows dropped; 515 district-office and non-public rows out; 107 suppressed '*'); the rate rebuilds from the counts on 99.8% of rows; statewide 3.6%
@@ -196,12 +203,7 @@ folding in California's own measures (ca_core_extras) ...
     cgr16 2022: 2,461 high schools (0 'All' rows and 4,990 other completer-type rows kept off; 256 suppressed '*'); the rate rebuilds from the counts on 99.3% of rows; statewide 65.0%
     cgr16 2023: 2,451 high schools (0 'All' rows and 4,973 other completer-type rows kept off; 244 suppressed '*'); the rate rebuilds from the counts on 99.3% of rows; statewide 68.2%
     growth 2025: 7,811 schools, 15,113 scored school-subject rows (score -69.0 to 87.0, median 1.0); 502 rows under 11 students carry no score
-    College/Career Indicator 2021: reading ccidownload2021.xlsx (3.0 MB)
-    College/Career Indicator 2022: reading ccidownload2022.xlsx (4.2 MB)
-    College/Career Indicator 2023: reading ccidownload2023.xlsx (4.8 MB)
-    College/Career Indicator 2024: reading ccidownload2024.xlsx (8.8 MB)
-    College/Career Indicator 2025: reading ccidownload2025.xlsx (8.9 MB)
-    College/Career Indicator: 12,711 school-year rows for 5 downloads, cached in cache/
+    College/Career Indicator: 12,711 school-year rows for 5 downloads from the cache (workbooks unchanged)
   College/Career Indicator: the latest download recomputes the prior year under revised rules; the measure carries 2023-24, 2024-25; under the earlier rules: 2022-23, 2023-24
   discipline: 11 years, 110,314 school-years; college-going classes of 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023; growth 2025; College/Career downloads 2021, 2022, 2023, 2024, 2025
   crosswalk: NCES's county-district and school codes for each federal id, by year, audited against the state files' own names
@@ -225,17 +227,17 @@ building matched pairs, inside each band ...
   MRA: 579 surveys · 276 schools · 1767 sentinel values · 76 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 396, 'comp_n': 8239, 'lim_change': 3.29, 'comp_change': 3.29, 'p': 0.998} · without the 67 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 348, 'comp_n': 8225, 'lim_change': 3.1, 'comp_change': 3.28, 'p': 0.697}
   roster: 354 counted, 249 exited, 98 not counted yet, 25 not counted
-best-performing schools: 88 of 408 counted schools, 58 measures in 15 outcomes
+best-performing schools: 92 of 408 counted schools, 58 measures in 15 outcomes
 
-wrote ca_payload.json  (212.4 MB, 332,456 rows) · page kind full (396 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote ca_payload.json  (213.4 MB, 332,456 rows) · page kind full (396 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py ca_payload.json CA_Dashboard.html CA_Methods.html
-payload 212.4 MB -> 16.42 MB gzip
-CA_Dashboard.html: 21700 KB
-CA_Methods.html: 76 KB
+payload 213.4 MB -> 16.51 MB gzip
+CA_Dashboard.html: 21819 KB
+CA_Methods.html: 77 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state CA --work /home/claude/bw/CA
+$ python3 /home/claude/sdf/Build/verify_core.py --state CA --work /home/claude/sdf/work/CA
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -366,7 +368,7 @@ ok   the matched toggle re-renders the headline  [In California schools (matched
 ok   the matched view shrinks or equals the Leader in Me count  [199 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Los Angeles Unified generates cards or says there is nothing to report  [6 cards]
+ok   Los Angeles Unified generates cards or says there is nothing to report  [8 cards]
 ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.9943398303922147, 'n1': 396, 'n2': 8239}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
@@ -388,9 +390,9 @@ ok   the MRA view downloads one row per school, year and measure  [16,821 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [217,942 bytes]
 ok   the pptx export is named for the state and chart  [CA_Meeting_or_exceeding_the_standard_levels_1_and_2_year_by_year_California_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [220,115 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [220,680 bytes]
 ok   the docx export is named for the state and chart  [CA_Meeting_or_exceeding_the_standard_levels_1_and_2_year_by_year_California_schools.docx]
-ok   the research pack downloads with its sections  [280,299 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [282,282 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [47 vs 47]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In California schools like San Francisco Unified’s, between 2021-22 and 2025-26, Leader in Me schools rose 3.7% on Meeti]
 ok   the look-alike box reports both counts or says why not  [Schools like San Francisco Unified’s: 176 Leader in Me schools and 2199 comparison schools look like San Francisco Unified’s 102 schools with results in these y]
@@ -437,7 +439,7 @@ ok   the undated schools are listed by name in the payload
 177 of 177 checks pass
 ==========================================================================
 
-$ python3 /home/claude/sdf/Build/states/ca_core_verify.py --work /home/claude/bw/CA
+$ python3 /home/claude/sdf/Build/states/ca_core_verify.py --work /home/claude/sdf/work/CA
 
 California's own measures
 --------------------------------------------------------------------------

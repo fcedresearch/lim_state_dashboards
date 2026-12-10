@@ -2,8 +2,8 @@
  "state": "PA",
  "name": "Pennsylvania",
  "folder": "pennsylvania",
- "built": "2026-11-23",
- "seconds": 136,
+ "built": "2026-12-10",
+ "seconds": 255,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 83,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/bw/PA/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/home/claude/sdf/work/PA/data/Subjects_Tests_FINAL (8).csv",
    "rows": 243376
   },
   "roster": {
-   "path": "/home/claude/bw/PA/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/home/claude/sdf/work/PA/data/LIM Schools (Current_Active) (11).csv",
    "rows": 1269
   },
   "comparison": {
-   "path": "/home/claude/bw/PA/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 24753
+   "path": "/home/claude/sdf/work/PA/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 24762
   },
   "mra": {
-   "path": "/home/claude/bw/PA/data/All MRA Surveys.csv",
+   "path": "/home/claude/sdf/work/PA/data/All MRA Surveys.csv",
    "rows": 201
   }
  },
@@ -70,7 +70,7 @@
  },
  "extras_module": "pa_core_extras",
  "verified": true,
- "dashboard_bytes": 8155475,
+ "dashboard_bytes": 8156255,
  "latest_results": {
   "year": 2025,
   "label": "2024-25",
@@ -975,11 +975,11 @@
   "qualified": 14,
   "in_the_process": 14,
   "lapsed_on_the_list": 0,
-  "reviewed": 83,
+  "reviewed": 80,
   "measures": 65,
   "outcomes": 18,
   "improved_every_year": 4,
-  "lapsed_longer_ago": 33
+  "lapsed_longer_ago": 36
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }
