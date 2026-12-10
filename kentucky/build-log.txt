@@ -1,23 +1,30 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state KY --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/KY_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/KY_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras ky_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state KY --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/KY --data /tmp/work2/KY/data --cache /tmp/limcache --extras ky_core_extras
 reading the core for Kentucky ...
 [core] subjects: 111,023 school rows kept; dropped 42,961 rows with no school id and 1,155 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 1 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 272 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 2,408 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2021': 3, '2022': 4, '2023': 4, '2024': 4, '2025': 7, '2026': 267}
 [core] comparison schools: 9,137 rows
 [core] comparison: 36 rows set aside for 18 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2021': 37, '2022': 41, '2023': 42, '2024': 38, '2025': 67, '2026': 1197}
 [core] MRA surveys: 234 rows
   subject rows added from the state's own file: 10,827 (Kentucky 2025-26 Kentucky Summative Assessment results (KDE School Report Card dataset))
-  subject rows 121,850 · roster rows 2,408 (272 schools) · comparison rows 9,101 (1059 schools) · MRA surveys 234
+  subject rows 121,850 · roster rows 2,697 (272 schools) · comparison rows 10,234 (1059 schools) · MRA surveys 234
   subject labels excluded (not achievement tests): ['Editing and Mechanics', 'Language Mechanics']
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 681, 'Stand Score MIDD': 322, 'Stand Score HIGH': 258, 'Chronic Absence': 1402, 'Grad Rate': 257}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2021': 37, '2022': 41, '2023': 42, '2024': 38, '2025': 67, '2026': 1197}
   exits: 234 of 272 roster schools carry an expiration date; 81 past it by more than 30 days (exited), 0 inside the grace window, 153 in the future, 38 undated (37 with a start date)
   1,311 schools · 176 districts
   2 roster schools have comparison-export rows after their roster years (DOMO's own flag says they left): read as exited after [2016]
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 629, 'Stand Score MIDD': 311, 'Stand Score HIGH': 252, 'Chronic Absence': 1063, 'Grad Rate': 221}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1078}
+[core] KY roster: 2,602 rows -> LIM Schools (Current_Active) (11).csv
+[core] KY comparison: 9,985 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 11,426 school-years with test rows: new {'Stand Score ELEM': 629, 'Stand Score MIDD': 311, 'Stand Score HIGH': 252, 'Chronic Absence': 1063, 'Grad Rate': 221}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   58,427 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 1277 of 2720 reviewed
   no start date: 1 schools · dated exits: 71 (school-years after an exit with rows: 227) · aggregate 'All grades' rows used 0, skipped 0
@@ -168,20 +175,7 @@ folding in Kentucky's own measures (ky_core_extras) ...
     set aside: 42 career and technical education files (pathways, participation, Perkins), not carried
     NCES directory: 1,679 federal-to-state id pairs from the cache (8 CCD files unchanged)
     survey items: 160,610 school-level-item rows for 5 survey years from the cache (extracts unchanged)
-    read SAFESCHOOLS_SCHOOL_17-18.xlsx (DATA, 56,251 rows) into the cache
-    read SAFE_SCHOOLS_18-19.xlsx (DATA, 89,095 rows) into the cache
-    read ACCOUNTABILITY_PROFILE_14-15.xlsx (Sheet 1, 1,450 rows) into the cache
-    read ACCOUNTABILITY_PROFILE_15-16.xlsx (Sheet 1, 1,446 rows) into the cache
-    read ACCOUNTABILITY_PROFILE_16-17.xlsx (Sheet 1, 1,445 rows) into the cache
-    read ACCOUNTABILITY_SUMMARY_17-18.xlsx (DATA, 1,816 rows) into the cache
-    read ACCOUNTABILITY_PROFILE_18-19.xlsx (DATA, 1,816 rows) into the cache
-    read TRANSITION_READINESS_ACCOUNTABILITY_17-18.xlsx (DATA, 8,932 rows) into the cache
-    read TRANSITION_READINESS_ACCOUNTABILITY_18-19.xlsx (DATA, 9,744 rows) into the cache
-    read ACCOUNTABILITY_CCR_HIGHSCHOOL_14-15.xlsx (Sheet 1, 6,902 rows) into the cache
-    read ACCOUNTABILITY_CCR_HIGHSCHOOL_15-16.xlsx (Sheet 1, 6,902 rows) into the cache
-    read ACCOUNTABILITY_CCR_HIGHSCHOOL_16-17.xlsx (Sheet 1, 7,308 rows) into the cache
-    HSFR: reading the High School Summary and College Year 1 Summary sheets of HSFR_PAF.xlsb (49 MB) through pyxlsb
-    read HSFR_PDF_PAF.xlsx (HS Grads 23-24, 229 rows) into the cache
+    HSFR: the High School Summary sheet (95,950 rows) from the cache (workbook unchanged)
   survey: items for 2021, 2022, 2023, 2024, 2025 (5,786 school-level-years); the indexes for 2022, 2023, 2024, 2025 (4,499 school-years); card items in every drawn year: svy_caring 2021-2025 (5 yrs, ES/HS/MS); svy_adults_care 2021-2025 (5 yrs, ES/HS/MS); svy_safe_classes 2021-2025 (5 yrs, ES/HS/MS); svy_adult_listens 2021-2025 (5 yrs, ES/HS/MS)
   attendance rate for 2015, 2016, 2017, 2018, 2019, 2023, 2024, 2025; discipline for 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025; accountability profile for 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025; readiness for 2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025; college-going for the classes of 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024
   crosswalk: NCES's state school code for each federal id, confirmed by the state files' own NCES columns and audited against their names
@@ -207,17 +201,17 @@ building matched pairs, inside each band ...
   MRA: 213 surveys · 98 schools · 808 sentinel values · 10 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 161, 'comp_n': 874, 'lim_change': 5.02, 'comp_change': 5.05, 'p': 0.972} · without the 37 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 128, 'comp_n': 874, 'lim_change': 5.13, 'comp_change': 5.05, 'p': 0.914}
   roster: 158 counted, 83 exited, 30 not counted yet, 1 not counted
-best-performing schools: 27 of 170 counted schools, 75 measures in 21 outcomes
+best-performing schools: 26 of 170 counted schools, 75 measures in 21 outcomes
 
-wrote ky_payload.json  (39.0 MB, 59,088 rows) · page kind full (161 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote ky_payload.json  (39.3 MB, 59,088 rows) · page kind full (161 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py ky_payload.json KY_Dashboard.html KY_Methods.html
-payload 39.0 MB -> 3.06 MB gzip
-KY_Dashboard.html: 4308 KB
-KY_Methods.html: 72 KB
+payload 39.3 MB -> 3.07 MB gzip
+KY_Dashboard.html: 4324 KB
+KY_Methods.html: 74 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state KY --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/KY_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state KY --work /tmp/work2/KY
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -311,7 +305,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.6s]
+ok   load time is workable  [1.1s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -374,9 +368,9 @@ ok   the MRA view downloads one row per school, year and measure  [6,231 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [181,918 bytes]
 ok   the pptx export is named for the state and chart  [KY_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Kentucky_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [184,661 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [185,226 bytes]
 ok   the docx export is named for the state and chart  [KY_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Kentucky_schools.docx]
-ok   the research pack downloads with its sections  [113,514 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [113,869 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [19 vs 19]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Kentucky schools like Kenton County’s, between 2021-22 and 2025-26, Leader in Me schools rose 5.8% on Meeting or exce]
 ok   the look-alike box reports both counts or says why not  [Schools like Kenton County’s: 15 Leader in Me schools and 64 comparison schools look like Kenton County’s 17 schools with results in these years (each matched a]
@@ -423,7 +417,7 @@ ok   the undated schools are listed by name in the payload
 181 of 181 checks pass
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/ky_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/KY_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/ky_core_verify.py --work /tmp/work2/KY
 
 Kentucky's own measures
 --------------------------------------------------------------------------

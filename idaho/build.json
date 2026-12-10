@@ -2,8 +2,8 @@
  "state": "ID",
  "name": "Idaho",
  "folder": "idaho",
- "built": "2026-11-23",
- "seconds": 56,
+ "built": "2026-12-10",
+ "seconds": 58,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 5,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ID_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/ID/data/Subjects_Tests_FINAL (8).csv",
    "rows": 30174
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ID_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 171
+   "path": "/tmp/work2/ID/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 186
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ID_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 3809
+   "path": "/tmp/work2/ID/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 4561
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/ID_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/ID/data/All MRA Surveys.csv",
    "rows": 23
   }
  },
@@ -74,7 +74,7 @@
  },
  "extras_module": "id_core_extras",
  "verified": true,
- "dashboard_bytes": 781745,
+ "dashboard_bytes": 787401,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -128,7 +128,8 @@
     "2022": 877,
     "2023": 1107,
     "2024": 1317,
-    "2025": 1737
+    "2025": 1737,
+    "2026": 1741
    }
   },
   "chronic_absent": {
@@ -139,7 +140,8 @@
     "2022": 927,
     "2023": 1086,
     "2024": 1266,
-    "2025": 1672
+    "2025": 1672,
+    "2026": 1813
    }
   },
   "grad_rate": {
@@ -824,5 +826,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 7
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

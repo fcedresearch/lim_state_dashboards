@@ -1,21 +1,28 @@
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state KS --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work/KS --data /tmp/work/KS/data --cache /tmp/limcache
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state KS --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/KS --data /tmp/work2/KS/data --cache /tmp/limcache
 reading the core for Kansas ...
 [core] subjects: 103,501 school rows kept; dropped 50,385 rows with no school id and 2,529 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 2 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 81 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 751 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2023': 1, '2024': 1, '2025': 1, '2026': 80}
 [core] comparison schools: 11,084 rows
 [core] comparison: 6 rows set aside for 3 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2023': 27, '2024': 35, '2025': 47, '2026': 1230, '2020': 3, '2021': 3, '2022': 3}
 [core] MRA surveys: 182 rows
   subject rows added from SchoolDigger's bulk file: 11,820 (Kansas 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
-  subject rows 115,321 · roster rows 751 (81 schools) · comparison rows 11,078 (1217 schools) · MRA surveys 182
+  subject rows 115,321 · roster rows 834 (81 schools) · comparison rows 12,343 (1217 schools) · MRA surveys 182
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 654, 'Stand Score MIDD': 362, 'Stand Score HIGH': 331, 'Chronic Absence': 1338, 'Grad Rate': 363}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2023': 27, '2024': 35, '2025': 47, '2026': 1230, '2020': 3, '2021': 3, '2022': 3}
   exits: 76 of 81 roster schools carry an expiration date; 22 past it by more than 30 days (exited), 0 inside the grace window, 54 in the future, 5 undated (3 with a start date)
   1,295 schools · 288 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 639, 'Stand Score MIDD': 359, 'Stand Score HIGH': 330, 'Chronic Absence': 1195, 'Grad Rate': 328}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1195}
+[core] KS roster: 813 rows -> LIM Schools (Current_Active) (11).csv
+[core] KS comparison: 12,211 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 11,831 school-years with test rows: new {'Stand Score ELEM': 639, 'Stand Score MIDD': 359, 'Stand Score HIGH': 330, 'Chronic Absence': 1195, 'Grad Rate': 328}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   41,989 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 317 of 810 reviewed
   no start date: 2 schools · dated exits: 17 (school-years after an exit with rows: 38) · aggregate 'All grades' rows used 236, skipped 58
@@ -30,17 +37,17 @@ building matched pairs, inside each band ...
   MRA: 169 surveys · 68 schools · 562 sentinel values · 4 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 57, 'comp_n': 1087, 'lim_change': 10.72, 'comp_change': 12.26, 'p': 0.132} · without the 3 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 54, 'comp_n': 1087, 'lim_change': 10.72, 'comp_change': 12.26, 'p': 0.152}
   roster: 54 counted, 22 exited, 3 not counted yet, 2 not counted
-best-performing schools: 9 of 59 counted schools, 49 measures in 9 outcomes
+best-performing schools: 11 of 59 counted schools, 49 measures in 9 outcomes
 
-wrote ks_payload.json  (21.8 MB, 41,989 rows) · page kind full (57 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote ks_payload.json  (22.0 MB, 41,989 rows) · page kind full (57 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py ks_payload.json KS_Dashboard.html KS_Methods.html
-payload 21.8 MB -> 1.70 MB gzip
-KS_Dashboard.html: 2531 KB
-KS_Methods.html: 48 KB
+payload 22.0 MB -> 1.71 MB gzip
+KS_Dashboard.html: 2551 KB
+KS_Methods.html: 49 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state KS --work /tmp/work/KS
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state KS --work /tmp/work2/KS
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -135,7 +142,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.4s]
+ok   load time is workable  [0.7s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -189,9 +196,9 @@ ok   the MRA view downloads one row per school, year and measure  [4,899 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [208,669 bytes]
 ok   the pptx export is named for the state and chart  [KS_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Kansas_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [208,135 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [208,700 bytes]
 ok   the docx export is named for the state and chart  [KS_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Kansas_schools.docx]
-ok   the research pack downloads with its sections  [37,815 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
+ok   the research pack downloads with its sections  [38,064 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
 ok   the pack's Leader in Me count for the district is the page's  [4 vs 4]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Kansas schools like Blue Valley’s, between 2021-22 and 2025-26, Leader in Me schools rose 9.0% on Meeting or exceedin]
 ok   the look-alike box reports both counts or says why not  [Schools like Blue Valley’s: 11 Leader in Me schools and 60 comparison schools look like Blue Valley’s 39 schools with results in these years (each matched at it]

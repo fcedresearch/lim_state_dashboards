@@ -2,8 +2,8 @@
  "state": "MA",
  "name": "Massachusetts",
  "folder": "massachusetts",
- "built": "2026-11-23",
- "seconds": 78,
+ "built": "2026-12-10",
+ "seconds": 79,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 4,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MA_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/MA/data/Subjects_Tests_FINAL (8).csv",
    "rows": 138414
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MA_A/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/tmp/work2/MA/data/LIM Schools (Current_Active) (11).csv",
    "rows": 159
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MA_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 15273
+   "path": "/tmp/work2/MA/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 16863
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MA_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/MA/data/All MRA Surveys.csv",
    "rows": 4
   }
  },
@@ -80,7 +80,7 @@
  },
  "extras_module": "ma_core_extras",
  "verified": true,
- "dashboard_bytes": 4676013,
+ "dashboard_bytes": 4685165,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -186,7 +186,8 @@
     "2022": 5151,
     "2023": 5164,
     "2024": 5120,
-    "2025": 5553
+    "2025": 5553,
+    "2026": 5432
    }
   },
   "chronic_absent": {
@@ -1516,5 +1517,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 11
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

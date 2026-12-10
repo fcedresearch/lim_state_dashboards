@@ -2,8 +2,8 @@
  "state": "AR",
  "name": "Arkansas",
  "folder": "arkansas",
- "built": "2026-11-23",
- "seconds": 97,
+ "built": "2026-12-10",
+ "seconds": 76,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 40,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AR_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/AR/data/Subjects_Tests_FINAL (8).csv",
    "rows": 130319
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AR_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 726
+   "path": "/tmp/work2/AR/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 727
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AR_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 8745
+   "path": "/tmp/work2/AR/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 9631
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AR_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/AR/data/All MRA Surveys.csv",
    "rows": 72
   }
  },
@@ -77,7 +77,7 @@
  },
  "extras_module": "ar_core_extras",
  "verified": true,
- "dashboard_bytes": 4006199,
+ "dashboard_bytes": 4013687,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -190,7 +190,8 @@
     "2022": 3352,
     "2023": 3427,
     "2024": 3459,
-    "2025": 3340
+    "2025": 3340,
+    "2026": 2743
    }
   },
   "grad_rate": {
@@ -1231,5 +1232,5 @@
   "improved_every_year": 1,
   "lapsed_longer_ago": 27
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

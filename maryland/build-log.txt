@@ -1,24 +1,31 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state MD --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MD_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MD_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras md_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state MD --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/MD --data /tmp/work2/MD/data --cache /tmp/limcache --extras md_core_extras
 reading the core for Maryland ...
 [core] subjects: 90,232 school rows kept; dropped 4,565 rows with no school id and 1,541 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 1 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 223 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 2,291 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2026': 1}
 [core] comparison schools: 10,350 rows
 [core] comparison: 4 rows set aside for 2 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2026': 1087, '2018': 3, '2019': 8, '2020': 9, '2021': 9, '2022': 8, '2023': 11, '2024': 10, '2025': 11}
 [core] MRA surveys: 264 rows
   newest-year like-for-like: 3 grade-test pairs not in the state's newest file; 0 rows at 0 schools left out of that year
   subject rows added from the state's own file: 8,179 (Maryland 2025-26 MCAP reading and math (Maryland State Department of Education))
-  subject rows 98,411 · roster rows 2,291 (223 schools) · comparison rows 10,346 (1161 schools) · MRA surveys 264
+  subject rows 98,411 · roster rows 2,292 (223 schools) · comparison rows 11,501 (1161 schools) · MRA surveys 264
   identity: Jones Lane Elementary (Gaithersburg): 240048000503 -> 240048010503
   identity: S. Christa McAuliffe Elementary (Germantown): 240048000502 -> 240048010502
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 863, 'Stand Score MIDD': 340, 'Stand Score HIGH': 224, 'Chronic Absence': 1324, 'Grad Rate': 22}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1087, '2018': 3, '2019': 8, '2020': 9, '2021': 9, '2022': 8, '2023': 11, '2024': 10, '2025': 11}
   exits: 178 of 223 roster schools carry an expiration date; 169 past it by more than 30 days (exited), 0 inside the grace window, 9 in the future, 45 undated (44 with a start date)
   1,380 schools · 25 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 757, 'Stand Score MIDD': 303, 'Stand Score HIGH': 198, 'Chronic Absence': 1086, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1079}
+[core] MD roster: 2,291 rows -> LIM Schools (Current_Active) (11).csv
+[core] MD comparison: 11,425 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 12,258 school-years with test rows: new {'Stand Score ELEM': 757, 'Stand Score MIDD': 303, 'Stand Score HIGH': 198, 'Chronic Absence': 1086, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   37,560 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 444 of 2230 reviewed
   no start date: 1 schools · dated exits: 166 (school-years after an exit with rows: 398) · aggregate 'All grades' rows used 0, skipped 0
@@ -26,60 +33,6 @@ applying the cleaning rules ...
   proficiency = levels 3 and 4 on 52.9% of rows
 folding in Maryland's own measures (md_core_extras) ...
   state files (resolved by name; every MSDE file labels itself with the school year's end, which the pull manifest confirms):
-    unpacked Attendance_2015.zip: Attendance_2015.csv
-    unpacked Attendance_2016.zip: Attendance_2016.csv
-    unpacked Attendance_2017.zip: Attendance_2017.csv
-    unpacked Attendance_2018.zip: Attendance_2018.csv
-    unpacked Attendance_2019.zip: Attendance_2019.csv
-    unpacked Attendance_2020.zip: Attendance_2020.csv
-    unpacked Attendance_2021.zip: Attendance_2021.csv
-    unpacked Attendance_2022.zip: Attendance_2022.csv
-    unpacked Attendance_2023.zip: Attendance_2023.csv
-    unpacked Attendance_2024.zip: Attendance_2024.csv
-    unpacked Attendance_2025.zip: Attendance_2025.csv
-    unpacked College_Readiness_2016.zip: ACT_Graduates_2016.csv, AP_Graduates_2016.csv, SAT_Graduates_2016.csv
-    unpacked College_Readiness_2017.zip: ACT_Graduates_2017.csv, AP_Graduates_2017.csv, SAT_Graduates_2017.csv
-    unpacked College_Readiness_2018.zip: ACT_Graduates_2018.csv, AP_Graduates_2018.csv, SAT_Graduates_2018.csv
-    unpacked College_Readiness_2019.zip: ACT_Graduates_2019.csv, AP_Graduates_2019.csv, SAT_Graduates_2019.csv
-    unpacked College_Readiness_2020.zip: ACT_Graduates_2020.csv, AP_Graduates_2020.csv, SAT_Graduates_2020.csv
-    unpacked College_Readiness_2021.zip: ACT_Graduates_2021.csv, AP_Graduates_2021.csv, SAT_Graduates_2021.csv
-    unpacked College_Readiness_2022.zip: ACT_Graduates_2022.csv, AP_Graduates_2022.csv, SAT_Graduates_2022.csv
-    unpacked College_Readiness_2023.zip: ACT_Graduates_2023.csv, AP_Graduates_2023.csv, SAT_Graduates_2023.csv
-    unpacked College_Readiness_2024.zip: ACT_Graduates_2024.csv, AP_Graduates_2024.csv, SAT_Graduates_2024.csv
-    unpacked College_Readiness_2025.zip: ACT_Graduates_2025.csv, AP_Graduates_2025.csv, SAT_Graduates_2025.csv
-    unpacked 2022_School_Survey_Educator_Results.zip: 2022_School_Survey_Educator_Results.csv
-    unpacked 2022_School_Survey_Student_Results.zip: 2022_School_Survey_Student_Results.csv
-    unpacked 2023_School_Survey_Educator_Results.zip: 2023_School_Survey_Educator_Results.csv
-    unpacked 2023_School_Survey_Student_Results.zip: 2023_School_Survey_Student_Results.csv
-    unpacked 2024_School_Survey_Educator_Results.zip: 2024_School_Survey_Educator_Results.csv
-    unpacked 2024_School_Survey_Student_Results.zip: 2024_School_Survey_Student_Results.csv
-    unpacked 2025_School_Survey_Educator_Results.zip: 2025_School_Survey_Educator_Results.csv
-    unpacked 2025_School_Survey_Student_Results.zip: 2025_School_Survey_Student_Results.csv
-    unpacked Nationwide-College-Enrollment-2023.zip: Nationwide-College-Enrollment-2023.csv
-    unpacked Nationwide-College-Enrollment-2024.zip: Nationwide-College-Enrollment-2024.csv
-    unpacked Nationwide_College_Enrollment_2015.zip: Nationwide_College_Enrollment_2015.csv
-    unpacked Nationwide_College_Enrollment_2016.zip: Nationwide_College_Enrollment_2016.csv
-    unpacked Nationwide_College_Enrollment_2017.zip: Nationwide_College_Enrollment_2017.csv
-    unpacked Nationwide_College_Enrollment_2018.zip: Nationwide_College_Enrollment_2018.csv
-    unpacked Nationwide_College_Enrollment_2019.zip: Nationwide_College_Enrollment_2019.csv
-    unpacked Nationwide_College_Enrollment_2020.zip: Nationwide_College_Enrollment_2020.csv
-    unpacked Nationwide_College_Enrollment_2021.zip: Nationwide_College_Enrollment_2021.csv
-    unpacked Nationwide_College_Enrollment_2022.zip: Nationwide_College_Enrollment_2022.csv
-    unpacked HighSchoolToCollegeDashboard2025DataDownload.zip: High School to College Dashboard Notes for Click to Download 2025.pdf, MD PublicHS Grads- College and Workforce Outcomes 2025.xlsx
-    unpacked 2018_Accountability_Detail.zip: 2018 Accountability Detail.csv
-    unpacked 2019_Accountability_Detail.zip: 2019 Accountability Detail.csv
-    unpacked 2022_Accountability_Detail.zip: 2022_Accountability_Detail.csv
-    unpacked 2022_Accountability_Schools.zip: 2022_Accountability_Schools.csv
-    unpacked 2023_Accountability_Detail.zip: 2023_Accountability_Detail.csv
-    unpacked 2023_Accountability_Schools.zip: 2023_Accountability_Schools.csv
-    unpacked 2024_Accountability_Detail.zip: 2024_Accountability_Detail.csv
-    unpacked 2024_Accountability_Schools.zip: 2024_Accountability_Schools.csv
-    unpacked 2025_Accountability_Detail.zip: 2025_Accountability_Detail.csv
-    unpacked 2025_Accountability_Schools.zip: 2025_Accountability_Schools.csv
-    unpacked CSI_ATSI_Schools_2019.zip: CSI_ATSI_Schools_2019.csv
-    unpacked CSI_ATSI_Schools_2023.zip: CSI_ATSI_Schools_2023.csv
-    unpacked TSI_Schools_2024.zip: TSI_Schools_2024.csv
-    unpacked TSI_Schools_2025.zip: TSI_Schools_2025.csv
     attendance 2015: Attendance_2015.csv
     attendance 2016: Attendance_2016.csv
     attendance 2017: Attendance_2017.csv
@@ -158,9 +111,8 @@ folding in Maryland's own measures (md_core_extras) ...
     accountability (2025, 'detail'): 2025_Accountability_Detail.csv
     accountability (2025, 'schools'): 2025_Accountability_Schools.csv
     accountability (2025, 'tsi'): TSI_Schools_2025.csv
-    NCES directory: 1,487 federal-to-state id triples for Maryland from 8 CCD files (2016-17 to 2023-24), cached
-    MLDS outcomes: reading MD PublicHS Grads- College and Workforce Outcomes 2025.xlsx (41.3 MB) ...
-    MLDS outcomes: 4,981 school-cohort rows for 303 high schools, cohorts 2007-08 to 2023-24, cached in cache/
+    NCES directory: 1,487 federal-to-state id triples from the cache (8 CCD files unchanged)
+    MLDS outcomes: 4,981 school-cohort rows from the cache (workbook unchanged)
   attendance: 11 years (2014-15 to 2024-25), 15,227 school-years; the rate is at the state's 95 ceiling on 5,766 of 18,240 school-type rows; chronic absence from 2017-18
   survey: 5 survey years (2019, 2022, 2023, 2024, 2025), 6,854 school-years; 11 educator topics and 10 student topics, the same in every year
   accountability: detail 2017-18, 2018-19, 2021-22, 2022-23, 2023-24, 2024-25; star ratings 2017-18, 2018-19, 2021-22, 2022-23, 2023-24, 2024-25; identifications 2018-19, 2022-23, 2023-24, 2024-25
@@ -193,17 +145,17 @@ building matched pairs, inside each band ...
   MRA: 173 surveys · 124 schools · 641 sentinel values · 31 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 51, 'comp_n': 1068, 'lim_change': 5.62, 'comp_change': 6.34, 'p': 0.445} · without the 44 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 8, 'comp_n': 1068, 'lim_change': 6.12, 'comp_change': 6.34, 'p': 0.929}
   roster: 48 counted, 169 exited, 5 not counted yet, 1 not counted
-best-performing schools: 8 of 51 counted schools, 70 measures in 23 outcomes
+best-performing schools: 10 of 51 counted schools, 70 measures in 23 outcomes
 
-wrote md_payload.json  (28.7 MB, 38,445 rows) · page kind full (51 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote md_payload.json  (28.8 MB, 38,445 rows) · page kind full (51 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py md_payload.json MD_Dashboard.html MD_Methods.html
-payload 28.7 MB -> 2.16 MB gzip
-MD_Dashboard.html: 3136 KB
-MD_Methods.html: 73 KB
+payload 28.8 MB -> 2.17 MB gzip
+MD_Dashboard.html: 3147 KB
+MD_Methods.html: 74 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state MD --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MD_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state MD --work /tmp/work2/MD
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -291,7 +243,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.5s]
+ok   load time is workable  [0.7s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -349,9 +301,9 @@ ok   the MRA view downloads one row per school, year and measure  [4,691 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [154,747 bytes]
 ok   the pptx export is named for the state and chart  [MD_Percent_meeting_the_standard_year_by_year_Maryland_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [157,097 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [157,662 bytes]
 ok   the docx export is named for the state and chart  [MD_Percent_meeting_the_standard_year_by_year_Maryland_schools.docx]
-ok   the research pack downloads with its sections  [74,497 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'report_card_school', 'roster']]
+ok   the research pack downloads with its sections  [74,965 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'report_card_school', 'roster']]
 ok   the pack's Leader in Me count for the district is the page's  [7 vs 7]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Maryland schools like Prince George's County Public Schools’, between 2021-22 and 2025-26, Leader in Me schools rose ]
 ok   the look-alike box reports both counts or says why not  [Schools like Prince George's County Public Schools’: 59 Leader in Me schools and 228 comparison schools look like Prince George's County Public Schools’ 195 sch]
@@ -397,7 +349,7 @@ ok   the undated schools are listed by name in the payload
 169 of 169 checks pass
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/states/md_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MD_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/md_core_verify.py --work /tmp/work2/MD
 
 Maryland's own measures
 --------------------------------------------------------------------------

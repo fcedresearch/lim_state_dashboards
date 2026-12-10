@@ -1,20 +1,27 @@
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state DC --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work/DC --data /tmp/work/DC/data --cache /tmp/limcache --extras dc_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state DC --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/DC --data /tmp/work2/DC/data --cache /tmp/limcache --extras dc_core_extras
 reading the core for District of Columbia ...
 [core] subjects: 12,429 school rows kept; dropped 3,588 rows with no school id and 544 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 64 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {}
 [core] comparison schools: 1,683 rows
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 1, '2019': 2, '2020': 2, '2021': 1, '2023': 1, '2024': 4, '2025': 6, '2026': 193}
 [core] MRA surveys: 6 rows
   subject rows added from SchoolDigger's bulk file: 1,724 (District of Columbia 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
-  subject rows 14,153 · roster rows 64 (6 schools) · comparison rows 1,683 (228 schools) · MRA surveys 6
+  subject rows 14,153 · roster rows 64 (6 schools) · comparison rows 1,893 (228 schools) · MRA surveys 6
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 128, 'Stand Score MIDD': 68, 'Stand Score HIGH': 36, 'Chronic Absence': 0, 'Grad Rate': 50}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2018': 1, '2019': 2, '2020': 2, '2021': 1, '2023': 1, '2024': 4, '2025': 6, '2026': 193}
   exits: 6 of 6 roster schools carry an expiration date; 4 past it by more than 30 days (exited), 0 inside the grace window, 2 in the future, 0 undated (0 with a start date)
   234 schools · 72 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 127, 'Stand Score MIDD': 65, 'Stand Score HIGH': 36, 'Chronic Absence': 0, 'Grad Rate': 30}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 190}
+[core] DC roster: 64 rows -> LIM Schools (Current_Active) (11).csv
+[core] DC comparison: 1,873 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 1,950 school-years with test rows: new {'Stand Score ELEM': 127, 'Stand Score MIDD': 65, 'Stand Score HIGH': 36, 'Chronic Absence': 0, 'Grad Rate': 30}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   5,396 school-year-band-subject rows · years [2014, 2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 20 of 66 reviewed
   no start date: 0 schools · dated exits: 4 (school-years after an exit with rows: 5) · aggregate 'All grades' rows used 7, skipped 12
@@ -79,7 +86,7 @@ folding in District of Columbia's own measures (dc_core_extras) ...
     name disagreement: DOMO 'Center City PCS - Trinidad' vs OSSE 'Center City PCS - NoMa' (156-1108)
   membership: Leader in Me schools counted per year on the cards {2022: 3, 2023: 5, 2024: 5, 2025: 5, 2026: 2} (the core's own status)
   value check of the join (files the map was not built from): DOMO's graduation rate is OSSE's four-year rate within a point on 101 of 101 school-years (within 0.15 on 83); DOMO's enrollment against OSSE's on 220 schools, r = 0.953, median size difference 7.5%
-  fill: chronic absence from OSSE on 828 school-years for 208 schools on the page (2021-22 to 2024-25; DOMO carries 0 chronic-absence values for the District of Columbia); graduation: DOMO has 122 secondary school-years, OSSE adds a rate on 76 more; no DOMO value is overwritten
+  fill: chronic absence from OSSE on 828 school-years for 208 schools on the page (2021-22 to 2024-25; DOMO carries 0 chronic-absence values for the District of Columbia); graduation: DOMO has 152 secondary school-years, OSSE adds a rate on 76 more; no DOMO value is overwritten
   rows gain: in_seat_attendance on 607 school-year-bands (3 Leader in Me schools ever), teacher_retention on 1,582 school-year-bands (6 Leader in Me schools ever); 0 school-years had no band to sit in
   card: 11 District of Columbia measures, each group on each year's own membership
     card line chronic_absenteeism: 4 Leader in Me points, latest 2025 n=5 (42.4)
@@ -106,14 +113,14 @@ building matched pairs, inside each band ...
 best-performing schools: 0 of 2 counted schools, 43 measures in 19 outcomes
 
 wrote dc_payload.json  (3.4 MB, 5,847 rows) · page kind descriptive (5 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py dc_payload.json DC_Dashboard.html DC_Methods.html
-payload 3.4 MB -> 0.24 MB gzip
-DC_Dashboard.html: 638 KB
-DC_Methods.html: 63 KB
+payload 3.4 MB -> 0.25 MB gzip
+DC_Dashboard.html: 640 KB
+DC_Methods.html: 65 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state DC --work /tmp/work/DC
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state DC --work /tmp/work2/DC
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -201,7 +208,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.2s]
+ok   load time is workable  [0.6s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -250,9 +257,9 @@ ok   the MRA view downloads one row per school, year and measure  [29 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [110,287 bytes]
 ok   the pptx export is named for the state and chart  [DC_Percent_meeting_the_standard_year_by_year_District_of_Columbia_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [112,772 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [113,337 bytes]
 ok   the docx export is named for the state and chart  [DC_Percent_meeting_the_standard_year_by_year_District_of_Columbia_schools.docx]
-ok   the research pack downloads with its sections  [26,776 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [26,938 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [5 vs 5]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
@@ -293,7 +300,7 @@ ok   a descriptive page says so on the methods page
 148 of 148 checks pass · 6 skipped
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/dc_core_verify.py --work /tmp/work/DC
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/dc_core_verify.py --work /tmp/work2/DC
 
 The District of Columbia's own measures
 --------------------------------------------------------------------------
@@ -318,7 +325,7 @@ ok   discipline 2024-25: the 5%-or-more flag reads a bottom-coded rate as under 
 ok   the published suspension rates sit in the pack and not on the card or the rows
 ok   assessment 2024-25: the pack's mgp_ela is the workbook's own value re-read from the xlsx  [170 of 170 agree (need 120); 6 Leader in Me schools among them]
 ok   graduation 2024-25: the pack's grad_rate_4yr is the workbook's own value re-read from the xlsx  [34 of 34 agree (need 25); 0 Leader in Me schools among them]
-ok   graduation: DOMO's own rate stands on every secondary school-year DOMO carries (never overwritten)  [122 of 122]
+ok   graduation: DOMO's own rate stands on every secondary school-year DOMO carries (never overwritten)  [152 of 152]
 ok   graduation: the school-years DOMO lacks carry OSSE's four-year rate  [102 of 102 filled school-years]
 ok   graduation sits on secondary rows only
 ok   teacher retention 2025-26: the pack's teacher_retention is the workbook's own value re-read from the xlsx  [207 of 207 agree (need 180); 6 Leader in Me schools among them]
@@ -339,7 +346,7 @@ ok   no card year sits past the core's last year  [2026 vs 2026]
 ok   in_seat_attendance sits in no closure year on the rows  [[2018, 2022]]
 ok   teacher_retention sits in no closure year on the rows  [[2022, 2023, 2024, 2025, 2026]]
 ok   chronic_absent sits in no closure year on the rows  [[2022, 2023, 2024, 2025]]
-ok   grad_rate sits in no closure year on the rows  [[2017, 2018, 2019, 2022, 2023, 2024, 2025]]
+ok   grad_rate sits in no closure year on the rows  [[2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]]
 ok   the pack carries no closure year and nothing past the page's last year  [[2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]]
 ok   the 2021-22 attendance-growth column ("<1%" for six schools in ten) carries no value in the pack, and the later years do
 ok   the 2021-22 school score (a modified framework) carries no value in the pack, and 2022-23 on does

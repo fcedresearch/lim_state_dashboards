@@ -2,8 +2,8 @@
  "state": "MS",
  "name": "Mississippi",
  "folder": "mississippi",
- "built": "2026-11-23",
- "seconds": 122,
+ "built": "2026-12-10",
+ "seconds": 57,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 35,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MS_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/MS/data/Subjects_Tests_FINAL (8).csv",
    "rows": 53580
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MS_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 769
+   "path": "/tmp/work2/MS/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 771
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MS_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 6714
+   "path": "/tmp/work2/MS/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 7472
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MS_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/MS/data/All MRA Surveys.csv",
    "rows": 107
   }
  },
@@ -85,7 +85,7 @@
  },
  "extras_module": "ms_core_extras",
  "verified": true,
- "dashboard_bytes": 1500681,
+ "dashboard_bytes": 1509577,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -144,12 +144,13 @@
     "2015": 1858,
     "2016": 2869,
     "2017": 2968,
-    "2018": 2915,
-    "2019": 2927,
-    "2022": 2766,
-    "2023": 2699,
+    "2018": 2924,
+    "2019": 2930,
+    "2022": 2768,
+    "2023": 2702,
     "2024": 2773,
-    "2025": 2758
+    "2025": 2758,
+    "2026": 2319
    }
   },
   "chronic_absent": {
@@ -162,7 +163,8 @@
     "2022": 3016,
     "2023": 2971,
     "2024": 3041,
-    "2025": 2999
+    "2025": 2999,
+    "2026": 2562
    }
   },
   "grad_rate": {
@@ -175,7 +177,8 @@
     "2022": 1123,
     "2023": 1071,
     "2024": 1114,
-    "2025": 1108
+    "2025": 1108,
+    "2026": 856
    }
   },
   "oss_under5": {
@@ -450,8 +453,8 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 5,
-  "in_the_process": 5,
+  "qualified": 6,
+  "in_the_process": 6,
   "lapsed_on_the_list": 0,
   "reviewed": 38,
   "measures": 56,
@@ -459,5 +462,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 36
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

@@ -1,20 +1,27 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state MT --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MT_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MT_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state MT --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/MT --data /tmp/work2/MT/data --cache /tmp/limcache
 reading the core for Montana ...
 [core] subjects: 16,746 school rows kept; dropped 10,183 rows with no school id and 725 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 7 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {}
 [core] comparison schools: 4,969 rows
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {}
 [core] MRA surveys: 15 rows
   subject rows 16,746 · roster rows 59 (7 schools) · comparison rows 4,969 (830 schools) · MRA surveys 15
   subject labels excluded (not achievement tests): ['Composite', 'STEM']
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {}
   exits: 6 of 7 roster schools carry an expiration date; 3 past it by more than 30 days (exited), 0 inside the grace window, 3 in the future, 1 undated (1 with a start date)
   837 schools · 399 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {}
+[core] MT roster: 59 rows -> LIM Schools (Current_Active) (11).csv
+[core] MT comparison: 4,969 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 3,354 school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   9,014 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]
   Leader in Me school-years counted: 24 of 63 reviewed
   no start date: 0 schools · dated exits: 0 (school-years after an exit with rows: 0) · aggregate 'All grades' rows used 5359, skipped 2477
@@ -31,15 +38,15 @@ building matched pairs, inside each band ...
 measures not offered (no school-year carries a value): chronic_absent, grad_rate
 best-performing schools: 0 of 6 counted schools, 47 measures in 7 outcomes
 
-wrote mt_payload.json  (3.9 MB, 9,014 rows) · page kind descriptive (6 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote mt_payload.json  (4.0 MB, 9,014 rows) · page kind descriptive (6 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py mt_payload.json MT_Dashboard.html MT_Methods.html
-payload 3.9 MB -> 0.30 MB gzip
-MT_Dashboard.html: 708 KB
-MT_Methods.html: 44 KB
+payload 4.0 MB -> 0.30 MB gzip
+MT_Dashboard.html: 709 KB
+MT_Methods.html: 45 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state MT --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MT_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state MT --work /tmp/work2/MT
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -134,7 +141,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.2s]
+ok   load time is workable  [0.4s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -182,9 +189,9 @@ ok   the MRA view downloads one row per school, year and measure  [466 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [92,022 bytes]
 ok   the pptx export is named for the state and chart  [MT_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Montana_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [90,236 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [90,801 bytes]
 ok   the docx export is named for the state and chart  [MT_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Montana_schools.docx]
-ok   the research pack downloads with its sections  [7,792 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
+ok   the research pack downloads with its sections  [7,796 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades

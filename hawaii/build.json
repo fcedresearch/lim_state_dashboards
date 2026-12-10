@@ -2,8 +2,8 @@
  "state": "HI",
  "name": "Hawaii",
  "folder": "hawaii",
- "built": "2026-11-23",
- "seconds": 49,
+ "built": "2026-12-10",
+ "seconds": 48,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 7,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/HI_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/HI/data/Subjects_Tests_FINAL (8).csv",
    "rows": 21812
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/HI_A/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/tmp/work2/HI/data/LIM Schools (Current_Active) (11).csv",
    "rows": 229
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/HI_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 2589
+   "path": "/tmp/work2/HI/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 2863
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/HI_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/HI/data/All MRA Surveys.csv",
    "rows": 28
   }
  },
@@ -73,7 +73,7 @@
  },
  "extras_module": "hi_core_extras",
  "verified": true,
- "dashboard_bytes": 608167,
+ "dashboard_bytes": 611067,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -118,7 +118,8 @@
     "2022": 945,
     "2023": 942,
     "2024": 977,
-    "2025": 662
+    "2025": 662,
+    "2026": 516
    }
   },
   "chronic_absent": {
@@ -127,7 +128,8 @@
    "family": "attendance",
    "years": {
     "2024": 1136,
-    "2025": 744
+    "2025": 744,
+    "2026": 516
    }
   },
   "grad_rate": {
@@ -136,7 +138,8 @@
    "family": "graduation",
    "years": {
     "2024": 231,
-    "2025": 138
+    "2025": 138,
+    "2026": 123
    }
   },
   "growth_ela": {
@@ -544,5 +547,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 5
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

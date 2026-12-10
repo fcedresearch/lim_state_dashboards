@@ -2,8 +2,8 @@
  "state": "AK",
  "name": "Alaska",
  "folder": "alaska",
- "built": "2026-11-23",
- "seconds": 44,
+ "built": "2026-12-10",
+ "seconds": 42,
  "builder": "build_payload_core.py",
  "page_kind": "territory",
  "lim_headline_n": 0,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AK_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/AK/data/Subjects_Tests_FINAL (8).csv",
    "rows": 28122
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AK_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 14
+   "path": "/tmp/work2/AK/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 30
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AK_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 2853
+   "path": "/tmp/work2/AK/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 3827
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AK_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/AK/data/All MRA Surveys.csv",
    "rows": 1
   }
  },
@@ -69,7 +69,7 @@
  },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 662971,
+ "dashboard_bytes": 665519,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -122,7 +122,8 @@
     "2022": 950,
     "2023": 977,
     "2024": 963,
-    "2025": 942
+    "2025": 942,
+    "2026": 926
    }
   },
   "grad_rate": {
@@ -134,7 +135,8 @@
     "2022": 272,
     "2023": 289,
     "2024": 286,
-    "2025": 278
+    "2025": 278,
+    "2026": 301
    }
   }
  },
@@ -534,5 +536,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 3
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

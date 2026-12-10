@@ -2,8 +2,8 @@
  "state": "IN",
  "name": "Indiana",
  "folder": "indiana",
- "built": "2026-11-23",
- "seconds": 81,
+ "built": "2026-12-10",
+ "seconds": 94,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 57,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IN_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/IN/data/Subjects_Tests_FINAL (8).csv",
    "rows": 142211
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IN_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 1107
+   "path": "/tmp/work2/IN/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 1110
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IN_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 16040
+   "path": "/tmp/work2/IN/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 17805
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IN_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/IN/data/All MRA Surveys.csv",
    "rows": 139
   }
  },
@@ -73,7 +73,7 @@
  },
  "extras_module": "in_core_extras",
  "verified": true,
- "dashboard_bytes": 4201273,
+ "dashboard_bytes": 4230649,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -171,7 +171,8 @@
     "2022": 5982,
     "2023": 6362,
     "2024": 5116,
-    "2025": 6357
+    "2025": 6357,
+    "2026": 6198
    }
   },
   "chronic_absent": {
@@ -182,7 +183,8 @@
     "2022": 6966,
     "2023": 7430,
     "2024": 5876,
-    "2025": 7371
+    "2025": 7371,
+    "2026": 7244
    }
   },
   "grad_rate": {
@@ -1316,5 +1318,5 @@
   "improved_every_year": 2,
   "lapsed_longer_ago": 25
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

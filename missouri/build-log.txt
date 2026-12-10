@@ -1,22 +1,29 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state MO --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras mo_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state MO --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/MO --data /tmp/work2/MO/data --cache /tmp/limcache --extras mo_core_extras
 reading the core for Missouri ...
 [core] subjects: 106,874 school rows kept; dropped 66,487 rows with no school id and 3,973 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 1 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 236 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 2,192 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 1, '2019': 1, '2020': 5, '2021': 5, '2022': 7, '2023': 7, '2024': 7, '2025': 12, '2026': 229}
 [core] comparison schools: 15,057 rows
 [core] comparison: 8 rows set aside for 4 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 21, '2019': 32, '2020': 173, '2021': 173, '2022': 189, '2023': 228, '2024': 257, '2025': 349, '2026': 1956}
 [core] MRA surveys: 414 rows
-  subject rows 106,874 · roster rows 2,192 (236 schools) · comparison rows 15,049 (1826 schools) · MRA surveys 414
+  subject rows 106,874 · roster rows 2,466 (236 schools) · comparison rows 18,153 (1826 schools) · MRA surveys 414
   identity: Barry School (Kansas City): 292523003443 -> 292523001451
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 3385, 'Grad Rate': 989}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 79, 'Grad Rate': 0}; rows added {'2018': 21, '2019': 32, '2020': 173, '2021': 173, '2022': 189, '2023': 228, '2024': 257, '2025': 349, '2026': 1956}
   exits: 207 of 236 roster schools carry an expiration date; 71 past it by more than 30 days (exited), 0 inside the grace window, 136 in the future, 29 undated (28 with a start date)
   2,056 schools · 529 districts
   1 roster schools have comparison-export rows after their roster years (DOMO's own flag says they left): read as exited after [2017]
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 7, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 79, 'Grad Rate': 0}; rows added {}
+[core] MO roster: 2,192 rows -> LIM Schools (Current_Active) (11).csv
+[core] MO comparison: 15,049 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 15,445 school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 7, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 79, 'Grad Rate': 0}
   52,999 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]
   Leader in Me school-years counted: 1107 of 2124 reviewed
   no start date: 1 schools · dated exits: 61 (school-years after an exit with rows: 156) · aggregate 'All grades' rows used 0, skipped 0
@@ -64,14 +71,14 @@ building matched pairs, inside each band ...
 best-performing schools: 24 of 161 counted schools, 58 measures in 14 outcomes
 
 wrote mo_payload.json  (29.7 MB, 56,453 rows) · page kind full (159 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py mo_payload.json MO_Dashboard.html MO_Methods.html
-payload 29.7 MB -> 1.85 MB gzip
-MO_Dashboard.html: 2735 KB
-MO_Methods.html: 66 KB
+payload 29.7 MB -> 1.86 MB gzip
+MO_Dashboard.html: 2736 KB
+MO_Methods.html: 67 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state MO --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state MO --work /tmp/work2/MO
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -159,7 +166,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.4s]
+ok   load time is workable  [0.6s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -215,9 +222,9 @@ ok   the MRA view downloads one row per school, year and measure  [10,623 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [166,840 bytes]
 ok   the pptx export is named for the state and chart  [MO_Percent_meeting_the_standard_year_by_year_Missouri_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [168,513 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [169,078 bytes]
 ok   the docx export is named for the state and chart  [MO_Percent_meeting_the_standard_year_by_year_Missouri_schools.docx]
-ok   the research pack downloads with its sections  [13,731 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [13,735 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [18 vs 18]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Missouri schools like Springfield R-Xii’s, between 2021-22 and 2024-25, Leader in Me schools fell 0.2% on Percent mee]
 ok   the look-alike box reports both counts or says why not  [Schools like Springfield R-Xii’s: 23 Leader in Me schools and 153 comparison schools look like Springfield R-Xii’s 49 schools with results in these years (each ]
@@ -264,7 +271,7 @@ ok   a statewide jump is flagged on the methods page
 168 of 168 checks pass
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/mo_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/mo_core_verify.py --work /tmp/work2/MO
 
 Missouri's own measures
 --------------------------------------------------------------------------

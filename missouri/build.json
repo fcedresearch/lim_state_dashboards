@@ -2,8 +2,8 @@
  "state": "MO",
  "name": "Missouri",
  "folder": "missouri",
- "built": "2026-11-23",
- "seconds": 72,
+ "built": "2026-12-10",
+ "seconds": 81,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 159,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/MO/data/Subjects_Tests_FINAL (8).csv",
    "rows": 106874
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 2192
+   "path": "/tmp/work2/MO/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 2466
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 15049
+   "path": "/tmp/work2/MO/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 18153
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MO_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/MO/data/All MRA Surveys.csv",
    "rows": 414
   }
  },
@@ -70,7 +70,7 @@
  },
  "extras_module": "mo_core_extras",
  "verified": true,
- "dashboard_bytes": 2800819,
+ "dashboard_bytes": 2801627,
  "latest_results": {
   "year": 2025,
   "label": "2024-25",
@@ -139,7 +139,7 @@
     "2022": 5310,
     "2023": 5314,
     "2024": 5361,
-    "2025": 5208
+    "2025": 5230
    }
   },
   "grad_rate": {
@@ -1227,5 +1227,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 67
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

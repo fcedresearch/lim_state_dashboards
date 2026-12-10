@@ -3,7 +3,7 @@
  "name": "Maine",
  "folder": "maine",
  "built": "2026-12-10",
- "seconds": 26,
+ "seconds": 36,
  "builder": "build_payload_core.py",
  "page_kind": "territory",
  "lim_headline_n": 0,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/tmp/work/ME/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/ME/data/Subjects_Tests_FINAL (8).csv",
    "rows": 22892
   },
   "roster": {
-   "path": "/tmp/work/ME/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 30
+   "path": "/tmp/work2/ME/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 33
   },
   "comparison": {
-   "path": "/tmp/work/ME/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 4549
+   "path": "/tmp/work2/ME/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 5060
   },
   "mra": {
-   "path": "/tmp/work/ME/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/ME/data/All MRA Surveys.csv",
    "rows": 0
   }
  },
@@ -70,7 +70,7 @@
  },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 642981,
+ "dashboard_bytes": 647101,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -125,7 +125,8 @@
     "2022": 555,
     "2023": 881,
     "2024": 861,
-    "2025": 867
+    "2025": 867,
+    "2026": 856
    }
   },
   "chronic_absent": {
@@ -138,7 +139,8 @@
     "2022": 575,
     "2023": 910,
     "2024": 886,
-    "2025": 889
+    "2025": 889,
+    "2026": 859
    }
   },
   "grad_rate": {
@@ -151,7 +153,8 @@
     "2022": 191,
     "2023": 267,
     "2024": 260,
-    "2025": 246
+    "2025": 246,
+    "2026": 246
    }
   }
  },

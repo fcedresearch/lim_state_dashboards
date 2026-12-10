@@ -2,8 +2,8 @@
  "state": "MD",
  "name": "Maryland",
  "folder": "maryland",
- "built": "2026-11-23",
- "seconds": 130,
+ "built": "2026-12-10",
+ "seconds": 76,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 51,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MD_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/MD/data/Subjects_Tests_FINAL (8).csv",
    "rows": 90232
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MD_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 2291
+   "path": "/tmp/work2/MD/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 2292
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MD_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 10346
+   "path": "/tmp/work2/MD/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 11501
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MD_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/MD/data/All MRA Surveys.csv",
    "rows": 264
   }
  },
@@ -79,7 +79,7 @@
  },
  "extras_module": "md_core_extras",
  "verified": true,
- "dashboard_bytes": 3211247,
+ "dashboard_bytes": 3222247,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -143,7 +143,8 @@
     "2022": 3090,
     "2023": 3858,
     "2024": 3565,
-    "2025": 4201
+    "2025": 4201,
+    "2026": 2728
    }
   },
   "chronic_absent": {
@@ -156,7 +157,8 @@
     "2022": 3196,
     "2023": 3962,
     "2024": 3632,
-    "2025": 4247
+    "2025": 4247,
+    "2026": 2635
    }
   },
   "grad_rate": {
@@ -1091,14 +1093,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 8,
-  "in_the_process": 7,
+  "qualified": 10,
+  "in_the_process": 9,
   "lapsed_on_the_list": 1,
   "reviewed": 51,
   "measures": 70,
   "outcomes": 23,
-  "improved_every_year": 5,
+  "improved_every_year": 4,
   "lapsed_longer_ago": 166
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

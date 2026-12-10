@@ -3,7 +3,7 @@
  "name": "Kansas",
  "folder": "kansas",
  "built": "2026-12-10",
- "seconds": 55,
+ "seconds": 69,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 57,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/tmp/work/KS/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/KS/data/Subjects_Tests_FINAL (8).csv",
    "rows": 103501
   },
   "roster": {
-   "path": "/tmp/work/KS/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 751
+   "path": "/tmp/work2/KS/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 834
   },
   "comparison": {
-   "path": "/tmp/work/KS/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 11078
+   "path": "/tmp/work2/KS/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 12343
   },
   "mra": {
-   "path": "/tmp/work/KS/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/KS/data/All MRA Surveys.csv",
    "rows": 182
   }
  },
@@ -70,7 +70,7 @@
  },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 2591247,
+ "dashboard_bytes": 2612171,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -179,7 +179,8 @@
     "2022": 3977,
     "2023": 3951,
     "2024": 3907,
-    "2025": 3619
+    "2025": 3619,
+    "2026": 3918
    }
   },
   "chronic_absent": {
@@ -189,7 +190,8 @@
    "years": {
     "2023": 4333,
     "2024": 4284,
-    "2025": 3986
+    "2025": 3986,
+    "2026": 4349
    }
   },
   "grad_rate": {
@@ -199,7 +201,8 @@
    "years": {
     "2022": 1274,
     "2023": 1290,
-    "2024": 1260
+    "2024": 1260,
+    "2025": 1010
    }
   }
  },
@@ -626,9 +629,9 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 9,
-  "in_the_process": 9,
-  "lapsed_on_the_list": 0,
+  "qualified": 11,
+  "in_the_process": 10,
+  "lapsed_on_the_list": 1,
   "reviewed": 59,
   "measures": 49,
   "outcomes": 9,

@@ -2,8 +2,8 @@
  "state": "MN",
  "name": "Minnesota",
  "folder": "minnesota",
- "built": "2026-11-23",
- "seconds": 79,
+ "built": "2026-12-10",
+ "seconds": 71,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 10,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MN_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/MN/data/Subjects_Tests_FINAL (8).csv",
    "rows": 127992
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MN_A/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/tmp/work2/MN/data/LIM Schools (Current_Active) (11).csv",
    "rows": 213
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MN_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 15722
+   "path": "/tmp/work2/MN/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 17733
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MN_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/MN/data/All MRA Surveys.csv",
    "rows": 30
   }
  },
@@ -69,7 +69,7 @@
  },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 3621481,
+ "dashboard_bytes": 3637345,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -182,7 +182,8 @@
     "2022": 5402,
     "2023": 5402,
     "2024": 5556,
-    "2025": 3716
+    "2025": 3716,
+    "2026": 4835
    }
   },
   "grad_rate": {
@@ -624,5 +625,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 9
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

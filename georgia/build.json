@@ -3,7 +3,7 @@
  "name": "Georgia",
  "folder": "georgia",
  "built": "2026-12-10",
- "seconds": 150,
+ "seconds": 144,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 206,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/tmp/work/GA/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/GA/data/Subjects_Tests_FINAL (8).csv",
    "rows": 178490
   },
   "roster": {
-   "path": "/tmp/work/GA/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 3499
+   "path": "/tmp/work2/GA/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 3531
   },
   "comparison": {
-   "path": "/tmp/work/GA/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 18068
+   "path": "/tmp/work2/GA/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 20140
   },
   "mra": {
-   "path": "/tmp/work/GA/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/GA/data/All MRA Surveys.csv",
    "rows": 405
   }
  },
@@ -102,7 +102,7 @@
  },
  "extras_module": "ga_core_extras",
  "verified": true,
- "dashboard_bytes": 7584429,
+ "dashboard_bytes": 7620281,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -213,10 +213,11 @@
     "2017": 9186,
     "2018": 9321,
     "2019": 9505,
-    "2022": 7886,
-    "2023": 7986,
+    "2022": 7895,
+    "2023": 8001,
     "2024": 8082,
-    "2025": 8007
+    "2025": 8011,
+    "2026": 7464
    }
   },
   "chronic_absent": {
@@ -229,7 +230,8 @@
     "2022": 8094,
     "2023": 8172,
     "2024": 8249,
-    "2025": 8172
+    "2025": 8172,
+    "2026": 7552
    }
   },
   "grad_rate": {
@@ -242,7 +244,8 @@
     "2022": 1843,
     "2023": 1931,
     "2024": 1955,
-    "2025": 1934
+    "2025": 1934,
+    "2026": 1440
    }
   },
   "pct_oss": {
@@ -2134,9 +2137,9 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 39,
+  "qualified": 40,
   "in_the_process": 36,
-  "lapsed_on_the_list": 3,
+  "lapsed_on_the_list": 4,
   "reviewed": 241,
   "measures": 69,
   "outcomes": 26,

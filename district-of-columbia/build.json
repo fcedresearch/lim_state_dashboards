@@ -3,7 +3,7 @@
  "name": "District of Columbia",
  "folder": "district-of-columbia",
  "built": "2026-12-10",
- "seconds": 46,
+ "seconds": 54,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 5,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/tmp/work/DC/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/DC/data/Subjects_Tests_FINAL (8).csv",
    "rows": 12429
   },
   "roster": {
-   "path": "/tmp/work/DC/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/tmp/work2/DC/data/LIM Schools (Current_Active) (11).csv",
    "rows": 64
   },
   "comparison": {
-   "path": "/tmp/work/DC/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 1683
+   "path": "/tmp/work2/DC/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 1893
   },
   "mra": {
-   "path": "/tmp/work/DC/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/DC/data/All MRA Surveys.csv",
    "rows": 6
   }
  },
@@ -72,7 +72,7 @@
  },
  "extras_module": "dc_core_extras",
  "verified": true,
- "dashboard_bytes": 653519,
+ "dashboard_bytes": 655391,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -136,7 +136,8 @@
     "2022": 368,
     "2023": 475,
     "2024": 524,
-    "2025": 567
+    "2025": 567,
+    "2026": 577
    }
   },
   "chronic_absent": {
@@ -161,7 +162,8 @@
     "2022": 68,
     "2023": 74,
     "2024": 76,
-    "2025": 81
+    "2025": 81,
+    "2026": 80
    }
   },
   "in_seat_attendance": {

@@ -2,8 +2,8 @@
  "state": "CT",
  "name": "Connecticut",
  "folder": "connecticut",
- "built": "2026-11-23",
- "seconds": 55,
+ "built": "2026-12-10",
+ "seconds": 60,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 5,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/CT_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/CT/data/Subjects_Tests_FINAL (8).csv",
    "rows": 50555
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/CT_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 108
+   "path": "/tmp/work2/CT/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 118
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/CT_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 8153
+   "path": "/tmp/work2/CT/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 9334
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/CT_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/CT/data/All MRA Surveys.csv",
    "rows": 4
   }
  },
@@ -72,7 +72,7 @@
  },
  "extras_module": "ct_core_extras",
  "verified": true,
- "dashboard_bytes": 1847945,
+ "dashboard_bytes": 1855497,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -117,7 +117,8 @@
     "2022": 2275,
     "2023": 2293,
     "2024": 2334,
-    "2025": 2333
+    "2025": 2333,
+    "2026": 2288
    }
   },
   "chronic_absent": {
@@ -133,7 +134,8 @@
     "2022": 2631,
     "2023": 2633,
     "2024": 2659,
-    "2025": 2649
+    "2025": 2649,
+    "2026": 2509
    }
   },
   "grad_rate": {
@@ -148,7 +150,8 @@
     "2019": 292,
     "2022": 481,
     "2023": 484,
-    "2024": 495
+    "2024": 495,
+    "2025": 442
    }
   },
   "growth_ela": {
@@ -860,5 +863,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 3
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

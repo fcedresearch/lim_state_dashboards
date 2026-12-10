@@ -1,22 +1,29 @@
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state AZ --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work/AZ --data /tmp/work/AZ/data --cache /tmp/limcache
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state AZ --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/AZ --data /tmp/work2/AZ/data --cache /tmp/limcache
 reading the core for Arizona ...
 [core] subjects: 151,415 school rows kept; dropped 65,789 rows with no school id and 3,981 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 4 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 124 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 1,043 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2024': 4, '2025': 2, '2026': 100}
 [core] comparison schools: 15,087 rows
 [core] comparison: 4 rows set aside for 2 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2024': 98, '2025': 96, '2026': 1305, '2018': 2, '2019': 4, '2020': 5, '2021': 5, '2022': 22, '2023': 19}
 [core] MRA surveys: 126 rows
   newest-year like-for-like: 3 grade-test pairs not in the state's newest file; 0 rows at 0 schools left out of that year
   subject rows added from SchoolDigger's bulk file: 8,853 (Arizona 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
-  subject rows 160,268 · roster rows 1,043 (124 schools) · comparison rows 15,083 (1973 schools) · MRA surveys 126
+  subject rows 160,268 · roster rows 1,149 (124 schools) · comparison rows 16,533 (1973 schools) · MRA surveys 126
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 891, 'Stand Score MIDD': 526, 'Stand Score HIGH': 235, 'Chronic Absence': 0, 'Grad Rate': 251}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2024': 98, '2025': 96, '2026': 1305, '2018': 2, '2019': 4, '2020': 5, '2021': 5, '2022': 22, '2023': 19}
   exits: 109 of 124 roster schools carry an expiration date; 38 past it by more than 30 days (exited), 1 inside the grace window, 70 in the future, 15 undated (11 with a start date)
   2,095 schools · 637 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 874, 'Stand Score MIDD': 521, 'Stand Score HIGH': 234, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1284}
+[core] AZ roster: 1,122 rows -> LIM Schools (Current_Active) (11).csv
+[core] AZ comparison: 16,288 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 15,691 school-years with test rows: new {'Stand Score ELEM': 874, 'Stand Score MIDD': 521, 'Stand Score HIGH': 234, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   64,258 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 538 of 1240 reviewed
   no start date: 4 schools · dated exits: 27 (school-years after an exit with rows: 58) · aggregate 'All grades' rows used 47, skipped 28
@@ -33,15 +40,15 @@ building matched pairs, inside each band ...
 measures not offered (no school-year carries a value): chronic_absent
 best-performing schools: 3 of 88 counted schools, 45 measures in 8 outcomes
 
-wrote az_payload.json  (27.4 MB, 64,258 rows) · page kind full (79 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote az_payload.json  (27.5 MB, 64,258 rows) · page kind full (79 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py az_payload.json AZ_Dashboard.html AZ_Methods.html
-payload 27.4 MB -> 1.20 MB gzip
-AZ_Dashboard.html: 1878 KB
-AZ_Methods.html: 48 KB
+payload 27.5 MB -> 1.20 MB gzip
+AZ_Dashboard.html: 1885 KB
+AZ_Methods.html: 49 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state AZ --work /tmp/work/AZ
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state AZ --work /tmp/work2/AZ
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -130,7 +137,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.4s]
+ok   load time is workable  [0.6s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -158,7 +165,7 @@ ok   the matched toggle re-renders the headline  [In Arizona schools (matched to
 ok   the matched view shrinks or equals the Leader in Me count  [37 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Chandler Unified District #80 generates cards or says there is nothing to report  [5 cards]
+ok   Chandler Unified District #80 generates cards or says there is nothing to report  [6 cards]
 ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.04639331324988742, 'n1': 79, 'n2': 1266}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
@@ -180,9 +187,9 @@ ok   the MRA view downloads one row per school, year and measure  [3,238 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [174,458 bytes]
 ok   the pptx export is named for the state and chart  [AZ_Percent_meeting_the_standard_year_by_year_Arizona_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [174,280 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [174,845 bytes]
 ok   the docx export is named for the state and chart  [AZ_Percent_meeting_the_standard_year_by_year_Arizona_schools.docx]
-ok   the research pack downloads with its sections  [10,317 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
+ok   the research pack downloads with its sections  [10,401 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
 ok   the pack's Leader in Me count for the district is the page's  [3 vs 3]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Arizona schools like Gilbert Unified District’s, between 2021-22 and 2025-26, Leader in Me schools fell 0.1% on Perce]
 ok   the look-alike box reports both counts or says why not  [Schools like Gilbert Unified District’s: 18 Leader in Me schools and 225 comparison schools look like Gilbert Unified District’s 37 schools with results in thes]

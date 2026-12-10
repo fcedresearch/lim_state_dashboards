@@ -2,8 +2,8 @@
  "state": "IL",
  "name": "Illinois",
  "folder": "illinois",
- "built": "2026-11-23",
- "seconds": 133,
+ "built": "2026-12-10",
+ "seconds": 148,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 84,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IL_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/IL/data/Subjects_Tests_FINAL (8).csv",
    "rows": 259108
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IL_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 1456
+   "path": "/tmp/work2/IL/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 1617
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IL_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 31951
+   "path": "/tmp/work2/IL/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 35576
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IL_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/IL/data/All MRA Surveys.csv",
    "rows": 158
   }
  },
@@ -75,7 +75,7 @@
  },
  "extras_module": "il_core_extras",
  "verified": true,
- "dashboard_bytes": 6735259,
+ "dashboard_bytes": 6735903,
  "latest_results": {
   "year": 2025,
   "label": "2024-25",
@@ -834,5 +834,5 @@
   "improved_every_year": 8,
   "lapsed_longer_ago": 43
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

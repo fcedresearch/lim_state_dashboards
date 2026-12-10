@@ -1,20 +1,27 @@
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state ME --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work/ME --data /tmp/work/ME/data --cache /tmp/limcache
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state ME --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/ME --data /tmp/work2/ME/data --cache /tmp/limcache
 reading the core for Maine ...
 [core] subjects: 22,892 school rows kept; dropped 13,498 rows with no school id and 1,033 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 3 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 30 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2026': 3}
 [core] comparison schools: 4,549 rows
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2026': 487, '2018': 1, '2019': 1, '2020': 1, '2021': 2, '2022': 5, '2023': 4, '2024': 5, '2025': 8}
 [core] MRA surveys: 0 rows
   subject rows added from SchoolDigger's bulk file: 1,347 (Maine 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
-  subject rows 24,239 · roster rows 30 (3 schools) · comparison rows 4,549 (579 schools) · MRA surveys 0
+  subject rows 24,239 · roster rows 33 (3 schools) · comparison rows 5,060 (579 schools) · MRA surveys 0
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 274, 'Stand Score MIDD': 88, 'Stand Score HIGH': 121, 'Chronic Absence': 494, 'Grad Rate': 91}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 487, '2018': 1, '2019': 1, '2020': 1, '2021': 2, '2022': 5, '2023': 4, '2024': 5, '2025': 8}
   exits: 3 of 3 roster schools carry an expiration date; 3 past it by more than 30 days (exited), 0 inside the grace window, 0 in the future, 0 undated (0 with a start date)
   582 schools · 200 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 149, 'Stand Score MIDD': 63, 'Stand Score HIGH': 110, 'Chronic Absence': 314, 'Grad Rate': 82}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 322}
+[core] ME roster: 30 rows -> LIM Schools (Current_Active) (11).csv
+[core] ME comparison: 4,871 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 3,682 school-years with test rows: new {'Stand Score ELEM': 149, 'Stand Score MIDD': 63, 'Stand Score HIGH': 110, 'Chronic Absence': 314, 'Grad Rate': 82}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   11,445 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 0 of 30 reviewed
   no start date: 0 schools · dated exits: 3 (school-years after an exit with rows: 0) · aggregate 'All grades' rows used 4977, skipped 2631
@@ -31,15 +38,15 @@ building matched pairs, inside each band ...
   roster: 0 counted, 3 exited, 0 not counted yet, 0 not counted
 best-performing schools: 0 of 0 counted schools, 9 measures in 6 outcomes
 
-wrote me_payload.json  (4.6 MB, 11,445 rows) · page kind territory (0 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote me_payload.json  (4.7 MB, 11,445 rows) · page kind territory (0 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py me_payload.json ME_Dashboard.html ME_Methods.html
-payload 4.6 MB -> 0.24 MB gzip
-ME_Dashboard.html: 628 KB
-ME_Methods.html: 39 KB
+payload 4.7 MB -> 0.24 MB gzip
+ME_Dashboard.html: 632 KB
+ME_Methods.html: 41 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state ME --work /tmp/work/ME
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state ME --work /tmp/work2/ME
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -117,7 +124,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.1s]
+ok   load time is workable  [0.4s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -148,9 +155,9 @@ ok   the MRA tab is offered exactly when the payload carries surveys
 skip MRA tab  [no surveys]
 ok   export c1.pptx downloads, opens and carries the chart image  [84,829 bytes]
 ok   the pptx export is named for the state and chart  [ME_Percent_meeting_the_standard_year_by_year_Maine_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [83,553 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [84,118 bytes]
 ok   the docx export is named for the state and chart  [ME_Percent_meeting_the_standard_year_by_year_Maine_schools.docx]
-ok   the research pack downloads with its sections  [4,472 rows, sections ['about', 'growth_test', 'look_alike', 'movement', 'mra', 'report_card', 'school', 'school_values']]
+ok   the research pack downloads with its sections  [4,538 rows, sections ['about', 'growth_test', 'look_alike', 'movement', 'mra', 'report_card', 'school', 'school_values']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades

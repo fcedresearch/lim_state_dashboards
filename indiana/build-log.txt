@@ -1,21 +1,28 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state IN --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IN_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IN_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras in_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state IN --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/IN --data /tmp/work2/IN/data --cache /tmp/limcache --extras in_core_extras
 reading the core for Indiana ...
 [core] subjects: 142,211 school rows kept; dropped 65,006 rows with no school id and 2,528 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 15 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 107 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 1,107 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2024': 1, '2025': 1, '2026': 1}
 [core] comparison schools: 16,046 rows
 [core] comparison: 6 rows set aside for 3 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2024': 30, '2025': 37, '2026': 1629, '2018': 1, '2019': 1, '2020': 1, '2021': 18, '2022': 22, '2023': 29}
 [core] MRA surveys: 139 rows
   subject rows added from SchoolDigger's bulk file: 17,144 (Indiana 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
-  subject rows 159,355 · roster rows 1,107 (107 schools) · comparison rows 16,040 (1824 schools) · MRA surveys 139
+  subject rows 159,355 · roster rows 1,110 (107 schools) · comparison rows 17,805 (1824 schools) · MRA surveys 139
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 998, 'Stand Score MIDD': 473, 'Stand Score HIGH': 397, 'Chronic Absence': 1864, 'Grad Rate': 11}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2024': 30, '2025': 37, '2026': 1629, '2018': 1, '2019': 1, '2020': 1, '2021': 18, '2022': 22, '2023': 29}
   exits: 86 of 107 roster schools carry an expiration date; 39 past it by more than 30 days (exited), 0 inside the grace window, 47 in the future, 21 undated (6 with a start date)
   1,928 schools · 468 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 970, 'Stand Score MIDD': 467, 'Stand Score HIGH': 393, 'Chronic Absence': 1653, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1591}
+[core] IN roster: 1,108 rows -> LIM Schools (Current_Active) (11).csv
+[core] IN comparison: 17,630 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 16,928 school-years with test rows: new {'Stand Score ELEM': 970, 'Stand Score MIDD': 467, 'Stand Score HIGH': 393, 'Chronic Absence': 1653, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   72,943 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 360 of 1070 reviewed
   no start date: 15 schools · dated exits: 25 (school-years after an exit with rows: 55) · aggregate 'All grades' rows used 0, skipped 21
@@ -72,7 +79,7 @@ folding in Indiana's own measures (in_core_extras) ...
   state_grades: 12,105 of 12,749 public-school rows reach a school on the page (0 school-years reached twice)
   federal: 10,356 of 10,870 public-school rows reach a school on the page (0 school-years reached twice)
   report_card_2022: 1,769 of 2,133 public-school rows reach a school on the page (0 school-years reached twice)
-  value checks of the join (files the map was not built from): the 2021-22 federal graduation rate against DOMO's on 388 high schools, r = 0.906, medians 90.9 and 90.8; attendance against DOMO's chronic absence on 4,979 school-years, r = -0.874; the report card's absenteeism count against DOMO's chronic absence on 467 schools, r = 0.196 (means 3.8 and 27.4: a different count)
+  value checks of the join (files the map was not built from): the 2021-22 federal graduation rate against DOMO's on 388 high schools, r = 0.906, medians 90.9 and 90.8; attendance against DOMO's chronic absence on 6,612 school-years, r = -0.863; the report card's absenteeism count against DOMO's chronic absence on 467 schools, r = 0.196 (means 3.8 and 27.4: a different count)
   rows gain: attendance_rate on 20,191 school-year-bands (83 Leader in Me schools ever), acc_points on 4,385 school-year-bands (20 Leader in Me schools ever); 0 schools had no band to sit in; 27 exclusively virtual schools kept out of the attendance rows
   card: 8 Indiana measures, each group on each year's own membership
     card line attendance_rate: 9 Leader in Me points, latest 2026 n=59 (94.72)
@@ -94,15 +101,15 @@ building matched pairs, inside each band ...
   roster: 47 counted, 39 exited, 6 not counted yet, 15 not counted
 best-performing schools: 12 of 60 counted schools, 57 measures in 13 outcomes
 
-wrote in_payload.json  (45.3 MB, 74,367 rows) · page kind full (57 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote in_payload.json  (45.6 MB, 74,367 rows) · page kind full (57 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py in_payload.json IN_Dashboard.html IN_Methods.html
-payload 45.3 MB -> 2.90 MB gzip
-IN_Dashboard.html: 4103 KB
-IN_Methods.html: 67 KB
+payload 45.6 MB -> 2.93 MB gzip
+IN_Dashboard.html: 4131 KB
+IN_Methods.html: 69 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state IN --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IN_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state IN --work /tmp/work2/IN
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -196,7 +203,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.5s]
+ok   load time is workable  [1.2s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -231,7 +238,7 @@ ok   the matched toggle re-renders the headline  [In Indiana schools (matched to
 ok   the matched view shrinks or equals the Leader in Me count  [31 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   School City of Mishawaka generates cards or says there is nothing to report  [7 cards]
+ok   School City of Mishawaka generates cards or says there is nothing to report  [9 cards]
 ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.8433415547812835, 'n1': 57, 'n2': 1548}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
@@ -253,9 +260,9 @@ ok   the MRA view downloads one row per school, year and measure  [3,841 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [182,097 bytes]
 ok   the pptx export is named for the state and chart  [IN_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Indiana_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [184,155 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [184,720 bytes]
 ok   the docx export is named for the state and chart  [IN_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Indiana_schools.docx]
-ok   the research pack downloads with its sections  [31,464 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [31,602 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Indiana schools like Fort Wayne Community Schools’, between 2021-22 and 2025-26, Leader in Me schools rose 1.7% on Me]
 ok   the look-alike box reports both counts or says why not  [Schools like Fort Wayne Community Schools’: 10 Leader in Me schools and 308 comparison schools look like Fort Wayne Community Schools’ 48 schools with results i]
@@ -303,7 +310,7 @@ ok   a statewide jump is flagged on the methods page
 175 of 175 checks pass · 1 skipped
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/in_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IN_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/in_core_verify.py --work /tmp/work2/IN
 
 Indiana's own measures
 --------------------------------------------------------------------------
@@ -313,7 +320,7 @@ ok   the name-within-corporation join agrees with NCES's id wherever both speak 
 ok   the state files' own school name agrees with DOMO's on nearly every crosswalked id  [1,918 of 1,928]
 ok   every Leader in Me school the crosswalk cannot reach is named on the methods page  [0 unreached]
 ok   the value check the map was not built from holds: the 2021-22 federal graduation rate tracks DOMO's  [r = 0.906 on 388 high schools, medians 90.9 and 90.8]
-ok   attendance runs opposite to DOMO's chronic absence on the same school-years  [r = -0.874 on 4979 school-years]
+ok   attendance runs opposite to DOMO's chronic absence on the same school-years  [r = -0.863 on 6612 school-years]
 ok   a state id under two federal ids is settled by year, never joined twice in one year  [{'attendance': 0, 'state_grades': 0, 'federal': 0, 'report_card_2022': 0}]
 ok   the state ids on the page are the crosswalk's  [1,912 of 1,913 schools with a year before the newest (1,991 on the page)]
 ok   Leader in Me attendance rates for 2024-25 equal the state's own sheet (to the hundredth)  [81 of 81 schools]

@@ -2,7 +2,7 @@
  "state": "FL",
  "name": "Florida",
  "folder": "florida",
- "built": "2026-11-23",
+ "built": "2026-12-10",
  "seconds": 125,
  "builder": "build_payload_core.py",
  "page_kind": "full",
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/FL_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/FL/data/Subjects_Tests_FINAL (8).csv",
    "rows": 301734
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/FL_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 3161
+   "path": "/tmp/work2/FL/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 3187
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/FL_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 31705
+   "path": "/tmp/work2/FL/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 32036
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/FL_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/FL/data/All MRA Surveys.csv",
    "rows": 450
   }
  },
@@ -133,7 +133,7 @@
  },
  "extras_module": "fl_core_extras",
  "verified": true,
- "dashboard_bytes": 4734481,
+ "dashboard_bytes": 4759217,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -194,7 +194,7 @@
     "2023": 15200,
     "2024": 15325,
     "2025": 15382,
-    "2026": 15315
+    "2026": 15329
    }
   },
   "chronic_absent": {
@@ -207,7 +207,8 @@
     "2022": 15364,
     "2023": 15612,
     "2024": 15735,
-    "2025": 15466
+    "2025": 15850,
+    "2026": 15742
    }
   },
   "grad_rate": {
@@ -475,14 +476,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 35,
-  "in_the_process": 33,
+  "qualified": 38,
+  "in_the_process": 36,
   "lapsed_on_the_list": 2,
   "reviewed": 185,
   "measures": 58,
   "outcomes": 19,
-  "improved_every_year": 6,
+  "improved_every_year": 5,
   "lapsed_longer_ago": 117
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

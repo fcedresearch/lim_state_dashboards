@@ -1,23 +1,30 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state AR --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AR_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AR_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras ar_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state AR --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/AR --data /tmp/work2/AR/data --cache /tmp/limcache --extras ar_core_extras
 reading the core for Arkansas ...
 [core] subjects: 130,319 school rows kept; dropped 90,391 rows with no school id and 2,985 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 75 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 726 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2026': 1}
 [core] comparison schools: 8,747 rows
 [core] comparison: 2 rows set aside for 1 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2026': 881, '2025': 6}
 [core] MRA surveys: 72 rows
   newest-year like-for-like: 3 grade-test pairs not in the state's newest file; 16 rows at 5 schools left out of that year
   subject rows added from the state's own file: 7,540 (Arkansas 2025-26 ATLAS results (Arkansas DESE))
-  subject rows 137,859 · roster rows 726 (75 schools) · comparison rows 8,745 (1067 schools) · MRA surveys 72
+  subject rows 137,859 · roster rows 727 (75 schools) · comparison rows 9,631 (1067 schools) · MRA surveys 72
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 488, 'Stand Score MIDD': 326, 'Stand Score HIGH': 292, 'Chronic Absence': 0, 'Grad Rate': 6}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 881, '2025': 6}
   exits: 69 of 75 roster schools carry an expiration date; 30 past it by more than 30 days (exited), 0 inside the grace window, 39 in the future, 6 undated (6 with a start date)
   1,140 schools · 273 districts
   1 roster schools have comparison-export rows after their roster years (DOMO's own flag says they left): read as exited after [2017]
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 462, 'Stand Score MIDD': 317, 'Stand Score HIGH': 278, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 858}
+[core] AR roster: 727 rows -> LIM Schools (Current_Active) (11).csv
+[core] AR comparison: 9,602 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 9,335 school-years with test rows: new {'Stand Score ELEM': 462, 'Stand Score MIDD': 317, 'Stand Score HIGH': 278, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   41,135 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 231 of 750 reviewed
   no start date: 0 schools · dated exits: 27 (school-years after an exit with rows: 66) · aggregate 'All grades' rows used 6, skipped 1
@@ -76,9 +83,9 @@ folding in Arkansas's own measures (ar_core_extras) ...
     workforce 2020: MSI_Workforce_Stability_Index_Schools_2019-20.xlsx
     workforce 2021: MSI_Workforce_Stability_Index_Schools_2020-21.xlsx
     workforce 2023: MSI_Workforce_Stability_Index_Schools_2022-23.xlsx
-    NCES directory: 1,291 federal-to-state id pairs for Arkansas from 8 CCD files (2016-17 to 2023-24), cached
-    discipline: 13,836 school-years read from 13 workbooks, cached in cache/
-    OEP workbooks: 10,501 school-years read from 12 workbooks, cached in cache/
+    NCES directory: 1,291 federal-to-state id pairs from the cache (8 CCD files unchanged)
+    discipline: 13,836 rows from the cache (13 files unchanged)
+    OEP workbooks: 10,501 rows from the cache (12 files unchanged)
   attendance: 16,923 school-years, 2010-11 to 2025-26; 242 rates at or above 99.9% read as unreported
   discipline: 13,836 school-years, 2013-14 to 2025-26; 1080 blank rows read as unreported
   workforce: 6,352 school-years, 2016-17 to 2022-23 (2016-17 2017-2021, 2017-18 2017-2021, 2018-19 2017-2021, 2019-20 2017-2021, 2020-21 2017-2021, 2022-23 2023); 16 attrition shares above 100% read as unreported
@@ -175,14 +182,14 @@ best-performing schools: 2 of 45 counted schools, 67 measures in 19 outcomes
 payload carried NaN or infinite values; written as null
 
 wrote ar_payload.json  (31.1 MB, 42,215 rows) · page kind full (40 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py ar_payload.json AR_Dashboard.html AR_Methods.html
 payload 31.1 MB -> 2.76 MB gzip
-AR_Dashboard.html: 3912 KB
-AR_Methods.html: 67 KB
+AR_Dashboard.html: 3920 KB
+AR_Methods.html: 68 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state AR --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AR_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state AR --work /tmp/work2/AR
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -278,7 +285,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.6s]
+ok   load time is workable  [0.5s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -338,9 +345,9 @@ ok   the MRA view downloads one row per school, year and measure  [1,866 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [211,579 bytes]
 ok   the pptx export is named for the state and chart  [AR_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Arkansas_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [214,097 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [214,662 bytes]
 ok   the docx export is named for the state and chart  [AR_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Arkansas_schools.docx]
-ok   the research pack downloads with its sections  [42,182 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [42,246 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [6 vs 6]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [Not enough schools match these filters to compare anything yet. Remove a filter on the left and it will come back.]
 ok   the look-alike box reports both counts or says why not  [Schools like Springdale School District’s: 3 Leader in Me schools and 52 comparison schools look like Springdale School District’s 29 schools with results in th]
@@ -385,7 +392,7 @@ ok   a statewide jump is flagged on the methods page
 177 of 177 checks pass · 1 skipped
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/ar_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/AR_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/ar_core_verify.py --work /tmp/work2/AR
 
 Arkansas's own measures
 --------------------------------------------------------------------------

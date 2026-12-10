@@ -1,21 +1,28 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state IA --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IA_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IA_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state IA --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/IA --data /tmp/work2/IA/data --cache /tmp/limcache
 reading the core for Iowa ...
 [core] subjects: 72,500 school rows kept; dropped 54,368 rows with no school id and 1,058 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 1 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 192 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 1,772 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 1, '2019': 1, '2020': 3, '2021': 3, '2022': 3, '2023': 4, '2024': 4, '2025': 4}
 [core] comparison schools: 9,592 rows
 [core] comparison: 10 rows set aside for 5 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 8, '2019': 11, '2020': 20, '2021': 18, '2022': 21, '2023': 27, '2024': 26, '2025': 33}
 [core] MRA surveys: 353 rows
-  subject rows 72,500 · roster rows 1,772 (192 schools) · comparison rows 9,582 (1112 schools) · MRA surveys 353
+  subject rows 72,500 · roster rows 1,795 (192 schools) · comparison rows 9,723 (1112 schools) · MRA surveys 353
   identity: Berg Middle School (Newton): 192061001221 -> 192061002240
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 1306, 'Grad Rate': 5}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2018': 8, '2019': 11, '2020': 20, '2021': 18, '2022': 21, '2023': 27, '2024': 26, '2025': 33}
   exits: 187 of 192 roster schools carry an expiration date; 44 past it by more than 30 days (exited), 0 inside the grace window, 143 in the future, 5 undated (4 with a start date)
   1,298 schools · 337 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 1120, 'Grad Rate': 2}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {}
+[core] IA roster: 1,772 rows -> LIM Schools (Current_Active) (11).csv
+[core] IA comparison: 9,582 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 10,191 school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 1120, 'Grad Rate': 2}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   30,800 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]
   Leader in Me school-years counted: 730 of 1728 reviewed
   no start date: 1 schools · dated exits: 23 (school-years after an exit with rows: 42) · aggregate 'All grades' rows used 0, skipped 0
@@ -30,17 +37,17 @@ building matched pairs, inside each band ...
   MRA: 327 surveys · 123 schools · 1037 sentinel values · 7 shells
   headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 141, 'comp_n': 916, 'lim_change': 4.03, 'comp_change': 4.26, 'p': 0.678} · without the 4 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 138, 'comp_n': 916, 'lim_change': 4.14, 'comp_change': 4.26, 'p': 0.832}
   roster: 128 counted, 44 exited, 19 not counted yet, 1 not counted
-best-performing schools: 17 of 131 counted schools, 45 measures in 9 outcomes
+best-performing schools: 21 of 131 counted schools, 45 measures in 9 outcomes
 
-wrote ia_payload.json  (14.1 MB, 30,800 rows) · page kind full (141 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote ia_payload.json  (14.2 MB, 30,800 rows) · page kind full (141 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py ia_payload.json IA_Dashboard.html IA_Methods.html
-payload 14.1 MB -> 0.75 MB gzip
-IA_Dashboard.html: 1302 KB
-IA_Methods.html: 46 KB
+payload 14.2 MB -> 0.76 MB gzip
+IA_Dashboard.html: 1309 KB
+IA_Methods.html: 47 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state IA --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IA_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state IA --work /tmp/work2/IA
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -128,7 +135,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.3s]
+ok   load time is workable  [0.4s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -157,7 +164,7 @@ ok   the matched toggle re-renders the headline  [In Iowa schools (matched to si
 ok   the matched view shrinks or equals the Leader in Me count  [89 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Des Moines Independent Community School District generates cards or says there is nothing to report  [6 cards]
+ok   Des Moines Independent Community School District generates cards or says there is nothing to report  [7 cards]
 ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.6819007445175076, 'n1': 141, 'n2': 916}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
@@ -179,9 +186,9 @@ ok   the MRA view downloads one row per school, year and measure  [9,127 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [195,710 bytes]
 ok   the pptx export is named for the state and chart  [IA_Percent_meeting_the_standard_year_by_year_Iowa_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [194,736 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [195,301 bytes]
 ok   the docx export is named for the state and chart  [IA_Percent_meeting_the_standard_year_by_year_Iowa_schools.docx]
-ok   the research pack downloads with its sections  [8,902 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'roster', 'school']]
+ok   the research pack downloads with its sections  [8,990 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'roster', 'school']]
 ok   the pack's Leader in Me count for the district is the page's  [9 vs 9]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Iowa schools like Dubuque Community School District’s, between 2021-22 and 2024-25, Leader in Me schools rose 4.2% on]
 ok   the look-alike box reports both counts or says why not  [Schools like Dubuque Community School District’s: 13 Leader in Me schools and 48 comparison schools look like Dubuque Community School District’s 19 schools wit]

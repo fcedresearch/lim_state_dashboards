@@ -2,8 +2,8 @@
  "state": "MI",
  "name": "Michigan",
  "folder": "michigan",
- "built": "2026-11-23",
- "seconds": 100,
+ "built": "2026-12-10",
+ "seconds": 101,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 90,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MI_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/MI/data/Subjects_Tests_FINAL (8).csv",
    "rows": 186446
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MI_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 2032
+   "path": "/tmp/work2/MI/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 2066
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MI_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 23811
+   "path": "/tmp/work2/MI/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 27516
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MI_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/MI/data/All MRA Surveys.csv",
    "rows": 198
   }
  },
@@ -71,7 +71,7 @@
  },
  "extras_module": "mi_core_extras",
  "verified": true,
- "dashboard_bytes": 5386467,
+ "dashboard_bytes": 5405611,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -177,7 +177,8 @@
     "2022": 8439,
     "2023": 10923,
     "2024": 11083,
-    "2025": 11274
+    "2025": 11274,
+    "2026": 7664
    }
   },
   "chronic_absent": {
@@ -645,14 +646,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 23,
+  "qualified": 22,
   "in_the_process": 16,
-  "lapsed_on_the_list": 7,
+  "lapsed_on_the_list": 6,
   "reviewed": 103,
   "measures": 52,
   "outcomes": 10,
   "improved_every_year": 5,
   "lapsed_longer_ago": 83
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

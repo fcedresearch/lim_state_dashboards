@@ -1,20 +1,27 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state IL --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IL_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IL_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras il_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state IL --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/IL --data /tmp/work2/IL/data --cache /tmp/limcache --extras il_core_extras
 reading the core for Illinois ...
 [core] subjects: 259,108 school rows kept; dropped 116,636 rows with no school id and 5,246 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 3 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 154 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 1,456 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 1, '2019': 1, '2020': 1, '2021': 1, '2022': 1, '2023': 1, '2024': 1, '2025': 1, '2026': 153}
 [core] comparison schools: 31,953 rows
 [core] comparison: 2 rows set aside for 1 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 30, '2019': 33, '2020': 42, '2021': 41, '2022': 40, '2023': 51, '2024': 52, '2025': 61, '2026': 3436}
 [core] MRA surveys: 158 rows
-  subject rows 259,108 · roster rows 1,456 (154 schools) · comparison rows 31,951 (3461 schools) · MRA surveys 158
+  subject rows 259,108 · roster rows 1,617 (154 schools) · comparison rows 35,576 (3461 schools) · MRA surveys 158
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
-  exits: 131 of 154 roster schools carry an expiration date; 53 past it by more than 30 days (exited), 1 inside the grace window, 77 in the future, 23 undated (20 with a start date)
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 1728, 'Stand Score MIDD': 1123, 'Stand Score HIGH': 619, 'Chronic Absence': 3777, 'Grad Rate': 699}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2018': 30, '2019': 33, '2020': 42, '2021': 41, '2022': 40, '2023': 51, '2024': 52, '2025': 61, '2026': 3436}
+  exits: 131 of 154 roster schools carry an expiration date; 54 past it by more than 30 days (exited), 0 inside the grace window, 77 in the future, 23 undated (20 with a start date)
   3,614 schools · 875 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {}
+[core] IL roster: 1,456 rows -> LIM Schools (Current_Active) (11).csv
+[core] IL comparison: 31,951 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 30,062 school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   109,652 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]
   Leader in Me school-years counted: 500 of 1386 reviewed
   no start date: 3 schools · dated exits: 34 (school-years after an exit with rows: 82) · aggregate 'All grades' rows used 1991, skipped 922
@@ -45,16 +52,16 @@ folding in Illinois's own measures (il_core_extras) ...
     teacher 2022: 2022-Report-Card-Additional-Teacher-Data-Set.xlsx (3841 rows)
     remediation 2017: 2017_remedial_Report_Card.xlsx (651 rows)
     remediation 2016: rc16-remediation-district-school-state.xlsx (592 rows)
-    set aside: RC15-layout.xlsx: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
-    set aside: rc17_assessment.zip: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
-    set aside: 2026-RC-Public-Data-Set.xlsx: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
-    set aside: rc15-assessment.zip: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
+    set aside: rc16_assessment.zip: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
     set aside: rc17.zip: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
-    set aside: RC16-layout.xlsx: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
-    set aside: RC17_layout.xlsx: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
+    set aside: 2026-RC-Public-Data-Set.xlsx: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
     set aside: rc16.zip: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
     set aside: rc15.zip: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
-    set aside: rc16_assessment.zip: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
+    set aside: RC16-layout.xlsx: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
+    set aside: RC17_layout.xlsx: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
+    set aside: rc15-assessment.zip: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
+    set aside: rc17_assessment.zip: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
+    set aside: RC15-layout.xlsx: the fixed-width 2014-15 to 2016-17 files and their layouts are not read (the 5Essentials detail files carry the survey for 2016 and 2017, and no other column of those years is on the page)
   report cards: 8 years (2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025); 30,812 school rows; chronic absenteeism on 29,436, teacher retention on 30,339, mobility on 27,916, 5Essentials Effective Leaders on 22,411, growth percentile on 17,008, discipline counts on 8,058
   climate files: 5,014 school rows for 2016, 2017; growth workbooks: 23,176 school-subject-years; additional teacher data: 3,841 schools; remediation reports: 1,243 school rows
   crosswalk: NCES's RCDTS code for each federal id, audited against the state files' own school names
@@ -79,18 +86,18 @@ building matched pairs, inside each band ...
   pairs 123  by band {'Primary': {'pairs': 71, 'unmatched': 0}, 'Secondary': {'pairs': 52, 'unmatched': 1}}
   MRA: 142 surveys · 62 schools · 424 sentinel values · 14 shells
   headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 84, 'comp_n': 3209, 'lim_change': 18.5, 'comp_change': 17.34, 'p': 0.173} · without the 20 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 65, 'comp_n': 3209, 'lim_change': 19.71, 'comp_change': 17.34, 'p': 0.015}
-  roster: 66 counted, 53 exited, 32 not counted yet, 3 not counted
+  roster: 65 counted, 54 exited, 32 not counted yet, 3 not counted
 best-performing schools: 17 of 76 counted schools, 58 measures in 18 outcomes
 
 wrote il_payload.json  (70.7 MB, 111,457 rows) · page kind full (84 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py il_payload.json IL_Dashboard.html IL_Methods.html
 payload 70.7 MB -> 4.81 MB gzip
-IL_Dashboard.html: 6577 KB
-IL_Methods.html: 63 KB
+IL_Dashboard.html: 6578 KB
+IL_Methods.html: 65 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state IL --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IL_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state IL --work /tmp/work2/IL
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -114,7 +121,7 @@ ok   the roster's '% White' is a count, not a percentage
 ok   one expiration date per roster school
 ok   every expiration date parsed
 ok   an expiration date that precedes the school's start date is set aside as stale, and counted  [0 stale]
-ok   the exit rule's counts recompute from the roster  [53 exited, 1 in grace, 77 future]
+ok   the exit rule's counts recompute from the roster  [54 exited, 0 in grace, 77 future]
 ok   the grace window is the 30 days Eve set
 ok   MRA exact-100 values were counted as sentinels  [27 composite cells at 100, 3 in 90-99.9]
 ok   name-and-city collisions between the two groups were handled (folded or kept apart)  [0 collisions]
@@ -136,11 +143,11 @@ ok   Year 0 rows carry no years-in-process credit  [145 Year 0 rows]
 ok   schools with no start date appear in neither group  [3 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
-ok   exited schools keep their true Leader in Me years  [46 exited schools with counted years]
-ok   the exit counts on the methods page match the rule  [53 exited (0 from DOMO's flags)]
+ok   exited schools keep their true Leader in Me years  [47 exited schools with counted years]
+ok   the exit counts on the methods page match the rule  [54 exited (0 from DOMO's flags)]
 ok   lim_exit carries every exited school and nothing else
 ok   the roster section lists every roster school once
-ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 66, 'exited': 53, 'not counted yet': 32, 'not counted': 3}]
+ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 65, 'exited': 54, 'not counted yet': 32, 'not counted': 3}]
 ok   an exited school's reason names its expiration and the grace rule, or DOMO's own flag
 ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
@@ -178,7 +185,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.0s]
+ok   load time is workable  [1.4s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -235,9 +242,9 @@ ok   the MRA view downloads one row per school, year and measure  [4,276 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [204,112 bytes]
 ok   the pptx export is named for the state and chart  [IL_Percent_meeting_the_standard_year_by_year_Illinois_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [205,865 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [206,430 bytes]
 ok   the docx export is named for the state and chart  [IL_Percent_meeting_the_standard_year_by_year_Illinois_schools.docx]
-ok   the research pack downloads with its sections  [235,495 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
+ok   the research pack downloads with its sections  [235,500 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
 ok   the pack's Leader in Me count for the district is the page's  [27 vs 27]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Illinois schools like School District U-46’s, between 2021-22 and 2024-25, Leader in Me schools rose 18.8% on Percent]
 ok   the look-alike box reports both counts or says why not  [Schools like School District U-46’s: 37 Leader in Me schools and 640 comparison schools look like School District U-46’s 53 schools with results in these years ]
@@ -284,7 +291,7 @@ ok   a statewide jump is flagged on the methods page
 169 of 169 checks pass
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/il_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/IL_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/il_core_verify.py --work /tmp/work2/IL
 
 Illinois's own measures
 --------------------------------------------------------------------------

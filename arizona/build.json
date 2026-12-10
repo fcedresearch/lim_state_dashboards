@@ -3,7 +3,7 @@
  "name": "Arizona",
  "folder": "arizona",
  "built": "2026-12-10",
- "seconds": 66,
+ "seconds": 76,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 79,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/tmp/work/AZ/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/AZ/data/Subjects_Tests_FINAL (8).csv",
    "rows": 151415
   },
   "roster": {
-   "path": "/tmp/work/AZ/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 1043
+   "path": "/tmp/work2/AZ/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 1149
   },
   "comparison": {
-   "path": "/tmp/work/AZ/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 15083
+   "path": "/tmp/work2/AZ/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 16533
   },
   "mra": {
-   "path": "/tmp/work/AZ/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/AZ/data/All MRA Surveys.csv",
    "rows": 126
   }
  },
@@ -71,7 +71,7 @@
  },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 1922665,
+ "dashboard_bytes": 1930069,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -126,7 +126,8 @@
     "2022": 5306,
     "2023": 7468,
     "2024": 4837,
-    "2025": 4822
+    "2025": 4822,
+    "2026": 3234
    }
   },
   "grad_rate": {

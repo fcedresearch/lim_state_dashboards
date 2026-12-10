@@ -1,23 +1,30 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state MI --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MI_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MI_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras mi_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state MI --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/MI --data /tmp/work2/MI/data --cache /tmp/limcache --extras mi_core_extras
 reading the core for Michigan ...
 [core] subjects: 186,446 school rows kept; dropped 121,352 rows with no school id and 5,170 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 5 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 201 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 2,032 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2017': 2, '2018': 2, '2019': 3, '2020': 3, '2021': 4, '2022': 4, '2023': 4, '2024': 5, '2025': 7}
 [core] comparison schools: 23,813 rows
 [core] comparison: 2 rows set aside for 1 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2017': 30, '2018': 55, '2019': 138, '2020': 172, '2021': 159, '2022': 177, '2023': 172, '2024': 182, '2025': 231, '2026': 2423}
 [core] MRA surveys: 198 rows
   newest-year like-for-like: 4 grade-test pairs not in the state's newest file; 1,225 rows at 226 schools left out of that year
   subject rows added from the state's own file: 16,277 (Michigan 2025-26 M-STEP and PSAT 8/9 results (MI School Data))
-  subject rows 202,723 · roster rows 2,032 (201 schools) · comparison rows 23,811 (3015 schools) · MRA surveys 198
+  subject rows 202,723 · roster rows 2,066 (201 schools) · comparison rows 27,516 (3015 schools) · MRA surveys 198
   identity: Carleton Elementary School (Detroit): 261200004880 -> 260110304880
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
-  exits: 166 of 201 roster schools carry an expiration date; 104 past it by more than 30 days (exited), 2 inside the grace window, 60 in the future, 35 undated (30 with a start date)
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 1475, 'Stand Score MIDD': 887, 'Stand Score HIGH': 786, 'Chronic Absence': 1053, 'Grad Rate': 811}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2017': 30, '2018': 55, '2019': 138, '2020': 172, '2021': 159, '2022': 177, '2023': 172, '2024': 182, '2025': 231, '2026': 2423}
+  exits: 166 of 201 roster schools carry an expiration date; 105 past it by more than 30 days (exited), 1 inside the grace window, 60 in the future, 35 undated (30 with a start date)
   3,214 schools · 854 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 1403, 'Stand Score MIDD': 782, 'Stand Score HIGH': 149, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1798}
+[core] MI roster: 2,032 rows -> LIM Schools (Current_Active) (11).csv
+[core] MI comparison: 25,609 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 25,371 school-years with test rows: new {'Stand Score ELEM': 1403, 'Stand Score MIDD': 782, 'Stand Score HIGH': 149, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   107,796 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 1133 of 2010 reviewed
   no start date: 5 schools · dated exits: 83 (school-years after an exit with rows: 244) · aggregate 'All grades' rows used 0, skipped 0
@@ -31,18 +38,18 @@ building matched pairs, inside each band ...
   pairs 135  by band {'Primary': {'pairs': 104, 'unmatched': 1}, 'Secondary': {'pairs': 31, 'unmatched': 0}}
   MRA: 185 surveys · 67 schools · 601 sentinel values · 10 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 90, 'comp_n': 1639, 'lim_change': -0.64, 'comp_change': -0.42, 'p': 0.781} · without the 30 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 68, 'comp_n': 1639, 'lim_change': -0.15, 'comp_change': -0.42, 'p': 0.767}
-  roster: 84 counted, 104 exited, 8 not counted yet, 5 not counted
-best-performing schools: 23 of 103 counted schools, 52 measures in 10 outcomes
+  roster: 83 counted, 105 exited, 8 not counted yet, 5 not counted
+best-performing schools: 22 of 103 counted schools, 52 measures in 10 outcomes
 
-wrote mi_payload.json  (56.1 MB, 107,796 rows) · page kind full (90 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote mi_payload.json  (56.3 MB, 107,796 rows) · page kind full (90 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py mi_payload.json MI_Dashboard.html MI_Methods.html
-payload 56.1 MB -> 3.79 MB gzip
-MI_Dashboard.html: 5260 KB
-MI_Methods.html: 53 KB
+payload 56.3 MB -> 3.81 MB gzip
+MI_Dashboard.html: 5279 KB
+MI_Methods.html: 55 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state MI --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MI_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state MI --work /tmp/work2/MI
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -66,7 +73,7 @@ ok   the roster's '% White' is a count, not a percentage
 ok   one expiration date per roster school
 ok   every expiration date parsed
 ok   an expiration date that precedes the school's start date is set aside as stale, and counted  [0 stale]
-ok   the exit rule's counts recompute from the roster  [104 exited, 2 in grace, 60 future]
+ok   the exit rule's counts recompute from the roster  [105 exited, 1 in grace, 60 future]
 ok   the grace window is the 30 days Eve set
 ok   MRA exact-100 values were counted as sentinels  [48 composite cells at 100, 2 in 90-99.9]
 ok   name-and-city collisions between the two groups were handled (folded or kept apart)  [1 collisions]
@@ -88,11 +95,11 @@ ok   Year 0 rows carry no years-in-process credit  [65 Year 0 rows]
 ok   schools with no start date appear in neither group  [5 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
-ok   exited schools keep their true Leader in Me years  [101 exited schools with counted years]
-ok   the exit counts on the methods page match the rule  [104 exited (0 from DOMO's flags)]
+ok   exited schools keep their true Leader in Me years  [102 exited schools with counted years]
+ok   the exit counts on the methods page match the rule  [105 exited (0 from DOMO's flags)]
 ok   lim_exit carries every exited school and nothing else
 ok   the roster section lists every roster school once
-ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'exited': 104, 'counted': 84, 'not counted yet': 8, 'not counted': 5}]
+ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'exited': 105, 'counted': 83, 'not counted yet': 8, 'not counted': 5}]
 ok   an exited school's reason names its expiration and the grace rule, or DOMO's own flag
 ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
@@ -137,7 +144,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.2s]
+ok   load time is workable  [1.0s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -191,9 +198,9 @@ ok   the MRA view downloads one row per school, year and measure  [5,001 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [170,968 bytes]
 ok   the pptx export is named for the state and chart  [MI_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Michigan_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [170,609 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [171,174 bytes]
 ok   the docx export is named for the state and chart  [MI_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Michigan_schools.docx]
-ok   the research pack downloads with its sections  [26,253 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
+ok   the research pack downloads with its sections  [26,300 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
 ok   the pack's Leader in Me count for the district is the page's  [3 vs 3]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Michigan schools like Detroit Public Schools Community District’s, between 2021-22 and 2025-26, Leader in Me schools ]
 ok   the look-alike box reports both counts or says why not  [Schools like Detroit Public Schools Community District’s: 35 Leader in Me schools and 430 comparison schools look like Detroit Public Schools Community District]
@@ -240,11 +247,11 @@ ok   the undated schools are listed by name in the payload
 173 of 173 checks pass
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/mi_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MI_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/mi_core_verify.py --work /tmp/work2/MI
 
 Michigan's own files
 --------------------------------------------------------------------------
-ok   the prepared 2025-26 file is in data/  [/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/MI_A/data/mi_2026_subjects.csv]
+ok   the prepared 2025-26 file is in data/  [/tmp/work2/MI/data/mi_2026_subjects.csv]
 ok   the prepared file is 2025-26 grades 3-8 reading and math and grades 5 and 8 science and social studies only  [17,502 rows, 2,200 schools; 13,302 reading and math, 4,200 science and social studies]
 ok   the prepared file has no school-grade-subject twice
 ok   every prepared value is between 0 and 100

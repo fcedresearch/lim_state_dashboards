@@ -1,24 +1,31 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/build_payload_core.py --state LA --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/LA_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/LA_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras la_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state LA --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/LA --data /tmp/work2/LA/data --cache /tmp/limcache --extras la_core_extras
 reading the core for Louisiana ...
 [core] subjects: 113,889 school rows kept; dropped 15,888 rows with no school id and 2,737 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 200 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 2,000 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2019': 2, '2021': 2, '2022': 3, '2023': 3, '2024': 3, '2025': 3, '2026': 4}
 [core] comparison schools: 9,732 rows
 [core] comparison: 8 rows set aside for 4 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2019': 11, '2021': 15, '2022': 18, '2023': 22, '2024': 48, '2025': 62, '2026': 970}
 [core] MRA surveys: 225 rows
   subject rows added from the state's own file: 8,631 (Louisiana 2025-26 LEAP results (Louisiana Department of Education))
-  subject rows 122,520 · roster rows 2,000 (200 schools) · comparison rows 9,724 (1194 schools) · MRA surveys 225
+  subject rows 122,520 · roster rows 2,020 (200 schools) · comparison rows 10,850 (1194 schools) · MRA surveys 225
   identity: Pontchartrain Elementary School (Mandeville): 220165000400 -> 220165010400
   identity: Tchefuncte Middle School (Mandeville): 220165000403 -> 220165010403
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 692, 'Stand Score MIDD': 460, 'Stand Score HIGH': 327, 'Chronic Absence': 1312, 'Grad Rate': 239}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2019': 11, '2021': 15, '2022': 18, '2023': 22, '2024': 48, '2025': 62, '2026': 970}
   exits: 182 of 200 roster schools carry an expiration date; 108 past it by more than 30 days (exited), 0 inside the grace window, 74 in the future, 18 undated (18 with a start date)
   1,385 schools · 190 districts
   3 roster schools have comparison-export rows after their roster years (DOMO's own flag says they left): read as exited after [2017]
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 629, 'Stand Score MIDD': 427, 'Stand Score HIGH': 315, 'Chronic Absence': 1041, 'Grad Rate': 212}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 948}
+[core] LA roster: 2,000 rows -> LIM Schools (Current_Active) (11).csv
+[core] LA comparison: 10,672 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 11,306 school-years with test rows: new {'Stand Score ELEM': 629, 'Stand Score MIDD': 427, 'Stand Score HIGH': 315, 'Chronic Absence': 1041, 'Grad Rate': 212}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   47,484 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 806 of 2000 reviewed
   no start date: 0 schools · dated exits: 100 (school-years after an exit with rows: 212) · aggregate 'All grades' rows used 0, skipped 2
@@ -28,21 +35,21 @@ applying the cleaning rules ...
   statewide jump: Math 2018->2019: 72.3 -> 63.6 (-8.8)
 folding in Louisiana's own measures (la_core_extras) ...
   state files: School Performance Scores_LA 11, Academic Growth_LA 7, Attendance_LA 14, Discipline_LA 11, Cohort Credentials_LA 10, Postsecondary Enrollment_LA 17, CCR_LA 12; 53 files set aside (subgroup, scholarship, simulation, AP, ACT subgroup)
-    NCES directory: 1,542 federal-to-site id pairs for Louisiana from 8 CCD files (2016-17 to 2023-24), cached
-    attendance: 16,230 site-years from 14 files, cached
-    discipline: 15,493 site-years from 11 files, cached
-    SPS: 12,598 site-years from 11 files, cached
-    LEAP progress: 9,555 site-years from 7 files, cached
-    cohort graduation: 3,523 site-years from 10 files, cached
-    college enrollment: 3,123 site-years from 17 files, cached
-    ACT: 3,822 site-years from 12 files, cached
+    NCES directory: 1,542 federal-to-site id pairs from the cache (8 CCD files unchanged)
+    attendance: 16,230 site-years from the cache (14 files unchanged)
+    discipline: 15,493 site-years from the cache (11 files unchanged)
+    SPS: 12,598 site-years from the cache (11 files unchanged)
+    LEAP progress: 9,555 site-years from the cache (7 files unchanged)
+    cohort graduation: 3,523 site-years from the cache (10 files unchanged)
+    college enrollment: 3,123 site-years from the cache (17 files unchanged)
+    ACT: 3,822 site-years from the cache (12 files unchanged)
   attendance 2014-15 to 2025-26 (excluded by name: 2014-15 a ceiling on 43.4% of sites; 2020-21 a copy of 2018-19 (100.0% of 1,367 sites identical)); discipline 2014-15 to 2024-25 (excluded by name: the 2014-15 discipline file masks every count within ten students and writes every rate under 5% as '<5%' (762 of 1,426 sites carry no out-of-school rate)); SPS 2015 to 2025; LEAP progress 2018 to 2025; cohort classes of 2016 to 2025; college classes of 2016 to 2024; ACT classes of 2015 to 2025
   crosswalk: NCES's site code for each federal id, audited against the state files' own names
     1,358 of 1,385 schools carry a site code (ccd 1319, name 35, name (renumbered predecessor) 4); Leader in Me 200 of 200, comparison 1,158 of 1,185; 1,358 appear in at least one Louisiana file
     names: the state files' own site name agrees with DOMO's on 1,355 of 1,358 crosswalked schools, the system name with the page's district on 1,296 of 1,325; 0 pairs re-pointed to a folded id; 0 shared sites settled; 39 schools joined by name alone, 19 refused
-  value check of the join (files the map was not built from): the state's cohort graduation rate equals DOMO's within 0.06 on 100.0% of 1,345 school-years (2017-18, 2018-19, 2021-22, 2022-23, 2023-24, 2024-25); DOMO carries a value on 0 of the 619 cells the state writes '>95'; the attendance rate against DOMO's chronic absence on 5,548 school-years, r = -0.94
+  value check of the join (files the map was not built from): the state's cohort graduation rate equals DOMO's within 0.06 on 100.0% of 1,345 school-years (2017-18, 2018-19, 2021-22, 2022-23, 2023-24, 2024-25); DOMO carries a value on 0 of the 619 cells the state writes '>95'; the attendance rate against DOMO's chronic absence on 6,589 school-years, r = -0.938
   rows gain: attendance_rate on 14,559 school-year-bands (189 Leader in Me schools ever), pct_oss on 13,029 school-year-bands (185 Leader in Me schools ever), pct_iss on 13,029 school-year-bands (185 Leader in Me schools ever), sps on 9,267 school-year-bands (177 Leader in Me schools ever), progress_index on 9,246 school-year-bands (177 Leader in Me schools ever), college_enroll on 2,170 school-year-bands (21 Leader in Me schools ever); 0 school-years had no band to sit in
-  graduation fill (only where DOMO has none): 2015-16 255 high schools (46 '>95' cells left blank, as DOMO leaves them); 2016-17 246 high schools (59 '>95' cells left blank, as DOMO leaves them); DOMO's own years (2017-18, 2018-19, 2021-22, 2022-23, 2023-24, 2024-25) are untouched
+  graduation fill (only where DOMO has none): 2015-16 255 high schools (46 '>95' cells left blank, as DOMO leaves them); 2016-17 246 high schools (59 '>95' cells left blank, as DOMO leaves them); DOMO's own years (2017-18, 2018-19, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26) are untouched
   card: 10 Louisiana measures, each group on each year's own membership
   reach: attendance 200 of 200 Leader in Me and 1,116 of 1,185 comparison schools; discipline 200 of 200 Leader in Me and 1,113 of 1,185 comparison schools; sps 200 of 200 Leader in Me and 1,065 of 1,185 comparison schools; growth 199 of 200 Leader in Me and 1,081 of 1,185 comparison schools; cohort 24 of 200 Leader in Me and 314 of 1,185 comparison schools; postsec 27 of 200 Leader in Me and 321 of 1,185 comparison schools; act 27 of 200 Leader in Me and 334 of 1,185 comparison schools
   per-school records for the pack: 14,494 school-years
@@ -55,18 +62,18 @@ building matched pairs, inside each band ...
   MRA: 210 surveys · 100 schools · 613 sentinel values · 15 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 87, 'comp_n': 917, 'lim_change': 0.8, 'comp_change': 2.69, 'p': 0.035} · without the 18 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 76, 'comp_n': 917, 'lim_change': 0.29, 'comp_change': 2.69, 'p': 0.009}
   roster: 84 counted, 111 exited, 5 not counted yet, 0 not counted
-best-performing schools: 7 of 95 counted schools, 62 measures in 18 outcomes
+best-performing schools: 9 of 95 counted schools, 62 measures in 19 outcomes
 payload carried NaN or infinite values; written as null
 
-wrote la_payload.json  (29.7 MB, 48,722 rows) · page kind full (87 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote la_payload.json  (29.9 MB, 48,722 rows) · page kind full (87 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py la_payload.json LA_Dashboard.html LA_Methods.html
-payload 29.7 MB -> 1.74 MB gzip
-LA_Dashboard.html: 2588 KB
-LA_Methods.html: 68 KB
+payload 29.9 MB -> 1.75 MB gzip
+LA_Dashboard.html: 2602 KB
+LA_Methods.html: 70 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/verify_core.py --state LA --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/LA_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state LA --work /tmp/work2/LA
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -154,7 +161,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.5s]
+ok   load time is workable  [0.7s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -212,9 +219,9 @@ ok   the MRA view downloads one row per school, year and measure  [5,452 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [184,431 bytes]
 ok   the pptx export is named for the state and chart  [LA_Percent_meeting_the_standard_year_by_year_Louisiana_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [188,014 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [188,579 bytes]
 ok   the docx export is named for the state and chart  [LA_Percent_meeting_the_standard_year_by_year_Louisiana_schools.docx]
-ok   the research pack downloads with its sections  [31,474 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [31,642 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [8 vs 8]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Louisiana schools like Livingston Parish’s, between 2021-22 and 2025-26, Leader in Me schools rose 0.9% on Percent me]
 ok   the look-alike box reports both counts or says why not  [Schools like Livingston Parish’s: 23 Leader in Me schools and 110 comparison schools look like Livingston Parish’s 41 schools with results in these years (each ]
@@ -261,7 +268,7 @@ ok   a statewide jump is flagged on the methods page
 170 of 170 checks pass
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Build/states/la_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/LA_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/la_core_verify.py --work /tmp/work2/LA
 
 Louisiana's own measures
 --------------------------------------------------------------------------
@@ -270,14 +277,14 @@ ok   every reached Leader in Me school appears in at least one Louisiana file  [
 ok   the crosswalk is anchored on NCES's own id pairs (one site per federal id, shared only with a renumbered predecessor)  [1,319 NCES pairs of 1,358 reached; 4 sites shared with a renumbered predecessor]
 ok   the second-way audit: the state files' own school names agree with DOMO's on nine crosswalked schools in ten  [1,355 of 1,358]
 ok   the value check: the state's cohort graduation rate equals DOMO's on the same school-years  [100.0% of 1,345 within 0.06]
-ok   the value check: the state's attendance rate runs against DOMO's chronic absence  [r = -0.94 on 5,548]
+ok   the value check: the state's attendance rate runs against DOMO's chronic absence  [r = -0.938 on 6,589]
 ok   the Louisiana row measures are offered on the page  [attendance_rate, college_enroll, pct_iss, pct_oss, progress_index, sps]
+ok   pct_iss is carried by counted school-years  [37,893 rows]
 ok   attendance_rate is carried by counted school-years  [41,617 rows]
-ok   pct_oss is carried by counted school-years  [37,893 rows]
 ok   progress_index is carried by counted school-years  [26,016 rows]
 ok   sps is carried by counted school-years  [26,058 rows]
 ok   college_enroll is carried by counted school-years  [9,618 rows]
-ok   pct_iss is carried by counted school-years  [37,893 rows]
+ok   pct_oss is carried by counted school-years  [37,893 rows]
 ok   the look-alike behavior measure is the out-of-school suspension rate
 ok   the excluded attendance years are the ceiling year and the copied year  [[2015, 2021]]
 ok   the excluded discipline year is the masked 2014-15 file  [[2015]]
@@ -295,7 +302,7 @@ ok   Graduates earning a Basic or Advanced credential: no excluded or closure ye
 ok   Graduates enrolled in college the first fall: no excluded or closure year on the card  [years [2016, 2017, 2018, 2019, 2022, 2023, 2024]]
 ok   College enrollees still enrolled a year later: no excluded or closure year on the card  [years [2016, 2017, 2018, 2019, 2022, 2023]]
 ok   ACT composite score: no excluded or closure year on the card  [years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]]
-ok   the graduation fill touches only class years DOMO lacks  [filled [2016, 2017]; DOMO [2018, 2019, 2022, 2023, 2024, 2025]]
+ok   the graduation fill touches only class years DOMO lacks  [filled [2016, 2017]; DOMO [2018, 2019, 2022, 2023, 2024, 2025, 2026]]
 ok   DOMO's own graduation years are untouched (they equal the state's file, as they did before the fill)  [1345 of 1345]
 ok   the filled years carry the state's own rate  [499 school-years]
 ok   a cell the state writes '>95' carries no value in the rows (read as DOMO reads it)  [0 of 845 carry a value]

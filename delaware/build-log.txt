@@ -1,22 +1,29 @@
 
-$ python3 /sessions/rcw-01ehwqywxlytjqdyq95p59b6/mnt/State Data Files/Build/build_payload_core.py --state DE --core /sessions/rcw-01ehwqywxlytjqdyq95p59b6/mnt/State Data Files/Core --out /tmp/work/DE --data /tmp/work/DE/data --cache /tmp/limcache --extras de_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state DE --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/DE --data /tmp/work2/DE/data --cache /tmp/limcache --extras de_core_extras
 reading the core for Delaware ...
 [core] subjects: 11,474 school rows kept; dropped 4,587 rows with no school id and 358 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 37 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 374 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {}
 [core] comparison schools: 1,312 rows
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2016': 2, '2017': 5, '2018': 6, '2019': 7, '2020': 1, '2021': 10, '2022': 10, '2023': 10, '2024': 11, '2025': 11, '2026': 141}
 [core] MRA surveys: 82 rows
   newest-year like-for-like: 2 grade-test pairs not in the state's newest file; 59 rows at 11 schools left out of that year
   subject rows added from the state's own file: 1,514 (Delaware 2025-26 Smarter Balanced reading and math, and DeSSA science and social studies (Delaware Open Data Portal))
-  subject rows 12,988 · roster rows 374 (37 schools) · comparison rows 1,312 (163 schools) · MRA surveys 82
+  subject rows 12,988 · roster rows 374 (37 schools) · comparison rows 1,526 (163 schools) · MRA surveys 82
   subject labels excluded (not achievement tests): ['Essay']
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 105, 'Stand Score MIDD': 57, 'Stand Score HIGH': 41, 'Chronic Absence': 72, 'Grad Rate': 73}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2016': 2, '2017': 5, '2018': 6, '2019': 7, '2020': 1, '2021': 10, '2022': 10, '2023': 10, '2024': 11, '2025': 11, '2026': 141}
   exits: 34 of 37 roster schools carry an expiration date; 19 past it by more than 30 days (exited), 0 inside the grace window, 15 in the future, 3 undated (3 with a start date)
   200 schools · 46 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 88, 'Stand Score MIDD': 56, 'Stand Score HIGH': 41, 'Chronic Absence': 0, 'Grad Rate': 63}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 141}
+[core] DE roster: 374 rows -> LIM Schools (Current_Active) (11).csv
+[core] DE comparison: 1,453 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 1,642 school-years with test rows: new {'Stand Score ELEM': 88, 'Stand Score MIDD': 56, 'Stand Score HIGH': 41, 'Chronic Absence': 0, 'Grad Rate': 63}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   5,794 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 170 of 370 reviewed
   no start date: 0 schools · dated exits: 17 (school-years after an exit with rows: 36) · aggregate 'All grades' rows used 0, skipped 0
@@ -27,8 +34,8 @@ folding in Delaware's own measures (de_core_extras) ...
   state files (Delaware Open Data exports, all-students school rows):
     NCES directory: 250 federal-to-state id triples from the cache (8 CCD files unchanged)
     attendance: 2,428 school-years from the cache (Student_Attendance_crb4-kdc7_school-level_all-students.csv unchanged)
-    discipline: 2,235 school-years for 240 schools (2014-15 to 2024-25) from Student_Discipline_yr4w-jdi4_school-level_all-students.csv (all-students trim); the published rate rebuilds from the counts on 4471 of 4471 reported rows; the smallest published count is 5 students, so a redacted row is fewer than five; cached
-    educator mobility: 2,636 school-years for 270 schools (2014-15 to 2024-25) from Educator_Mobility_jdcc-w6wr_school-level_all-students.csv (all-students trim); the N-year base totals agree with the one-year row N-1 years earlier on 2027 of 2143, 2005 of 2143, 1519 of 1899, 1272 of 1423 pairs, so the School Year is the year retained into; shell years 2023-24; 17 exact zeros read as unreported; cached
+    discipline: 2,235 school-years from the cache (Student_Discipline_yr4w-jdi4_school-level_all-students.csv unchanged)
+    educator mobility: 2,636 school-years from the cache (Educator_Mobility_jdcc-w6wr_school-level_all-students.csv unchanged)
     growth: 736 school-years from the cache (Student_Growth_kqmb-6xbs.csv unchanged)
   crosswalk: NCES's state district and school codes for each federal id, audited against the state files' own names within district
     200 of 200 schools carry a state school code (199 from NCES's directory, 1 by name within district); Leader in Me 37 of 37, comparison 163 of 163; 199 appear in at least one Delaware file
@@ -56,15 +63,15 @@ building matched pairs, inside each band ...
   roster: 16 counted, 19 exited, 2 not counted yet, 0 not counted
 best-performing schools: 2 of 18 counted schools, 56 measures in 16 outcomes
 
-wrote de_payload.json  (4.9 MB, 6,100 rows) · page kind descriptive (16 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote de_payload.json  (5.0 MB, 6,100 rows) · page kind descriptive (16 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py de_payload.json DE_Dashboard.html DE_Methods.html
-payload 4.9 MB -> 0.39 MB gzip
-DE_Dashboard.html: 829 KB
-DE_Methods.html: 66 KB
+payload 5.0 MB -> 0.39 MB gzip
+DE_Dashboard.html: 831 KB
+DE_Methods.html: 68 KB
 
-$ python3 /sessions/rcw-01ehwqywxlytjqdyq95p59b6/mnt/State Data Files/Build/verify_core.py --state DE --work /tmp/work/DE
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state DE --work /tmp/work2/DE
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -152,7 +159,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.4s]
+ok   load time is workable  [0.5s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -208,9 +215,9 @@ ok   the MRA view downloads one row per school, year and measure  [2,085 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [192,376 bytes]
 ok   the pptx export is named for the state and chart  [DE_Percent_meeting_the_standard_year_by_year_Delaware_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [195,058 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [195,623 bytes]
 ok   the docx export is named for the state and chart  [DE_Percent_meeting_the_standard_year_by_year_Delaware_schools.docx]
-ok   the research pack downloads with its sections  [23,993 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
+ok   the research pack downloads with its sections  [24,066 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
 ok   the pack's Leader in Me count for the district is the page's  [4 vs 4]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
@@ -250,7 +257,7 @@ ok   a descriptive page says so on the methods page
 160 of 160 checks pass · 1 skipped
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqywxlytjqdyq95p59b6/mnt/State Data Files/Build/states/de_core_verify.py --work /tmp/work/DE
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/de_core_verify.py --work /tmp/work2/DE
 
 Delaware's own measures
 --------------------------------------------------------------------------
@@ -345,34 +352,3 @@ ok   the state redacts science and social studies rows at about the same rate in
 ok   the methods page names the 2025-26 science and social studies source and its proof
 
 ALL DELAWARE CHECKS PASS
-/sessions/rcw-01ehwqywxlytjqdyq95p59b6/mnt/State Data Files/Build/prepublish_check.py:137: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
-  rows["xall"] = rows["xall"].fillna(False).astype(bool)
-== DE pre-publish checks
-  also read: de_2026_sci_soc_subjects.csv
-  ok   1 coverage: the newest year reaches about as many schools and rows as the year before  [schools 154 vs 149 (1.03); grade-subject rows 950 vs 940 (1.01), grades 3-8 reading and math, against DOMO 2025]
-  WARN 2 test set: every grade and test DOMO carried the year before is in the newest file, or listed as pending  [2 pairs missing, 79 of their rows in reading or math: 11th Grade English Language Arts (41); 11th Grade Mathematics (38)]
-  ok   3 levels: no more rows with only some of the four levels than DOMO's year before  [0.0% of newest-year rows against 0.0% in DOMO 2025]
-  ok   4 suppressed values: the audit counts masked, recovered and bounded cells  [rows_read_2025_26, rows_redacted, rows_reported_but_blank]
-  ok   5 definition: the audit compares the newest year with DOMO's year before  [definition_audit_2024_25, schools_written_in_domo_tables, rows_written_on_schools_in_domo_tables, against_domo_2024_25]
-  ok   6 like-for-like: newest-year rows left out because the school took a test the newest file lacks  [59 rows]
-  ok   10a launch-year rule: no Leader in Me row is counted before its Year 1  [0 rows]
-  ok   10b Year 0 sits in neither group: every Year 0 row is a school's launch year, none is a comparison row  [14 Year 0 rows; 0 out of place; 0 launch years left in the comparison group]
-  ok   10c the page carries the years-since-launch chart and the Year 0 hover help  [chart yes, hover help yes]
-  ok   10d the methods page states the launch-year rule (September 15, Year 0)
-  ok   7 statewide ELA 2025->2026: a change of 8 points or more is explained in the record  [41.0 -> 39.5 (-1.5)]
-  ok   7 statewide Math 2025->2026: a change of 8 points or more is explained in the record  [31.1 -> 35.1 (+4.0)]
-  ok   8 earlier years unchanged: 2023 values match the live page  [0 changed, 0 missing, 0 gone with 0 roster schools now in neither group, 0 new]
-  ok   8 earlier years unchanged: 2024 values match the live page  [0 changed, 0 missing, 0 gone with 0 roster schools now in neither group, 0 new]
-  ok   8 earlier years unchanged: 2025 values match the live page  [0 changed, 0 missing, 0 gone with 0 roster schools now in neither group, 0 new]
-  ok   11 every measure on the live page is on the new page  [12 measures now, 12 live]
-  ok   9 headline full_history: change against the live page is reported in the release note  [new -7.71 p=0.055 n=15 | live -7.71 p=0.055 n=15]
-  ok   9 headline since_covid: change against the live page is reported in the release note  [new -0.76 p=0.738 n=16 | live -0.76 p=0.738 n=16]
-  ok   22a start dates: every roster school is in the ledger  [0 not in school-start-dates-2026-11-23.csv]
-  ok   22b start dates: every school without a date has a recorded reason  [0 with none]
-  ok   22c start dates: the roster carries every date the ledger has  [0 blank on the roster, dated in the ledger]
-  ok   22d start dates: the roster and the ledger agree  [0 differ]
-  ok   22e start dates: schools with no date count in neither group and are named on the page  [0 of 37 roster schools]
-  ok   23a DE: every ledger school is in the state file  [0 missing]
-  ok   23b DE: the state file carries the ledger's start dates  [0 differ]
-  ok   23c the page's start dates match the state's own file  [0 differ, 0 not in the file]
-  -> 0 FAIL, 1 WARN

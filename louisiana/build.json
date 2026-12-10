@@ -2,8 +2,8 @@
  "state": "LA",
  "name": "Louisiana",
  "folder": "louisiana",
- "built": "2026-11-23",
- "seconds": 89,
+ "built": "2026-12-10",
+ "seconds": 79,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 87,
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/LA_A/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/tmp/work2/LA/data/Subjects_Tests_FINAL (8).csv",
    "rows": 113889
   },
   "roster": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/LA_A/data/LIM Schools (Current_Active) (11).csv",
-   "rows": 2000
+   "path": "/tmp/work2/LA/data/LIM Schools (Current_Active) (11).csv",
+   "rows": 2020
   },
   "comparison": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/LA_A/data/All Other Schools (Non-LiM & Exited).csv",
-   "rows": 9724
+   "path": "/tmp/work2/LA/data/All Other Schools (Non-LiM & Exited).csv",
+   "rows": 10850
   },
   "mra": {
-   "path": "/sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/LA_A/data/All MRA Surveys.csv",
+   "path": "/tmp/work2/LA/data/All MRA Surveys.csv",
    "rows": 225
   }
  },
@@ -78,7 +78,7 @@
  },
  "extras_module": "la_core_extras",
  "verified": true,
- "dashboard_bytes": 2650461,
+ "dashboard_bytes": 2664869,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -135,7 +135,8 @@
     "2022": 4513,
     "2023": 4523,
     "2024": 3537,
-    "2025": 3407
+    "2025": 3407,
+    "2026": 3408
    }
   },
   "chronic_absent": {
@@ -147,7 +148,8 @@
     "2022": 4898,
     "2023": 4924,
     "2024": 3822,
-    "2025": 3666
+    "2025": 3666,
+    "2026": 3690
    }
   },
   "grad_rate": {
@@ -162,7 +164,8 @@
     "2022": 818,
     "2023": 917,
     "2024": 1011,
-    "2025": 956
+    "2025": 956,
+    "2026": 980
    }
   },
   "attendance_rate": {
@@ -1443,14 +1446,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 7,
-  "in_the_process": 7,
+  "qualified": 9,
+  "in_the_process": 9,
   "lapsed_on_the_list": 0,
   "reviewed": 95,
   "measures": 62,
-  "outcomes": 18,
+  "outcomes": 19,
   "improved_every_year": 2,
   "lapsed_longer_ago": 100
  },
- "best_schools_added": "2026-11-23"
+ "best_schools_added": "2026-12-10"
 }

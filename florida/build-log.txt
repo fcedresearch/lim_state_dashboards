@@ -1,23 +1,26 @@
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/build_payload_core.py --state FL --core /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/mnt/State Data Files/Core --out /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/FL_A --data /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/FL_A/data --cache /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/cache --extras fl_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state FL --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/FL --data /tmp/work2/FL/data --cache /tmp/limcache --extras fl_core_extras
 reading the core for Florida ...
 [core] subjects: 301,734 school rows kept; dropped 28,069 rows with no school id and 2,382 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 11 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 354 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 3,161 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 1, '2019': 1, '2020': 2, '2021': 2, '2022': 3, '2023': 3, '2024': 4, '2025': 5, '2026': 5}
 [core] comparison schools: 31,786 rows
 [core] comparison: 81 rows set aside for 27 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 11, '2019': 13, '2020': 29, '2021': 28, '2022': 45, '2023': 48, '2024': 48, '2025': 53, '2026': 82}
 [core] MRA surveys: 450 rows
-  subject rows 301,734 · roster rows 3,161 (354 schools) · comparison rows 31,705 (3601 schools) · MRA surveys 450
+  subject rows 301,734 · roster rows 3,187 (354 schools) · comparison rows 32,036 (3601 schools) · MRA surveys 450
   identity: Canoe Creek K-8 (Saint Cloud): 120147008947 -> 120147003892
   identity: Ecollier Academy (Naples): 120033007759 -> 120033008905
   identity: Gateway Charter School (Fort Myers) keeps two ids (both report in 2016-2023)
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 2, 'Stand Score MIDD': 5, 'Stand Score HIGH': 4, 'Chronic Absence': 7511, 'Grad Rate': 79}; revised since the exports {'Stand Score ELEM': 2098, 'Stand Score MIDD': 1177, 'Stand Score HIGH': 819, 'Chronic Absence': 0, 'Grad Rate': 5}; rows added {'2018': 11, '2019': 13, '2020': 29, '2021': 28, '2022': 45, '2023': 48, '2024': 48, '2025': 53, '2026': 82}
   crosswalk: FLDOE district and school numbers to the DOMO id (district, then name; SIR and Schools of Excellence widen the state universe)
     DOMO schools 3,929 · state schools 3,952 · crosswalked 3,670 (district+name 3663, district+loose name 7) · Leader in Me 321 of 327
-    independent audit (state average daily membership vs DOMO enrollment, neither used to build the map): 3,512 schools, r = 0.999, median size difference 3.02%, 99.4% within 25%
+    independent audit (state average daily membership vs DOMO enrollment, neither used to build the map): 3,549 schools, r = 0.999, median size difference 3.04%, 99.3% within 25%
   SESIR: school rows and state totals from the cache (the files have not changed)
   crosswalk: Gateway Charter School (Lee) shares state id 36-4103 with a Leader in Me school of the same name, so it is left without Florida measures
   crosswalk: 2 entries re-pointed to the id the core folded them into
@@ -26,6 +29,10 @@ reading the core for Florida ...
   exits: 295 of 354 roster schools carry an expiration date; 126 past it by more than 30 days (exited), 1 inside the grace window, 168 in the future, 59 undated (48 with a start date)
   3,926 schools · 76 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 1, 'Stand Score MIDD': 5, 'Stand Score HIGH': 4, 'Chronic Absence': 6950, 'Grad Rate': 0}; revised {'Stand Score ELEM': 2031, 'Stand Score MIDD': 1136, 'Stand Score HIGH': 791, 'Chronic Absence': 0, 'Grad Rate': 5}; rows added {}
+[core] FL roster: 3,161 rows -> LIM Schools (Current_Active) (11).csv
+[core] FL comparison: 31,705 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 30,997 school-years with test rows: new {'Stand Score ELEM': 1, 'Stand Score MIDD': 5, 'Stand Score HIGH': 4, 'Chronic Absence': 6950, 'Grad Rate': 0}; revised {'Stand Score ELEM': 2031, 'Stand Score MIDD': 1136, 'Stand Score HIGH': 791, 'Chronic Absence': 0, 'Grad Rate': 5}
   135,394 school-year-band-subject rows · years [2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 1259 of 3186 reviewed
   no start date: 11 schools · dated exits: 117 (school-years after an exit with rows: 284) · aggregate 'All grades' rows used 0, skipped 0
@@ -38,7 +45,7 @@ folding in Florida's own measures (fl_core_extras) ...
   card: 14 Florida measures, each group on each year's own membership
   incidents: 8 statewide points, 261 district-year rows
   2024-25 chronic absence from Florida's Survey 5 file: 3,604 schools joined (3,590 on the page); against DOMO's 2023-24 value r = 0.9 on 3,409 schools (means 29.3 and 31.4); the 21-days column r = 0.864, mean 17.8, so it is a different measure and is not used
-  core measures filled from Florida's own file where DOMO had none: chronic_absent 15,466 rows (filled here rather than through fill_measures; see FILL_VIA_HOOK)
+  core measures filled from Florida's own file where DOMO had none: chronic_absent 4 rows (filled here rather than through fill_measures; see FILL_VIA_HOOK)
   per-school report-card records for the pack: 17,620
   school type from NCES: Title I on 3,767 schools (1,996 yes), charter 811, magnet 569, alternative 220; Title I published 2017-2022, carried forward after
   funders: 170 Florida schools carry a funding source (168 on the page; Kern 61, 61 on the page); latest non-blank year per school
@@ -47,17 +54,17 @@ building matched pairs, inside each band ...
   MRA: 407 surveys · 181 schools · 1051 sentinel values · 38 shells
   headline 2022-23 to 2025-26: {'y0': 2023, 'y1': 2026, 'lim_n': 180, 'comp_n': 3121, 'lim_change': 7.44, 'comp_change': 6.9, 'p': 0.305} · without the 48 undated schools {'y0': 2023, 'y1': 2026, 'lim_n': 142, 'comp_n': 3116, 'lim_change': 7.58, 'comp_change': 6.9, 'p': 0.236}
   roster: 176 counted, 126 exited, 41 not counted yet, 11 not counted
-best-performing schools: 35 of 185 counted schools, 58 measures in 19 outcomes
+best-performing schools: 38 of 185 counted schools, 58 measures in 19 outcomes
 
-wrote fl_payload.json  (66.9 MB, 135,394 rows) · page kind full (180 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote fl_payload.json  (67.3 MB, 135,394 rows) · page kind full (180 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py fl_payload.json FL_Dashboard.html FL_Methods.html
-payload 66.9 MB -> 3.30 MB gzip
-FL_Dashboard.html: 4624 KB
-FL_Methods.html: 58 KB
+payload 67.3 MB -> 3.32 MB gzip
+FL_Dashboard.html: 4648 KB
+FL_Methods.html: 60 KB
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/verify_core.py --state FL --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/FL_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state FL --work /tmp/work2/FL
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -145,7 +152,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.8s]
+ok   load time is workable  [1.0s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -197,9 +204,9 @@ ok   the MRA view downloads one row per school, year and measure  [12,003 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [190,304 bytes]
 ok   the pptx export is named for the state and chart  [FL_Percent_meeting_the_standard_year_by_year_Florida_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [191,620 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [192,185 bytes]
 ok   the docx export is named for the state and chart  [FL_Percent_meeting_the_standard_year_by_year_Florida_schools.docx]
-ok   the research pack downloads with its sections  [100,063 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [100,708 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [13 vs 13]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Florida schools like Pasco’s, between 2022-23 and 2025-26, Leader in Me schools rose 7.7% on Percent meeting the stan]
 ok   the look-alike box reports both counts or says why not  [Schools like Pasco’s: 59 Leader in Me schools and 855 comparison schools look like Pasco’s 100 schools with results in these years (each matched at its first ye]
@@ -246,13 +253,13 @@ ok   the undated schools are listed by name in the payload
 164 of 164 checks pass
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/Build/states/fl_core_verify.py --work /sessions/rcw-01ehwqysn9dvc5jlr35p1ch3/work/b/FL_A
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/fl_core_verify.py --work /tmp/work2/FL
 
 Florida's own measures
 --------------------------------------------------------------------------
 ok   the crosswalk reaches nearly every Leader in Me school  [348 of 354]
 ok   the crosswalk reaches most comparison schools  [3,318 of 3,572]
-ok   the independent audit holds (state average daily membership vs DOMO enrollment)  [n=3512, r=0.999, 99.4% within 25%]
+ok   the independent audit holds (state average daily membership vs DOMO enrollment)  [n=3549, r=0.999, 99.3% within 25%]
 ok   the resolved crosswalk attaches each DOMO id to one state id and each state id to one school  [3,667 rows]
 ok   a state id claimed by two DOMO schools, if any, was resolved rather than joined twice  [3 shared ids in the raw map; set aside: ['Gateway Charter School (Lee)']]
 ok   every Leader in Me school the crosswalk cannot reach is named on the methods page  [6 unreached, 6 named]
@@ -278,9 +285,9 @@ ok   incidents per 100 students 2025, lim: the card recomputes from the SESIR ro
 ok   incidents per 100 students 2025, comparison: the card recomputes from the SESIR rows and DOMO enrollment  [3.71 on 3325 schools vs card 3.71 on 3325]
 ok   the district incident frame uses the payload's own district labels  [261 district-years]
 ok   the incidents note names the reconciliation and the 2020-21 exclusion
-ok   chronic absence reaches 2024-25 on the page  [3,426 schools]
+ok   chronic absence reaches 2024-25 on the page  [3,499 schools]
 ok   the 2024-25 chronic absence values are the state file's, to the tenth  [3,426 checked]
-ok   no 2024-25 chronic absence value sits on a school the crosswalk does not reach  [0 off the map]
+ok   no 2024-25 chronic absence value sits on a school that neither the crosswalk nor DOMO reaches  [73 off the map, 0 of them without a DOMO value]
 ok   2023-24 chronic absence is still DOMO's own value (nothing overwritten)  [3,499 schools]
 ok   the state's absent-10%-or-more share is DOMO's measure (r >= 0.85 with 2023-24), and the 21-days column is not used  [r=0.9 on 3409 schools; means 29.3 vs 17.8 (21 days)]
 ok   the chronic absence measure and a methods note say where 2024-25 comes from

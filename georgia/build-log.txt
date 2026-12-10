@@ -1,24 +1,31 @@
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state GA --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work/GA --data /tmp/work/GA/data --cache /tmp/limcache --extras ga_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state GA --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/GA --data /tmp/work2/GA/data --cache /tmp/limcache --extras ga_core_extras
 reading the core for Georgia ...
 [core] subjects: 178,490 school rows kept; dropped 45,075 rows with no school id and 1,185 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 6 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 365 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 3,499 rows
+[core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 3, '2019': 3, '2020': 3, '2021': 3, '2022': 3, '2023': 3, '2024': 3, '2025': 3, '2026': 8}
 [core] comparison schools: 18,158 rows
 [core] comparison: 90 rows set aside for 45 schools the roster now carries in the same years (joined after the comparison export)
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 24, '2019': 27, '2020': 32, '2021': 33, '2022': 35, '2023': 39, '2024': 38, '2025': 42, '2026': 1834}
 [core] MRA surveys: 405 rows
   MRA: 203 surveys from the state's own pull (All MRA Surveys 2026.csv); 200 new after de-duplication
   newest-year like-for-like: 1 grade-test pairs not in the state's newest file; 113 rows at 44 schools left out of that year
   subject rows added from the state's own file: 14,872 (Georgia 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
-  subject rows 193,362 · roster rows 3,499 (365 schools) · comparison rows 18,068 (2028 schools) · MRA surveys 605
+  subject rows 193,362 · roster rows 3,531 (365 schools) · comparison rows 20,140 (2028 schools) · MRA surveys 605
   identity: Main Elementary School (Rome): 130444004356 -> 130444001604
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 1234, 'Stand Score MIDD': 588, 'Stand Score HIGH': 467, 'Chronic Absence': 2451, 'Grad Rate': 491}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2018': 24, '2019': 27, '2020': 32, '2021': 33, '2022': 35, '2023': 39, '2024': 38, '2025': 42, '2026': 1834}
   exits: 341 of 365 roster schools carry an expiration date; 45 past it by more than 30 days (exited), 0 inside the grace window, 296 in the future, 24 undated (19 with a start date)
   2,349 schools · 245 districts
 applying the cleaning rules ...
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 1203, 'Stand Score MIDD': 582, 'Stand Score HIGH': 462, 'Chronic Absence': 2120, 'Grad Rate': 445}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1809}
+[core] GA roster: 3,503 rows -> LIM Schools (Current_Active) (11).csv
+[core] GA comparison: 19,873 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 21,173 school-years with test rows: new {'Stand Score ELEM': 1203, 'Stand Score MIDD': 582, 'Stand Score HIGH': 462, 'Chronic Absence': 2120, 'Grad Rate': 445}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   ELA 2026: 1,804 rows kept out of the combined figure (Georgia gave new English language arts tests in 2025-26 (new standards and new cut scores), so the combined reading-and-math figure ends at 2024-25)
   Math 2026: 2,680 rows kept out of the combined figure (Georgia gave new English language arts tests in 2025-26 (new standards and new cut scores), so the combined reading-and-math figure ends at 2024-25)
   87,385 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
@@ -72,8 +79,7 @@ folding in Georgia's own measures (ga_core_extras) ...
       wrote ga_extras.csv (16464 school-years)
   discipline: 2,497 schools in GaDOE's files, 2,231 reached by the crosswalk
   the September 4 families ...
-    GSHS: 904 of 905 reports read (41 PDFs), 36,068 item blocks, 0 blocks set aside, 1 files set aside
-    GSHS: cached in cache/
+    GSHS: 36,068 item blocks from 904 reports, from the cache (files unchanged)
     survey: 677 of 677 school reports joined to a roster id (314 of 365 Leader in Me schools carry a report); the crosswalk agrees on 652, sees a renamed school on 2, has no entry for 15, and points at another system for 8 (set aside)
     attendance: 8 files, 2017-18 to 2024-25, 18,300 school rows
     attendance: 2,263 of 2,411 schools reached; the state's chronic absence against DOMO's on 12,376 school-years: correlation 0.998, median difference 0.2 pts -> the same measure; fills 591 school-years DOMO lacks; more than 15 days absent against DOMO's chronic absence: correlation 0.96, median difference 1.4 pts (a different cut)
@@ -94,17 +100,17 @@ building matched pairs, inside each band ...
   MRA: 575 surveys · 252 schools · 1587 sentinel values · 25 shells
   headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 206, 'comp_n': 1831, 'lim_change': 3.3, 'comp_change': 3.42, 'p': 0.813} · without the 19 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 188, 'comp_n': 1831, 'lim_change': 3.19, 'comp_change': 3.42, 'p': 0.653}
   roster: 229 counted, 45 exited, 85 not counted yet, 6 not counted
-best-performing schools: 39 of 241 counted schools, 69 measures in 26 outcomes
+best-performing schools: 40 of 241 counted schools, 69 measures in 26 outcomes
 
-wrote ga_payload.json  (62.3 MB, 88,166 rows) · page kind full (206 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '333fea6fe8e6'}
+wrote ga_payload.json  (62.7 MB, 88,166 rows) · page kind full (206 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
 
 $ python3 build2.py ga_payload.json GA_Dashboard.html GA_Methods.html
-payload 62.3 MB -> 5.44 MB gzip
-GA_Dashboard.html: 7407 KB
-GA_Methods.html: 79 KB
+payload 62.7 MB -> 5.47 MB gzip
+GA_Dashboard.html: 7442 KB
+GA_Methods.html: 80 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state GA --work /tmp/work/GA
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state GA --work /tmp/work2/GA
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -199,7 +205,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.0s]
+ok   load time is workable  [1.1s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -260,9 +266,9 @@ ok   the MRA view downloads one row per school, year and measure  [16,642 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [191,357 bytes]
 ok   the pptx export is named for the state and chart  [GA_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Georgia_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [192,948 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [193,513 bytes]
 ok   the docx export is named for the state and chart  [GA_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Georgia_schools.docx]
-ok   the research pack downloads with its sections  [79,503 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
+ok   the research pack downloads with its sections  [79,755 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
 ok   the pack's Leader in Me count for the district is the page's  [10 vs 10]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Georgia schools like Gwinnett County’s, between 2021-22 and 2024-25, Leader in Me schools rose 0.9% on Meeting or exc]
 ok   the look-alike box reports both counts or says why not  [Schools like Gwinnett County’s: 26 Leader in Me schools and 221 comparison schools look like Gwinnett County’s 139 schools with results in these years (each mat]
@@ -310,7 +316,7 @@ ok   a statewide jump is flagged on the methods page
 180 of 180 checks pass
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/ga_core_verify.py --work /tmp/work/GA
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/ga_core_verify.py --work /tmp/work2/GA
 
 Georgia's own measures
 --------------------------------------------------------------------------
@@ -362,7 +368,7 @@ ok   the within-school baseline note stands on real counts (three or more school
 ok   the closure-year survey reports are counted and kept off the card
 ok   the attendance file reaches nearly every school and Leader in Me school  [2,263 of 2,411; 358 Leader in Me]
 ok   the state's chronic absence matches DOMO's on the same school-years before it fills anything  [corr 0.998, median |diff| 0.2 on 12,376]
-ok   the chronic-absence fill never overwrote a DOMO value  [12388 of 12,388 DOMO school-years unchanged]
+ok   the chronic-absence fill never overwrote a DOMO value  [14477 of 14,477 DOMO school-years unchanged]
 ok   the chronic-absence fill landed on every row DOMO lacked  [455 of 455 filled school-years with rows carry the state's value (136 had no row to land on)]
 ok   absent more than 15 days sits on the rows in the attendance years only, closures out  [50,865 rows, years [2018, 2019, 2022, 2023, 2024, 2025]]
 ok   absent more than 15 days is carried on both bands of a combined school
