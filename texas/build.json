@@ -2,12 +2,12 @@
  "state": "TX",
  "name": "Texas",
  "folder": "texas",
- "built": "2026-12-10",
- "seconds": 252,
+ "built": "2026-12-11",
+ "seconds": 280,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 340,
- "schools": 8796,
+ "schools": 9080,
  "years": [
   2016,
   2026
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/home/claude/sdf/work/TX/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/home/claude/fi/work/TX_tx4/data/Subjects_Tests_FINAL (8).csv",
    "rows": 587883
   },
   "roster": {
-   "path": "/home/claude/sdf/work/TX/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/home/claude/fi/work/TX_tx4/data/LIM Schools (Current_Active) (11).csv",
    "rows": 5753
   },
   "comparison": {
-   "path": "/home/claude/sdf/work/TX/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/home/claude/fi/work/TX_tx4/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 71349
   },
   "mra": {
-   "path": "/home/claude/sdf/work/TX/data/All MRA Surveys.csv",
+   "path": "/home/claude/fi/work/TX_tx4/data/All MRA Surveys.csv",
    "rows": 961
   }
  },
@@ -58,10 +58,16 @@
   "LiM roster with start dates_TX.csv",
   "PULL-MANIFEST_TX.csv",
   "School Grade_TX/",
+  "SchoolDigger_TestScores_TX_gap_schools_2025_2026_DOMO_pull_2026-12-09.tsv",
+  "SchoolDigger_TestScores_TX_science_2025_2026_DOMO_pull_2026-12-09.tsv",
   "TAPR_TX/",
   "TX build/",
   "TX district report inventory 2026-11-10/",
-  "TX story search 2026-10-28/"
+  "TX story search 2026-10-28/",
+  "tx_2026_gap_subjects.csv",
+  "tx_2026_gap_subjects_audit.json",
+  "tx_2026_science_subjects.csv",
+  "tx_2026_science_subjects_audit.json"
  ],
  "start_dates": {
   "applied": 636,
@@ -74,21 +80,19 @@
  },
  "extras_module": "tx_core_extras",
  "verified": true,
- "dashboard_bytes": 19283137,
+ "dashboard_bytes": 19718503,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
-  "status": "partial",
+  "status": "complete",
   "subjects": [
    "ELA",
    "Math",
    "Science",
    "Social Studies"
   ],
-  "missing": [
-   "Science"
-  ],
-  "rows_share_of_prior": 0.8,
+  "missing": [],
+  "rows_share_of_prior": 1.03,
   "prior_year": 2025
  },
  "measure_years": {
@@ -105,7 +109,7 @@
     "2023": 33107,
     "2024": 33421,
     "2025": 33042,
-    "2026": 26541
+    "2026": 34011
    }
   },
   "percent_level4": {
@@ -120,7 +124,7 @@
     "2023": 33107,
     "2024": 33421,
     "2025": 33042,
-    "2026": 26541
+    "2026": 34011
    }
   },
   "percent_level3": {
@@ -135,7 +139,7 @@
     "2023": 33107,
     "2024": 33421,
     "2025": 33042,
-    "2026": 26541
+    "2026": 34011
    }
   },
   "percent_level2": {
@@ -150,7 +154,7 @@
     "2023": 33107,
     "2024": 33421,
     "2025": 33042,
-    "2026": 26541
+    "2026": 34011
    }
   },
   "percent_below": {
@@ -165,7 +169,7 @@
     "2023": 33107,
     "2024": 33421,
     "2025": 33042,
-    "2026": 26541
+    "2026": 34011
    }
   },
   "standard_score": {
@@ -181,7 +185,7 @@
     "2023": 31927,
     "2024": 32280,
     "2025": 31907,
-    "2026": 25588
+    "2026": 31879
    }
   },
   "chronic_absent": {
@@ -189,10 +193,10 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2019": 38208,
-    "2022": 32986,
-    "2023": 33254,
-    "2024": 33444
+    "2019": 38212,
+    "2022": 32990,
+    "2023": 33258,
+    "2024": 33448
    }
   },
   "grad_rate": {
@@ -213,13 +217,13 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2016": 22569,
-    "2017": 22831,
-    "2018": 37039,
-    "2019": 38349,
-    "2022": 32881,
-    "2023": 33189,
-    "2024": 33284
+    "2016": 22573,
+    "2017": 22835,
+    "2018": 37043,
+    "2019": 38353,
+    "2022": 32885,
+    "2023": 33193,
+    "2024": 33288
    }
   },
   "dropout_912": {
@@ -338,7 +342,8 @@
     "2022": 2,
     "2023": 2,
     "2024": 2,
-    "2025": 2
+    "2025": 2,
+    "2026": 2
    }
   },
   "oss_5plus": {
@@ -353,7 +358,8 @@
     "2022": 2,
     "2023": 2,
     "2024": 2,
-    "2025": 2
+    "2025": 2,
+    "2026": 2
    }
   },
   "sat_act_grads_above": {
@@ -412,7 +418,8 @@
     "2022": 5025,
     "2023": 5033,
     "2024": 5108,
-    "2025": 4950
+    "2025": 4950,
+    "2026": 4851
    }
   },
   "pct_daep": {
@@ -428,7 +435,8 @@
     "2022": 5797,
     "2023": 5729,
     "2024": 5609,
-    "2025": 5624
+    "2025": 5624,
+    "2026": 5495
    }
   },
   "per100_any": {
@@ -444,7 +452,8 @@
     "2022": 6740,
     "2023": 6924,
     "2024": 6925,
-    "2025": 6911
+    "2025": 6911,
+    "2026": 6949
    }
   },
   "any_masked_flag": {
@@ -460,7 +469,8 @@
     "2022": 8042,
     "2023": 8107,
     "2024": 8120,
-    "2025": 8091
+    "2025": 8091,
+    "2026": 7996
    }
   },
   "oss_masked_flag": {
@@ -476,7 +486,8 @@
     "2022": 8042,
     "2023": 8107,
     "2024": 8120,
-    "2025": 8091
+    "2025": 8091,
+    "2026": 7996
    }
   },
   "overall_score": {
@@ -562,7 +573,8 @@
     "2022": 6282,
     "2023": 6463,
     "2024": 6434,
-    "2025": 6410
+    "2025": 6410,
+    "2026": 6549
    }
   },
   "pct_iss": {
@@ -578,7 +590,8 @@
     "2022": 6171,
     "2023": 6348,
     "2024": 6329,
-    "2025": 6295
+    "2025": 6295,
+    "2026": 6286
    }
   },
   "chronic_absent_tx": {
@@ -786,18 +799,18 @@
  },
  "audits": {
   "levels": {
-   "rows": 521670,
-   "levels 3 and 4": 91.0,
+   "rows": 529667,
+   "levels 3 and 4": 91.2,
    "levels 2, 3 and 4": 1.5,
    "level 4 alone": 1.8,
    "100 minus level 1": 1.9,
    "best": "levels 3 and 4",
-   "levels_sum_to_100_share": 91.0,
+   "levels_sum_to_100_share": 91.2,
    "structure": "four levels, numbered from the bottom; proficiency is the top 2",
    "n_levels": 4,
    "proficient_from": 3,
    "reversed_numbering": false,
-   "coverage": 91.0,
+   "coverage": 91.2,
    "years_ok": [
     2017,
     2018,
@@ -822,8 +835,8 @@
    "latest_year_ok": true,
    "reason": null,
    "combination_shares": {
-    "levels 3 and 4": 91.1,
-    "levels 2, 3 and 4": 10.6,
+    "levels 3 and 4": 91.2,
+    "levels 2, 3 and 4": 10.5,
     "levels 1 and 2 (1 the top)": 2.4,
     "levels 1, 2 and 3 (1 the top)": 2.2
    },
@@ -1389,8 +1402,8 @@
     {
      "year": 2026,
      "subject": "ELA (end-of-course)",
-     "rows": 4189,
-     "level_rows": 4189,
+     "rows": 4293,
+     "level_rows": 4293,
      "sum_to_100": 100.0,
      "match": 100.0,
      "ok": true
@@ -1398,8 +1411,8 @@
     {
      "year": 2026,
      "subject": "ELA",
-     "rows": 20545,
-     "level_rows": 20545,
+     "rows": 21031,
+     "level_rows": 21031,
      "sum_to_100": 100.0,
      "match": 100.0,
      "ok": true
@@ -1407,8 +1420,8 @@
     {
      "year": 2026,
      "subject": "Math (end-of-course)",
-     "rows": 3540,
-     "level_rows": 3540,
+     "rows": 3606,
+     "level_rows": 3606,
      "sum_to_100": 100.0,
      "match": 100.0,
      "ok": true
@@ -1416,8 +1429,8 @@
     {
      "year": 2026,
      "subject": "Math",
-     "rows": 20323,
-     "level_rows": 20323,
+     "rows": 20827,
+     "level_rows": 20827,
      "sum_to_100": 100.0,
      "match": 100.0,
      "ok": true
@@ -1425,8 +1438,17 @@
     {
      "year": 2026,
      "subject": "Science (end-of-course)",
-     "rows": 2147,
-     "level_rows": 2147,
+     "rows": 2194,
+     "level_rows": 2194,
+     "sum_to_100": 100.0,
+     "match": 100.0,
+     "ok": true
+    },
+    {
+     "year": 2026,
+     "subject": "Science",
+     "rows": 6730,
+     "level_rows": 6730,
      "sum_to_100": 100.0,
      "match": 100.0,
      "ok": true
@@ -1434,8 +1456,8 @@
     {
      "year": 2026,
      "subject": "Social Studies (end-of-course)",
-     "rows": 1992,
-     "level_rows": 1992,
+     "rows": 2032,
+     "level_rows": 2032,
      "sum_to_100": 100.0,
      "match": 100.0,
      "ok": true
@@ -1443,8 +1465,8 @@
     {
      "year": 2026,
      "subject": "Social Studies",
-     "rows": 2330,
-     "level_rows": 2330,
+     "rows": 2350,
+     "level_rows": 2350,
      "sum_to_100": 100.0,
      "match": 100.0,
      "ok": true
@@ -1491,19 +1513,19 @@
     "y0": 2022,
     "y1": 2026,
     "lim_n": 340,
-    "comp_n": 6813,
+    "comp_n": 6818,
     "lim_change": 2.11,
-    "comp_change": 2.56,
-    "p": 0.37
+    "comp_change": 2.57,
+    "p": 0.365
    },
    "without": {
     "y0": 2022,
     "y1": 2026,
     "lim_n": 274,
-    "comp_n": 6809,
+    "comp_n": 6814,
     "lim_change": 1.79,
     "comp_change": 2.56,
-    "p": 0.161
+    "p": 0.159
    },
    "schools": 85
   },
@@ -1511,10 +1533,10 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 46,
-  "in_the_process": 41,
+  "qualified": 44,
+  "in_the_process": 39,
   "lapsed_on_the_list": 5,
-  "reviewed": 366,
+  "reviewed": 367,
   "measures": 61,
   "outcomes": 17,
   "improved_every_year": 8,

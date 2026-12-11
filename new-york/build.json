@@ -2,15 +2,15 @@
  "state": "NY",
  "name": "New York",
  "folder": "new-york",
- "built": "2026-12-10",
- "seconds": 154,
+ "built": "2026-12-11",
+ "seconds": 185,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 191,
  "schools": 4639,
  "years": [
   2015,
-  2025
+  2026
  ],
  "lim_roster_schools": 361,
  "core_exports": {
@@ -37,19 +37,19 @@
  },
  "state_pull": {
   "subjects": {
-   "path": "/tmp/work2/NY/data/Subjects_Tests_FINAL (8).csv",
+   "path": "/home/claude/fi/work/NY_ny3/data/Subjects_Tests_FINAL (8).csv",
    "rows": 378206
   },
   "roster": {
-   "path": "/tmp/work2/NY/data/LIM Schools (Current_Active) (11).csv",
+   "path": "/home/claude/fi/work/NY_ny3/data/LIM Schools (Current_Active) (11).csv",
    "rows": 3629
   },
   "comparison": {
-   "path": "/tmp/work2/NY/data/All Other Schools (Non-LiM & Exited).csv",
+   "path": "/home/claude/fi/work/NY_ny3/data/All Other Schools (Non-LiM & Exited).csv",
    "rows": 42843
   },
   "mra": {
-   "path": "/tmp/work2/NY/data/All MRA Surveys.csv",
+   "path": "/home/claude/fi/work/NY_ny3/data/All MRA Surveys.csv",
    "rows": 437
   }
  },
@@ -61,7 +61,9 @@
   "Report Card Database_NY/",
   "SchoolDigger API_NY_2026/",
   "Student and Educator Database_NY/",
-  "ny_2026_HELD_audit.json"
+  "ny_2026_HELD_audit.json",
+  "ny_2026_subjects.csv",
+  "ny_2026_subjects_audit.json"
  ],
  "start_dates": {
   "applied": 361,
@@ -74,20 +76,23 @@
  },
  "extras_module": "ny_core_extras",
  "verified": true,
- "dashboard_bytes": 11566571,
+ "dashboard_bytes": 12132837,
  "latest_results": {
-  "year": 2025,
-  "label": "2024-25",
-  "status": "complete",
+  "year": 2026,
+  "label": "2025-26",
+  "status": "partial",
   "subjects": [
    "ELA",
    "Math",
    "Science",
    "Social Studies"
   ],
-  "missing": [],
-  "rows_share_of_prior": 0.99,
-  "prior_year": 2024
+  "missing": [
+   "ELA",
+   "Science"
+  ],
+  "rows_share_of_prior": 0.52,
+  "prior_year": 2025
  },
  "measure_years": {
   "percent_proficient": {
@@ -103,7 +108,8 @@
     "2022": 18692,
     "2023": 16641,
     "2024": 19010,
-    "2025": 18819
+    "2025": 18819,
+    "2026": 9804
    }
   },
   "percent_level4": {
@@ -119,7 +125,8 @@
     "2022": 14217,
     "2023": 11898,
     "2024": 14193,
-    "2025": 12003
+    "2025": 12003,
+    "2026": 7411
    }
   },
   "percent_level3": {
@@ -135,7 +142,8 @@
     "2022": 14217,
     "2023": 11898,
     "2024": 14193,
-    "2025": 12003
+    "2025": 12003,
+    "2026": 7411
    }
   },
   "percent_level2": {
@@ -151,7 +159,8 @@
     "2022": 14217,
     "2023": 11898,
     "2024": 14193,
-    "2025": 12003
+    "2025": 12003,
+    "2026": 7411
    }
   },
   "percent_below": {
@@ -167,7 +176,8 @@
     "2022": 14217,
     "2023": 11898,
     "2024": 14193,
-    "2025": 12003
+    "2025": 12003,
+    "2026": 7411
    }
   },
   "standard_score": {
@@ -183,7 +193,8 @@
     "2022": 17778,
     "2023": 15748,
     "2024": 18020,
-    "2025": 17839
+    "2025": 17839,
+    "2026": 8933
    }
   },
   "chronic_absent": {
@@ -191,12 +202,12 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2018": 18456,
-    "2019": 15191,
-    "2022": 18937,
-    "2023": 16862,
-    "2024": 18846,
-    "2025": 18753
+    "2018": 18462,
+    "2019": 15197,
+    "2022": 18946,
+    "2023": 16871,
+    "2024": 18853,
+    "2025": 18760
    }
   },
   "grad_rate": {
@@ -217,14 +228,14 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2015": 18811,
-    "2016": 18828,
-    "2018": 19081,
-    "2019": 15601,
-    "2022": 19003,
-    "2023": 16912,
-    "2024": 19001,
-    "2025": 18811
+    "2015": 18817,
+    "2016": 18835,
+    "2018": 19090,
+    "2019": 15610,
+    "2022": 19012,
+    "2023": 16921,
+    "2024": 19008,
+    "2025": 18818
    }
   },
   "pct_suspended": {
@@ -232,14 +243,14 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2015": 16238,
-    "2016": 16278,
-    "2017": 18981,
-    "2019": 15599,
-    "2022": 19031,
-    "2023": 16924,
-    "2024": 19265,
-    "2025": 18999
+    "2015": 16243,
+    "2016": 16284,
+    "2017": 18988,
+    "2019": 15608,
+    "2022": 19040,
+    "2023": 16933,
+    "2024": 19274,
+    "2025": 19008
    }
   },
   "college_enroll": {
@@ -460,7 +471,8 @@
     "2022": 4421,
     "2023": 4412,
     "2024": 4416,
-    "2025": 4385
+    "2025": 4385,
+    "2026": 4364
    }
   },
   "free_lunch": {
@@ -940,10 +952,10 @@
  },
  "audits": {
   "levels": {
-   "rows": 353444,
+   "rows": 373331,
    "levels 3 and 4": 80.1,
-   "levels 2, 3 and 4": 2.9,
-   "level 4 alone": 1.6,
+   "levels 2, 3 and 4": 2.8,
+   "level 4 alone": 1.5,
    "100 minus level 1": 4.0,
    "best": "levels 3 and 4",
    "levels_sum_to_100_share": 79.6,
@@ -951,7 +963,7 @@
    "n_levels": 4,
    "proficient_from": 3,
    "reversed_numbering": false,
-   "coverage": 79.6,
+   "coverage": 79.7,
    "years_ok": [
     2015,
     2016,
@@ -961,7 +973,8 @@
     2022,
     2023,
     2024,
-    2025
+    2025,
+    2026
    ],
    "years_out": [],
    "cells_out": [
@@ -988,13 +1001,15 @@
     "2024-25 ELA (end-of-course)",
     "2024-25 Math (end-of-course)",
     "2024-25 Science (end-of-course)",
-    "2024-25 Social Studies (end-of-course)"
+    "2024-25 Social Studies (end-of-course)",
+    "2025-26 Math (end-of-course)",
+    "2025-26 Social Studies (end-of-course)"
    ],
    "latest_year_ok": true,
    "reason": null,
    "combination_shares": {
-    "levels 3 and 4": 85.8,
-    "levels 2, 3 and 4": 3.8,
+    "levels 3 and 4": 85.7,
+    "levels 2, 3 and 4": 3.7,
     "levels 1 and 2 (1 the top)": 1.9,
     "levels 1, 2 and 3 (1 the top)": 1.8
    },
@@ -1556,6 +1571,51 @@
      "sum_to_100": 11.4,
      "match": 11.4,
      "ok": false
+    },
+    {
+     "year": 2026,
+     "subject": "ELA",
+     "rows": 3284,
+     "level_rows": 3284,
+     "sum_to_100": 100.0,
+     "match": 100.0,
+     "ok": true
+    },
+    {
+     "year": 2026,
+     "subject": "Math (end-of-course)",
+     "rows": 1150,
+     "level_rows": 1150,
+     "sum_to_100": 22.3,
+     "match": 22.3,
+     "ok": false
+    },
+    {
+     "year": 2026,
+     "subject": "Math",
+     "rows": 10514,
+     "level_rows": 10514,
+     "sum_to_100": 100.0,
+     "match": 100.0,
+     "ok": true
+    },
+    {
+     "year": 2026,
+     "subject": "Science",
+     "rows": 2322,
+     "level_rows": 2322,
+     "sum_to_100": 100.0,
+     "match": 100.0,
+     "ok": true
+    },
+    {
+     "year": 2026,
+     "subject": "Social Studies (end-of-course)",
+     "rows": 2617,
+     "level_rows": 2617,
+     "sum_to_100": 10.2,
+     "match": 10.2,
+     "ok": false
     }
    ],
    "levels_as_measures": true
@@ -1584,6 +1644,14 @@
     "from_mean": 44.3,
     "to_mean": 52.6,
     "change": 8.3
+   },
+   {
+    "subject": "ELA",
+    "from": 2025,
+    "to": 2026,
+    "from_mean": 58.6,
+    "to_mean": 50.4,
+    "change": -8.2
    },
    {
     "subject": "Math",
@@ -1627,13 +1695,13 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 41,
-  "in_the_process": 37,
+  "qualified": 39,
+  "in_the_process": 35,
   "lapsed_on_the_list": 4,
-  "reviewed": 162,
+  "reviewed": 184,
   "measures": 60,
   "outcomes": 14,
-  "improved_every_year": 6,
+  "improved_every_year": 2,
   "lapsed_longer_ago": 116
  },
  "best_schools_added": "2026-12-10"
