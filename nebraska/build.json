@@ -3,7 +3,7 @@
  "name": "Nebraska",
  "folder": "nebraska",
  "built": "2026-12-11",
- "seconds": 52,
+ "seconds": 55,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 14,
@@ -74,7 +74,7 @@
  },
  "extras_module": "ne_core_extras",
  "verified": true,
- "dashboard_bytes": 1641909,
+ "dashboard_bytes": 1640697,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -335,29 +335,27 @@
    }
   },
   "grad_4yr": {
-   "label": "AQuESTT four-year cohort graduation rate (high school rows; not DOMO's graduation rate)",
+   "label": "AQuESTT four-year cohort graduation rate (high school rows; on the year the class graduated, one year before the AQuESTT year)",
    "kind": "pack",
    "family": "graduation",
    "years": {
+    "2017": 257,
     "2018": 257,
-    "2019": 257,
-    "2022": 257,
+    "2022": 259,
     "2023": 259,
-    "2024": 259,
-    "2025": 257
+    "2024": 257
    }
   },
   "grad_7yr": {
-   "label": "AQuESTT seven-year extended graduation rate (high school rows)",
+   "label": "AQuESTT seven-year extended graduation rate (high school rows; on the year the graduation data describe, one year before the AQuESTT year)",
    "kind": "pack",
    "family": "graduation",
    "years": {
+    "2017": 255,
     "2018": 255,
-    "2019": 255,
-    "2022": 255,
+    "2022": 256,
     "2023": 256,
-    "2024": 256,
-    "2025": 255
+    "2024": 255
    }
   },
   "susp_per100": {

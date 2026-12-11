@@ -2,8 +2,8 @@
  "state": "WV",
  "name": "West Virginia",
  "folder": "west-virginia",
- "built": "2026-12-10",
- "seconds": 62,
+ "built": "2026-12-11",
+ "seconds": 73,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 18,
@@ -58,7 +58,8 @@
   "LiM roster with start dates_WV.csv",
   "PULL-MANIFEST_WV.csv",
   "sd_newest_audit.json",
-  "sd_newest_subjects.csv"
+  "sd_newest_subjects.csv",
+  "wv_2026_scorecard_audit.json"
  ],
  "start_dates": {
   "applied": 77,
@@ -71,7 +72,7 @@
  },
  "extras_module": "wv_core_extras",
  "verified": true,
- "dashboard_bytes": 1610629,
+ "dashboard_bytes": 1653839,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -186,7 +187,8 @@
     "2022": 2018,
     "2023": 1989,
     "2024": 1923,
-    "2025": 1829
+    "2025": 1829,
+    "2026": 1768
    }
   },
   "grad_rate": {
@@ -211,7 +213,8 @@
     "2022": 1613,
     "2023": 1581,
     "2024": 1522,
-    "2025": 1437
+    "2025": 1437,
+    "2026": 1398
    }
   },
   "attend_rate": {
@@ -224,7 +227,8 @@
     "2022": 2026,
     "2023": 1996,
     "2024": 1930,
-    "2025": 1829
+    "2025": 1829,
+    "2026": 1768
    }
   },
   "progress_ela": {
@@ -236,7 +240,8 @@
     "2022": 1589,
     "2023": 1559,
     "2024": 1488,
-    "2025": 1402
+    "2025": 1402,
+    "2026": 1369
    }
   },
   "progress_math": {
@@ -248,7 +253,8 @@
     "2022": 1589,
     "2023": 1562,
     "2024": 1488,
-    "2025": 1402
+    "2025": 1402,
+    "2026": 1369
    }
   },
   "grad_rate_wv": {
@@ -256,12 +262,13 @@
    "kind": "rows",
    "family": "graduation",
    "years": {
-    "2018": 266,
-    "2019": 396,
-    "2022": 378,
+    "2017": 399,
+    "2018": 262,
+    "2019": 384,
+    "2022": 379,
     "2023": 381,
-    "2024": 378,
-    "2025": 366
+    "2024": 372,
+    "2025": 360
    }
   },
   "chronic_absent_wv": {
@@ -274,7 +281,8 @@
     "2022": 2,
     "2023": 2,
     "2024": 2,
-    "2025": 2
+    "2025": 2,
+    "2026": 2
    }
   },
   "perf_ela": {
@@ -287,7 +295,8 @@
     "2022": 2,
     "2023": 2,
     "2024": 2,
-    "2025": 2
+    "2025": 2,
+    "2026": 2
    }
   },
   "perf_math": {
@@ -300,7 +309,8 @@
     "2022": 2,
     "2023": 2,
     "2024": 2,
-    "2025": 2
+    "2025": 2,
+    "2026": 2
    }
   },
   "on_track": {
@@ -325,8 +335,7 @@
     "2019": 1,
     "2022": 2,
     "2023": 2,
-    "2024": 1,
-    "2025": 1
+    "2024": 1
    }
   },
   "benchmark_ela": {
@@ -355,7 +364,8 @@
     "2022": 606,
     "2023": 602,
     "2024": 601,
-    "2025": 586
+    "2025": 586,
+    "2026": 571
    }
   },
   "enrollment_fay": {
@@ -368,20 +378,22 @@
     "2022": 600,
     "2023": 596,
     "2024": 595,
-    "2025": 581
+    "2025": 581,
+    "2026": 565
    }
   },
   "grad_rate_5yr_wv": {
-   "label": "Five-year cohort graduation rate (Balanced Scorecard)",
+   "label": "Five-year cohort graduation rate (Balanced Scorecard; on the year the class was due to graduate, beside its four-year rate)",
    "kind": "pack",
    "family": "graduation",
    "years": {
-    "2018": 113,
-    "2019": 113,
-    "2022": 109,
-    "2023": 110,
-    "2024": 110,
-    "2025": 109
+    "2016": 113,
+    "2017": 113,
+    "2018": 110,
+    "2019": 110,
+    "2022": 110,
+    "2023": 109,
+    "2024": 108
    }
   },
   "el_progress": {
@@ -742,14 +754,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 6,
-  "in_the_process": 5,
+  "qualified": 5,
+  "in_the_process": 4,
   "lapsed_on_the_list": 1,
   "reviewed": 20,
   "measures": 61,
-  "outcomes": 17,
+  "outcomes": 16,
   "improved_every_year": 0,
   "lapsed_longer_ago": 49
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }

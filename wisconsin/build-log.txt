@@ -43,6 +43,8 @@ folding in Wisconsin's own measures (wi_core_extras) ...
     ccr act_state: 12 files, 2014-15 to 2025-26
     ccr ap: 15 files, 2010-11 to 2024-25
     report_card report_card: 12 files, 2011-12 to 2024-25
+    set aside: agency_certified_2025-26.zip: not a file kind this module reads
+    set aside: oct1_child_count_certified_2025-26.zip: not a file kind this module reads
     NCES directory: 2,444 federal-to-state id triples from the cache (8 CCD files unchanged)
     attendance: 251,167 rows from the cache (15 files unchanged)
     discipline: 170,553 rows from the cache (24 files unchanged)
@@ -73,11 +75,11 @@ building matched pairs, inside each band ...
 best-performing schools: 8 of 37 counted schools, 66 measures in 17 outcomes
 
 wrote wi_payload.json  (64.3 MB, 87,512 rows) · page kind full (34 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
 
 $ python3 build2.py wi_payload.json WI_Dashboard.html WI_Methods.html
 payload 64.3 MB -> 4.98 MB gzip
-WI_Dashboard.html: 6801 KB
+WI_Dashboard.html: 6803 KB
 WI_Methods.html: 71 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state WI --work /tmp/work2/WI

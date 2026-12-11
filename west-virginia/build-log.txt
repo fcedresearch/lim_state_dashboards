@@ -29,7 +29,7 @@ applying the cleaning rules ...
   achievement levels as measures: yes (four levels, numbered from the bottom; proficiency is the top 2; 67.2% of rows in years and subjects whose levels add up)
   proficiency = levels 3 and 4 on 66.0% of rows
 folding in West Virginia's own measures (wv_core_extras) ...
-  state files (resolved by name; accountable year 2018 is SY 2017-18, which the pull manifest confirms):
+  state files (resolved by name, or by the file's own year column when the name has none; accountable year 2018 is SY 2017-18, which the pull manifest confirms):
     workbook 2018: WV_Balanced_Scorecard_Data_2018.xlsx
     workbook 2019: WV_Balanced_Scorecard_Data_2019.xlsx
     workbook 2020: WV_Balanced_Scorecard_Data_2020.xlsx
@@ -38,34 +38,39 @@ folding in West Virginia's own measures (wv_core_extras) ...
     workbook 2023: WV_Balanced_Scorecard_Data_2023.xlsx
     workbook 2024: WV_Balanced_Scorecard_Data_2024.xlsx
     workbook 2025: WV_Balanced_Scorecard_Data_2025.xlsx
+    workbook 2026: WV_Balanced_Scorecard_Data_2026.xlsx
+    held by the fold checks, no value carried: postsec in 2024-25 (the median school moved +8.2 points from the year before (107 schools), past the five-point stop)
+    held by the fold checks, no value carried: el_progress in 2025-26 (the median school moved +13.2 points from the year before (20 schools), past the five-point stop)
     NCES directory: 806 federal-to-state id triples from the cache (8 CCD files unchanged)
-    scorecard files: 71,526 workbook cells and 7,136 dashboard rows from the cache (files unchanged)
-  scorecard measures per school-year: 3,902 school-years, 13 measure keys; closure-year values set aside 5,751; 2017-18 benchmark values kept apart 1032; chronic_absent_wv 2017-18 to 2024-25 (3,724 values); pct_oss 2017-18 to 2024-25 (3,034 values); attend_rate 2017-18 to 2024-25 (3,881 values); progress_ela 2018-19 to 2024-25 (2,358 values); perf_ela 2017-18 to 2024-25 (3,654 values); grad_rate_wv 2017-18 to 2024-25 (663 values)
+    scorecard files: 81,041 workbook cells and 8,036 dashboard rows from the cache (files unchanged)
+  scorecard measures per school-year: 4,764 school-years, 13 measure keys; closure-year values set aside 5,745; 2017-18 benchmark values kept apart 1032; chronic_absent_wv 2017-18 to 2025-26 (4,339 values); pct_oss 2017-18 to 2025-26 (3,534 values); attend_rate 2017-18 to 2025-26 (4,499 values); progress_ela 2018-19 to 2025-26 (2,809 values); perf_ela 2017-18 to 2025-26 (4,239 values); grad_rate_wv 2016-17 to 2024-25 (774 values)
   the attendance indicator's flip: 2017-18 and 2018-19 publish the share attending regularly (colour cut points 80/90/95), 2019-20 on the share chronically absent (20/10/5); the two early years are read as 100 minus the value. 1 value(s) of exactly 100% chronically absent set aside (Virtual Preparatory Academy Of West Virginia (104-104, 2022-23)); 2 attendance rate(s) of exactly zero set aside
   crosswalk: NCES's county and school codes for each federal id, audited against the scorecard's own names within county
     661 of 665 schools carry a state code in NCES's directory; Leader in Me 77 of 77, comparison 584 of 588; 642 appear in at least one scorecard file
-    names: the scorecard's own school name agrees with DOMO's on 639 of 642 crosswalked schools; by name alone within county DOMO's name finds the same code for 632, another code for 0, is ambiguous for 2 and has no exact match for 8; 0 triples re-pointed to a folded id; 0 shared codes settled; 0 school(s) with more than one code
+    names: the scorecard's own school name agrees with DOMO's on 640 of 644 crosswalked schools; by name alone within county DOMO's name finds the same code for 628, another code for 2, is ambiguous for 2 and has no exact match for 12; 0 triples re-pointed to a folded id; 0 shared codes settled; 2 school(s) with more than one code
     name disagreement: DOMO 'Brooke Intermediate School South' vs scorecard 'Franklin Intermediate School' (010-211)
     name disagreement: DOMO 'North View Elementary School' vs scorecard 'Mountaineer Elementary School' (033-213)
+    name disagreement: DOMO 'Du Pont Middle School' vs scorecard 'Dupont Middle School' (039-406)
     name disagreement: DOMO 'Long Drain School' vs scorecard 'Hundred Heritage School' (092-201)
-  membership: Leader in Me schools counted per year on the cards {2018: 44, 2019: 49, 2022: 50, 2023: 49, 2024: 28, 2025: 22} (the core's own status)
-  value check of the join (files the map was not built from): DOMO's enrollment is the state's October 2024-25 count to the student on 342 of 588 schools (r = 1.0); DOMO's graduation rate is the state's four-year cohort rate of the FOLLOWING year within half a point on 97.9% of 431 pairs (same year: 11.4% of 537, median gap 2.53 points)
-  fill: chronic absence from the scorecard on 3,606 school-years for 634 schools on the page (2017-18: 624, 2018-19: 611, 2021-22: 599, 2022-23: 596, 2023-24: 595, 2024-25: 581; DOMO carries 0 chronic-absence values for West Virginia); graduation: DOMO has 552 secondary school-years, the state carries 663 on the page, and nothing is filled (DOMO's rate is the following year's)
-  rows gain: pct_oss on 3,521 school-year-bands (60 Leader in Me schools ever), attend_rate on 4,268 school-year-bands (67 Leader in Me schools ever), progress_ela on 2,831 school-year-bands (60 Leader in Me schools ever), progress_math on 2,832 school-year-bands (60 Leader in Me schools ever), grad_rate_wv on 663 school-year-bands (7 Leader in Me schools ever); 0 school-years had no band to sit in
+  membership: 409 school-years with a status but no rows and no state value that year are not counted on the cards
+  membership: Leader in Me schools counted per year on the cards {2018: 43, 2019: 49, 2022: 50, 2023: 49, 2024: 28, 2025: 21, 2026: 18} (the core's own status)
+  value check of the join (files the map was not built from): DOMO's enrollment is the state's October 2024-25 count to the student on 342 of 588 schools (r = 1.0); DOMO's graduation rate is the state's four-year cohort rate of the FOLLOWING year within half a point on 98.3% of 532 pairs (same year: 11.4% of 537, median gap 2.53 points)
+  fill: chronic absence from the scorecard on 4,171 school-years for 634 schools on the page (2017-18: 624, 2018-19: 611, 2021-22: 599, 2022-23: 596, 2023-24: 595, 2024-25: 581, 2025-26: 565; DOMO carries 0 chronic-absence values for West Virginia); graduation: DOMO has 552 secondary school-years, the state carries 771 on the page (on the year the class graduated, DOMO's own series), and nothing is filled
+  rows gain: pct_oss on 4,073 school-year-bands (61 Leader in Me schools ever), attend_rate on 4,934 school-year-bands (68 Leader in Me schools ever), progress_ela on 3,365 school-year-bands (61 Leader in Me schools ever), progress_math on 3,366 school-year-bands (61 Leader in Me schools ever), grad_rate_wv on 771 school-year-bands (6 Leader in Me schools ever); 0 school-years had no band to sit in
   card: 10 West Virginia measures, each group on each year's own membership
-    card line chronic_absent_wv: 6 Leader in Me points, latest 2025 n=21 (25.04)
-    card line pct_oss: 6 Leader in Me points, latest 2025 n=19 (2.09)
-    card line attend_rate: 6 Leader in Me points, latest 2025 n=21 (91.81)
-    card line progress_ela: 5 Leader in Me points, latest 2025 n=16 (52.84)
-    card line progress_math: 5 Leader in Me points, latest 2025 n=16 (46.7)
-    card line perf_ela: 6 Leader in Me points, latest 2025 n=20 (55.03)
-    card line perf_math: 6 Leader in Me points, latest 2025 n=20 (55.98)
-    card line grad_rate_wv: 2 Leader in Me points, latest 2023 n=4 (92.09)
-    card line on_track: 2 Leader in Me points, latest 2023 n=4 (77.07)
-    card line postsec: 2 Leader in Me points, latest 2023 n=4 (55.45)
-  per-school West Virginia records for the pack: 3,642 (16 columns)
-  West Virginia's measures on 4,268 school-year-bands: 4,085 joined to existing rows, 183 school-year-bands added with no test rows of their own
-  core measures filled from West Virginia's own files where DOMO had none: chronic_absent 11,337 rows
+    card line chronic_absent_wv: 7 Leader in Me points, latest 2026 n=18 (24.14)
+    card line pct_oss: 7 Leader in Me points, latest 2026 n=17 (1.67)
+    card line attend_rate: 7 Leader in Me points, latest 2026 n=18 (92.63)
+    card line progress_ela: 6 Leader in Me points, latest 2026 n=15 (51.47)
+    card line progress_math: 6 Leader in Me points, latest 2026 n=15 (46.65)
+    card line perf_ela: 7 Leader in Me points, latest 2026 n=18 (57.17)
+    card line perf_math: 7 Leader in Me points, latest 2026 n=18 (57.49)
+    card line grad_rate_wv: 2 Leader in Me points, latest 2023 n=4 (96.63)
+    card line on_track: 2 Leader in Me points, latest 2023 n=4 (81.12)
+    card line postsec: 2 Leader in Me points, latest 2023 n=4 (53.45)
+  per-school West Virginia records for the pack: 4,439 (16 columns)
+  West Virginia's measures on 5,047 school-year-bands: 4,841 joined to existing rows, 206 school-year-bands added with no test rows of their own
+  core measures filled from West Virginia's own files where DOMO had none: chronic_absent 13,105 rows
   school type from NCES: Title I on 641 schools (322 yes), charter 0, magnet 0, alternative 6; Title I published 2018-2022, carried forward after
   funders: 34 West Virginia schools carry a funding source (34 on the page; Kern 8, 8 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -73,15 +78,15 @@ building matched pairs, inside each band ...
   MRA: 34 surveys · 17 schools · 131 sentinel values · 4 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 18, 'comp_n': 492, 'lim_change': 5.12, 'comp_change': 6.36, 'p': 0.694} · without the 7 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 12, 'comp_n': 492, 'lim_change': 5.21, 'comp_change': 6.36, 'p': 0.695}
   roster: 17 counted, 52 exited, 6 not counted yet, 2 not counted
-best-performing schools: 6 of 20 counted schools, 61 measures in 17 outcomes
+best-performing schools: 5 of 20 counted schools, 61 measures in 16 outcomes
 
-wrote wv_payload.json  (11.3 MB, 19,779 rows) · page kind descriptive (18 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote wv_payload.json  (11.6 MB, 19,802 rows) · page kind descriptive (18 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
 
 $ python3 build2.py wv_payload.json WV_Dashboard.html WV_Methods.html
-payload 11.3 MB -> 0.96 MB gzip
-WV_Dashboard.html: 1573 KB
-WV_Methods.html: 65 KB
+payload 11.6 MB -> 0.99 MB gzip
+WV_Dashboard.html: 1615 KB
+WV_Methods.html: 67 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state WV --work /tmp/work2/WV
 
@@ -177,7 +182,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.3s]
+ok   load time is workable  [0.4s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -215,7 +220,7 @@ ok   the matched toggle re-renders the headline  [In West Virginia schools (matc
 ok   the matched view shrinks or equals the Leader in Me count  [12 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Wetzel County Schools generates cards or says there is nothing to report  [5 cards]
+ok   Wetzel County Schools generates cards or says there is nothing to report  [7 cards]
 ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.6939055786240429, 'n1': 18, 'n2': 492}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
@@ -237,9 +242,9 @@ ok   the MRA view downloads one row per school, year and measure  [855 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [208,384 bytes]
 ok   the pptx export is named for the state and chart  [WV_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_West_Virginia_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [211,080 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [211,250 bytes]
 ok   the docx export is named for the state and chart  [WV_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_West_Virginia_schools.docx]
-ok   the research pack downloads with its sections  [15,829 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [16,295 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [3 vs 3]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
@@ -286,77 +291,81 @@ West Virginia's own measures
 --------------------------------------------------------------------------
 ok   the crosswalk reaches every Leader in Me school  [77 of 77]
 ok   the crosswalk reaches most comparison schools  [584 of 588]
-ok   NCES's own id triples anchor the crosswalk  [661 triples for 665 schools]
-ok   the scorecard's own school names agree with DOMO's on nearly every crosswalked school  [639 of 642; 3 read one by one]
-ok   the second audit, by name alone within county, lands on the same school code and never another  [same code 632, other code 0, ambiguous 2, no exact name 8]
+ok   NCES's own id triples anchor the crosswalk  [663 triples for 665 schools]
+ok   the scorecard's own school names agree with DOMO's on nearly every crosswalked school  [640 of 644; 4 read one by one]
+ok   the second audit, by name alone within county, lands on the same school code, and never on another unless the state first issued that code in the newest year (listed, not joined)  [same code 628, other code 2 (2 on a code first issued in 2025-26: ['Magnolia High School: NCES says 092-502, the name alone finds 092-505', 'Valley High School: NCES says 092-504, the name alone finds 092-506']; unexplained: []), ambiguous 2, no exact name 12]
 ok   DOMO's enrollment is the state's October count on the crosswalked schools (an independent check of the join)  [r = 1.0 on 588 schools, 342 to the student (2024-25)]
-ok   DOMO's graduation rate is the state's four-year cohort rate of the following year (and not of the same year)  [next year 97.9% of 431; same year 11.4% of 537]
-ok   no state code is on two schools  [661 triples, 661 schools]
+ok   DOMO's graduation rate is the state's four-year cohort rate of the following year (and not of the same year)  [next year 98.3% of 532; same year 11.4% of 537]
+ok   no state code is on two schools  [663 triples, 661 schools]
 ok   the Leader in Me schools the crosswalk cannot reach are named on the page, or every one is reached and the page says so
 ok   the join note on the card carries the reach
 ok   each Leader in Me school's state code sits in the pack's state ids  [68 Leader in Me schools]
-ok   attendance indicator 2024-25: the pack's chronic_absent_wv is the state's own value re-read from the file  [581 of 581 agree (need 500); 66 Leader in Me schools among them]
+ok   attendance indicator 2025-26: the pack's chronic_absent_wv is the state's own value re-read from the file  [565 of 565 agree (need 500); 65 Leader in Me schools among them]
 ok   attendance indicator 2018-19 (the complement era, 100 minus the share attending regularly): the pack's chronic_absent_wv is the state's own value re-read from the file  [611 of 611 agree (need 500); 68 Leader in Me schools among them]
-ok   chronic absence 2024-25: the rows' chronic_absent equals the pack's chronic_absent_wv  [630 of 630 rows agree]
+ok   chronic absence 2025-26: the rows' chronic_absent equals the pack's chronic_absent_wv  [610 of 610 rows agree]
 ok   chronic absence 2018-19: the rows' chronic_absent equals the pack's chronic_absent_wv  [716 of 716 rows agree]
-ok   behavior indicator 2024-25: the pack's pct_oss is the state's own value re-read from the file  [468 of 468 agree (need 400); 59 Leader in Me schools among them]
-ok   out-of-school suspension 2024-25: the rows' pct_oss equals the pack's pct_oss  [519 of 519 rows agree]
-ok   academic progress 2024-25: the pack's progress_ela is the state's own value re-read from the file  [447 of 447 agree (need 350); 55 Leader in Me schools among them]
-ok   academic progress 2024-25: the rows' progress_ela equals the pack's progress_ela  [498 of 498 rows agree]
-ok   achievement index 2024-25: the pack's perf_ela is the state's own value re-read from the file  [578 of 578 agree (need 500); 65 Leader in Me schools among them]
-ok   four-year cohort rate 2024-25: the pack's grad_rate_wv is the state's own value re-read from the file  [109 of 109 agree (need 90); 7 Leader in Me schools among them]
-ok   dashboard attendance rate 2024-25: the pack's attend_rate is the state's own value re-read from the file  [581 of 581 agree (need 500); 66 Leader in Me schools among them]
-ok   attendance rate 2024-25: the rows' attend_rate equals the pack's attend_rate  [630 of 630 rows agree]
-ok   the workbook's four-year rate and the dashboard's percent agree on every school-year both carry (cross-file check)  [883 pairs, max difference 0.0]
+ok   behavior indicator 2025-26: the pack's pct_oss is the state's own value re-read from the file  [455 of 455 agree (need 400); 59 Leader in Me schools among them]
+ok   out-of-school suspension 2025-26: the rows' pct_oss equals the pack's pct_oss  [502 of 502 rows agree]
+ok   academic progress 2025-26: the pack's progress_ela is the state's own value re-read from the file  [438 of 438 agree (need 350); 54 Leader in Me schools among them]
+ok   academic progress 2025-26: the rows' progress_ela equals the pack's progress_ela  [487 of 487 rows agree]
+ok   achievement index 2025-26: the pack's perf_ela is the state's own value re-read from the file  [564 of 564 agree (need 500); 65 Leader in Me schools among them]
+ok   four-year cohort rate in the 2025-26 scorecard, the class of 2025, on 2024-25: the pack's grad_rate_wv is the state's own value re-read from the file  [107 of 107 agree (need 90); 6 Leader in Me schools among them]
+ok   graduation, on-track and post-secondary carry no value later than the year each describes in the 2025-26 scorecard (one year back; the five-year rate two)  [grad_rate_wv through 2024-25, on_track through 2024-25, postsec through 2024-25, grad_rate_5yr_wv through 2023-24]
+ok   five-year cohort rate in the 2025-26 scorecard, on 2023-24: the pack's grad_rate_5yr_wv is the state's own value re-read from the file  [108 of 108 agree (need 90); 7 Leader in Me schools among them]
+ok   on the same school-year the five-year rate is at least the four-year rate at nearly every school (the same class, a year longer)  [95.8% of 660 school-years (about half when the two sit a year apart)]
+ok   the state's four-year rate sits on the same school-year as DOMO's graduation rate (within half a point on nearly every pair)  [98.3% of 532 school-years]
+ok   dashboard attendance rate 2025-26: the pack's attend_rate is the state's own value re-read from the file  [565 of 565 agree (need 500); 65 Leader in Me schools among them]
+ok   attendance rate 2025-26: the rows' attend_rate equals the pack's attend_rate  [610 of 610 rows agree]
+ok   the workbook's four-year rate and the dashboard's percent agree on every school-year both carry (cross-file check)  [993 pairs, max difference 0.0]
 ok   DOMO carries no chronic absence for any West Virginia row, so the state's figure overwrites nothing  [0 DOMO values]
-ok   chronic absence on the rows sits in the scorecard years only (2017-18 on) and never in a closure year  [[2018, 2019, 2022, 2023, 2024, 2025]]
-ok   chronic absence reaches most schools in every scorecard year  [{2018: 624, 2019: 611, 2022: 590, 2023: 583, 2024: 560, 2025: 536}]
-ok   the chronic-absence fill landed on every row DOMO lacked  [3504 of 3504 filled school-years with rows carry the state's value (102 had no row to land on)]
-ok   the payload records the fill and fills nothing else  [{'chronic_absent': 11337}]
+ok   chronic absence on the rows sits in the scorecard years only (2017-18 on) and never in a closure year  [[2018, 2019, 2022, 2023, 2024, 2025, 2026]]
+ok   chronic absence reaches most schools in every scorecard year  [{2018: 624, 2019: 611, 2022: 590, 2023: 583, 2024: 560, 2025: 536, 2026: 517}]
+ok   the chronic-absence fill landed on every row DOMO lacked  [4021 of 4021 filled school-years with rows carry the state's value (150 had no row to land on)]
+ok   the payload records the fill and fills nothing else  [{'chronic_absent': 13105}]
 ok   graduation: DOMO's own rate stands on every secondary school-year DOMO carries (never overwritten)  [552 of 552]
 ok   graduation: no school-year carries a DOMO graduation rate DOMO did not have (nothing filled, the rate being a year off)  [552 rows with a value, 552 from DOMO]
-ok   the state's own cohort rate sits on secondary rows only, in the scorecard years, closures out  [2,165 rows, years [2018, 2019, 2022, 2023, 2024, 2025]]
-ok   the state's cohort rate differs from DOMO's on the same school-year (the two are not the same series)
-ok   the closure years are on no West Virginia card  [[2018, 2019, 2022, 2023, 2024, 2025]]
-ok   no card year sits past the core's last year  [2025 vs 2026]
-ok   pct_oss sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025]]
-ok   attend_rate sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025]]
-ok   progress_ela sits in no closure year on the rows  [[2019, 2022, 2023, 2024, 2025]]
-ok   progress_math sits in no closure year on the rows  [[2019, 2022, 2023, 2024, 2025]]
-ok   chronic_absent sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025]]
-ok   grad_rate_wv sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025]]
-ok   the pack carries no closure year and nothing past the page's last year  [[2018, 2019, 2022, 2023, 2024, 2025]]
+ok   the state's own cohort rate sits on secondary rows only, on the classes' own years (each scorecard year minus one), closures out  [2,537 rows, years [2017, 2018, 2019, 2022, 2023, 2024, 2025]]
+ok   the state's cohort rate is DOMO's own graduation series on the same school-year (December 11, 2026: the class's own year)
+ok   the closure years are on no West Virginia card  [[2018, 2019, 2022, 2023, 2024, 2025, 2026]]
+ok   no card year sits past the core's last year  [2026 vs 2026]
+ok   pct_oss sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025, 2026]]
+ok   attend_rate sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025, 2026]]
+ok   progress_ela sits in no closure year on the rows  [[2019, 2022, 2023, 2024, 2025, 2026]]
+ok   progress_math sits in no closure year on the rows  [[2019, 2022, 2023, 2024, 2025, 2026]]
+ok   chronic_absent sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025, 2026]]
+ok   grad_rate_wv sits in no closure year on the rows  [[2017, 2018, 2019, 2022, 2023, 2024, 2025]]
+ok   the pack carries no closure year and nothing past the page's last year  [[2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]]
 ok   the 2017-18 progress columns carry no progress value and sit in the pack as the benchmark under their own name
-ok   academic progress on the rows starts in 2018-19  [[2019, 2022, 2023, 2024, 2025]]
+ok   academic progress on the rows starts in 2018-19  [[2019, 2022, 2023, 2024, 2025, 2026]]
 ok   the virtual school's 100% chronically-absent value is set aside and named  [['Virtual Preparatory Academy Of West Virginia (104-104, 2022-23)']]
 ok   no attendance rate of exactly zero survives  [2 set aside]
 ok   out-of-school suspension is carried for elementary, middle and primary schools and never for a high school  [['Elementary', 'Middle', 'Primary']]
 ok   the primary and alternative schools the workbooks leave without values are counted and explained
 ok   every exclusion is counted on the cleaning audit
 ok   every workbook column was mapped or set aside by name (a new column would be noticed)  [{}]
-ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 3,530 school-years]
-ok   no Leader in Me card member is a school-year the core dropped  [242 Leader in Me school-years on the cards]
-ok   every Leader in Me card member is a school the headline's roster counts  [67 schools]
-ok   no card member sits past the core's last year  [2025 vs 2026]
-ok   Chronic absenteeism: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 25.04 (n=21) vs offline 25.04 (n=21)]
-ok   Chronic absenteeism: the latest comparison point recomputes from the long table and the membership file  [2025: payload 21.39 (n=514) vs offline 21.39 (n=514)]
-ok   Students suspended out of school: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 2.09 (n=19) vs offline 2.09 (n=19)]
-ok   Students suspended out of school: the latest comparison point recomputes from the long table and the membership file  [2025: payload 2.99 (n=410) vs offline 2.99 (n=410)]
-ok   Attendance rate: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 91.81 (n=21) vs offline 91.81 (n=21)]
-ok   Attendance rate: the latest comparison point recomputes from the long table and the membership file  [2025: payload 92.63 (n=514) vs offline 92.63 (n=514)]
-ok   Academic progress, ELA: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 52.84 (n=16) vs offline 52.84 (n=16)]
-ok   Academic progress, ELA: the latest comparison point recomputes from the long table and the membership file  [2025: payload 51.22 (n=393) vs offline 51.22 (n=393)]
-ok   Achievement index, ELA: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 55.03 (n=20) vs offline 55.03 (n=20)]
-ok   Achievement index, ELA: the latest comparison point recomputes from the long table and the membership file  [2025: payload 58.6 (n=512) vs offline 58.6 (n=512)]
-ok   Chronic absenteeism: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=21]
-ok   Students suspended out of school: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=19]
-ok   Attendance rate: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=21]
-ok   Academic progress, ELA: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=16]
-ok   Academic progress, math: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=16]
-ok   Achievement index, ELA: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=20]
-ok   Achievement index, math: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=20]
+ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 4,046 school-years]
+ok   no Leader in Me card member is a school-year the core dropped  [258 Leader in Me school-years on the cards]
+ok   every Leader in Me card member is a school the headline's roster counts  [68 schools]
+ok   no card member sits past the core's last year  [2026 vs 2026]
+ok   Chronic absenteeism: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 24.14 (n=18) vs offline 24.14 (n=18)]
+ok   Chronic absenteeism: the latest comparison point recomputes from the long table and the membership file  [2026: payload 19.14 (n=498) vs offline 19.14 (n=498)]
+ok   Students suspended out of school: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 1.67 (n=17) vs offline 1.67 (n=17)]
+ok   Students suspended out of school: the latest comparison point recomputes from the long table and the membership file  [2026: payload 2.75 (n=395) vs offline 2.75 (n=395)]
+ok   Attendance rate: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 92.63 (n=18) vs offline 92.63 (n=18)]
+ok   Attendance rate: the latest comparison point recomputes from the long table and the membership file  [2026: payload 93.27 (n=498) vs offline 93.27 (n=498)]
+ok   Academic progress, ELA: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 51.47 (n=15) vs offline 51.47 (n=15)]
+ok   Academic progress, ELA: the latest comparison point recomputes from the long table and the membership file  [2026: payload 49.19 (n=383) vs offline 49.19 (n=383)]
+ok   Achievement index, ELA: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 57.17 (n=18) vs offline 57.17 (n=18)]
+ok   Achievement index, ELA: the latest comparison point recomputes from the long table and the membership file  [2026: payload 58.58 (n=497) vs offline 58.58 (n=497)]
+ok   Chronic absenteeism: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=18]
+ok   Students suspended out of school: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=17]
+ok   Attendance rate: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=18]
+ok   Academic progress, ELA: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=15]
+ok   Academic progress, math: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=15]
+ok   Achievement index, ELA: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=18]
+ok   Achievement index, math: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=18]
 ok   Four-year cohort graduation (WVDE): the Leader in Me point in 2023 rests on at least three counted schools and a comparison line exists  [n=4]
-ok   Four-year cohort graduation (WVDE): a Leader in Me line shorter than the comparison line says so in its caption  [: 2), so no later point is drawn. No Leader in Me point is drawn before 2021-22: fewer than three counted Leader in Me schools carried the measure (2018-19: 1).]
+ok   Four-year cohort graduation (WVDE): a Leader in Me line shorter than the comparison line says so in its caption  [: 1), so no later point is drawn. No Leader in Me point is drawn before 2021-22: fewer than three counted Leader in Me schools carried the measure (2018-19: 1).]
 ok   On track to graduation (grade 10): the Leader in Me point in 2023 rests on at least three counted schools and a comparison line exists  [n=4]
 ok   On track to graduation (grade 10): a Leader in Me line shorter than the comparison line says so in its caption  [: 1), so no later point is drawn. No Leader in Me point is drawn before 2021-22: fewer than three counted Leader in Me schools carried the measure (2018-19: 1).]
 ok   Post-secondary achievement (grade 12): the Leader in Me point in 2023 rests on at least three counted schools and a comparison line exists  [n=4]
@@ -365,17 +374,21 @@ ok   every card measure carries the poverty context line
 ok   the card stays at a dozen measures or fewer  [10 on the card]
 ok   a line the Leader in Me side cannot fill is off the card and explained in the note  [thin: []]
 ok   the measures the card can carry are on it  [10 on the card]
-ok   the high-school indicators carry a Leader in Me line exactly when three counted Leader in Me high schools carry them  [7 Leader in Me high schools ever on the rows]
-ok   out-of-school suspension, the attendance rate and academic progress are measures in the rows with Leader in Me school-years behind them  [226 Leader in Me suspension school-years]
+ok   the high-school indicators carry a Leader in Me line exactly when three counted Leader in Me high schools carry them  [6 Leader in Me high schools ever on the rows]
+ok   out-of-school suspension, the attendance rate and academic progress are measures in the rows with Leader in Me school-years behind them  [243 Leader in Me suspension school-years]
 ok   chronic absence is described as the scorecard's own in the measure text
-ok   the research pack's per-school West Virginia values are keyed to schools on the page  [3,642 records]
+ok   the research pack's per-school West Virginia values are keyed to schools on the page  [4,439 records]
 ok   every pack key carries a label  [[]]
 ok   every school with a state code on the page has it in the pack  [659 of 675]
 ok   look-alike mode names out-of-school suspension as its behavior measure
 ok   the banner names the Balanced Scorecard
 ok   the methods page owns the descriptive limit for the West Virginia cards
 ok   the methods page carries the attendance indicator's flip and the graduation shift
-ok   the pack's published section carries the state record and the county records  [6 state rows, 351 rows in all]
+ok   the pack's published section carries the state record and the county records  [8 state rows, 470 rows in all]
 ok   the county codes the pack maps carry published rows  [55 districts mapped]
+ok   a state code mapped as newly issued for a continuing school carries that school's name alone in its county, first appears in the year of the mapping, and its attendance rate and October enrollment are the school's values in the pack  [Magnolia High School 092-505 (federal id 540156001126, from 2025-26; old code 092-502); Valley High School 092-506 (federal id 540156001132, from 2025-26; old code 092-504)]
+ok   every scorecard file for 2025-26 or later passed its own fold checks before the build read it (checklist item 27)  [WV_Balanced_Scorecard_Data_2026.xlsx: fold; essa_data_a.csv: fold]
+ok   a measure the fold checks hold carries no value in its held year: not in the pack, not on the rows, not on a card  [postsec 2024-25: 110 values left out; el_progress 2025-26: 25 values left out]
+ok   a cell the workbook prints as a negative number is a mark, not a value: none is read as a number and none reaches the pack  [4 such cells: [('Hundred High School (Closed)', 'grad4', 2026), ('Hundred High School (Closed)', 'on_track', 2026), ('Hundred High School (Closed)', 'postsec', 2026), ('Paden City High School (Closed)', 'on_track', 2026)]]
 
 ALL WEST VIRGINIA CHECKS PASS
