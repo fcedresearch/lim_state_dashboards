@@ -10,9 +10,8 @@ reading the core for Maryland ...
 [core] comparison: 4 rows set aside for 2 schools the roster now carries in the same years (joined after the comparison export)
 [core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2026': 1087, '2018': 3, '2019': 8, '2020': 9, '2021': 9, '2022': 8, '2023': 11, '2024': 10, '2025': 11}
 [core] MRA surveys: 264 rows
-  newest-year like-for-like: 3 grade-test pairs not in the state's newest file; 0 rows at 0 schools left out of that year
-  subject rows added from the state's own file: 8,179 (Maryland 2025-26 MCAP reading and math (Maryland State Department of Education))
-  subject rows 98,411 · roster rows 2,292 (223 schools) · comparison rows 11,501 (1161 schools) · MRA surveys 264
+  subject rows added from the state's own file: 10,133 (Maryland 2025-26 MCAP reading and math (Maryland State Department of Education), and science in grades 5 and 8 and grade 8 social studies (SchoolDigger), and high school science (Maryland State Department of Education))
+  subject rows 100,365 · roster rows 2,292 (223 schools) · comparison rows 11,501 (1161 schools) · MRA surveys 264
   identity: Jones Lane Elementary (Gaithersburg): 240048000503 -> 240048010503
   identity: S. Christa McAuliffe Elementary (Germantown): 240048000502 -> 240048010502
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
@@ -20,17 +19,17 @@ reading the core for Maryland ...
 [core] Leader in Me roster: 59,452 rows
   SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 863, 'Stand Score MIDD': 340, 'Stand Score HIGH': 224, 'Chronic Absence': 1324, 'Grad Rate': 22}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1087, '2018': 3, '2019': 8, '2020': 9, '2021': 9, '2022': 8, '2023': 11, '2024': 10, '2025': 11}
   exits: 178 of 223 roster schools carry an expiration date; 169 past it by more than 30 days (exited), 0 inside the grace window, 9 in the future, 45 undated (44 with a start date)
-  1,380 schools · 25 districts
+  1,380 schools · 26 districts
 applying the cleaning rules ...
-[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 757, 'Stand Score MIDD': 303, 'Stand Score HIGH': 198, 'Chronic Absence': 1086, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1079}
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 757, 'Stand Score MIDD': 303, 'Stand Score HIGH': 198, 'Chronic Absence': 1089, 'Grad Rate': 2}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2025': 3, '2026': 1080}
 [core] MD roster: 2,291 rows -> LIM Schools (Current_Active) (11).csv
-[core] MD comparison: 11,425 rows -> All Other Schools (Non-LiM & Exited).csv
-  SchoolDigger measures settled on 12,258 school-years with test rows: new {'Stand Score ELEM': 757, 'Stand Score MIDD': 303, 'Stand Score HIGH': 198, 'Chronic Absence': 1086, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
-  37,560 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+[core] MD comparison: 11,429 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 12,272 school-years with test rows: new {'Stand Score ELEM': 757, 'Stand Score MIDD': 303, 'Stand Score HIGH': 198, 'Chronic Absence': 1089, 'Grad Rate': 2}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
+  39,291 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 444 of 2230 reviewed
   no start date: 1 schools · dated exits: 166 (school-years after an exit with rows: 398) · aggregate 'All grades' rows used 0, skipped 0
-  achievement levels as measures: no (no combination of the reported levels reproduces the proficiency rate; 0.0% of rows in years and subjects whose levels add up; not offered because no combination of the reported levels reproduces PercentMetStandard on more than 54% of rows (a five-level state whose export carries four columns, usually))
-  proficiency = levels 3 and 4 on 52.9% of rows
+  achievement levels as measures: no (no combination of the reported levels reproduces the proficiency rate; 0.0% of rows in years and subjects whose levels add up; not offered because no combination of the reported levels reproduces PercentMetStandard on more than 55% of rows (a five-level state whose export carries four columns, usually))
+  proficiency = levels 3 and 4 on 53.8% of rows
 folding in Maryland's own measures (md_core_extras) ...
   state files (resolved by name; every MSDE file labels itself with the school year's end, which the pull manifest confirms):
     attendance 2015: Attendance_2015.csv
@@ -44,6 +43,7 @@ folding in Maryland's own measures (md_core_extras) ...
     attendance 2023: Attendance_2023.csv
     attendance 2024: Attendance_2024.csv
     attendance 2025: Attendance_2025.csv
+    attendance 2026: Attendance_2026.csv
     ccr (2016, 'ACT'): ACT_Graduates_2016.csv
     ccr (2016, 'AP'): AP_Graduates_2016.csv
     ccr (2016, 'SAT'): SAT_Graduates_2016.csv
@@ -84,6 +84,8 @@ folding in Maryland's own measures (md_core_extras) ...
     survey (2024, 'student'): 2024_School_Survey_Student_Results.csv
     survey (2025, 'educator'): 2025_School_Survey_Educator_Results.csv
     survey (2025, 'student'): 2025_School_Survey_Student_Results.csv
+    survey (2026, 'educator'): 2026_School_Survey_Educator_Results.csv
+    survey (2026, 'student'): 2026_School_Survey_Student_Results.csv
     postsec 2015: Nationwide_College_Enrollment_2015.csv
     postsec 2016: Nationwide_College_Enrollment_2016.csv
     postsec 2017: Nationwide_College_Enrollment_2017.csv
@@ -111,49 +113,51 @@ folding in Maryland's own measures (md_core_extras) ...
     accountability (2025, 'detail'): 2025_Accountability_Detail.csv
     accountability (2025, 'schools'): 2025_Accountability_Schools.csv
     accountability (2025, 'tsi'): TSI_Schools_2025.csv
+    accountability (2026, 'detail'): 2026_Accountability_Detail.csv
+    accountability (2026, 'schools'): 2026_Accountability_Schools.csv
     NCES directory: 1,487 federal-to-state id triples from the cache (8 CCD files unchanged)
     MLDS outcomes: 4,981 school-cohort rows from the cache (workbook unchanged)
-  attendance: 11 years (2014-15 to 2024-25), 15,227 school-years; the rate is at the state's 95 ceiling on 5,766 of 18,240 school-type rows; chronic absence from 2017-18
-  survey: 5 survey years (2019, 2022, 2023, 2024, 2025), 6,854 school-years; 11 educator topics and 10 student topics, the same in every year
-  accountability: detail 2017-18, 2018-19, 2021-22, 2022-23, 2023-24, 2024-25; star ratings 2017-18, 2018-19, 2021-22, 2022-23, 2023-24, 2024-25; identifications 2018-19, 2022-23, 2023-24, 2024-25
-  survey construction: the accountability detail's School Survey result equals the mean of the topic scores within 0.06 on 99.7% of 14,219 school-spans (median difference 0.019)
+  attendance: 12 years (2014-15 to 2025-26), 16,598 school-years; the rate is at the state's 95 ceiling on 6,129 of 19,928 school-type rows; chronic absence from 2017-18
+  survey: 6 survey years (2019, 2022, 2023, 2024, 2025, 2026), 8,222 school-years; 11 educator topics and 10 student topics, the same in every year
+  accountability: detail 2017-18, 2018-19, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26; star ratings 2017-18, 2018-19, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26; identifications 2018-19, 2022-23, 2023-24, 2024-25
+  survey construction: the accountability detail's School Survey result equals the mean of the topic scores within 0.06 on 99.6% of 17,097 school-spans (median difference 0.02)
   college readiness: SAT 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025 (2016 excluded by name); college enrollment classes of 2015 to 2024; MLDS outcomes 261 of 303 high-school names joined
   crosswalk: NCES's state system and school numbers for each federal id, audited against the state files' own names
     1,371 of 1,380 schools carry a state id in NCES's directory; Leader in Me 223 of 223, comparison 1,148 of 1,157; 1,371 appear in at least one Maryland file
-    names: the state files' own school name agrees with DOMO's on 1,380 of 1,382 crosswalked schools; 0 triples re-pointed to a folded id; 0 shared state ids settled; 11 schools carry more than one state id across the years
-  value check of the join (files the map was not built from): DOMO's chronic absence equals the state's chronic absentee share within 0.05 on 100.0% of 7,066 school-years (largest difference 0.0); DOMO's graduation rate equals the state's four-year cohort rate of the FOLLOWING year within 0.15 on 100.0% of 437 pairs (same year: 4.1% of 654), and DOMO carries a value for 1 of the 288 school-years the state puts at 95 or above (DOMO's highest value 94.9, the state's 100.0)
+    names: the state files' own school name agrees with DOMO's on 1,378 of 1,382 crosswalked schools; 0 triples re-pointed to a folded id; 0 shared state ids settled; 11 schools carry more than one state id across the years
+  value check of the join (files the map was not built from): DOMO's chronic absence equals the state's chronic absentee share within 0.05 on 100.0% of 8,154 school-years (largest difference 0.0); DOMO's graduation rate equals the state's four-year cohort rate on the same school-year, the year the class graduated, within 0.15 on 100.0% of 574 pairs (one year off: 2.6% of 305 and 4.4% of 504), and DOMO carries a value for 2 of the 350 school-years the state puts at 95 or above (DOMO's highest value 94.9, the state's 100.0)
   fill: 47 school-years where DOMO carries no chronic absence and the state does ({2018: 24, 2019: 20, 2022: 3}), 0 of them Leader in Me; no DOMO value is overwritten, and the graduation rate is not filled
-  rows gain: attend_rate on 12,846 school-year-bands (183 Leader in Me schools ever), star_points on 8,933 school-year-bands (183 Leader in Me schools ever), svy_educator on 7,357 school-year-bands (183 Leader in Me schools ever), svy_student on 6,975 school-year-bands (183 Leader in Me schools ever), grad_rate_md on 1,308 school-year-bands (22 Leader in Me schools ever), college_enroll on 1,780 school-year-bands (19 Leader in Me schools ever); 0 school-years had no band to sit in; the attendance rate sits at the state's 95 ceiling on 4,263 school-year-bands
+  rows gain: attend_rate on 14,258 school-year-bands (183 Leader in Me schools ever), star_points on 10,408 school-year-bands (183 Leader in Me schools ever), svy_educator on 8,834 school-year-bands (183 Leader in Me schools ever), svy_student on 8,371 school-year-bands (183 Leader in Me schools ever), grad_rate_md on 1,306 school-year-bands (22 Leader in Me schools ever), college_enroll on 1,780 school-year-bands (19 Leader in Me schools ever); 0 school-years had no band to sit in; the attendance rate sits at the state's 95 ceiling on 4,593 school-year-bands
   card: 17 Maryland measures, each group on each year's own membership
-    survey card line svy_educator: 5 Leader in Me points, latest 2025 n=82 (6.84)
-    survey card line svy_student: 5 Leader in Me points, latest 2025 n=82 (5.64)
-    survey card line svy_ed_staff_student: 5 Leader in Me points, latest 2025 n=82 (8.84)
-    survey card line svy_ed_student_student: 5 Leader in Me points, latest 2025 n=82 (5.98)
-    survey card line svy_ed_emotional_safety: 5 Leader in Me points, latest 2025 n=82 (6.97)
-    survey card line svy_ed_supports: 5 Leader in Me points, latest 2025 n=82 (7.11)
-    survey card line svy_st_staff_student: 5 Leader in Me points, latest 2025 n=82 (7.52)
-    survey card line svy_st_student_student: 5 Leader in Me points, latest 2025 n=82 (3.95)
-    survey card line svy_st_emotional_safety: 5 Leader in Me points, latest 2025 n=82 (5.98)
-    survey card line svy_st_supports: 5 Leader in Me points, latest 2025 n=82 (6.58)
-  per-school Maryland records for the pack: 13,354 (63 columns, 25 of them survey)
-  Maryland's measures on 13,323 school-year-bands: 12,438 joined to existing rows, 885 school-year-bands added with no test rows of their own
+    survey card line svy_educator: 6 Leader in Me points, latest 2026 n=51 (7.11)
+    survey card line svy_student: 6 Leader in Me points, latest 2026 n=51 (6.02)
+    survey card line svy_ed_staff_student: 6 Leader in Me points, latest 2026 n=51 (9.01)
+    survey card line svy_ed_student_student: 6 Leader in Me points, latest 2026 n=51 (6.23)
+    survey card line svy_ed_emotional_safety: 6 Leader in Me points, latest 2026 n=51 (7.02)
+    survey card line svy_ed_supports: 6 Leader in Me points, latest 2026 n=51 (7.43)
+    survey card line svy_st_staff_student: 6 Leader in Me points, latest 2026 n=51 (7.73)
+    survey card line svy_st_student_student: 6 Leader in Me points, latest 2026 n=51 (4.16)
+    survey card line svy_st_emotional_safety: 6 Leader in Me points, latest 2026 n=51 (6.23)
+    survey card line svy_st_supports: 6 Leader in Me points, latest 2026 n=51 (6.83)
+  per-school Maryland records for the pack: 14,659 (63 columns, 25 of them survey)
+  Maryland's measures on 14,810 school-year-bands: 13,851 joined to existing rows, 959 school-year-bands added with no test rows of their own
   core measures filled from Maryland's own files where DOMO had none: chronic_absent 136 rows
-  school type from NCES: Title I on 1,356 schools (424 yes), charter 55, magnet 95, alternative 29; Title I published 2017-2022, carried forward after
+  school type from NCES: Title I on 1,357 schools (424 yes), charter 55, magnet 95, alternative 30; Title I published 2017-2022, carried forward after
   funders: 32 Maryland schools carry a funding source (32 on the page; Kern 5, 5 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
   pairs 74  by band {'Primary': {'pairs': 50, 'unmatched': 1}, 'Secondary': {'pairs': 24, 'unmatched': 0}}
   MRA: 173 surveys · 124 schools · 641 sentinel values · 31 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 51, 'comp_n': 1068, 'lim_change': 5.62, 'comp_change': 6.34, 'p': 0.445} · without the 44 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 8, 'comp_n': 1068, 'lim_change': 6.12, 'comp_change': 6.34, 'p': 0.929}
   roster: 48 counted, 169 exited, 5 not counted yet, 1 not counted
-best-performing schools: 10 of 51 counted schools, 70 measures in 23 outcomes
+best-performing schools: 16 of 51 counted schools, 70 measures in 22 outcomes
 
-wrote md_payload.json  (28.8 MB, 38,445 rows) · page kind full (51 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote md_payload.json  (31.3 MB, 40,250 rows) · page kind full (51 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
 
 $ python3 build2.py md_payload.json MD_Dashboard.html MD_Methods.html
-payload 28.8 MB -> 2.17 MB gzip
-MD_Dashboard.html: 3147 KB
-MD_Methods.html: 74 KB
+payload 31.3 MB -> 2.37 MB gzip
+MD_Dashboard.html: 3403 KB
+MD_Methods.html: 82 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state MD --work /tmp/work2/MD
 
@@ -195,9 +199,9 @@ ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 267 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 271 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [267 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [271 Year 0 rows]
 ok   schools with no start date appear in neither group  [1 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -215,12 +219,12 @@ ok   the composite flag keeps science, social studies and writing out of the no-
 ok   the grade table lists tested grades in order and every school in it has a name
 ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [757 schools]
 ok   the grade table carries no school-year the rules dropped
-ok   no level measure is offered when the level structure is unconfirmed  [no combination of the reported levels reproduces PercentMetStandard on more than 54% of rows (a five-level state whose export carries four columns, usually)]
+ok   no level measure is offered when the level structure is unconfirmed  [no combination of the reported levels reproduces PercentMetStandard on more than 55% of rows (a five-level state whose export carries four columns, usually)]
 ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [3,566 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [3,568 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [199 schools]
 ok   the school count never exceeds the band-slice count  [1121 schools vs 1220 band slices]
@@ -243,7 +247,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.7s]
+ok   load time is workable  [1.4s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -258,10 +262,10 @@ ok   the headline counts schools, not band slices  [page 1119 vs offline 1119 on
 ok   the page's Leader in Me count is the builder's  [51 vs 51]
 ok   the district filter re-renders the headline  [In Baltimore City Public Schools schools, between 2021-22 and 2025-26, Leader in Me school]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Alternative schools, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [458 of 1386 schools; In Maryland Title I schools, between 2021-22 and 2025-26, Leader in Me schools r]
+ok   choosing 'Title I schools' narrows the view and names it  [458 of 1392 schools; In Maryland Title I schools, between 2021-22 and 2025-26, Leader in Me schools r]
 ok   every school in the 'Title I schools' view carries that attribute
 ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Maryland schools (Leader in Me side: Kern Family Foundation schools), between 2024-25 and 2025-26]
-ok   Title I status is known for most schools on the page  [97.8%]
+ok   Title I status is known for most schools on the page  [97.5%]
 ok   the Primary band filter re-renders without error
 ok   the Secondary band filter re-renders without error
 ok   measure 'percent_proficient' either draws or says why
@@ -279,7 +283,7 @@ ok   the matched toggle re-renders the headline  [In Maryland schools (matched t
 ok   the matched view shrinks or equals the Leader in Me count  [15 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Baltimore City Public Schools generates cards or says there is nothing to report  [13 cards]
+ok   Baltimore City Public Schools generates cards or says there is nothing to report  [15 cards]
 ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.4457701873682164, 'n1': 51, 'n2': 1068}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
@@ -301,9 +305,9 @@ ok   the MRA view downloads one row per school, year and measure  [4,691 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [154,747 bytes]
 ok   the pptx export is named for the state and chart  [MD_Percent_meeting_the_standard_year_by_year_Maryland_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [157,662 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [158,265 bytes]
 ok   the docx export is named for the state and chart  [MD_Percent_meeting_the_standard_year_by_year_Maryland_schools.docx]
-ok   the research pack downloads with its sections  [74,965 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'report_card_school', 'roster']]
+ok   the research pack downloads with its sections  [82,667 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'report_card_school', 'roster']]
 ok   the pack's Leader in Me count for the district is the page's  [7 vs 7]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Maryland schools like Prince George's County Public Schools’, between 2021-22 and 2025-26, Leader in Me schools rose ]
 ok   the look-alike box reports both counts or says why not  [Schools like Prince George's County Public Schools’: 59 Leader in Me schools and 228 comparison schools look like Prince George's County Public Schools’ 195 sch]
@@ -356,31 +360,42 @@ Maryland's own measures
 ok   the crosswalk reaches nearly every Leader in Me school  [223 of 223]
 ok   the crosswalk reaches most comparison schools  [1,148 of 1,157]
 ok   NCES's own id triples anchor the crosswalk  [1,382 triples for 1,380 schools]
-ok   the state files' own school names agree with DOMO's on nearly every crosswalked school  [1,380 of 1,382; 2 read one by one]
-ok   DOMO's chronic absence is the state's chronic absentee share to the decimal (an independent check of the join)  [100.0% of 7,066 school-years within 0.05]
-ok   DOMO's graduation rate is the state's four-year cohort rate of the following year, not the same year  [next year 100.0% of 437; same year 4.1% of 654]
-ok   DOMO's graduation rate is blank where the state's rate is 95 or above, as the page says  [DOMO carries 1 of 288; DOMO's highest 94.9]
+ok   the state files' own school names agree with DOMO's on nearly every crosswalked school  [1,378 of 1,382; 4 read one by one]
+ok   DOMO's chronic absence is the state's chronic absentee share to the decimal (an independent check of the join)  [100.0% of 8,154 school-years within 0.05]
+ok   DOMO's graduation rate is the state's four-year cohort rate on the same school-year, the year the class graduated, and not one year off (the module's audit; corrected December 11, 2026)  [same year 100.0% of 574; one year off 2.6% of 305 and 4.4% of 504]
+ok   DOMO's graduation rate is blank where the state's rate is 95 or above, as the page says  [DOMO carries 2 of 350; DOMO's highest 94.9]
 ok   no state id is on two schools  [1,382 triples, 1,371 schools]
 ok   the Leader in Me schools the crosswalk cannot reach are named on the page
 ok   the join note on the card carries the reach
 ok   the graduation rate was not filled or overwritten, and the page says so
 ok   the chronic-absence fill touched only school-years DOMO lacked, in the years and counts the page names  [47 filled, 0 of them Leader in Me]
-ok   attendance 2025: the pack's attend_rate is the state file's own value through the crosswalk  [1173 of 1173 agree (need 800)]
-ok   attendance 2025: the rows' primary-band attendance rate is the file's own Elementary rate  [675 of 675]
-ok   attendance 2025: rates the state writes as '95 or above' arrive as 95 and never above  [119 capped rows in the file]
+ok   attendance 2026: the pack's attend_rate is the state file's own value through the crosswalk  [1169 of 1169 agree (need 800)]
+ok   attendance 2026: the rows' primary-band attendance rate is the file's own Elementary rate  [654 of 654]
+ok   attendance 2026: rates the state writes as '95 or above' arrive as 95 and never above  [273 capped rows in the file]
 ok   the attendance rate is a measure in the rows with Leader in Me school-years behind it
-ok   survey (educators) 2025: the pack's svy_ed_staff_student is the state file's own value through the crosswalk  [1297 of 1297 agree (need 1000)]
-ok   survey (educators, the overall score as the mean of the file's eleven topics) 2025: the pack's svy_educator is the state file's own value through the crosswalk  [1297 of 1297 agree (need 1000)]
-ok   survey 2025: the rows' educator score equals the pack's value  [1350 of 1350]
-ok   survey (students, one-span schools) 2025: the pack's svy_st_staff_student is the state file's own value through the crosswalk  [1162 of 1162 agree (need 900)]
-ok   the state's own survey construction holds: the accountability detail's School Survey result is the mean of the topic scores  [99.7% of 14,219 school-spans]
-ok   star ratings 2025: the pack's star_points is the state file's own value through the crosswalk  [1294 of 1294 agree (need 1000)]
-ok   star ratings 2025: the 32 schools that inherit a paired school's star carry neither a star nor points in the pack  [2 of them on the page (most have no tested grades and so no rows)]
+ok   survey (educators) 2026: the pack's svy_ed_staff_student is the state file's own value through the crosswalk  [1298 of 1298 agree (need 1000)]
+ok   survey (educators, the overall score as the mean of the file's eleven topics) 2026: the pack's svy_educator is the state file's own value through the crosswalk  [1298 of 1298 agree (need 1000)]
+ok   survey 2026: the rows' educator score equals the pack's value  [1309 of 1309]
+ok   survey (students, one-span schools) 2026: the pack's svy_st_staff_student is the state file's own value through the crosswalk  [1165 of 1165 agree (need 900)]
+ok   the state's own survey construction holds: the accountability detail's School Survey result is the mean of the topic scores  [99.6% of 17,097 school-spans]
+ok   star ratings 2026: the pack's star_points is the state file's own value through the crosswalk  [1294 of 1294 agree (need 1000)]
+ok   star ratings 2026: the 31 schools that inherit a paired school's star carry neither a star nor points in the pack  [2 of them on the page (most have no tested grades and so no rows)]
 ok   the accountability points are a measure in the rows
-ok   accountability detail (four-year cohort rate, re-read) 2025: the pack's grad_rate_md is the state file's own value through the crosswalk  [216 of 216 agree (need 150)]
-ok   accountability detail (on track in ninth grade, re-read) 2025: the pack's on_track_9 is the state file's own value through the crosswalk  [215 of 215 agree (need 150)]
-ok   accountability detail 2018-19 (rates stored as fractions, read to percent) 2019: the pack's grad_rate_md is the state file's own value through the crosswalk  [218 of 218 agree (need 150)]
+ok   accountability detail (the four-year cohort rate in the 2025-26 file, re-read, on the class's own year) 2025: the pack's grad_rate_md is the state file's own value through the crosswalk  [216 of 216 agree (need 150)]
+ok   accountability detail (the five-year cohort rate in the 2025-26 file, re-read, on the class's own year) 2025: the pack's grad_rate_5yr is the state file's own value through the crosswalk  [216 of 216 agree (need 150)]
+ok   accountability detail (on track in ninth grade, re-read) 2026: the pack's on_track_9 is the state file's own value through the crosswalk  [217 of 217 agree (need 150)]
+ok   accountability detail 2018-19 (rates stored as fractions, read to percent; the class of 2018, on 2017-18) 2018: the pack's grad_rate_md is the state file's own value through the crosswalk  [218 of 218 agree (need 150)]
 ok   the rows carry the state's four-year cohort rate on the secondary band only
+ok   grad_rate_md: every pack value is the detail file's own rate on the class's year (the file's year minus one), re-read by this verifier  [1306 of 1306 agree; 0 pack values with no file value on that year; years [2017, 2018, 2022, 2023, 2024, 2025]]
+ok   grad_rate_5yr: every pack value is the detail file's own rate on the class's year (the file's year minus one), re-read by this verifier  [1307 of 1307 agree; 0 pack values with no file value on that year; years [2017, 2018, 2022, 2023, 2024, 2025]]
+ok   the rows' four-year rate is the detail file's own rate on the class's year, re-read by this verifier  [1275 of 1275 school-years; 0 with no file value on that year]
+ok   the state's four-year rate, keyed to the class's year by this verifier, is DOMO's graduation rate on the same school-year on nearly every pair, and not one year off  [same year 100.0% of 574 within half a point; DOMO a year earlier 12.8% of 305; a year later 14.7% of 654]
+ok   graduation carries no value on 2025-26, the newest accountability file's own year (its rates are the class of 2025, on 2024-25)  [card years [2017, 2018, 2022, 2023, 2024, 2025]]
+ok   the class of 2021 (graduated in 2020-21, a closure year) is set aside: on no row, pack record or card, and counted on the cleaning audit  [439 school values in the 2021-22 file]
+ok   Crofton High (02-3063), whose first class graduated in spring 2023, is in the 2022-23 detail file with no graduation rate and first carries one in the 2023-24 file  [first rate 2024]
+ok   Severn Run High (02-3363) and the Baltimore Revolutionary Academy for Virtual Education (30-0897), which opened in 2024-25, are in the 2024-25 file and first carry a graduation rate in the 2025-26 file  [2026, 2026]
+ok   the five-year rate in each detail file is the same class as its four-year rate (at or above it at nearly every school), not the class a year earlier  [same file 97.2% of 1533; the four-year rate of the file before 72.3% of 1079]
+ok   no methods sentence, caption, measure text or cleaning rule describes the old keying (DOMO a year off, the following year's rate)
 ok   college readiness (AP, re-read) 2025: the pack's ap_pass is the state file's own value through the crosswalk  [196 of 196 agree (need 150)]
 ok   college readiness (SAT, re-read) 2025: the pack's sat_total is the state file's own value through the crosswalk  [209 of 209 agree (need 150)]
 ok   college enrollment (12 months, re-read) 2024: the pack's college_enroll is the state file's own value through the crosswalk  [214 of 214 agree (need 150)]
@@ -388,19 +403,19 @@ ok   MLDS outcomes: the pack's eventual-enrollment share is the workbook's own v
 ok   MLDS outcomes (immediate enrollment, the cached table) 2024: the pack's mlds_enrolled_immediate is the state file's own value through the crosswalk  [199 of 199 agree (need 120)]
 ok   the MLDS name join reaches most of the workbook's high schools and names the rest  [261 of 303]
 ok   identifications 2025: every listed TSI school on the page is 100 in the pack and every other school with a star that year is 0  [391 listed, 905 not]
-ok   Attendance rate: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 92.77 (n=82) vs offline 92.77 (n=82)]
-ok   Accountability points earned (share of possible): the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 61.21 (n=82) vs offline 61.21 (n=82)]
-ok   Educators: overall School Survey score: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 6.84 (n=82) vs offline 6.84 (n=82)]
-ok   Students: overall School Survey score: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 5.64 (n=82) vs offline 5.64 (n=82)]
-ok   Students: staff-student relationships (School Survey): the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 7.52 (n=82) vs offline 7.52 (n=82)]
-ok   Four-year cohort graduation (MSDE): the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 90.72 (n=11) vs offline 90.72 (n=11)]
+ok   Attendance rate: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 93.57 (n=51) vs offline 93.57 (n=51)]
+ok   Accountability points earned (share of possible): the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 66.06 (n=51) vs offline 66.06 (n=51)]
+ok   Educators: overall School Survey score: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 7.11 (n=51) vs offline 7.11 (n=51)]
+ok   Students: overall School Survey score: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 6.02 (n=51) vs offline 6.02 (n=51)]
+ok   Students: staff-student relationships (School Survey): the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 7.73 (n=51) vs offline 7.73 (n=51)]
+ok   Four-year cohort graduation (MSDE): the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 89.38 (n=11) vs offline 89.38 (n=11)]
 ok   Graduates enrolled in college within 12 months: the latest Leader in Me point recomputes from the long table and the membership file  [2024: payload 69.01 (n=11) vs offline 69.01 (n=11)]
-ok   the closure years are on no Maryland card  [[2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]]
-ok   attend_rate sits in no closure year on the rows  [[2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]]
-ok   star_points sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025]]
-ok   svy_educator sits in no closure year on the rows  [[2019, 2022, 2023, 2024, 2025]]
-ok   svy_student sits in no closure year on the rows  [[2019, 2022, 2023, 2024, 2025]]
-ok   grad_rate_md sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025]]
+ok   the closure years are on no Maryland card  [[2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]]
+ok   attend_rate sits in no closure year on the rows  [[2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]]
+ok   star_points sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025, 2026]]
+ok   svy_educator sits in no closure year on the rows  [[2019, 2022, 2023, 2024, 2025, 2026]]
+ok   svy_student sits in no closure year on the rows  [[2019, 2022, 2023, 2024, 2025, 2026]]
+ok   grad_rate_md sits in no closure year on the rows  [[2017, 2018, 2022, 2023, 2024, 2025]]
 ok   college_enroll sits in no closure year on the rows  [[2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024]]
 ok   the pack carries no closure year
 ok   the class of 2016 SAT file (the redesigned SAT's first class) carries no value in the pack  [208 values for the class of 2017]
@@ -409,67 +424,87 @@ ok   the student Bullying topic and the ACT are in the pack and not on the card
 ok   the DOMO graduation rate is on the page as it arrived and the state's own rate beside it
 ok   every exclusion is counted on the cleaning audit
 ok   the accountability files' year labels were read as the school year's end, as the pull manifest records
-ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 11,579 school-years]
-ok   no Leader in Me card member is a school-year the core dropped  [392 Leader in Me school-years on the cards]
-ok   no card member sits past the core's last year  [2025 vs 2026]
-ok   Attendance rate: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=82]
-ok   Accountability points earned (share of possible): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=82]
-ok   Educators: overall School Survey score: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=82]
-ok   Students: overall School Survey score: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=82]
-ok   Educators: staff-student relationships (School Survey): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=82]
-ok   Educators: student-student relationships (School Survey): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=82]
-ok   Educators: emotional safety (School Survey): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=82]
-ok   Educators: behavioral and academic supports (School Survey): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=82]
-ok   Students: staff-student relationships (School Survey): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=82]
-ok   Students: student-student relationships (School Survey): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=82]
-ok   Students: emotional safety (School Survey): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=82]
-ok   Students: behavioral and academic supports (School Survey): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=82]
-ok   On track in ninth grade: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=11]
+ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 12,724 school-years]
+ok   no Leader in Me card member is a school-year the core dropped  [444 Leader in Me school-years on the cards]
+ok   no card member sits past the core's last year  [2026 vs 2026]
+ok   Attendance rate: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=51]
+ok   Accountability points earned (share of possible): the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=51]
+ok   Educators: overall School Survey score: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=51]
+ok   Students: overall School Survey score: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=51]
+ok   Educators: staff-student relationships (School Survey): the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=51]
+ok   Educators: student-student relationships (School Survey): the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=51]
+ok   Educators: emotional safety (School Survey): the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=51]
+ok   Educators: behavioral and academic supports (School Survey): the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=51]
+ok   Students: staff-student relationships (School Survey): the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=51]
+ok   Students: student-student relationships (School Survey): the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=51]
+ok   Students: emotional safety (School Survey): the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=51]
+ok   Students: behavioral and academic supports (School Survey): the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=51]
+ok   On track in ninth grade: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=4]
 ok   Four-year cohort graduation (MSDE): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=11]
 ok   Graduates enrolled in college within 12 months: the Leader in Me point in 2024 rests on at least three counted schools and a comparison line exists  [n=11]
 ok   AP exams scored 3 to 5: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=11]
 ok   Mean SAT total score: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=11]
 ok   every card measure carries the poverty context line
+ok   Attendance rate: the caption says the Leader in Me group changes size between 2024-25 and 2025-26, with the move on the same schools recomputed here  [82 to 51 schools; same schools 51: 93.0 to 93.6]
+ok   Accountability points earned (share of possible): the caption says the Leader in Me group changes size between 2024-25 and 2025-26, with the move on the same schools recomputed here  [82 to 51 schools; same schools 51: 62.5 to 66.1]
+ok   Educators: overall School Survey score: the caption says the Leader in Me group changes size between 2024-25 and 2025-26, with the move on the same schools recomputed here  [82 to 51 schools; same schools 51: 7.06 to 7.11]
+ok   Students: overall School Survey score: the caption says the Leader in Me group changes size between 2024-25 and 2025-26, with the move on the same schools recomputed here  [82 to 51 schools; same schools 51: 5.94 to 6.02]
+ok   Educators: staff-student relationships (School Survey): the caption says the Leader in Me group changes size between 2024-25 and 2025-26, with the move on the same schools recomputed here  [82 to 51 schools; same schools 51: 9.02 to 9.01]
+ok   Educators: student-student relationships (School Survey): the caption says the Leader in Me group changes size between 2024-25 and 2025-26, with the move on the same schools recomputed here  [82 to 51 schools; same schools 51: 6.22 to 6.23]
+ok   Educators: emotional safety (School Survey): the caption says the Leader in Me group changes size between 2024-25 and 2025-26, with the move on the same schools recomputed here  [82 to 51 schools; same schools 51: 7.03 to 7.02]
+ok   Educators: behavioral and academic supports (School Survey): the caption says the Leader in Me group changes size between 2024-25 and 2025-26, with the move on the same schools recomputed here  [82 to 51 schools; same schools 51: 7.41 to 7.43]
+ok   Students: staff-student relationships (School Survey): the caption says the Leader in Me group changes size between 2024-25 and 2025-26, with the move on the same schools recomputed here  [82 to 51 schools; same schools 51: 7.84 to 7.73]
+ok   Students: student-student relationships (School Survey): the caption says the Leader in Me group changes size between 2024-25 and 2025-26, with the move on the same schools recomputed here  [82 to 51 schools; same schools 51: 4.07 to 4.16]
+ok   Students: emotional safety (School Survey): the caption says the Leader in Me group changes size between 2024-25 and 2025-26, with the move on the same schools recomputed here  [82 to 51 schools; same schools 51: 6.28 to 6.23]
+ok   Students: behavioral and academic supports (School Survey): the caption says the Leader in Me group changes size between 2024-25 and 2025-26, with the move on the same schools recomputed here  [82 to 51 schools; same schools 51: 6.86 to 6.83]
+ok   On track in ninth grade: the caption says the Leader in Me group changes size between 2024-25 and 2025-26, with the move on the same schools recomputed here  [11 to 4 schools; same schools 4: 80.2 to 81.5]
+ok   Four-year cohort graduation (MSDE): no group-size sentence where the Leader in Me group holds its size
+ok   Graduates enrolled in college within 12 months: no group-size sentence where the Leader in Me group holds its size
+ok   AP exams scored 3 to 5: no group-size sentence where the Leader in Me group holds its size
+ok   Mean SAT total score: no group-size sentence where the Leader in Me group holds its size
+ok   the group-size sentences are written where the Leader in Me group changes size sharply (2025-26: the schools whose contracts ended in 2025 count in neither group)  [13 card lines]
+ok   the methods page names the secondary science line's step in 2024-25, when high schools join it, and its six figures recompute from the page's own rows  [note [24.48, 31.21, 26.02, 31.01, 41.96, 36.31]; recomputed [24.48, 31.21, 26.02, 31.01, 41.96, 36.31]]
 ok   the two overall survey scores and eight topics are on the card, educators and students apart  [svy_educator, svy_student, svy_ed_staff_student, svy_ed_student_student, svy_ed_emotional_safety, svy_ed_supports, svy_st_staff_student, svy_st_student_student, svy_st_emotional_safety, svy_st_supports]
 ok   Educators: overall School Survey score: the respondent group and the 1-to-10 scale are in the caption and the domain is named
-ok   Educators: overall School Survey score: four or more Leader in Me points, each on three or more schools, the latest in 2025  [5 points, latest n=82]
-ok   Educators: overall School Survey score: drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025]]
+ok   Educators: overall School Survey score: four or more Leader in Me points, each on three or more schools, the latest in 2026  [6 points, latest n=51]
+ok   Educators: overall School Survey score: drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025, 2026]]
 ok   Students: overall School Survey score: the respondent group and the 1-to-10 scale are in the caption and the domain is named
-ok   Students: overall School Survey score: four or more Leader in Me points, each on three or more schools, the latest in 2025  [5 points, latest n=82]
-ok   Students: overall School Survey score: drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025]]
+ok   Students: overall School Survey score: four or more Leader in Me points, each on three or more schools, the latest in 2026  [6 points, latest n=51]
+ok   Students: overall School Survey score: drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025, 2026]]
 ok   Educators: staff-student relationships (School Survey): the respondent group and the 1-to-10 scale are in the caption and the domain is named
-ok   Educators: staff-student relationships (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2025  [5 points, latest n=82]
-ok   Educators: staff-student relationships (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025]]
+ok   Educators: staff-student relationships (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2026  [6 points, latest n=51]
+ok   Educators: staff-student relationships (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025, 2026]]
 ok   Educators: student-student relationships (School Survey): the respondent group and the 1-to-10 scale are in the caption and the domain is named
-ok   Educators: student-student relationships (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2025  [5 points, latest n=82]
-ok   Educators: student-student relationships (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025]]
+ok   Educators: student-student relationships (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2026  [6 points, latest n=51]
+ok   Educators: student-student relationships (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025, 2026]]
 ok   Educators: emotional safety (School Survey): the respondent group and the 1-to-10 scale are in the caption and the domain is named
-ok   Educators: emotional safety (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2025  [5 points, latest n=82]
-ok   Educators: emotional safety (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025]]
+ok   Educators: emotional safety (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2026  [6 points, latest n=51]
+ok   Educators: emotional safety (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025, 2026]]
 ok   Educators: behavioral and academic supports (School Survey): the respondent group and the 1-to-10 scale are in the caption and the domain is named
-ok   Educators: behavioral and academic supports (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2025  [5 points, latest n=82]
-ok   Educators: behavioral and academic supports (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025]]
+ok   Educators: behavioral and academic supports (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2026  [6 points, latest n=51]
+ok   Educators: behavioral and academic supports (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025, 2026]]
 ok   Students: staff-student relationships (School Survey): the respondent group and the 1-to-10 scale are in the caption and the domain is named
-ok   Students: staff-student relationships (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2025  [5 points, latest n=82]
-ok   Students: staff-student relationships (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025]]
+ok   Students: staff-student relationships (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2026  [6 points, latest n=51]
+ok   Students: staff-student relationships (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025, 2026]]
 ok   Students: student-student relationships (School Survey): the respondent group and the 1-to-10 scale are in the caption and the domain is named
-ok   Students: student-student relationships (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2025  [5 points, latest n=82]
-ok   Students: student-student relationships (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025]]
+ok   Students: student-student relationships (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2026  [6 points, latest n=51]
+ok   Students: student-student relationships (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025, 2026]]
 ok   Students: emotional safety (School Survey): the respondent group and the 1-to-10 scale are in the caption and the domain is named
-ok   Students: emotional safety (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2025  [5 points, latest n=82]
-ok   Students: emotional safety (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025]]
+ok   Students: emotional safety (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2026  [6 points, latest n=51]
+ok   Students: emotional safety (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025, 2026]]
 ok   Students: behavioral and academic supports (School Survey): the respondent group and the 1-to-10 scale are in the caption and the domain is named
-ok   Students: behavioral and academic supports (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2025  [5 points, latest n=82]
-ok   Students: behavioral and academic supports (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025]]
-ok   svy_educator is a measure in the rows with Leader in Me school-years behind it  [378 Leader in Me school-years]
-ok   svy_student is a measure in the rows with Leader in Me school-years behind it  [377 Leader in Me school-years]
+ok   Students: behavioral and academic supports (School Survey): four or more Leader in Me points, each on three or more schools, the latest in 2026  [6 points, latest n=51]
+ok   Students: behavioral and academic supports (School Survey): drawn only in survey years  [survey years [2019, 2022, 2023, 2024, 2025, 2026]]
+ok   svy_educator is a measure in the rows with Leader in Me school-years behind it  [429 Leader in Me school-years]
+ok   svy_student is a measure in the rows with Leader in Me school-years behind it  [428 Leader in Me school-years]
 ok   the student score sits by span: primary and secondary bands both carry it
 ok   the methods page carries the survey note with the scale, the ten-respondent rule and the closure years
-ok   the methods page names the attendance ceiling and the PDF-only suspensions
+ok   the methods page names the attendance ceiling and says why suspensions are not on the page (the 2025-26 workbooks held, the earlier years PDF tables only)
+ok   no discipline measure is on the page (the 2025-26 workbooks are held)
 ok   the research pack carries every survey topic, labelled with the respondent group and the domain  [25 survey columns in the pack]
 ok   the banner names the Maryland School Survey and the attendance files
-ok   the research pack's per-school Maryland values are keyed to schools on the page  [13,354 records]
-ok   every school with a state id on the page has it in the pack  [1,369 of 1,386]
+ok   the research pack's per-school Maryland values are keyed to schools on the page  [14,659 records]
+ok   every school with a state id on the page has it in the pack  [1,369 of 1,392]
 ok   look-alike mode names the educators' bullying score as its behavior measure
 ok   the measures the card can carry are on it  [17 on the card]
 ok   no measure label contains another (the measure picker is driven by label text)  [percent meeting the standard; percent in the lowest level; schooldigger standard score; chronic absence; graduation rate; attendance rate; accountability points earned (share of possible); educators: overall school survey score; students: overall school survey score; four-year cohort graduation (msde); college enrollment within 12 months]
@@ -478,10 +513,25 @@ ok   the prepared 2025-26 file has one row per school, grade and subject  [0 dup
 ok   where a 2025-26 row carries all four levels they add to 100 and proficiency is levels 3 and 4, within the state's rounding  [7,700 rows carry all four]
 ok   the reading is DOMO's own: every DOMO 2024-25 grade 3-8 row is one row of the state's 2024-25 workbook and every value agrees  [7160 of 7160 found; PercentLevel1 7157/7157, PercentLevel2 7157/7157, PercentLevel3 6776/6776, PercentLevel4 6776/6776, PercentMetStandard 7160/7160]
 ok   the high school reading is DOMO's own: every DOMO 2024-25 English 10, Algebra I, Algebra II and Geometry row is one row of the state's 2024-25 workbook and every value agrees  [988 of 988 found; PercentLevel1 980/980, PercentLevel2 980/980, PercentLevel3 871/871, PercentLevel4 871/871, PercentMetStandard 988/988]
-ok   every prepared 2025-26 row reached the working subject file, except those the newest-year like-for-like rule leaves out, and the page runs to 2025-26  [8,179 of 8,179 rows (0 left out like for like); page runs to 2026]
-ok   2025-26 on the page is reading and math only  [['ELA', 'Math']]
+ok   every prepared 2025-26 row reached the working subject file, except those the newest-year like-for-like rule leaves out, and the page runs to 2025-26  [9,930 of 9,930 rows (8,179 reading and math, 1,546 science and social studies, 205 high school science; 0 left out like for like); page runs to 2026]
+ok   2025-26 on the page is reading and math, and the science and social studies the second prepared file carries  [['ELA', 'Math', 'Science', 'Social Studies']]
+ok   the prepared science and social studies file, its audit and SchoolDigger's Maryland rows as printed are all in data/
+ok   the prepared science and social studies file: every row is 2026, grade 5 or grade 8 science or grade 8 social studies, one per school and test, with a 12-digit id  [1,546 rows, 1,099 schools: {'5th Grade Science': 860, '8th Grade Social Studies': 344, '8th Grade Science': 342}]
+ok   the prep's fold checks all passed, the tests it held are not in the file, and a test past the five-point stop is there only with the state's own account, its workbook agreeing row for row and a like-for-like tested group  [held: End of course Science; past five points with the state's account: 5th Grade Science (+5.95)]
+ok   every 2025-26 science and social studies value in the prepared file is SchoolDigger's printed value for that school and test (percent proficient and the four levels)  [1,546 of 1,546 rows read back from SchoolDigger_TestScores_MD_2025_2026_DOMO_pull_2026-12-09.tsv]
+ok   every 2025-26 science and social studies figure on the page is the prepared row for that school  [1,546 of 1,546 school rows]
+ok   every 2025-26 science and social studies row is on a test and grade DOMO carried for Maryland in 2024-25
+ok   the methods page names the source of 2025-26 science and social studies, the proof against 2024-25, the tests held, and the state's account of any test past five points
 ok   the prepared file reaches nearly every school DOMO tested in grades 3-8 in 2024-25, and every Leader in Me one  [1,096 of 1,099 schools; Leader in Me 72 of 72]
 ok   the prepared file's high school rows reach nearly every school DOMO carried a high school test for in 2024-25, and every Leader in Me one  [462 of 470 schools; Leader in Me 26 of 26]
 ok   high schools carry 2025-26 Secondary reading or math rows on the page wherever they carried 2024-25 ones  [171 of 178 high schools]
+ok   high school science: the prepared file and its audit are in data/, every fold check passed, and the held years are named with the reason  [written ['2024-25', '2025-26'], held ['2022-23', '2023-24']]
+ok   high school science: every prepared row is End of course Science for 2024-25 or 2025-26, one per school and year, with a 12-digit Maryland id and one state code per id  [408 rows, 207 schools: {'2025': 203, '2026': 205}]
+ok   high school science: both workbooks the rows come from are in data/  [483 school rows]
+ok   high school science: every prepared row reads back to the state's workbook for its year (percent proficient and the four levels; a withheld share only where the published shares fix it)  [408 of 408 rows; 26 with a proficiency share the workbook withholds or bounds]
+ok   high school science on the page: end-of-course science sits only in DOMO's HSA Biology years (2014-15, 2015-16) and the two years this fold adds  [{2015: 230, 2016: 229, 2025: 185, 2026: 179}]
+ok   high school science on the page: every 2024-25 and 2025-26 end-of-course science figure in the grade table is the prepared row for that school and year  [364 of 364 grade-table rows; years [2025, 2026]]
+ok   high school science on the page: no school with a grade 8 science row from 2021-22 on carries a high school science row, so no school's secondary science compares one test with two  [0 schools carry both]
+ok   the methods page says high school science comes from the state's own workbooks for every Life Science year shown because DOMO carries none after 2015-16, names DOMO's HSA Biology years, the held years and the stakes change, and no test change is entered for Maryland science
 
 ALL MARYLAND CHECKS PASS
