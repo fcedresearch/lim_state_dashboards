@@ -3,7 +3,7 @@
  "name": "North Carolina",
  "folder": "north-carolina",
  "built": "2026-12-11",
- "seconds": 139,
+ "seconds": 133,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 138,
@@ -111,7 +111,7 @@
  },
  "extras_module": "nc_core_extras",
  "verified": true,
- "dashboard_bytes": 6610145,
+ "dashboard_bytes": 6611953,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -375,7 +375,8 @@
     "2022": 2,
     "2023": 2,
     "2024": 2,
-    "2025": 2
+    "2025": 2,
+    "2026": 2
    }
   },
   "eds": {

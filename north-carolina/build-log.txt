@@ -21,6 +21,7 @@ reading the core for North Carolina ...
     independent audit (state average daily membership vs DOMO enrollment, neither used to build the map): 2,491 schools, r = 0.9972, median size difference 2.63%, 99.2% within 25%
   School Performance Grades 2024-25: SPG_Disag_2024-25.zip, 2,703 schools, 2,586 with a letter grade
   School Performance Grades 2025-26: SPG_Disag_2025-26.zip, 2,709 schools, 2,584 with a letter grade
+  Low-Performing designations 2025-26: 2025-26 Low-Performing State Designations.xlsx, 521 schools listed, equal to the state's rule on the School Performance Grade data set school for school; district counts equal on 115 of 115
   2025-26 eg_met: 2,583 schools from the workbook; the reader gives back the 2024-25 table on 2,590 of 2,590 schools; state schools' mean 70.54 -> 72.71, median school change 0.0, r = 0.287 on 2,560 schools
   2025-26 eg_index: 2,583 schools from the workbook; the reader gives back the 2024-25 table on 2,590 of 2,590 schools; state schools' mean -0.1 -> -0.01, median school change -0.01, r = 0.493 on 2,560 schools
   2025-26 act: 695 schools from the workbook; the reader gives back the 2024-25 table on 695 of 695 schools; state schools' mean 29.93 -> 30.52, median school change 0.3, r = 0.924 on 683 schools
@@ -29,7 +30,8 @@ reading the core for North Carolina ...
   2025-26 title1: 2,672 schools from the workbook; the reader gives back the 2024-25 table on 2,668 of 2,668 schools; state schools' mean 61.73 -> 61.68, median school change 0.0, r = 0.955 on 2,651 schools
   2025-26 spg_ab: 2,584 schools from the workbook; the reader gives back the 2024-25 table on 2,586 of 2,586 schools; state schools' mean 28.31 -> 35.84, median school change 0.0, r = 0.752 on 2,569 schools
   2025-26 spg_score: 2,584 schools from the workbook; the reader gives back the 2024-25 table on 2,586 of 2,586 schools; state schools' mean 61.85 -> 64.77, median school change 3.0, r = 0.922 on 2,569 schools
-  held at the report-card tables' last year: beg_teachers, ccr, chronic_absent, college, eds, iss_per1k, lowperf, nbpts, rta, sts_per100
+  2025-26 lowperf: 2,709 schools from the workbook; the reader gives back the 2024-25 table on 2,703 of 2,703 schools; state schools' mean 25.34 -> 19.23, median school change 0.0, r = 0.553 on 2,687 schools
+  held at the report-card tables' last year: beg_teachers, ccr, chronic_absent, college, eds, iss_per1k, nbpts, rta, sts_per100
   crosswalk: Southside/Ashpole Elementary (Public Schools of Robeson County, 370393001588) shares state code 780408 with the same school under its current id, so it keeps its DOMO measures and no North Carolina measures
   crosswalk: Moss Street Elementary (Rockingham County Schools, 370399001540) shares state code 790358 with the same school under its current id, so it keeps its DOMO measures and no North Carolina measures
   poverty: North Carolina's economically-disadvantaged share on 2,686 schools (199 Leader in Me), latest year per school {2017: 11, 2018: 23, 2019: 19, 2020: 11, 2021: 6, 2022: 25, 2023: 13, 2024: 29, 2025: 2549}; against the lunch share r = 0.629 on 2,667 schools, lunch share +29.3 points above it at the median; high-poverty 9.5% of Leader in Me schools on the state's measure vs 69.3% on the lunch share
@@ -55,7 +57,7 @@ folding in North Carolina's own measures (nc_core_extras) ...
   card: 15 North Carolina measures, each group on each year's own membership
   incidents: 12 statewide points, 678 district-year rows
   core measures filled from the state's tables where DOMO had none: chronic_absent 50,260 rows (DOMO carries 0 chronic-absence values for North Carolina), grad_rate 8,557 rows (DOMO's own value is the state's cohort rate within 0.15 on 98.0% of 2,906 overlapping school-years and is kept); filled here rather than through fill_measures, see FILL_VIA_HOOK
-  per-school report-card records for the pack: 17,892 · student-group rows 105,705 · counts 27,844 · published agency-years 2440 for 116 districts · state schools with no DOMO record in 2024-25: 151
+  per-school report-card records for the pack: 17,901 · student-group rows 105,705 · counts 27,844 · published agency-years 2440 for 116 districts · state schools with no DOMO record in 2024-25: 151
   school type from NCES: Title I on 2,700 schools (1,452 yes), charter 220, magnet 169, alternative 77; Title I published 2017-2022, carried forward after
   funders: 116 North Carolina schools carry a funding source (115 on the page; Kern 50, 50 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -66,12 +68,12 @@ building matched pairs, inside each band ...
 best-performing schools: 41 of 143 counted schools, 54 measures in 17 outcomes
 
 wrote nc_payload.json  (54.5 MB, 85,253 rows) · page kind full (138 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
 
 $ python3 build2.py nc_payload.json NC_Dashboard.html NC_Methods.html
 payload 54.5 MB -> 4.71 MB gzip
-NC_Dashboard.html: 6455 KB
-NC_Methods.html: 73 KB
+NC_Dashboard.html: 6457 KB
+NC_Methods.html: 74 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state NC --work /tmp/work2/NC
 
@@ -162,7 +164,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.9s]
+ok   load time is workable  [0.8s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -216,7 +218,7 @@ ok   export c1.pptx downloads, opens and carries the chart image  [188,602 bytes
 ok   the pptx export is named for the state and chart  [NC_Percent_meeting_the_standard_year_by_year_North_Carolina_schools.pptx]
 ok   export c1.docx downloads, opens and carries the chart image  [192,633 bytes]
 ok   the docx export is named for the state and chart  [NC_Percent_meeting_the_standard_year_by_year_North_Carolina_schools.docx]
-ok   the research pack downloads with its sections  [64,209 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [64,417 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [4 vs 4]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In North Carolina schools like Cumberland County Schools’, between 2021-22 and 2024-25, Leader in Me schools rose 5.4% o]
 ok   the look-alike box reports both counts or says why not  [Schools like Cumberland County Schools’: 51 Leader in Me schools and 583 comparison schools look like Cumberland County Schools’ 85 schools with results in thes]
@@ -313,7 +315,7 @@ ok   DOMO's graduation rate is the state's cohort rate on nearly every overlappi
 ok   graduation never rides on a primary row, and never exceeds the state's 95 cap
 ok   the two measures say where they come from
 ok   the state-table fill is one of the cleaning rules
-ok   the research pack's per-school North Carolina values are keyed to schools on the page  [17,892 records]
+ok   the research pack's per-school North Carolina values are keyed to schools on the page  [17,901 records]
 ok   extras_school is one record per school-year
 ok   per-school records carry the suspension rate, the letter grade and the growth status  [15,156 suspension rates, 14,815 letters]
 ok   look-alike mode names the short-term suspension rate as its behavior measure, and the records carry it
@@ -339,16 +341,17 @@ ok   the demo district's published chronic absence is the state's LEA row to the
 ok   the demo district's published graduation rate is the state's LEA row to the decimal  [Wake County Schools: pack 90.7]
 ok   the state's published chronic absence is the NC-SEA row to the decimal  [pack 24.26]
 ok   the state's schools with no DOMO record are listed for the pack, with their LEA code  [151 schools]
-ok   the measures the state's 2025-26 files carry are folded for 2025-26, and only for 2025-26  [folded ['act', 'eg_index', 'eg_met', 'grad_rate', 'spg_ab', 'spg_score', 'title1', 'workkeys']]
+ok   the measures the state's 2025-26 files carry are folded for 2025-26, and only for 2025-26  [folded ['act', 'eg_index', 'eg_met', 'grad_rate', 'lowperf', 'spg_ab', 'spg_score', 'title1', 'workkeys']]
 ok   act: the reader gives back the report-card table's 2024-25 values from the state's 2024-25 file on every school both carry, and on every district and state row  [2025: 695 of 695, agencies 116 of 116]
 ok   eg_index: the reader gives back the report-card table's 2024-25 values from the state's 2024-25 file on every school both carry  [2025: 2,590 of 2,590]
 ok   eg_met: the reader gives back the report-card table's 2024-25 values from the state's 2024-25 file on every school both carry  [2025: 2,590 of 2,590]
 ok   grad_rate: the reader gives back the report-card table's 2024-25 values from the state's 2024-25 file on every school both carry, and on every district and state row  [2025: 691 of 691, agencies 116 of 116]
+ok   lowperf: the reader gives back the report-card table's 2024-25 values from the state's 2024-25 file on every school both carry  [2025: 2,703 of 2,703]
 ok   spg_ab: the reader gives back the report-card table's 2024-25 values from the state's 2024-25 file on every school both carry  [2025: 2,586 of 2,586]
 ok   spg_score: the reader gives back the report-card table's 2024-25 values from the state's 2024-25 file on every school both carry  [2025: 2,586 of 2,586]
 ok   title1: the reader gives back the report-card table's 2024-25 values from the state's 2024-25 file on every school both carry  [2025: 2,668 of 2,668]
 ok   workkeys: the reader gives back the report-card table's 2024-25 values from the state's 2024-25 file on every school both carry, and on every district and state row  [2025: 452 of 452, agencies 116 of 116]
-ok   every measure the workbook cannot extend is held by name with its reason  [held ['beg_teachers', 'ccr', 'chronic_absent', 'college', 'eds', 'iss_per1k', 'lowperf', 'nbpts', 'rta', 'sts_per100']]
+ok   every measure the workbook cannot extend is held by name with its reason  [held ['beg_teachers', 'ccr', 'chronic_absent', 'college', 'eds', 'iss_per1k', 'nbpts', 'rta', 'sts_per100']]
 ok   Met or exceeded growth (EVAAS): the card carries 2025-26 for both groups  [years [2018, 2019, 2022, 2023, 2024, 2025, 2026]]
 ok   EVAAS growth index: the card carries 2025-26 for both groups  [years [2018, 2019, 2022, 2023, 2024, 2025, 2026]]
 ok   Share graded A or B: the card carries 2025-26 for both groups  [years [2018, 2019, 2022, 2023, 2024, 2025, 2026]]
@@ -361,7 +364,7 @@ ok   ACT subject tests meeting the benchmark: the card carries 2025-26 for both 
 ok   CTE concentrators earning a WorkKeys certificate: the card carries 2025-26 for both groups  [years [2018, 2019, 2022, 2023, 2024, 2025, 2026]]
 ok   Beginning teachers: held, so the card stops at 2024-25 or earlier  [latest 2025]
 ok   National Board certified teachers: held, so the card stops at 2024-25 or earlier  [latest 2025]
-ok   Designated low-performing: held, so the card stops at 2024-25 or earlier  [latest 2025]
+ok   Designated low-performing: the card carries 2025-26 for both groups  [years [2018, 2019, 2022, 2023, 2024, 2025, 2026]]
 ok   Economic disadvantage (context): held, so the card stops at 2024-25 or earlier  [latest 2025]
 ok   Title I schools (context): the card carries 2025-26 for both groups  [years [2018, 2019, 2022, 2023, 2024, 2025, 2026]]
 ok   eg_met 2025-26 per school is the workbook's own display-tab value (read a second way)  [2,484 schools, 0 unmatched]
@@ -379,7 +382,7 @@ ok   CTE concentrators earning a WorkKeys certificate 2025-26, comparison: the c
 ok   the 2025-26 graduation rate on the page is the workbook's four-year cohort rate for that school, to the tenth, on secondary rows only  [626 schools, 0 unmatched]
 ok   the state's published 2025-26 ACT, WorkKeys and graduation rate are the workbook's state row; nothing else is claimed for 2025-26  [pack [31.8, 59.1, 89.0]]
 ok   the demo district's published 2025-26 graduation rate is the workbook's district row  [Wake County Schools: pack 91.4 vs tab 91.4]
-ok   every 2024-25-or-earlier value of the folded measures is the report-card table's own, record for record  [51,629 records; page-only 0, table-only 0]
+ok   every 2024-25-or-earlier value of the folded measures is the report-card table's own, record for record  [66,956 records; page-only 0, table-only 0]
 ok   every 2024-25-or-earlier graduation rate on the page is DOMO's value or, where DOMO has none, the state table's  [4,819 school-years]
 ok   the methods page says which North Carolina measures run to 2025-26, gives the proof, and names what stays at 2024-25
 ok   Met or exceeded growth (EVAAS): the Leader in Me point in 2026 rests on at least three counted schools  [n=142]
@@ -394,7 +397,7 @@ ok   ACT subject tests meeting the benchmark: the Leader in Me point in 2026 res
 ok   CTE concentrators earning a WorkKeys certificate: the Leader in Me point in 2026 rests on at least three counted schools  [n=17]
 ok   Beginning teachers: the Leader in Me point in 2025 rests on at least three counted schools  [n=140]
 ok   National Board certified teachers: the Leader in Me point in 2025 rests on at least three counted schools  [n=133]
-ok   Designated low-performing: the Leader in Me point in 2025 rests on at least three counted schools  [n=140]
+ok   Designated low-performing: the Leader in Me point in 2026 rests on at least three counted schools  [n=143]
 ok   Economic disadvantage (context): the Leader in Me point in 2025 rests on at least three counted schools  [n=140]
 ok   Title I schools (context): the Leader in Me point in 2026 rests on at least three counted schools  [n=143]
 ok   no card cell is built on fewer than three schools
@@ -420,5 +423,12 @@ ok   the best-performing schools screen reads science on the new test only  [[{'
 ok   the methods page names the new science tests
 ok   the methods page names the tests that first counted retests in 2025-26, as a note and as a limit
 ok   the methods page says which 2025-26 rows come from SchoolDigger's file
+ok   the state's rule (a D or F grade with growth Met or Not Met), applied to the 2024-25 School Performance Grade data set, gives back the report-card table's 2024-25 designation on every school  [2,703 of 2,703 schools; data set 2,703]
+ok   the 2025-26 workbook's list of low-performing schools is the state's rule applied to the 2025-26 data set, school for school  [521 listed, 521 by the rule, 0 apart]
+ok   every 2025-26 low-performing value in the pack is the workbook's own (100 on its list, 0 for every other school in the data set), and every counted school in the data set carries one  [2,534 values, 0 off, 0 counted schools missing]
+ok   Designated low-performing 2025-26, lim: the card's share and count recompute from the state's workbook and data set  [file 21.68 (n=143) vs card 21.68 (n=143)]
+ok   Designated low-performing 2025-26, comparison: the card's share and count recompute from the state's workbook and data set  [file 19.55 (n=2343) vs card 19.55 (n=2343)]
+ok   every published 2025-26 district share designated low-performing is the workbook's district sheet, and no state figure is claimed for 2025-26  [115 districts, 0 off; sheet has 115]
+ok   the methods page says where the 2025-26 designations come from and how they were proved
 
 ALL NORTH CAROLINA CHECKS PASS
