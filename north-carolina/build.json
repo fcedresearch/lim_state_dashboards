@@ -2,11 +2,11 @@
  "state": "NC",
  "name": "North Carolina",
  "folder": "north-carolina",
- "built": "2026-12-10",
- "seconds": 133,
+ "built": "2026-12-11",
+ "seconds": 139,
  "builder": "build_payload_core.py",
  "page_kind": "full",
- "lim_headline_n": 141,
+ "lim_headline_n": 138,
  "schools": 2760,
  "years": [
   2015,
@@ -67,7 +67,11 @@
   "Research pack project/",
   "SRC Data Set_NC/",
   "SRC_Data_Dictionary_202425.xlsx",
+  "School Grade_NC_2025/",
+  "School Grade_NC_2026/",
   "SchoolDigger API_NC_2026/",
+  "nc_2026_schooldigger_subjects.csv",
+  "nc_2026_schooldigger_subjects_audit.json",
   "nc_2026_subjects.csv",
   "nc_2026_subjects_audit.json",
   "north-carolina-update/",
@@ -107,17 +111,18 @@
  },
  "extras_module": "nc_core_extras",
  "verified": true,
- "dashboard_bytes": 6461975,
+ "dashboard_bytes": 6610145,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
   "status": "complete",
   "subjects": [
    "ELA",
-   "Math"
+   "Math",
+   "Science"
   ],
   "missing": [],
-  "rows_share_of_prior": 0.96,
+  "rows_share_of_prior": 0.99,
   "prior_year": 2025
  },
  "measure_years": {
@@ -134,8 +139,8 @@
     "2022": 8819,
     "2023": 8781,
     "2024": 8823,
-    "2025": 5896,
-    "2026": 5634
+    "2025": 8732,
+    "2026": 8649
    }
   },
   "percent_below": {
@@ -151,8 +156,8 @@
     "2022": 8819,
     "2023": 8781,
     "2024": 8823,
-    "2025": 5896,
-    "2026": 5590
+    "2025": 8732,
+    "2026": 8578
    }
   },
   "standard_score": {
@@ -168,8 +173,8 @@
     "2022": 8651,
     "2023": 8611,
     "2024": 8656,
-    "2025": 5754,
-    "2026": 5488
+    "2025": 8568,
+    "2026": 8472
    }
   },
   "chronic_absent": {
@@ -182,7 +187,7 @@
     "2022": 8662,
     "2023": 8607,
     "2024": 8658,
-    "2025": 5790
+    "2025": 8573
    }
   },
   "grad_rate": {
@@ -198,8 +203,8 @@
     "2022": 2083,
     "2023": 2133,
     "2024": 2186,
-    "2025": 1489,
-    "2026": 1382
+    "2025": 2220,
+    "2026": 2195
    }
   },
   "eg_met": {
@@ -240,7 +245,8 @@
     "2022": 2,
     "2023": 2,
     "2024": 2,
-    "2025": 2
+    "2025": 2,
+    "2026": 2
    }
   },
   "spg_score": {
@@ -253,7 +259,8 @@
     "2022": 2,
     "2023": 2,
     "2024": 2,
-    "2025": 2
+    "2025": 2,
+    "2026": 2
    }
   },
   "iss_per1k": {
@@ -440,11 +447,11 @@
  },
  "audits": {
   "levels": {
-   "rows": 170681,
-   "levels 3 and 4": 5.5,
-   "levels 2, 3 and 4": 5.5,
+   "rows": 174001,
+   "levels 3 and 4": 5.6,
+   "levels 2, 3 and 4": 5.6,
    "level 4 alone": 0.2,
-   "100 minus level 1": 51.4,
+   "100 minus level 1": 52.3,
    "best": "100 minus level 1",
    "levels_sum_to_100_share": 6.0,
    "structure": "no combination of the reported levels reproduces the proficiency rate",
@@ -486,21 +493,21 @@
   "sensitivity": {
    "with": {
     "y0": 2022,
-    "y1": 2026,
-    "lim_n": 141,
-    "comp_n": 2213,
-    "lim_change": 7.99,
-    "comp_change": 8.36,
-    "p": 0.58
+    "y1": 2025,
+    "lim_n": 138,
+    "comp_n": 2291,
+    "lim_change": 4.86,
+    "comp_change": 5.41,
+    "p": 0.401
    },
    "without": {
     "y0": 2022,
-    "y1": 2026,
-    "lim_n": 118,
-    "comp_n": 2213,
-    "lim_change": 7.9,
-    "comp_change": 8.36,
-    "p": 0.553
+    "y1": 2025,
+    "lim_n": 115,
+    "comp_n": 2291,
+    "lim_change": 4.75,
+    "comp_change": 5.41,
+    "p": 0.384
    },
    "schools": 25
   },
@@ -508,14 +515,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 45,
-  "in_the_process": 44,
+  "qualified": 41,
+  "in_the_process": 40,
   "lapsed_on_the_list": 1,
   "reviewed": 143,
   "measures": 54,
   "outcomes": 17,
-  "improved_every_year": 6,
+  "improved_every_year": 5,
   "lapsed_longer_ago": 47
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }

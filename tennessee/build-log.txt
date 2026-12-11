@@ -10,9 +10,9 @@ reading the core for Tennessee ...
 [core] comparison: 24 rows set aside for 12 schools the roster now carries in the same years (joined after the comparison export)
 [core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2019': 14, '2020': 16, '2022': 18, '2023': 18, '2024': 18, '2025': 25, '2018': 11, '2021': 15, '2026': 1617}
 [core] MRA surveys: 68 rows
-  newest-year like-for-like: 14 grade-test pairs not in the state's newest file; 16 rows at 4 schools left out of that year
-  subject rows added from the state's own file: 19,201 (Tennessee 2025-26 TCAP results (the department's school-level assessment file))
-  subject rows 226,650 · roster rows 635 (77 schools) · comparison rows 15,737 (1817 schools) · MRA surveys 68
+  newest-year like-for-like: 4 grade-test pairs not in the state's newest file; 16 rows at 4 schools left out of that year
+  subject rows added from the state's own file: 26,163 (Tennessee 2025-26 TCAP results (the department's school-level assessment file))
+  subject rows 233,612 · roster rows 635 (77 schools) · comparison rows 15,737 (1817 schools) · MRA surveys 68
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
@@ -24,12 +24,12 @@ applying the cleaning rules ...
 [core] TN roster: 629 rows -> LIM Schools (Current_Active) (11).csv
 [core] TN comparison: 15,605 rows -> All Other Schools (Non-LiM & Exited).csv
   SchoolDigger measures settled on 14,511 school-years with test rows: new {'Stand Score ELEM': 984, 'Stand Score MIDD': 576, 'Stand Score HIGH': 386, 'Chronic Absence': 0, 'Grad Rate': 338}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
-  57,978 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+  60,001 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 277 of 770 reviewed
-  no start date: 1 schools · dated exits: 33 (school-years after an exit with rows: 88) · aggregate 'All grades' rows used 3046, skipped 83
-  achievement levels as measures: yes (four levels, numbered from the bottom; proficiency is the top 2; 28.0% of rows in years and subjects whose levels add up)
+  no start date: 1 schools · dated exits: 33 (school-years after an exit with rows: 88) · aggregate 'All grades' rows used 3048, skipped 97
+  achievement levels as measures: yes (four levels, numbered from the bottom; proficiency is the top 2; 28.6% of rows in years and subjects whose levels add up)
   level values blanked on 18 year-subject cells that do not add up: 2014-15 ELA, 2014-15 Math, 2014-15 Science, 2015-16 ELA, 2015-16 Math, 2015-16 Science, 2015-16 Social Studies, 2017-18 ELA ...
-  proficiency = levels 3 and 4 on 28.0% of rows
+  proficiency = levels 3 and 4 on 28.6% of rows
   statewide jump: ELA 2015->2016: 48.8 -> 29.4 (-19.4)
   statewide jump: ELA 2016->2017: 29.4 -> 39.8 (+10.4)
   statewide jump: Math 2015->2016: 56.7 -> 19.5 (-37.2)
@@ -116,13 +116,13 @@ building matched pairs, inside each band ...
   roster: 23 counted, 39 exited, 14 not counted yet, 1 not counted
 best-performing schools: 4 of 29 counted schools, 66 measures in 22 outcomes
 
-wrote tn_payload.json  (37.8 MB, 58,597 rows) · page kind full (28 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote tn_payload.json  (38.9 MB, 60,620 rows) · page kind full (28 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
 
 $ python3 build2.py tn_payload.json TN_Dashboard.html TN_Methods.html
-payload 37.8 MB -> 2.67 MB gzip
-TN_Dashboard.html: 3800 KB
-TN_Methods.html: 70 KB
+payload 38.9 MB -> 2.75 MB gzip
+TN_Dashboard.html: 3899 KB
+TN_Methods.html: 72 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state TN --work /tmp/work2/TN
 
@@ -164,9 +164,9 @@ ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 47 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 48 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [47 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [48 Year 0 rows]
 ok   schools with no start date appear in neither group  [1 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -196,7 +196,7 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [1,030 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [1,043 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [430 schools]
 ok   the school count never exceeds the band-slice count  [1557 schools vs 1830 band slices]
@@ -278,9 +278,9 @@ ok   the MRA view downloads one row per school, year and measure  [1,495 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [195,753 bytes]
 ok   the pptx export is named for the state and chart  [TN_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Tennessee_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [198,500 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [198,760 bytes]
 ok   the docx export is named for the state and chart  [TN_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Tennessee_schools.docx]
-ok   the research pack downloads with its sections  [49,568 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [50,242 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [4 vs 4]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Tennessee schools like Williamson County’s, between 2022-23 and 2025-26, Leader in Me schools rose 0.8% on Meeting or]
 ok   the look-alike box reports both counts or says why not  [Schools like Williamson County’s: 4 Leader in Me schools and 217 comparison schools look like Williamson County’s 51 schools with results in these years (each m]
@@ -291,7 +291,7 @@ ok   the anchor's own schools are never inside the look-alike groups
 ok   the school list downloads with one row per school  [55 rows, 0 same-name pairs]
 ok   the school list carries traits and change columns
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In Tennessee grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 8.4% on Meeting]
+ok   choosing a grade re-renders the headline and names the grade  [In Tennessee grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 9.5% on Meeting]
 ok   the level measures stay on while a grade is chosen
 ok   whole-school measures switch off while a grade is chosen  [7 whole-school measures in the payload]
 ok   dark mode re-renders without errors
@@ -416,12 +416,15 @@ ok   the research pack's per-school Tennessee values are keyed to schools on the
 ok   every school with a state id on the page has it in the pack  [1,870 of 1,878]
 ok   look-alike mode names the share of schools suspending 5% or more as its behavior measure
 ok   the measures the card can carry are on it: the survey, retention, discipline and the three ESSA scores  [11 on the card]
-ok   2025-26 rows are in the working subject file and only 2025-26 was added  [19,201 rows in 2026, page runs to 2026]
-ok   science and its end-of-course tests carry no 2025-26 row (Biology I, Chemistry, Science), a standard-setting year  [6,962 science rows in the prepared file, 0 on the page]
-ok   no 2025-26 science value reaches the page's rows  [0 rows]
-ok   science still runs to 2024-25 on the page
-ok   every 2025-26 row on the page is the department's own on-track-and-mastered share, re-read from the workbook  [19,201 of 19,201 rows agree; workbook 239,323 rows]
-ok   the lowest level on those rows is the workbook's own below-expectations share  [10,040 of 10,040 rows carry levels and agree]
+ok   2025-26 rows are in the working subject file and only 2025-26 was added  [26,163 rows in 2026, page runs to 2026]
+ok   the science audit belongs to this prepared file and its three proofs hold (the workbook's own cells, DOMO's 2024-25 science rows reproduced, the steps add up)  [6,962 of 6,962 prepared science rows identical to the workbook; 7,000 of 7,000 of DOMO's 2024-25 science rows reproduced; steps Science: 6,476 read, 340 not a number, 137 with no id, 5,999 written; Biology I: 1,838 read, 846 not a number, 29 with no id, 963 written]
+ok   every 2025-26 science and Biology I row of the prepared file is in the working subject file, and no other science test is  [prepared {'Science': 5999, 'Biology I': 963}, working file {'Science': 5999, 'Biology I': 963}]
+ok   2025-26 science is on the page's rows  [2,023 rows at 1,640 schools]
+ok   the new science tests are named in the page's notes, rules, limits and sources
+ok   the same-school science change the note prints is the audit's figure, and it recomputes within half a point from DOMO's 2024-25 rows and the 2025-26 rows on the page  [audit: science +0.60 (1,412 schools), Biology I +4.35 (370); recomputed at schools with a DOMO id: {'Science': (0.7, 1382), 'Biology I': (4.4, 365)}]
+ok   no science story on the best-performing list crosses the change of test (science is read on the earlier tests only, and the tab says so)  [2 science stories at 2 schools, latest year 2025; 0 cross into 2025-26; the tab's test changes: [('Science', 2026)]]
+ok   every 2025-26 row on the page is the department's own on-track-and-mastered share, re-read from the workbook  [26,163 of 26,163 rows agree; workbook 239,323 rows]
+ok   the lowest level on those rows is the workbook's own below-expectations share  [13,286 of 13,286 rows carry levels and agree]
 ok   no 2025-26 row the state masks on proficiency is on the page
 ok   the workbook reproduces the department's published 2025-26 figure for 3rd grade english language arts (44.9%)  [computed 44.9% over 975 schools]
 ok   the workbook reproduces the department's published 2025-26 figure for 4th grade mathematics (49.4%)  [computed 49.6% over 960 schools]

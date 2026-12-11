@@ -2,8 +2,8 @@
  "state": "DC",
  "name": "District of Columbia",
  "folder": "district-of-columbia",
- "built": "2026-12-10",
- "seconds": 54,
+ "built": "2026-12-11",
+ "seconds": 93,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 5,
@@ -72,7 +72,7 @@
  },
  "extras_module": "dc_core_extras",
  "verified": true,
- "dashboard_bytes": 655391,
+ "dashboard_bytes": 673053,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -148,7 +148,8 @@
     "2022": 514,
     "2023": 579,
     "2024": 628,
-    "2025": 679
+    "2025": 679,
+    "2026": 684
    }
   },
   "grad_rate": {
@@ -195,7 +196,8 @@
     "2022": 2,
     "2023": 2,
     "2024": 2,
-    "2025": 2
+    "2025": 2,
+    "2026": 1
    }
   },
   "oss_5plus": {
@@ -237,7 +239,8 @@
    "kind": "cards",
    "family": "culture",
    "years": {
-    "2025": 2
+    "2025": 2,
+    "2026": 1
    }
   },
   "says_s35_self_efficacy": {
@@ -245,7 +248,8 @@
    "kind": "cards",
    "family": "culture",
    "years": {
-    "2025": 2
+    "2025": 2,
+    "2026": 1
    }
   },
   "says_s35_perseverance": {
@@ -253,7 +257,8 @@
    "kind": "cards",
    "family": "culture",
    "years": {
-    "2025": 2
+    "2025": 2,
+    "2026": 1
    }
   },
   "says_s35_school_safety": {
@@ -261,7 +266,8 @@
    "kind": "cards",
    "family": "culture",
    "years": {
-    "2025": 2
+    "2025": 2,
+    "2026": 1
    }
   },
   "says_fam_family_engagement": {
@@ -269,7 +275,8 @@
    "kind": "cards",
    "family": "culture",
    "years": {
-    "2025": 2
+    "2025": 2,
+    "2026": 1
    }
   },
   "says_fam_school_fit": {
@@ -277,7 +284,8 @@
    "kind": "cards",
    "family": "culture",
    "years": {
-    "2025": 2
+    "2025": 2,
+    "2026": 1
    }
   },
   "grad_rate_4yr": {
@@ -328,7 +336,8 @@
     "2018": 196,
     "2023": 208,
     "2024": 208,
-    "2025": 208
+    "2025": 208,
+    "2026": 207
    }
   },
   "grad_rate_5yr": {
@@ -506,7 +515,8 @@
    "years": {
     "2023": 197,
     "2024": 197,
-    "2025": 197
+    "2025": 197,
+    "2026": 203
    }
   },
   "ap_ib_de_participation": {
@@ -537,155 +547,174 @@
    }
   },
   "says_s612_attendance_importance": {
-   "label": "DC SAYS 2024-25: students in grades 6-12 answering favorably on \"Importance of Attendance\"",
+   "label": "DC SAYS: students in grades 6-12 answering favorably on \"Importance of Attendance\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 96
+    "2025": 96,
+    "2026": 51
    }
   },
   "says_s612_belonging": {
-   "label": "DC SAYS 2024-25: students in grades 6-12 answering favorably on \"Belonging\"",
+   "label": "DC SAYS: students in grades 6-12 answering favorably on \"Belonging\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 96
+    "2025": 96,
+    "2026": 93
    }
   },
   "says_s612_emotion_regulation": {
-   "label": "DC SAYS 2024-25: students in grades 6-12 answering favorably on \"Emotion Regulation (optional)\"",
+   "label": "DC SAYS: students in grades 6-12 answering favorably on \"Emotion Regulation\", an optional topic (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 41
+    "2025": 41,
+    "2026": 52
    }
   },
   "says_s612_perseverance": {
-   "label": "DC SAYS 2024-25: students in grades 6-12 answering favorably on \"Perseverance\"",
+   "label": "DC SAYS: students in grades 6-12 answering favorably on \"Perseverance\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 96
+    "2025": 96,
+    "2026": 92
    }
   },
   "says_s612_rigorous_expectations": {
-   "label": "DC SAYS 2024-25: students in grades 6-12 answering favorably on \"Rigorous Expectations\"",
+   "label": "DC SAYS: students in grades 6-12 answering favorably on \"Rigorous Expectations\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 96
+    "2025": 96,
+    "2026": 92
    }
   },
   "says_s612_safety_traveling": {
-   "label": "DC SAYS 2024-25: students in grades 6-12 answering favorably on \"Safety while Traveling\"",
+   "label": "DC SAYS: students in grades 6-12 answering favorably on \"Safety while Traveling\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 96
+    "2025": 96,
+    "2026": 51
    }
   },
   "says_s612_school_safety": {
-   "label": "DC SAYS 2024-25: students in grades 6-12 answering favorably on \"School Safety\"",
+   "label": "DC SAYS: students in grades 6-12 answering favorably on \"School Safety\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 96
+    "2025": 96,
+    "2026": 93
    }
   },
   "says_s612_self_efficacy": {
-   "label": "DC SAYS 2024-25: students in grades 6-12 answering favorably on \"Self-Efficacy\"",
+   "label": "DC SAYS: students in grades 6-12 answering favorably on \"Self-Efficacy\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 96
+    "2025": 96,
+    "2026": 93
    }
   },
   "says_s612_supportive_relationships": {
-   "label": "DC SAYS 2024-25: students in grades 6-12 answering favorably on \"Supportive Relationships\"",
+   "label": "DC SAYS: students in grades 6-12 answering favorably on \"Supportive Relationships\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 58
+    "2025": 58,
+    "2026": 52
    }
   },
   "says_s612_valuing_school": {
-   "label": "DC SAYS 2024-25: students in grades 6-12 answering favorably on \"Valuing of School (optional)\"",
+   "label": "DC SAYS: students in grades 6-12 answering favorably on \"Valuing of School\", an optional topic (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 41
+    "2025": 41,
+    "2026": 51
    }
   },
   "says_staff_belonging": {
-   "label": "DC SAYS 2024-25: school staff answering favorably on \"Belonging\"",
+   "label": "DC SAYS: school staff answering favorably on \"Belonging\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 109
+    "2025": 109,
+    "2026": 109
    }
   },
   "says_staff_professional_learning": {
-   "label": "DC SAYS 2024-25: school staff answering favorably on \"Professional Learning\"",
+   "label": "DC SAYS: school staff answering favorably on \"Professional Learning\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 67
+    "2025": 67,
+    "2026": 69
    }
   },
   "says_staff_response_rate": {
-   "label": "DC SAYS 2024-25 staff response rate",
+   "label": "DC SAYS staff response rate (2024-25 and 2025-26)",
    "kind": "pack",
    "family": null,
    "years": {
-    "2025": 88
+    "2025": 88,
+    "2026": 96
    }
   },
   "says_staff_safety_traveling": {
-   "label": "DC SAYS 2024-25: school staff answering favorably on \"Safety while Traveling\"",
+   "label": "DC SAYS: school staff answering favorably on \"Safety while Traveling\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 67
+    "2025": 67,
+    "2026": 69
    }
   },
   "says_staff_school_climate": {
-   "label": "DC SAYS 2024-25: school staff answering favorably on \"School Climate\"",
+   "label": "DC SAYS: school staff answering favorably on \"School Climate\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 67
+    "2025": 67,
+    "2026": 69
    }
   },
   "says_staff_school_leadership": {
-   "label": "DC SAYS 2024-25: school staff answering favorably on \"School Leadership\"",
+   "label": "DC SAYS: school staff answering favorably on \"School Leadership\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 67
+    "2025": 67,
+    "2026": 69
    }
   },
   "says_staff_school_safety": {
-   "label": "DC SAYS 2024-25: school staff answering favorably on \"School Safety\"",
+   "label": "DC SAYS: school staff answering favorably on \"School Safety\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 64
+    "2025": 64,
+    "2026": 66
    }
   },
   "says_staff_staff_leadership_relationships": {
-   "label": "DC SAYS 2024-25: school staff answering favorably on \"Staff-Leadership Relationships\"",
+   "label": "DC SAYS: school staff answering favorably on \"Staff-Leadership Relationships\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 67
+    "2025": 67,
+    "2026": 68
    }
   },
   "says_student_response_rate": {
-   "label": "DC SAYS 2024-25 student response rate",
+   "label": "DC SAYS student response rate (2024-25 and 2025-26)",
    "kind": "pack",
    "family": null,
    "years": {
-    "2025": 172
+    "2025": 172,
+    "2026": 171
    }
   },
   "adv_coursework_performance": {
@@ -713,87 +742,98 @@
    "years": {
     "2023": 116,
     "2024": 111,
-    "2025": 112
+    "2025": 112,
+    "2026": 110
    }
   },
   "says_s35_attendance_importance": {
-   "label": "DC SAYS 2024-25: students in grades 3-5 answering favorably on \"Importance of Attendance\"",
+   "label": "DC SAYS: students in grades 3-5 answering favorably on \"Importance of Attendance\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 137
+    "2025": 137,
+    "2026": 57
    }
   },
   "says_s35_emotion_regulation": {
-   "label": "DC SAYS 2024-25: students in grades 3-5 answering favorably on \"Emotion Regulation (optional)\"",
+   "label": "DC SAYS: students in grades 3-5 answering favorably on \"Emotion Regulation\", an optional topic (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 38
+    "2025": 38,
+    "2026": 56
    }
   },
   "says_s35_rigorous_expectations": {
-   "label": "DC SAYS 2024-25: students in grades 3-5 answering favorably on \"Rigorous Expectations\"",
+   "label": "DC SAYS: students in grades 3-5 answering favorably on \"Rigorous Expectations\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 137
+    "2025": 137,
+    "2026": 133
    }
   },
   "says_s35_safety_traveling": {
-   "label": "DC SAYS 2024-25: students in grades 3-5 answering favorably on \"Safety while Traveling\"",
+   "label": "DC SAYS: students in grades 3-5 answering favorably on \"Safety while Traveling\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 137
+    "2025": 137,
+    "2026": 58
    }
   },
   "says_s35_supportive_relationships": {
-   "label": "DC SAYS 2024-25: students in grades 3-5 answering favorably on \"Supportive Relationships\"",
+   "label": "DC SAYS: students in grades 3-5 answering favorably on \"Supportive Relationships\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 58
+    "2025": 58,
+    "2026": 58
    }
   },
   "says_s35_valuing_school": {
-   "label": "DC SAYS 2024-25: students in grades 3-5 answering favorably on \"Valuing of School (optional)\"",
+   "label": "DC SAYS: students in grades 3-5 answering favorably on \"Valuing of School\", an optional topic (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 38
-   }
-  },
-  "says_fam_safety_traveling": {
-   "label": "DC SAYS 2024-25: families answering favorably on \"Safety while Traveling\"",
-   "kind": "pack",
-   "family": "culture",
-   "years": {
-    "2025": 61
-   }
-  },
-  "says_fam_school_safety": {
-   "label": "DC SAYS 2024-25: families answering favorably on \"School Safety\"",
-   "kind": "pack",
-   "family": "culture",
-   "years": {
-    "2025": 62
-   }
-  },
-  "says_family_response_rate": {
-   "label": "DC SAYS 2024-25 family response rate",
-   "kind": "pack",
-   "family": null,
-   "years": {
-    "2025": 63
+    "2025": 38,
+    "2026": 57
    }
   },
   "says_fam_attendance_importance": {
-   "label": "DC SAYS 2024-25: families answering favorably on \"Importance of Attendance\"",
+   "label": "DC SAYS: families answering favorably on \"Importance of Attendance\" (2024-25 and 2025-26)",
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2025": 37
+    "2025": 37,
+    "2026": 34
+   }
+  },
+  "says_fam_safety_traveling": {
+   "label": "DC SAYS: families answering favorably on \"Safety while Traveling\" (2024-25 and 2025-26)",
+   "kind": "pack",
+   "family": "culture",
+   "years": {
+    "2025": 61,
+    "2026": 51
+   }
+  },
+  "says_fam_school_safety": {
+   "label": "DC SAYS: families answering favorably on \"School Safety\" (2024-25 and 2025-26)",
+   "kind": "pack",
+   "family": "culture",
+   "years": {
+    "2025": 62,
+    "2026": 51
+   }
+  },
+  "says_family_response_rate": {
+   "label": "DC SAYS family response rate (2024-25 and 2025-26)",
+   "kind": "pack",
+   "family": null,
+   "years": {
+    "2025": 63,
+    "2026": 51
    }
   }
  },
@@ -893,5 +933,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 4
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }

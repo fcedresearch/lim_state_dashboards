@@ -2,8 +2,8 @@
  "state": "TN",
  "name": "Tennessee",
  "folder": "tennessee",
- "built": "2026-12-10",
- "seconds": 149,
+ "built": "2026-12-11",
+ "seconds": 131,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 28,
@@ -64,6 +64,7 @@
   "Ready Graduate_TN/",
   "State Teacher Survey_TN/",
   "Teacher Retention_TN/",
+  "tn_2026_science_audit.json",
   "tn_2026_subjects.csv"
  ],
  "start_dates": {
@@ -77,20 +78,19 @@
  },
  "extras_module": "tn_core_extras",
  "verified": true,
- "dashboard_bytes": 3891649,
+ "dashboard_bytes": 3992451,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
-  "status": "partial",
+  "status": "complete",
   "subjects": [
    "ELA",
    "Math",
+   "Science",
    "Social Studies"
   ],
-  "missing": [
-   "Science"
-  ],
-  "rows_share_of_prior": 0.71,
+  "missing": [],
+  "rows_share_of_prior": 0.99,
   "prior_year": 2025
  },
  "measure_years": {
@@ -108,7 +108,7 @@
     "2023": 7119,
     "2024": 7122,
     "2025": 7051,
-    "2026": 4981
+    "2026": 7004
    }
   },
   "percent_level4": {
@@ -120,7 +120,7 @@
     "2023": 4562,
     "2024": 4699,
     "2025": 4925,
-    "2026": 3627
+    "2026": 4931
    }
   },
   "percent_level3": {
@@ -132,7 +132,7 @@
     "2023": 4562,
     "2024": 4699,
     "2025": 4925,
-    "2026": 3627
+    "2026": 4931
    }
   },
   "percent_level2": {
@@ -144,7 +144,7 @@
     "2023": 4562,
     "2024": 4699,
     "2025": 4925,
-    "2026": 3627
+    "2026": 4931
    }
   },
   "percent_below": {
@@ -156,7 +156,7 @@
     "2023": 4562,
     "2024": 4699,
     "2025": 4925,
-    "2026": 3627
+    "2026": 4931
    }
   },
   "standard_score": {
@@ -173,7 +173,7 @@
     "2023": 6719,
     "2024": 6720,
     "2025": 6678,
-    "2026": 4722
+    "2026": 6640
    }
   },
   "chronic_absent": {
@@ -200,7 +200,7 @@
     "2023": 1450,
     "2024": 1451,
     "2025": 1444,
-    "2026": 1096
+    "2026": 1475
    }
   },
   "teacher_retention": {
@@ -827,18 +827,18 @@
  },
  "audits": {
   "levels": {
-   "rows": 202720,
-   "levels 3 and 4": 28.0,
+   "rows": 209682,
+   "levels 3 and 4": 28.6,
    "levels 2, 3 and 4": 0.1,
    "level 4 alone": 0.1,
    "100 minus level 1": 0.2,
    "best": "levels 3 and 4",
-   "levels_sum_to_100_share": 28.0,
+   "levels_sum_to_100_share": 28.6,
    "structure": "four levels, numbered from the bottom; proficiency is the top 2",
    "n_levels": 4,
    "proficient_from": 3,
    "reversed_numbering": false,
-   "coverage": 28.0,
+   "coverage": 28.6,
    "years_ok": [
     2017,
     2023,
@@ -876,9 +876,9 @@
    "latest_year_ok": true,
    "reason": null,
    "combination_shares": {
-    "levels 3 and 4": 66.1,
+    "levels 3 and 4": 66.8,
     "levels 2, 3 and 4": 0.1,
-    "levels 1 and 2 (1 the top)": 2.7,
+    "levels 1 and 2 (1 the top)": 2.8,
     "levels 1, 2 and 3 (1 the top)": 0.9
    },
    "cells": [
@@ -1208,6 +1208,15 @@
     },
     {
      "year": 2026,
+     "subject": "Science",
+     "rows": 6962,
+     "level_rows": 3246,
+     "sum_to_100": 100.0,
+     "match": 100.0,
+     "ok": true
+    },
+    {
+     "year": 2026,
      "subject": "Social Studies",
      "rows": 2990,
      "level_rows": 1665,
@@ -1310,5 +1319,5 @@
   "improved_every_year": 1,
   "lapsed_longer_ago": 33
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }

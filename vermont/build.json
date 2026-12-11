@@ -2,8 +2,8 @@
  "state": "VT",
  "name": "Vermont",
  "folder": "vermont",
- "built": "2026-12-10",
- "seconds": 45,
+ "built": "2026-12-11",
+ "seconds": 40,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 6,
@@ -55,6 +55,7 @@
  },
  "state_files": [
   "Attendance_VT/",
+  "Chronic Absenteeism_VT/",
   "LiM roster with start dates_VT.csv",
   "PULL-MANIFEST_VT.csv",
   "Postsecondary Outcomes_VT/",
@@ -72,7 +73,7 @@
  },
  "extras_module": "vt_core_extras",
  "verified": true,
- "dashboard_bytes": 865829,
+ "dashboard_bytes": 872367,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -190,12 +191,13 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2018": 441,
-    "2019": 694,
-    "2022": 430,
-    "2023": 337,
-    "2024": 484,
-    "2025": 392
+    "2018": 519,
+    "2019": 801,
+    "2022": 772,
+    "2023": 542,
+    "2024": 791,
+    "2025": 687,
+    "2026": 876
    }
   },
   "grad_rate": {
@@ -658,5 +660,5 @@
   "improved_every_year": 2,
   "lapsed_longer_ago": 0
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }

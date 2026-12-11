@@ -47,7 +47,21 @@ folding in Oklahoma's own measures (ok_core_extras) ...
     2024 - Report Card.csv: 2023-24, 1,745 sites (11 pseudo-sites set aside), overall grades {'C': 756, 'D': 460, 'B': 391, 'F': 69, 'A': 60, '(blank)': 9}
     2025 - Report Card.csv: 2024-25, 1,753 sites (11 pseudo-sites set aside), overall grades {'C': 728, 'D': 585, 'B': 327, 'F': 67, 'A': 40, '(blank)': 6}
   academic growth archive (Academic Growth_OK):
-    growth archive: 21,897 school-subtype-years from the cache (6 files unchanged)
+    growth 2017-18: reading 2018-af-academic-growth.csv (48 MB)
+      1,192 schools with a composite ({'C': 490, 'D': 290, 'B': 287, 'F': 64, 'A': 61}); value table rebuilt within a point on 98.5% of subject rows
+    growth 2018-19: reading 2019-af-academic-growth.csv (49 MB)
+      1,197 schools with a composite ({'C': 454, 'B': 346, 'D': 268, 'A': 71, 'F': 58}); value table rebuilt within a point on 100.0% of subject rows
+    growth 2021-22: reading 2022-af-academic-growth.csv (28 MB)
+      1,161 schools with a composite ({'B': 401, 'C': 354, 'D': 215, 'A': 145, 'F': 46}); value table rebuilt within a point on 100.0% of subject rows
+    growth 2022-23: reading 2023-af-academic-growth.csv (29 MB)
+      1,178 schools with a composite ({'C': 464, 'B': 391, 'D': 238, 'A': 66, 'F': 19}); value table rebuilt within a point on 100.0% of subject rows
+    growth 2023-24: reading 2024-af-academic-growth.csv (34 MB)
+      1,282 schools with a composite ({'C': 560, 'B': 377, 'D': 279, 'A': 33, 'F': 33}); value table rebuilt within a point on 99.5% of subject rows
+    growth 2024-25: reading 2025-af-academic-growth.csv (33 MB)
+      1,288 schools with a composite ({'C': 575, 'B': 384, 'D': 267, 'A': 45, 'F': 17}); value table rebuilt within a point on 99.6% of subject rows
+    growth 2025-26: reading 2026-af-academic-growth.csv (34 MB)
+      1,292 schools with a composite ({'C': 566, 'B': 407, 'D': 262, 'A': 42, 'F': 14, '(blank)': 1}); value table rebuilt within a point on 99.7% of subject rows
+    growth archive: 25,773 school-subtype-years from 7 files, cached in modcache/
   postsecondary opportunities archive (CCR_OK):
     2018-af-postsecondary-opportunities.csv: 2017-18, 465 high schools, mean 41.478
     2019-af-postsecondary-opportunities.csv: 2018-19, 463 high schools, mean 45.31
@@ -55,6 +69,7 @@ folding in Oklahoma's own measures (ok_core_extras) ...
     2023-af-postsecondary-opportunities.csv: 2022-23, 457 high schools, mean 50.992
     2024-af-postsecondary-opportunities.csv: 2023-24, 472 high schools, mean 55.385
     2025-af-postsecondary-opportunities.csv: 2024-25, 472 high schools, mean 59.42
+    2026-af-postsecondary-opportunities.csv: 2025-26, 472 high schools, mean 67.586
   OEIP dashboard workbooks (OEIP_OK):
     OEIP: 34,128 school-measure-years from the cache (2 workbooks unchanged)
   OSRHE college-going (Postsecondary Enrollment_OK):
@@ -97,7 +112,7 @@ folding in Oklahoma's own measures (ok_core_extras) ...
   chronic-absence fill (only where DOMO has none): 5,961 school-years (2017-18: 1661, 2018-19: 1666, 2021-22: 822, 2022-23: 788, 2023-24: 708, 2024-25: 316); DOMO's own values kept on 4,004; 29 added school-year-bands take DOMO's export value
   rows gain: rc_points on 12,349 school-year-bands (90 Leader in Me schools ever), growth_score on 9,381 school-year-bands (81 Leader in Me schools ever), teacher_retention on 3,893 school-year-bands (38 Leader in Me schools ever), college_going on 3,645 school-year-bands (5 Leader in Me schools ever); 112 school-years had no band to sit in
   card: 12 Oklahoma measures, each group on each year's own membership
-  per-school Oklahoma records for the pack: 11,365 school-years; state codes for 1,825 schools
+  per-school Oklahoma records for the pack: 12,588 school-years; state codes for 1,825 schools
   Oklahoma's measures on 13,778 school-year-bands: 6,823 joined to existing rows, 6,955 school-year-bands added with no test rows of their own
   core measures filled from Oklahoma's own files where DOMO had none: chronic_absent 9,938 rows, grad_rate 617 rows
   school type from NCES: Title I on 1,757 schools (1,215 yes), charter 78, magnet 0, alternative 1; Title I published 2017-2022, carried forward after
@@ -109,13 +124,13 @@ building matched pairs, inside each band ...
   roster: 73 counted, 29 exited, 4 not counted yet, 0 not counted
 best-performing schools: 7 of 74 counted schools, 67 measures in 18 outcomes
 
-wrote ok_payload.json  (23.8 MB, 39,047 rows) · page kind full (59 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote ok_payload.json  (24.1 MB, 39,047 rows) · page kind full (59 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
 
 $ python3 build2.py ok_payload.json OK_Dashboard.html OK_Methods.html
-payload 23.8 MB -> 1.89 MB gzip
-OK_Dashboard.html: 2782 KB
-OK_Methods.html: 75 KB
+payload 24.1 MB -> 1.92 MB gzip
+OK_Dashboard.html: 2816 KB
+OK_Methods.html: 76 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state OK --work /tmp/work2/OK
 
@@ -212,7 +227,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.6s]
+ok   load time is workable  [0.5s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -273,7 +288,7 @@ ok   export c1.pptx downloads, opens and carries the chart image  [194,126 bytes
 ok   the pptx export is named for the state and chart  [OK_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Oklahoma_schools.pptx]
 ok   export c1.docx downloads, opens and carries the chart image  [196,694 bytes]
 ok   the docx export is named for the state and chart  [OK_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Oklahoma_schools.docx]
-ok   the research pack downloads with its sections  [30,616 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
+ok   the research pack downloads with its sections  [30,755 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Oklahoma schools like Edmond’s, between 2024-25 and 2025-26, Leader in Me schools rose 2.3% on Meeting or exceeding t]
 ok   the look-alike box reports both counts or says why not  [Schools like Edmond’s: 6 Leader in Me schools and 37 comparison schools look like Edmond’s 28 schools with results in these years (each matched at its first yea]
@@ -329,12 +344,17 @@ ok   all eight report cards were read, 2017-18 to 2024-25  [[2018, 2019, 2020, 2
 ok   2019-20 and 2020-21 carry a state row and no school (the closure years), and every other year carries its sites  [sites by year [(2018, 1691), (2019, 1701), (2020, 0), (2021, 0), (2022, 1685), (2023, 1679), (2024, 1745), (2025, 1753)]]
 ok   no report card carries a duplicate site code, and the state reporting pseudo-sites are set aside by name in every graded year  [pseudo-sites [11, 11, 0, 0, 11, 11, 11, 11]]
 ok   every report-card overall score and chronic indicator sits in 0 to 100 and chronic absenteeism is read back to the share absent
-ok   the growth archive's composite equals the report card's growth indicator on every school-year both carry  [{'both': 7247, 'within_0_06_pct': 100.0, 'report_card_only': 0, 'archive_only': 0}]
-ok   the growth value table rebuilds from every year's transition matrices within a point on nearly every subject row  [2017-18 98.5%; 2018-19 100.0%; 2021-22 100.0%; 2022-23 100.0%; 2023-24 99.5%; 2024-25 99.6%]
-ok   the value table is the same table in every year (one table fitted on all six years rebuilds each year's published scores within a point on nearly every row)  [2017-18 96.7% (median error 0.204); 2018-19 97.0% (median error 0.201); 2021-22 97.3% (median error 0.181); 2022-23 98.1% (median error 0.165); 2023-24 98.7% (median error 0.136); 2024-25 98.9% (median error 0.13)]
-ok   the year-by-year tables agree on the well-populated diagonal cells within a few points  [2->2 89.4-90.1; 3->3 93.3-96.1; 4->4 93.3-97; 5->5 99.2-101.1; 6->6 103.4-105.8; 7->7 113.4-116]
-ok   the growth indicator's scale held (the value-table score reading 0 and 100 within three points across the years)  [2017-18 0 at 61.7, 100 at 111.3; 2018-19 0 at 61.5, 100 at 112.4; 2021-22 0 at 60.2, 100 at 112.5; 2022-23 0 at 60.5, 100 at 113.2; 2023-24 0 at 60.8, 100 at 113.4; 2024-25 0 at 60.2, 100 at 113.6]
-ok   the postsecondary opportunities archive equals the report card's indicator on every school-year both carry  [{'both': 2727, 'within_0_06_pct': 100.0, 'report_card_only': 0, 'archive_only': 3}]
+ok   the growth archive's composite equals the report card's growth indicator on every school-year both carry  [{'both': 7247, 'within_0_06_pct': 100.0, 'report_card_only': 0, 'archive_only': 1270}]
+ok   the growth value table rebuilds from every year's transition matrices within a point on nearly every subject row  [2017-18 98.5%; 2018-19 100.0%; 2021-22 100.0%; 2022-23 100.0%; 2023-24 99.5%; 2024-25 99.6%; 2025-26 99.7%]
+ok   the value table is the same table in every year (one table fitted on all the archive years rebuilds each year's published scores within a point on nearly every row)  [2017-18 95.9% (median error 0.234); 2018-19 96.5% (median error 0.216); 2021-22 97.0% (median error 0.199); 2022-23 97.8% (median error 0.201); 2023-24 98.4% (median error 0.157); 2024-25 98.7% (median error 0.157); 2025-26 98.6% (median error 0.156)]
+ok   the year-by-year tables agree on the well-populated diagonal cells within a few points  [2->2 89.4-90.1; 3->3 93.3-96.4; 4->4 93.3-97; 5->5 99.2-101.1; 6->6 103.4-105.8; 7->7 113.4-116]
+ok   the growth indicator's scale held (the value-table score reading 0 and 100 within three points across the years)  [2017-18 0 at 61.7, 100 at 111.3; 2018-19 0 at 61.5, 100 at 112.4; 2021-22 0 at 60.2, 100 at 112.5; 2022-23 0 at 60.5, 100 at 113.2; 2023-24 0 at 60.8, 100 at 113.4; 2024-25 0 at 60.2, 100 at 113.6; 2025-26 0 at 59.4, 100 at 114.2]
+ok   growth archive 2025-26: every value-table score and student count in the pack is the state file's own value, re-read here  [growth_ela_vt 1,223 of 1,223; growth_math_vt 1,223 of 1,223; growth_students_ela 1,223 of 1,223; growth_students_math 1,223 of 1,223; 0 with no source row; 178 counts are 0 where the file prints a score and no matrix; 62 Leader in Me schools among them]
+ok   growth archive 2025-26: every score the file gives a school on the page is in the pack, and the pack holds about as many as the year before  [2,446 of 2,446 school-subjects (2,456 the year before); 988 of the schools have rows on the page in 2025-26]
+ok   every A-F archive for 2025-26 or later passed its own fold checks before the build read it (checklist item 27)  [2026-af-academic-growth.csv: fold; 2026-af-postsecondary-opportunities.csv: fold]
+ok   a file folded past the five-point stop because the state documents a change to the indicator has that change named on the methods page  [2026-af-postsecondary-opportunities.csv: +6.5 points; two assessments were added to the ways a student earns the school's point: an ASVAB (AFQT)]
+ok   the growth indicator on the cards and rows stays on the report card's years (an archive year past the report cards feeds the pack's value-table scores only)  [report card years [2018, 2019, 2022, 2023, 2024, 2025]; growth archive years [2018, 2019, 2022, 2023, 2024, 2025, 2026]]
+ok   the postsecondary opportunities archive equals the report card's indicator on every school-year both carry  [{'both': 2727, 'within_0_06_pct': 100.0, 'report_card_only': 0, 'archive_only': 466}]
 ok   both OEIP workbooks were read and the four teacher mobility shares sum to 100 on every school row  [[(2023, 1617), (2024, 1614)]]
 ok   the eleven OSRHE college-going workbooks read as the classes of 2014 to 2024 and every published share rebuilds from its counts
 ok   the 2018-19 workbook's stale '2017' header was seen and its counts are not the 2017 file's  [8.3% identical]
@@ -392,11 +412,11 @@ ok   the college_going line sits on class years the files carry and never on a c
 ok   the gpa_3plus line sits on class years the files carry and never on a closure class  [[2018, 2019, 2022, 2023]]
 ok   the remediation line sits on class years the files carry and never on a closure class  [[2018, 2019, 2022, 2023]]
 ok   every Leader in Me school-year behind the card is a roster school inside its counted years  [331 Leader in Me school-years, 0 after a dated exit]
-ok   every Leader in Me school-year in the pack is one the payload rows count  [229 pack school-years]
+ok   every Leader in Me school-year in the pack is one the payload rows count  [291 pack school-years]
 ok   every pack column carries a label  [[]]
-ok   the research pack's per-school values are keyed to schools on the page and carry no closure year  [11,365 records, years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]]
+ok   the research pack's per-school values are keyed to schools on the page and carry no closure year  [12,588 records, years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]]
 ok   the pack carries no remediation share for the class of 2024 (the redesign) and no GPA for it
-ok   the pack's published section carries the state's own report-card row and the Regents' statewide college-going rate  [9 state rows, 3135 rows in all]
+ok   the pack's published section carries the state's own report-card row and the Regents' statewide college-going rate  [9 state rows, 3642 rows in all]
 ok   the district codes the pack maps carry published rows  [552 districts mapped]
 ok   the methods page prints the crosswalk's reach
 ok   the methods page names the Leader in Me schools the crosswalk could not reach, or says every one is reached  [1 unreached]

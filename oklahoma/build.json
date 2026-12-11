@@ -2,8 +2,8 @@
  "state": "OK",
  "name": "Oklahoma",
  "folder": "oklahoma",
- "built": "2026-12-10",
- "seconds": 73,
+ "built": "2026-12-11",
+ "seconds": 80,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 59,
@@ -67,6 +67,7 @@
   "School Grade_OK/",
   "SchoolDigger API_OK_2026/",
   "ok_2025_prior_year_proof.json",
+  "ok_2026_af_archives_audit.json",
   "ok_2026_report_card_check.json",
   "ok_2026_subjects.csv",
   "ok_2026_subjects_audit.json"
@@ -82,7 +83,7 @@
  },
  "extras_module": "ok_core_extras",
  "verified": true,
- "dashboard_bytes": 2848687,
+ "dashboard_bytes": 2883197,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -417,7 +418,8 @@
     "2022": 1122,
     "2023": 1134,
     "2024": 1224,
-    "2025": 1228
+    "2025": 1228,
+    "2026": 1223
    }
   },
   "growth_math_vt": {
@@ -430,7 +432,8 @@
     "2022": 1122,
     "2023": 1134,
     "2024": 1224,
-    "2025": 1228
+    "2025": 1228,
+    "2026": 1223
    }
   },
   "growth_students_ela": {
@@ -443,7 +446,8 @@
     "2022": 1122,
     "2023": 1134,
     "2024": 1224,
-    "2025": 1228
+    "2025": 1228,
+    "2026": 1223
    }
   },
   "growth_students_math": {
@@ -456,7 +460,8 @@
     "2022": 1122,
     "2023": 1134,
     "2024": 1224,
-    "2025": 1228
+    "2025": 1228,
+    "2026": 1223
    }
   },
   "chronic_grade": {
@@ -1258,5 +1263,5 @@
   "improved_every_year": 2,
   "lapsed_longer_ago": 26
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }

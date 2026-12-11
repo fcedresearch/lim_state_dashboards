@@ -2,8 +2,8 @@
  "state": "MS",
  "name": "Mississippi",
  "folder": "mississippi",
- "built": "2026-12-10",
- "seconds": 57,
+ "built": "2026-12-11",
+ "seconds": 54,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 35,
@@ -63,6 +63,7 @@
   "2023-2024ReportCardData.xlsx",
   "2024-2025ReportCardData.xlsx",
   "2025-ACT-Junior-Report.xlsx",
+  "2026-ACT-Junior-Report.xlsx",
   "LiM Materials/",
   "LiM roster with start dates_MS.csv",
   "MS Dashboard Build/",
@@ -85,7 +86,7 @@
  },
  "extras_module": "ms_core_extras",
  "verified": true,
- "dashboard_bytes": 1509577,
+ "dashboard_bytes": 1515351,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -259,13 +260,14 @@
    }
   },
   "act_comp": {
-   "label": "ACT composite (juniors)",
+   "label": "ACT composite, four subjects (juniors)",
    "kind": "cards",
    "family": "graduation",
    "years": {
     "2023": 2,
     "2024": 2,
-    "2025": 2
+    "2025": 2,
+    "2026": 2
    }
   },
   "ccr": {
@@ -379,7 +381,8 @@
    "years": {
     "2023": 229,
     "2024": 229,
-    "2025": 228
+    "2025": 228,
+    "2026": 228
    }
   }
  },
@@ -462,5 +465,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 36
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }

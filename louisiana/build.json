@@ -2,8 +2,8 @@
  "state": "LA",
  "name": "Louisiana",
  "folder": "louisiana",
- "built": "2026-12-10",
- "seconds": 79,
+ "built": "2026-12-11",
+ "seconds": 68,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 87,
@@ -64,6 +64,7 @@
   "Postsecondary Enrollment_LA/",
   "Proficiency_LA_2026/",
   "School Performance Scores_LA/",
+  "SchoolDigger 2025-26 rows (not in use)/",
   "la_2026_subjects.csv",
   "la_2026_subjects_audit.json"
  ],
@@ -78,7 +79,7 @@
  },
  "extras_module": "la_core_extras",
  "verified": true,
- "dashboard_bytes": 2664869,
+ "dashboard_bytes": 2698915,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -196,7 +197,8 @@
     "2022": 4970,
     "2023": 4986,
     "2024": 3914,
-    "2025": 3753
+    "2025": 3753,
+    "2026": 3708
    }
   },
   "pct_iss": {
@@ -211,7 +213,8 @@
     "2022": 4970,
     "2023": 4986,
     "2024": 3914,
-    "2025": 3753
+    "2025": 3753,
+    "2026": 3708
    }
   },
   "sps": {
@@ -378,7 +381,8 @@
     "2022": 1204,
     "2023": 1208,
     "2024": 1203,
-    "2025": 1184
+    "2025": 1184,
+    "2026": 1148
    }
   },
   "pct_ise": {
@@ -395,7 +399,8 @@
     "2022": 1204,
     "2023": 1208,
     "2024": 1203,
-    "2025": 1184
+    "2025": 1184,
+    "2026": 1148
    }
   },
   "pct_ose": {
@@ -412,7 +417,8 @@
     "2022": 1204,
     "2023": 1208,
     "2024": 1203,
-    "2025": 1184
+    "2025": 1184,
+    "2026": 1148
    }
   },
   "pct_alt_susp": {
@@ -429,7 +435,8 @@
     "2022": 1204,
     "2023": 1208,
     "2024": 1203,
-    "2025": 1184
+    "2025": 1184,
+    "2026": 1148
    }
   },
   "pct_alt_exp": {
@@ -446,7 +453,8 @@
     "2022": 1204,
     "2023": 1208,
     "2024": 1203,
-    "2025": 1184
+    "2025": 1184,
+    "2026": 1148
    }
   },
   "cred_advanced": {
@@ -1446,14 +1454,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 9,
-  "in_the_process": 9,
+  "qualified": 14,
+  "in_the_process": 14,
   "lapsed_on_the_list": 0,
   "reviewed": 95,
   "measures": 62,
   "outcomes": 19,
-  "improved_every_year": 2,
+  "improved_every_year": 4,
   "lapsed_longer_ago": 100
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }

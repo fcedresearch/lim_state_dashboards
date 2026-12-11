@@ -6,26 +6,25 @@ reading the core for Rhode Island ...
 [core] comparison schools: 2,761 rows
 [core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2020': 2, '2025': 1, '2026': 276}
 [core] MRA surveys: 0 rows
-  newest-year like-for-like: 2 grade-test pairs not in the state's newest file; 115 rows at 57 schools left out of that year
-  subject rows added from the state's own file: 2,148 (Rhode Island 2025-26 RICAS, SAT and NGSA results (RIDE Report Card data file))
-  subject rows 22,065 · roster rows 0 (0 schools) · comparison rows 3,040 (311 schools) · MRA surveys 0
+  subject rows added from the state's own file: 2,206 (Rhode Island 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
+  subject rows 22,123 · roster rows 0 (0 schools) · comparison rows 3,040 (311 schools) · MRA surveys 0
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 163, 'Stand Score MIDD': 67, 'Stand Score HIGH': 57, 'Chronic Absence': 0, 'Grad Rate': 63}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2020': 2, '2025': 1, '2026': 276}
   exits: 0 of 0 roster schools carry an expiration date; 0 past it by more than 30 days (exited), 0 inside the grace window, 0 in the future, 0 undated (0 with a start date)
-  311 schools · 62 districts
+  311 schools · 64 districts
 applying the cleaning rules ...
 [core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 163, 'Stand Score MIDD': 67, 'Stand Score HIGH': 57, 'Chronic Absence': 0, 'Grad Rate': 60}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 276}
 [core] RI roster: 0 rows -> LIM Schools (Current_Active) (11).csv
 [core] RI comparison: 3,037 rows -> All Other Schools (Non-LiM & Exited).csv
-  SchoolDigger measures settled on 2,762 school-years with test rows: new {'Stand Score ELEM': 163, 'Stand Score MIDD': 67, 'Stand Score HIGH': 57, 'Chronic Absence': 0, 'Grad Rate': 60}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
-  8,236 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+  SchoolDigger measures settled on 2,767 school-years with test rows: new {'Stand Score ELEM': 163, 'Stand Score MIDD': 67, 'Stand Score HIGH': 57, 'Chronic Absence': 0, 'Grad Rate': 60}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
+  8,230 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 0 of 0 reviewed
-  no start date: 0 schools · dated exits: 0 (school-years after an exit with rows: 0) · aggregate 'All grades' rows used 1157, skipped 129
-  achievement levels as measures: yes (four levels, numbered from the bottom; proficiency is the top 2; 72.7% of rows in years and subjects whose levels add up)
+  no start date: 0 schools · dated exits: 0 (school-years after an exit with rows: 0) · aggregate 'All grades' rows used 1044, skipped 133
+  achievement levels as measures: yes (four levels, numbered from the bottom; proficiency is the top 2; 72.8% of rows in years and subjects whose levels add up)
   level values blanked on 6 year-subject cells that do not add up: 2014-15 ELA, 2014-15 Math, 2015-16 ELA, 2015-16 Math, 2016-17 ELA, 2016-17 Math
-  proficiency = levels 3 and 4 on 73.5% of rows
+  proficiency = levels 3 and 4 on 73.6% of rows
 folding in Rhode Island's own measures (ri_core_extras) ...
   state files (resolved by pattern; the log names what was set aside):
     accountability: 7 files, 2017-18 to 2025-26
@@ -33,6 +32,7 @@ folding in Rhode Island's own measures (ri_core_extras) ...
     discipline: 3 files
     postsecondary: 8 files, 2017-18 to 2024-25
     grades: 0 files
+    set aside: Accountability_202526_v1.0.xlsx: an earlier version of the 2025-26 accountability workbook; Accountability_202526_v1.1.xlsx is read
     set aside: 2015SchoolCISSummary.pdf: the school classification summary exists only as a PDF (the pre-star classification system); named as available in that form, not read
     set aside: 2016SchoolClassificationSummary.pdf: the school classification summary exists only as a PDF (the pre-star classification system); named as available in that form, not read
     NCES directory: 353 federal-to-state id triples from the cache (8 CCD files unchanged)
@@ -48,23 +48,23 @@ folding in Rhode Island's own measures (ri_core_extras) ...
   rows gain: attendance_rate on 3,118 school-year-bands, truancy on 2,759 school-year-bands, oss_per100 on 2,426 school-year-bands, teacher_chronic_absent on 2,296 school-year-bands, college_going on 357 school-year-bands; 0 school-years had no band to sit in
   fill: chronic absence from RIDE on 1,996 school-years for 305 schools on the page (2017-18, 2018-19, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26; DOMO carries 0 chronic-absence values for Rhode Island); graduation: DOMO has 408 secondary school-years, RIDE adds a rate on 4 more; no DOMO value is overwritten
   per-school Rhode Island records for the pack: 2,851 (26 columns)
-  Rhode Island's measures on 3,463 school-year-bands: 3,083 joined to existing rows, 380 school-year-bands added with no test rows of their own
-  core measures filled from Rhode Island's own files where DOMO had none: chronic_absent 5,809 rows, grad_rate 4 rows
-  school type from NCES: Title I on 304 schools (181 yes), charter 43, magnet 0, alternative 2; Title I published 2017-2022, carried forward after
+  Rhode Island's measures on 3,463 school-year-bands: 3,082 joined to existing rows, 381 school-year-bands added with no test rows of their own
+  core measures filled from Rhode Island's own files where DOMO had none: chronic_absent 5,790 rows, grad_rate 4 rows
+  school type from NCES: Title I on 307 schools (183 yes), charter 47, magnet 0, alternative 2; Title I published 2017-2022, carried forward after
 building matched pairs, inside each band ...
   pairs 0  by band {'Primary': {'pairs': 0, 'unmatched': 0}, 'Secondary': {'pairs': 0, 'unmatched': 0}}
   MRA: 0 surveys · 0 schools · 0 sentinel values · 0 shells
-  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 0, 'comp_n': 266, 'lim_change': None, 'comp_change': 0.65, 'p': None} · without the 0 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 0, 'comp_n': 266, 'lim_change': None, 'comp_change': 0.65, 'p': None}
+  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 0, 'comp_n': 266, 'lim_change': None, 'comp_change': 1.99, 'p': None} · without the 0 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 0, 'comp_n': 266, 'lim_change': None, 'comp_change': 1.99, 'p': None}
   roster: 0 counted, 0 exited, 0 not counted yet, 0 not counted
 best-performing schools: 0 of 0 counted schools, 17 measures in 11 outcomes
 
-wrote ri_payload.json  (5.6 MB, 8,616 rows) · page kind territory (0 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote ri_payload.json  (5.6 MB, 8,611 rows) · page kind territory (0 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
 
 $ python3 build2.py ri_payload.json RI_Dashboard.html RI_Methods.html
-payload 5.6 MB -> 0.51 MB gzip
-RI_Dashboard.html: 990 KB
-RI_Methods.html: 58 KB
+payload 5.6 MB -> 0.52 MB gzip
+RI_Dashboard.html: 993 KB
+RI_Methods.html: 59 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state RI --work /tmp/work2/RI
 
@@ -122,10 +122,10 @@ ok   the poverty share rides on most rows for the look-alike caliper  [100%]
 ok   every offered measure is carried by at least one school-year
 ok   the composite flag keeps science, social studies and writing out of the no-filter view
 ok   the grade table lists tested grades in order and every school in it has a name
-ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [157 schools]
+ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [153 schools]
 ok   the grade table carries no school-year the rules dropped
 ok   the 4 achievement levels are measures of their own  [percent_below, percent_level2, percent_level3, percent_level4]
-ok   the level shares sum to 100 on the grade rows that carry them  [10,185 grade rows, 100.0% within 1.5 points]
+ok   the level shares sum to 100 on the grade rows that carry them  [10,374 grade rows, 100.0% within 1.5 points]
 ok   the levels from the proficiency cut up add up to the proficiency rate  [cut at canonical level 3 of 4; 100.0% of grade rows within 1.5]
 ok   the grade table carries the level columns
 ok   the level labels carry the state's own numbering  [Level 1: below the standard; Level 2: approaching the standard; Level 3: meeting the standard; Level 4: exceeding the standard]
@@ -137,7 +137,7 @@ skip MRA pack rows  [no surveys]
 ok   look-alike settings are in the payload with their rationale
 ok   a Leader in Me school's years before launch count in the comparison group  [0 rows]
 ok   Lighthouse schools are inside the Leader in Me family
-ok   combined-grade schools appear in both bands  [69 schools]
+ok   combined-grade schools appear in both bands  [70 schools]
 ok   the school count never exceeds the band-slice count  [266 schools vs 285 band slices]
 skip matching contract  [no pairs (too few Leader in Me schools)]
 ok   no MRA value of exactly 100 survives into the payload
@@ -150,7 +150,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.5s]
+ok   load time is workable  [0.2s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -160,11 +160,11 @@ ok   the incidents card shows exactly when the payload carries an incident trend
 ok   the state extras card shows exactly when the payload carries state measures  [no state files]
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
 skip headline recompute  [fewer than two schools a side]
-ok   the district filter re-renders the headline  [In Providence schools, between 2021-22 and 2025-26, schools rose 1.7% on Meeting or exceed]
+ok   the district filter re-renders the headline  [In Providence schools, between 2021-22 and 2025-26, schools rose 3.8% on Meeting or exceed]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools]
-ok   choosing 'Title I schools' narrows the view and names it  [171 of 311 schools; In Rhode Island Title I schools, between 2021-22 and 2025-26, schools rose 1.7% ]
+ok   choosing 'Title I schools' narrows the view and names it  [173 of 317 schools; In Rhode Island Title I schools, between 2021-22 and 2025-26, schools rose 3.0% ]
 ok   every school in the 'Title I schools' view carries that attribute
-ok   Title I status is known for most schools on the page  [97.7%]
+ok   Title I status is known for most schools on the page  [96.8%]
 ok   the Primary band filter re-renders without error
 ok   the Secondary band filter re-renders without error
 ok   measure 'percent_proficient' either draws or says why
@@ -187,15 +187,15 @@ ok   Providence generates cards or says there is nothing to report  [1 cards]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 skip MRA tab  [no surveys]
-ok   export c1.pptx downloads, opens and carries the chart image  [93,859 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [92,443 bytes]
 ok   the pptx export is named for the state and chart  [RI_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Rhode_Island_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [95,405 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [94,153 bytes]
 ok   the docx export is named for the state and chart  [RI_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Rhode_Island_schools.docx]
-ok   the research pack downloads with its sections  [23,844 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'look_alike', 'movement', 'mra', 'report_card']]
+ok   the research pack downloads with its sections  [23,806 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'look_alike', 'movement', 'mra', 'report_card']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In Rhode Island grade 4 results, between 2021-22 and 2025-26, schools rose 2.8% on Meeting or exceed]
+ok   choosing a grade re-renders the headline and names the grade  [In Rhode Island grade 4 results, between 2021-22 and 2025-26, schools rose 3.4% on Meeting or exceed]
 ok   the level measures stay on while a grade is chosen
 ok   whole-school measures switch off while a grade is chosen  [8 whole-school measures in the payload]
 ok   dark mode re-renders without errors
@@ -281,14 +281,23 @@ ok   the page is a territory page and says so
 ok   no state card is drawn on a territory page
 ok   no Leader in Me row sits on the page (nothing to compare)
 ok   the five Rhode Island measures and the two fills are on the page as whole-school measures
-ok   attendance reaches nearly every school on the page  [311 of 311]
+ok   attendance reaches nearly every school on the page  [311 of 317]
 ok   a whole-school measure is carried on both bands of a combined school
 ok   the school-year-bands added for measures with no test rows are counted on the cleaning audit
 ok   chronic absence and graduation are described as RIDE-filled in the measure text
 ok   the research pack's per-school Rhode Island values are keyed to schools on the page  [2,851 records]
 ok   every pack key carries a label
-ok   every school with a state code on the page has it in the pack  [311 of 311]
+ok   every school with a state code on the page has it in the pack  [311 of 317]
 ok   the pack's published section carries the state's own attendance rate by year and the districts' rows  [9 state rows, 367 rows in all, 62 districts mapped]
+ok   one accountability workbook is read for each year, and it is the newest version in the folder  [7 workbooks for 7 years; reconciled against Accountability_202526_v1.1.xlsx; 1 earlier version(s) set aside: ['Accountability_202526_v1.0.xlsx']]
+ok   an accountability workbook newer than the one folded November 12 passed its own fold checks before the build read it (checklist item 27)  [Accountability_202526_v1.1.xlsx: fold]
+ok   SchoolDigger's 2025-26 rows, their audit, the source audit, the table as printed and the working subject file are in data/, and the state-file fold is kept beside them under its not-in-use name
+ok   every 2025-26 row in the working subject file is SchoolDigger's own row for that federal id, grade and test with SchoolDigger's value, and 2025-26 holds nothing else  [2,206 of 2,206 rows agree (2,206 expected from the table as printed; 218 science rows are a school's one science grade read as all grades)]
+ok   every achievement level the 2025-26 rows carry is SchoolDigger's own  [8,824 of 8,824 level values]
+ok   science by grade is not read for 2025-26 (no earlier year has it), and science sits on all-grades rows only  [244 science rows; 265 by-grade rows in the table]
+ok   DOMO's 2024-25 Rhode Island rows are SchoolDigger's 2024-25 values (the reader, re-proved inside the build)  [2,175 of 2,175]
+ok   the source audit found no failed check, and the state's file agrees with SchoolDigger wherever the two count the same students  [1,027 of 1,027 identical; tests past the five-point stop: none]
+ok   the methods page says 2025-26 comes from SchoolDigger's file, why (the state's file counts alternate-assessment students), how science is read, and that the state's file is kept as the check
 ok   the pack carries the star rating, growth indexes, Diploma Plus measures, the postsecondary split and the CRDC rates
 ok   the banner names the accountability, attendance and postsecondary files
 ok   the methods page says the suspension rate counts suspensions, not students, and that the truancy join runs by name

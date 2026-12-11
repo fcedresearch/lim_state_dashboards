@@ -2,12 +2,12 @@
  "state": "RI",
  "name": "Rhode Island",
  "folder": "rhode-island",
- "built": "2026-12-10",
- "seconds": 52,
+ "built": "2026-12-11",
+ "seconds": 40,
  "builder": "build_payload_core.py",
  "page_kind": "territory",
  "lim_headline_n": 0,
- "schools": 311,
+ "schools": 317,
  "years": [
   2015,
   2026
@@ -63,8 +63,14 @@
   "Report Card Data_RI_2026/",
   "School Grade_RI/",
   "SchoolDigger API_RI_2026/",
-  "ri_2026_subjects.csv",
-  "ri_2026_subjects_audit.json"
+  "ri_2026_accountability_v11_audit.json",
+  "ri_2026_grade10_subjects (SchoolDigger grade 10 fold, not in use).csv",
+  "ri_2026_grade10_subjects_audit (SchoolDigger grade 10 fold, not in use).json",
+  "ri_2026_schooldigger_source_audit.json",
+  "ri_2026_subjects (state file fold, not in use).csv",
+  "ri_2026_subjects_audit (state file fold, not in use).json",
+  "sd_newest_audit.json",
+  "sd_newest_subjects.csv"
  ],
  "start_dates": {
   "applied": 0,
@@ -75,7 +81,7 @@
  },
  "extras_module": "ri_core_extras",
  "verified": true,
- "dashboard_bytes": 1013391,
+ "dashboard_bytes": 1016929,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -86,7 +92,7 @@
    "Science"
   ],
   "missing": [],
-  "rows_share_of_prior": 1.02,
+  "rows_share_of_prior": 1.01,
   "prior_year": 2025
  },
  "measure_years": {
@@ -104,7 +110,7 @@
     "2023": 801,
     "2024": 804,
     "2025": 819,
-    "2026": 837
+    "2026": 831
    }
   },
   "percent_level4": {
@@ -119,7 +125,7 @@
     "2023": 801,
     "2024": 804,
     "2025": 819,
-    "2026": 837
+    "2026": 831
    }
   },
   "percent_level3": {
@@ -134,7 +140,7 @@
     "2023": 801,
     "2024": 804,
     "2025": 819,
-    "2026": 837
+    "2026": 831
    }
   },
   "percent_level2": {
@@ -149,7 +155,7 @@
     "2023": 801,
     "2024": 804,
     "2025": 819,
-    "2026": 837
+    "2026": 831
    }
   },
   "percent_below": {
@@ -164,7 +170,7 @@
     "2023": 801,
     "2024": 804,
     "2025": 819,
-    "2026": 837
+    "2026": 831
    }
   },
   "standard_score": {
@@ -181,7 +187,7 @@
     "2023": 772,
     "2024": 774,
     "2025": 787,
-    "2026": 791
+    "2026": 777
    }
   },
   "chronic_absent": {
@@ -195,7 +201,7 @@
     "2023": 849,
     "2024": 848,
     "2025": 859,
-    "2026": 872
+    "2026": 853
    }
   },
   "grad_rate": {
@@ -254,7 +260,7 @@
     "2023": 850,
     "2024": 848,
     "2025": 859,
-    "2026": 872
+    "2026": 853
    }
   },
   "teacher_chronic_absent": {
@@ -268,7 +274,7 @@
     "2023": 833,
     "2024": 843,
     "2025": 850,
-    "2026": 863
+    "2026": 846
    }
   },
   "college_going": {
@@ -526,18 +532,18 @@
  },
  "audits": {
   "levels": {
-   "rows": 20033,
-   "levels 3 and 4": 73.5,
+   "rows": 20091,
+   "levels 3 and 4": 73.6,
    "levels 2, 3 and 4": 0.8,
-   "level 4 alone": 0.9,
+   "level 4 alone": 0.8,
    "100 minus level 1": 0.1,
    "best": "levels 3 and 4",
-   "levels_sum_to_100_share": 72.7,
+   "levels_sum_to_100_share": 72.8,
    "structure": "four levels, numbered from the bottom; proficiency is the top 2",
    "n_levels": 4,
    "proficient_from": 3,
    "reversed_numbering": false,
-   "coverage": 72.7,
+   "coverage": 72.8,
    "years_ok": [
     2017,
     2018,
@@ -563,9 +569,9 @@
    "latest_year_ok": true,
    "reason": null,
    "combination_shares": {
-    "levels 3 and 4": 75.1,
+    "levels 3 and 4": 75.2,
     "levels 2, 3 and 4": 0.2,
-    "levels 1 and 2 (1 the top)": 2.2,
+    "levels 1 and 2 (1 the top)": 2.1,
     "levels 1, 2 and 3 (1 the top)": 0.8
    },
    "cells": [
@@ -806,8 +812,8 @@
     {
      "year": 2026,
      "subject": "ELA",
-     "rows": 941,
-     "level_rows": 941,
+     "rows": 998,
+     "level_rows": 998,
      "sum_to_100": 100.0,
      "match": 100.0,
      "ok": true
@@ -815,8 +821,8 @@
     {
      "year": 2026,
      "subject": "Math",
-     "rows": 956,
-     "level_rows": 956,
+     "rows": 964,
+     "level_rows": 964,
      "sum_to_100": 100.0,
      "match": 100.0,
      "ok": true
@@ -824,8 +830,8 @@
     {
      "year": 2026,
      "subject": "Science",
-     "rows": 251,
-     "level_rows": 251,
+     "rows": 244,
+     "level_rows": 244,
      "sum_to_100": 100.0,
      "match": 100.0,
      "ok": true
@@ -857,7 +863,7 @@
     "lim_n": 0,
     "comp_n": 266,
     "lim_change": null,
-    "comp_change": 0.65,
+    "comp_change": 1.99,
     "p": null
    },
    "without": {
@@ -866,7 +872,7 @@
     "lim_n": 0,
     "comp_n": 266,
     "lim_change": null,
-    "comp_change": 0.65,
+    "comp_change": 1.99,
     "p": null
    },
    "schools": 0
@@ -884,5 +890,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 0
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }
