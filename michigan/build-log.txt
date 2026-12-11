@@ -31,6 +31,8 @@ applying the cleaning rules ...
   level values blanked on 10 year-subject cells that do not add up: 2015-16 Science, 2015-16 Social Studies, 2017-18 Social Studies, 2018-19 ELA, 2018-19 Math, 2018-19 Social Studies, 2021-22 ELA, 2021-22 Math ...
   proficiency = levels 3 and 4 on 63.8% of rows
 folding in Michigan's own measures (mi_core_extras) ...
+  chronic absence 2025-26 from MI School Data's building file: 2,584 school-years filled of 2,691 with test rows (101 Leader in Me); 86 masked by the state, 21 not in the file; 0 already carry a value
+  core measures filled from Michigan's own files where DOMO had none: chronic_absent 11,597 rows
   school type from NCES: Title I on 3,121 schools (1,734 yes), charter 394, magnet 364, alternative 255; Title I published 2017-2022, carried forward after
   funders: 73 Michigan schools carry a funding source (73 on the page; Kern 10, 10 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -38,15 +40,15 @@ building matched pairs, inside each band ...
   MRA: 185 surveys · 67 schools · 601 sentinel values · 10 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 95, 'comp_n': 2102, 'lim_change': -0.43, 'comp_change': -0.24, 'p': 0.81} · without the 30 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 72, 'comp_n': 2102, 'lim_change': 0.15, 'comp_change': -0.24, 'p': 0.654}
   roster: 87 counted, 105 exited, 4 not counted yet, 5 not counted
-best-performing schools: 21 of 109 counted schools, 52 measures in 10 outcomes
+best-performing schools: 18 of 109 counted schools, 52 measures in 10 outcomes
 
-wrote mi_payload.json  (57.9 MB, 111,323 rows) · page kind full (95 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
+wrote mi_payload.json  (58.1 MB, 111,323 rows) · page kind full (95 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
 
 $ python3 build2.py mi_payload.json MI_Dashboard.html MI_Methods.html
-payload 57.9 MB -> 3.89 MB gzip
-MI_Dashboard.html: 5393 KB
-MI_Methods.html: 55 KB
+payload 58.1 MB -> 3.91 MB gzip
+MI_Dashboard.html: 5410 KB
+MI_Methods.html: 59 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state MI --work /tmp/work2/MI
 
@@ -143,7 +145,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.8s]
+ok   load time is workable  [1.4s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -197,9 +199,9 @@ ok   the MRA view downloads one row per school, year and measure  [5,001 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [172,071 bytes]
 ok   the pptx export is named for the state and chart  [MI_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Michigan_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [172,112 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [172,579 bytes]
 ok   the docx export is named for the state and chart  [MI_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Michigan_schools.docx]
-ok   the research pack downloads with its sections  [29,960 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'roster', 'school']]
+ok   the research pack downloads with its sections  [30,003 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'roster', 'school']]
 ok   the pack's Leader in Me count for the district is the page's  [3 vs 3]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Michigan schools like Detroit Public Schools Community District’s, between 2021-22 and 2025-26, Leader in Me schools ]
 ok   the look-alike box reports both counts or says why not  [Schools like Detroit Public Schools Community District’s: 35 Leader in Me schools and 430 comparison schools look like Detroit Public Schools Community District]
@@ -269,5 +271,16 @@ ok   the methods page names SchoolDigger's file as the 2025-26 source, carries i
 ok   the grade table carries 2025-26 grade 11 reading and math  [2,707 grade 11 rows: Social Studies 761, Science 722, ELA 701, Math 523]
 ok   no grade 9 or 10 row for 2025-26 is in the grade table  [['Grade 11', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8']]
 ok   2025-26 is kept out of the combined figure only where the module declares it  [none]
+ok   the prepared 2025-26 chronic absence file and its audit are in data/, and every fold check passed  [verdict fold, failed []]
+ok   the state's file as received is in data/ with the sha256 the audit names  [MISchoolData_StudentAttendance_school-level_2025-26_all-entities_emailed_2026-12-11.csv (d12235373e38e23fac85ca89c7278da523b13bdea16dc7e8efe4f15d07741bfa)]
+ok   the prepared file has one row per federal id and per district and building code  [3,273 buildings]
+ok   every prepared rate is the state's printed building rate, and every blank one is a rate the state masks  [3,273 of 3,273; masks {'*': 209, '< 5%': 39, '> 95%': 4}]
+ok   every 2025-26 chronic absence value on the page is the state's printed rate for that building to the tenth, read back to the file as received  [2,584 of 2,584 school-years; one value per school-year True]
+ok   no 2025-26 value sits at a building whose rate the state masks, or at a school the file does not carry  [0 masked, 0 not in the file]
+ok   every 2025-26 school-year with test results at a building that prints a rate carries it  [2,584 due, 2,584 carry one]
+ok   the count of filled school-years is the module's, and the payload counts the fill  [module 2584, page 2,584, rows filled 11597]
+ok   chronic absence before 2025-26 is SchoolDigger's own value on every school-year that table carries (never overwritten), and it carries none for 2025-26  [16,468 of 16,468 equal (16,468 school-years with a value; sd_measures_2026-12-09.parquet)]
+ok   Leader in Me schools carry chronic absence in 2025-26  [101 Leader in Me schools]
+ok   the methods page, the measure text, the sources and the cleaning audit name the 2025-26 chronic absence source
 
 ALL MICHIGAN CHECKS PASS

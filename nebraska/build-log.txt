@@ -79,12 +79,12 @@ building matched pairs, inside each band ...
 best-performing schools: 1 of 16 counted schools, 60 measures in 13 outcomes
 
 wrote ne_payload.json  (14.6 MB, 27,239 rows) · page kind descriptive (14 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
 
 $ python3 build2.py ne_payload.json NE_Dashboard.html NE_Methods.html
 payload 14.6 MB -> 0.98 MB gzip
-NE_Dashboard.html: 1602 KB
-NE_Methods.html: 65 KB
+NE_Dashboard.html: 1603 KB
+NE_Methods.html: 66 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state NE --work /tmp/work2/NE
 
@@ -181,7 +181,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.3s]
+ok   load time is workable  [0.5s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why

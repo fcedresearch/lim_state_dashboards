@@ -3,7 +3,7 @@
  "name": "Michigan",
  "folder": "michigan",
  "built": "2026-12-11",
- "seconds": 101,
+ "seconds": 113,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 95,
@@ -54,9 +54,12 @@
   }
  },
  "state_files": [
+  "Chronic Absenteeism_MI_2026/",
   "LiM roster with start dates_MI.csv",
   "MI School Data_MI_2026/",
   "Proficiency_MI_2026/",
+  "mi_2026_chronic_absence.csv",
+  "mi_2026_chronic_absence_audit.json",
   "sd_newest_audit.json",
   "sd_newest_fold_checks.json",
   "sd_newest_subjects.csv"
@@ -72,7 +75,7 @@
  },
  "extras_module": "mi_core_extras",
  "verified": true,
- "dashboard_bytes": 5522221,
+ "dashboard_bytes": 5539765,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -193,7 +196,8 @@
     "2022": 8696,
     "2023": 11205,
     "2024": 11303,
-    "2025": 11493
+    "2025": 11493,
+    "2026": 11597
    }
   },
   "grad_rate": {
@@ -647,13 +651,13 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 21,
-  "in_the_process": 14,
+  "qualified": 18,
+  "in_the_process": 11,
   "lapsed_on_the_list": 7,
   "reviewed": 109,
   "measures": 52,
   "outcomes": 10,
-  "improved_every_year": 5,
+  "improved_every_year": 4,
   "lapsed_longer_ago": 83
  },
  "best_schools_added": "2026-12-11"

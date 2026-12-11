@@ -3,7 +3,7 @@
  "name": "Nebraska",
  "folder": "nebraska",
  "built": "2026-12-11",
- "seconds": 55,
+ "seconds": 61,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 14,
@@ -74,7 +74,7 @@
  },
  "extras_module": "ne_core_extras",
  "verified": true,
- "dashboard_bytes": 1640697,
+ "dashboard_bytes": 1641397,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -347,7 +347,7 @@
    }
   },
   "grad_7yr": {
-   "label": "AQuESTT seven-year extended graduation rate (high school rows; on the year the graduation data describe, one year before the AQuESTT year)",
+   "label": "AQuESTT seven-year extended graduation rate (high school rows; on the year the graduation data describe, one year before the AQuESTT year, so the class due to graduate three years earlier)",
    "kind": "pack",
    "family": "graduation",
    "years": {
