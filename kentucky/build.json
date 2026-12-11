@@ -2,8 +2,8 @@
  "state": "KY",
  "name": "Kentucky",
  "folder": "kentucky",
- "built": "2026-12-10",
- "seconds": 97,
+ "built": "2026-12-11",
+ "seconds": 102,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 161,
@@ -79,7 +79,7 @@
  },
  "extras_module": "ky_core_extras",
  "verified": true,
- "dashboard_bytes": 4428087,
+ "dashboard_bytes": 4429661,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -536,21 +536,6 @@
     "2024": 227
    }
   },
-  "grad_rate_4yr": {
-   "label": "Four-year cohort graduation rate of the class (KYSTATS)",
-   "kind": "pack",
-   "family": "graduation",
-   "years": {
-    "2015": 221,
-    "2016": 225,
-    "2017": 227,
-    "2018": 227,
-    "2019": 227,
-    "2022": 227,
-    "2023": 227,
-    "2024": 227
-   }
-  },
   "act_composite": {
    "label": "Average ACT composite of the class (KYSTATS)",
    "kind": "pack",
@@ -564,6 +549,20 @@
     "2022": 227,
     "2023": 227,
     "2024": 227
+   }
+  },
+  "grad_rate_5yr": {
+   "label": "Five-year cohort graduation rate (KDE's, as KYSTATS's feedback report prints it beside the next class; on the year the class was due to graduate)",
+   "kind": "pack",
+   "family": "graduation",
+   "years": {
+    "2015": 225,
+    "2016": 227,
+    "2017": 227,
+    "2018": 227,
+    "2019": 228,
+    "2022": 227,
+    "2023": 227
    }
   },
   "ada": {
@@ -1420,5 +1419,5 @@
   "improved_every_year": 7,
   "lapsed_longer_ago": 71
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }

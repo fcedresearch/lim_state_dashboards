@@ -192,7 +192,7 @@ folding in Kentucky's own measures (ky_core_extras) ...
     survey card line svy_adults_care: 4 Leader in Me points, latest 2025 n=128 (93.16)
     survey card line svy_safe_classes: 4 Leader in Me points, latest 2025 n=152 (89.66)
     survey card line svy_adult_listens: 4 Leader in Me points, latest 2025 n=148 (93.1)
-  per-school Kentucky records for the pack: 11,066 (47 columns, 16 of them survey items)
+  per-school Kentucky records for the pack: 11,072 (47 columns, 16 of them survey items)
   Kentucky's measures on 12,806 school-year-bands: 12,145 joined to existing rows, 661 school-year-bands added with no test rows of their own
   school type from NCES: Title I on 1,277 schools (906 yes), charter 0, magnet 71, alternative 127; Title I published 2017-2022, carried forward after
   funders: 173 Kentucky schools carry a funding source (173 on the page; Kern 77, 77 on the page); latest non-blank year per school
@@ -204,12 +204,12 @@ building matched pairs, inside each band ...
 best-performing schools: 26 of 170 counted schools, 75 measures in 21 outcomes
 
 wrote ky_payload.json  (39.3 MB, 59,088 rows) · page kind full (161 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
 
 $ python3 build2.py ky_payload.json KY_Dashboard.html KY_Methods.html
 payload 39.3 MB -> 3.07 MB gzip
-KY_Dashboard.html: 4324 KB
-KY_Methods.html: 74 KB
+KY_Dashboard.html: 4326 KB
+KY_Methods.html: 75 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state KY --work /tmp/work2/KY
 
@@ -305,7 +305,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.1s]
+ok   load time is workable  [1.0s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -370,7 +370,7 @@ ok   export c1.pptx downloads, opens and carries the chart image  [181,918 bytes
 ok   the pptx export is named for the state and chart  [KY_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Kentucky_schools.pptx]
 ok   export c1.docx downloads, opens and carries the chart image  [185,226 bytes]
 ok   the docx export is named for the state and chart  [KY_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Kentucky_schools.docx]
-ok   the research pack downloads with its sections  [113,869 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [113,843 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [19 vs 19]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Kentucky schools like Kenton County’s, between 2021-22 and 2025-26, Leader in Me schools rose 5.8% on Meeting or exce]
 ok   the look-alike box reports both counts or says why not  [Schools like Kenton County’s: 15 Leader in Me schools and 64 comparison schools look like Kenton County’s 17 schools with results in these years (each matched a]
@@ -456,6 +456,11 @@ ok   transition readiness 2018-19: the pack's postsec_ready is the state file's 
 ok   KYSTATS college-going, the feedback report's class of 2023 2022-23: the pack's college_going is the state file's own value through the crosswalk  [225 of 225 agree, 33 Leader in Me schools among them (need 150)]
 ok   KYSTATS college-going, the July 2026 file's class of 2024 2023-24: the pack's college_going is the state file's own value through the crosswalk  [227 of 227 agree, 34 Leader in Me schools among them (need 150)]
 ok   the feedback report's any-college and in-state rates are the same number (so the page says in-state)  [checked on 2970 rows of the College Year 1 sheet]
+ok   the pack carries the feedback report's graduation rate under a five-year name only  [1588 five-year values in the pack]
+ok   KYSTATS five-year graduation rate printed in the class-of-2023 report, on the class of 2022's year 2021-22: the pack's grad_rate_5yr is the state file's own value through the crosswalk  [227 of 227 agree, 34 Leader in Me schools among them (need 150)]
+ok   KYSTATS five-year graduation rate printed in the class-of-2024 report, on the class of 2023's year 2022-23: the pack's grad_rate_5yr is the state file's own value through the crosswalk  [227 of 227 agree, 34 Leader in Me schools among them (need 150)]
+ok   KDE's graduation indicator rebuilds as the mean of DOMO's rate and the pack's five-year rate of the class before (so the five-year rate sits on its class's year)  [class before: 205 of 226 within 0.25; two classes before: 87 of 450]
+ok   the five-year rate's label names it and its year, the page no longer calls DOMO's rate neither figure, and the correction is dated  [Five-year cohort graduation rate (KDE's, as KYSTATS's feedback report prints it beside the]
 ok   School climate index (students, 0-100): the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 75.99 (n=158) vs offline 75.99 (n=158)]
 ok   School safety index (students, 0-100): the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 70.5 (n=158) vs offline 70.5 (n=158)]
 ok   Students who say their school is a caring place: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 92.62 (n=136) vs offline 92.62 (n=136)]
@@ -519,7 +524,7 @@ ok   the eight Kentucky measures are on the page beside the core's  [percent_pro
 ok   the methods page carries the survey note with the index construction and the wording rule
 ok   the research pack carries every survey item worded the same in every year and level, labelled with the wording  [16 survey columns in the pack]
 ok   the banner names the survey and KYSTATS
-ok   the research pack's per-school Kentucky values are keyed to schools on the page  [11,066 records]
+ok   the research pack's per-school Kentucky values are keyed to schools on the page  [11,072 records]
 ok   every school with a state code on the page has it in the pack  [1,309 of 1,309]
 ok   look-alike mode names suspension events per 100 as its behavior measure
 ok   the measures the card can carry are on it: the survey, attendance, suspension, the accountability score, graduation, readiness and college-going  [12 on the card]
