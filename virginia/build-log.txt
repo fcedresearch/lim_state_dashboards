@@ -10,9 +10,9 @@ reading the core for Virginia ...
 [core] comparison: 2 rows set aside for 1 schools the roster now carries in the same years (joined after the comparison export)
 [core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 2, '2019': 2, '2020': 5, '2021': 5, '2022': 6, '2023': 8, '2024': 8, '2025': 9, '2026': 1737}
 [core] MRA surveys: 45 rows
-  newest-year like-for-like: 64 grade-test pairs not in the state's newest file; 75 rows at 42 schools left out of that year
-  subject rows added from the state's own file: 8,917 (Virginia 2025-26 SOL reading, math and grade 5 science (Virginia Department of Education))
-  subject rows 171,761 · roster rows 366 (35 schools) · comparison rows 19,038 (1796 schools) · MRA surveys 45
+  newest-year like-for-like: 21 grade-test pairs not in the state's newest file; 422 rows at 154 schools left out of that year
+  subject rows added from the state's own file: 15,856 (Virginia 2025-26 SOL results (SchoolDigger bulk file, the source of DOMO's subject file))
+  subject rows 178,700 · roster rows 366 (35 schools) · comparison rows 19,038 (1796 schools) · MRA surveys 45
   subject labels excluded (not achievement tests): ['History (Alternate)', 'Mathematics (Alternate)', 'Science (Alternate)']
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
@@ -21,35 +21,33 @@ reading the core for Virginia ...
   exits: 23 of 35 roster schools carry an expiration date; 10 past it by more than 30 days (exited), 1 inside the grace window, 12 in the future, 12 undated (12 with a start date)
   1,830 schools · 132 districts
 applying the cleaning rules ...
-[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 1425, 'Grad Rate': 2}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1400}
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 1755, 'Grad Rate': 327}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1729}
 [core] VA roster: 366 rows -> LIM Schools (Current_Active) (11).csv
-[core] VA comparison: 18,656 rows -> All Other Schools (Non-LiM & Exited).csv
-  SchoolDigger measures settled on 17,255 school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 1425, 'Grad Rate': 2}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
-  Math 2026: 1,124 rows kept out of the combined figure (Virginia's 2025-26 grade 6-8 math is left out (the state's file groups it by the grade of the test taken), so 2025-26 math covers grades 3-5 only and would change the combined figure's make-up for middle schools; it shows on the math view for grades 3-5)
-  ELA 2026: 1,658 rows kept out of the combined figure (2026 is kept out of the combined reading-and-math figure because the combined figure needs both subjects on the same grades at each end; 2025-26 reading shows on the reading view)
-  75,496 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+[core] VA comparison: 18,985 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 17,593 school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 1755, 'Grad Rate': 327}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
+  78,699 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 182 of 350 reviewed
-  no start date: 0 schools · dated exits: 8 (school-years after an exit with rows: 26) · aggregate 'All grades' rows used 0, skipped 0
-  achievement levels as measures: yes (three levels, numbered from the bottom; proficiency is the top 2; 94.3% of rows in years and subjects whose levels add up)
+  no start date: 0 schools · dated exits: 8 (school-years after an exit with rows: 27) · aggregate 'All grades' rows used 0, skipped 0
+  achievement levels as measures: yes (three levels, numbered from the bottom; proficiency is the top 2; 100.0% of rows in years and subjects whose levels add up)
   level values blanked on 3 year-subject cells that do not add up: 2014-15 Social Studies, 2015-16 Social Studies, 2016-17 Social Studies
-  proficiency = 100 minus level 1 on 94.2% of rows
+  proficiency = levels 2, 3 and 4 on 99.8% of rows
 folding in Virginia's own measures (va_core_extras) ...
   school type from NCES: Title I on 1,811 schools (723 yes), charter 7, magnet 120, alternative 6; Title I published 2017-2022, carried forward after
   funders: 22 Virginia schools carry a funding source (22 on the page; Kern 8, 8 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
   pairs 22  by band {'Primary': {'pairs': 19, 'unmatched': 0}, 'Secondary': {'pairs': 3, 'unmatched': 0}}
   MRA: 39 surveys · 17 schools · 125 sentinel values · 5 shells
-  headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 23, 'comp_n': 1712, 'lim_change': 2.27, 'comp_change': 1.67, 'p': 0.736} · without the 12 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 13, 'comp_n': 1711, 'lim_change': 1.25, 'comp_change': 1.67, 'p': 0.782}
+  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 23, 'comp_n': 1706, 'lim_change': 3.35, 'comp_change': 2.09, 'p': 0.483} · without the 12 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 12, 'comp_n': 1706, 'lim_change': 2.2, 'comp_change': 2.09, 'p': 0.963}
   roster: 22 counted, 10 exited, 3 not counted yet, 0 not counted
-best-performing schools: 8 of 24 counted schools, 55 measures in 11 outcomes
+best-performing schools: 4 of 24 counted schools, 55 measures in 11 outcomes
 
-wrote va_payload.json  (40.2 MB, 75,496 rows) · page kind full (23 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote va_payload.json  (42.1 MB, 78,699 rows) · page kind full (23 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
 
 $ python3 build2.py va_payload.json VA_Dashboard.html VA_Methods.html
-payload 40.2 MB -> 2.57 MB gzip
-VA_Dashboard.html: 3665 KB
-VA_Methods.html: 53 KB
+payload 42.1 MB -> 2.72 MB gzip
+VA_Dashboard.html: 3862 KB
+VA_Methods.html: 56 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state VA --work /tmp/work2/VA
 
@@ -89,12 +87,11 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
-note the headline window settles on 2022-2025 (the window's edges are 2022-2026)
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 19 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 24 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [19 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [24 Year 0 rows]
 ok   schools with no start date appear in neither group  [0 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -106,14 +103,14 @@ ok   the roster section's exited count matches (a school with no start date stay
 ok   an exited school's reason names its expiration and the grace rule, or DOMO's own flag
 ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
-ok   the poverty share rides on most rows for the look-alike caliper  [100%]
+ok   the poverty share rides on most rows for the look-alike caliper  [99%]
 ok   every offered measure is carried by at least one school-year
-ok   the composite flag keeps science, social studies and writing out of the no-filter view  [declared exclusions: [('ELA', 2026), ('Math', 2026)]]
+ok   the composite flag keeps science, social studies and writing out of the no-filter view
 ok   the grade table lists tested grades in order and every school in it has a name
-ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [1099 schools]
+ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [1105 schools]
 ok   the grade table carries no school-year the rules dropped
 ok   the 3 achievement levels are measures of their own  [percent_below, percent_level2, percent_level3]
-ok   the level shares sum to 100 on the grade rows that carry them  [93,117 grade rows, 100.0% within 1.5 points]
+ok   the level shares sum to 100 on the grade rows that carry them  [103,671 grade rows, 100.0% within 1.5 points]
 ok   the levels from the proficiency cut up add up to the proficiency rate  [cut at canonical level 2 of 3; 100.0% of grade rows within 1.5]
 ok   the grade table carries the level columns
 ok   the level labels carry the state's own numbering  [Level 1: below the standard; Level 2: meeting the standard; Level 3: exceeding the standard]
@@ -124,10 +121,10 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [555 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [556 rows]
 ok   Lighthouse schools are inside the Leader in Me family
-ok   combined-grade schools appear in both bands  [1144 schools]
-ok   the school count never exceeds the band-slice count  [1735 schools vs 1943 band slices]
+ok   combined-grade schools appear in both bands  [1143 schools]
+ok   the school count never exceeds the band-slice count  [1731 schools vs 1935 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
@@ -147,7 +144,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.7s]
+ok   load time is workable  [0.5s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -156,15 +153,15 @@ ok   the discipline card shows exactly when the payload carries a discipline tre
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has no incidents]
 ok   the state extras card shows exactly when the payload carries state measures  [no state files]
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.7371 scipy 0.7371 · window 2022-2025 · LiM n=23 mean +2.26 · comparison n=1712 mean +1.67]
-ok   the headline counts schools, not band slices  [page 1735 vs offline 1735 on 2022-2025]
+ok   the headline p recomputes offline  [page 0.4803 scipy 0.4803 · window 2022-2026 · LiM n=23 mean +3.36 · comparison n=1706 mean +2.09]
+ok   the headline counts schools, not band slices  [page 1729 vs offline 1729 on 2022-2026]
 ok   the page's Leader in Me count is the builder's  [23 vs 23]
-ok   the district filter re-renders the headline  [In Prince William County Public Schools schools, between 2021-22 and 2024-25, Leader in Me]
+ok   the district filter re-renders the headline  [In Prince William County Public Schools schools, between 2021-22 and 2025-26, Leader in Me]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Alternative schools, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [727 of 1845 schools; In Virginia Title I schools, between 2021-22 and 2024-25, Leader in Me schools r]
+ok   choosing 'Title I schools' narrows the view and names it  [732 of 1853 schools; In Virginia Title I schools, between 2021-22 and 2025-26, Leader in Me schools r]
 ok   every school in the 'Title I schools' view carries that attribute
-ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Virginia schools (Leader in Me side: Kern Family Foundation schools), between 2021-22 and 2024-25]
-ok   Title I status is known for most schools on the page  [98.2%]
+ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Virginia schools (Leader in Me side: Kern Family Foundation schools), between 2021-22 and 2025-26]
+ok   Title I status is known for most schools on the page  [97.7%]
 ok   the Primary band filter re-renders without error
 ok   the Secondary band filter re-renders without error
 ok   measure 'percent_proficient' either draws or says why
@@ -174,12 +171,12 @@ ok   measure 'percent_below' either draws or says why
 ok   measure 'standard_score' either draws or says why
 ok   measure 'chronic_absent' either draws or says why
 ok   measure 'grad_rate' either draws or says why
-ok   the matched toggle re-renders the headline  [In Virginia schools (matched to similar schools only), between 2021-22 and 2024-25, Leader]
-ok   the matched view shrinks or equals the Leader in Me count  [16 matched]
+ok   the matched toggle re-renders the headline  [In Virginia schools (matched to similar schools only), between 2021-22 and 2025-26, Leader]
+ok   the matched view shrinks or equals the Leader in Me count  [14 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
 ok   Prince William County Public Schools generates cards or says there is nothing to report  [4 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.7371082711834525, 'n1': 23, 'n2': 1712}]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.4803367607964808, 'n1': 23, 'n2': 1706}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -198,22 +195,22 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [1,011 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [167,063 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [169,227 bytes]
 ok   the pptx export is named for the state and chart  [VA_Meeting_or_exceeding_the_standard_levels_2_and_3_year_by_year_Virginia_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [167,522 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [169,524 bytes]
 ok   the docx export is named for the state and chart  [VA_Meeting_or_exceeding_the_standard_levels_2_and_3_year_by_year_Virginia_schools.docx]
-ok   the research pack downloads with its sections  [37,429 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
+ok   the research pack downloads with its sections  [39,350 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
 ok   the pack's Leader in Me count for the district is the page's  [5 vs 5]
-ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Virginia schools like Norfolk City Public Schools’, between 2021-22 and 2024-25, Leader in Me schools rose 1.8% on Me]
+ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Virginia schools like Norfolk City Public Schools’, between 2021-22 and 2025-26, Leader in Me schools rose 5.5% on Me]
 ok   the look-alike box reports both counts or says why not  [Schools like Norfolk City Public Schools’: 3 Leader in Me schools and 185 comparison schools look like Norfolk City Public Schools’ 41 schools with results in t]
 ok   the matched switch is disabled while an anchor is set
 ok   no console errors in look-alike mode
-ok   the look-alike headline p recomputes offline  [p=0.6288]
+ok   the look-alike headline p recomputes offline  [p=0.8950]
 ok   the anchor's own schools are never inside the look-alike groups
 ok   the school list downloads with one row per school  [44 rows, 0 same-name pairs]
 ok   the school list carries traits and change columns
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In Virginia grade 4 results, between 2021-22 and 2024-25, Leader in Me schools rose 3.8% on Meeting ]
+ok   choosing a grade re-renders the headline and names the grade  [In Virginia grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 5.8% on Meeting ]
 ok   the level measures stay on while a grade is chosen
 ok   whole-school measures switch off while a grade is chosen  [3 whole-school measures in the payload]
 ok   dark mode re-renders without errors
@@ -243,7 +240,7 @@ ok   the methods page carries the exit-dating box
 ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 
-  HEADLINE (statewide, 2022-2025, no filters): Leader in Me +2.26 pts (n=23) vs comparison +1.67 pts (n=1712), p=0.7371 -> not significant
+  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +3.36 pts (n=23) vs comparison +2.09 pts (n=1706), p=0.4803 -> not significant
 
 ==========================================================================
 172 of 172 checks pass
@@ -253,28 +250,24 @@ $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/stat
 
 Virginia's own measures
 --------------------------------------------------------------------------
-ok   the prepared 2025-26 file and the working subject file are both in data/  [va_2026_subjects.csv True, subject pull True]
-ok   the prepared file has one row per school, grade and subject  [11,565 rows, 1,488 schools]
-ok   every prepared value is a percentage from 0 to 100  [0 outside]
-ok   the prepared file is 2025-26 grades 3-8 English Reading and Mathematics, grade 5 Science and the VA Studies and Civics and Economics rows only, with no levels and nothing past grade 8  [11,565 rows: Mathematics 4,703, English Reading 4,596, Science 1,093, VA Studies 877, Civics and Economics 296]
-ok   the page reads exactly the tests the module says it reads (everything else in the prepared file is left out by name)
-ok   each prepared id is its FIPS parts
-ok   2025-26 rows are in the working subject file, and 2025-26 is the last year there  [8,917 rows in 2026]
-ok   grades 6-8 math and every other test the module leaves out carry no 2025-26 row in the working file, and the prepared file still holds the grades 6-8 math rows  [2,573 prepared rows left out (1,400 grade 6-8 math), 0 in the working file]
-ok   every 2025-26 row in the working subject file is the prepared file's own value, and every prepared row the page reads is there except those the newest-year like-for-like rule leaves out  [8,917 of 8,917 agree; 8,992 prepared rows the page reads, 75 left out like for like]
+ok   SchoolDigger's newest-year file and the working subject file are both in data/  [17,159 rows in the file]
+ok   the rows the module reads have one row per school, grade and test, every value from 0 to 100, and ids made of their FIPS parts  [16,278 rows, 1,786 schools]
+ok   the module reads reading, mathematics, grade 5 and 8 science, Biology and the new tests it folds (Civics and Economics, Earth Science, Geography, VA Studies), and none of the tests it holds  [English Reading 5,214, Mathematics 4,556, Science 1,476, Algebra I 1,383, VA Studies 966, Biology 884, Geometry 614, Earth Science 371, Civics and Economics 367, Algebra II 267, Geography 180]
+ok   every row of SchoolDigger's file the module leaves out is a held test or a grade and test DOMO did not carry the year before, and the counts are the module's  [17,159 in the file, 16,278 read, 880 held by name, 1 in a grade and test new in 2025-26 (3rd Grade VA Studies)]
+ok   2025-26 rows are in the working subject file, 2025-26 is the last year there, and no held test has a 2025-26 row  [15,856 rows in 2026; held tests there: 0]
+ok   every 2025-26 row in the working subject file is SchoolDigger's own value, and every row the module reads is there except those the newest-year like-for-like rule leaves out  [15,856 of 15,856 agree; 16,278 rows read, 422 left out like for like]
+ok   2025-26 carries Virginia's three levels as every earlier year does: fail plus the pass rate is 100, and pass proficient plus pass advanced is the pass rate  [15,856 of 15,856 rows carry the three levels]
 ok   the page runs to 2025-26  [years 2015-2026]
-ok   the page carries 2025-26 rows for reading and for math  [ELA 1,658, Math 1,124]
-ok   every 2025-26 value on the page is a percentage from 0 to 100  [3,869 values]
-ok   no 2025-26 math row on the page is a grades 6-8 (secondary) row
-ok   the grade table carries no 2025-26 math value for grades 6-8  [0 rows]
-ok   the grade table carries 2025-26 reading for grades 3-8
-ok   the grade table's 2025-26 rows are grades 3-8 only (no high school or end-of-course row) and its 2025-26 science is grade 5 only  [ELA 4,500, Math 3,285, Science 1,087]
-ok   the page carries 2025-26 grade 5 science (primary band) and no 2025-26 secondary science  [1,087 rows]
-ok   social studies carries no 2025-26 row on the page while the module holds the history tests  [0 rows]
-ok   Leader in Me schools carry 2025-26 rows on the page  [22 Leader in Me schools in 2025-26]
+ok   the page carries 2025-26 reading and math in both bands (grades 6 to 8 mathematics and the end-of-course tests included)  [ELA 1,130 primary and 905 secondary; math 1,130 and 903]
+ok   every 2025-26 value on the page is a percentage from 0 to 100  [7,072 values]
+ok   writing carries no 2025-26 row on the page while the module holds it, social studies carries the new tests, and the page names Social Studies and Science as subjects on a new test from 2025-26 (so no best-performing run spans the change)  [social studies 1,258 rows; test changes {'Science': 2026, 'Social Studies': 2026}]
+ok   the methods note names each new test on the page and each held test with its reason  [new: Civics and Economics 367, Earth Science 371, Geography 180, VA Studies 966]
+ok   the grade table carries 2025-26 reading and mathematics for grades 3 to 8, and grade 5 and 8 science  [Math 5,365, ELA 5,189, Science 2,224, Social Studies 1,361]
+ok   the 2025-26 grade table reads back to SchoolDigger's rows (the mean of a school's tests in a grade and subject), to the tenth  [14,139 school-grade-subject values, largest difference 0.05]
+ok   Leader in Me schools carry 2025-26 rows on the page  [23 Leader in Me schools in 2025-26]
 ok   the methods page carries the 2025-26 fold's note
-ok   the cleaning rules carry the 2025-26 fold's rule and the grades 6-8 math exclusion (and the history hold while it stands)
-ok   the sources list names the Virginia Department of Education's SOL file
-ok   the combined figure keeps exactly the exclusions the module declares (none for Virginia's 2025-26)  [declared [('ELA', 2026), ('Math', 2026)]]
+ok   the cleaning rules carry the fold's rule, and the held tests are counted by name  [Chemistry 49, VA and US History 157, World History I 259, World History II 73, Writing 342]
+ok   the sources list names SchoolDigger's file
+ok   the combined figure keeps exactly the exclusions the module declares (none: reading and mathematics kept their tests and passing score in 2025-26)  [2025-26 is in the combined figure]
 
 ALL VIRGINIA CHECKS PASS

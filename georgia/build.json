@@ -2,8 +2,8 @@
  "state": "GA",
  "name": "Georgia",
  "folder": "georgia",
- "built": "2026-12-10",
- "seconds": 144,
+ "built": "2026-12-11",
+ "seconds": 128,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 206,
@@ -102,7 +102,7 @@
  },
  "extras_module": "ga_core_extras",
  "verified": true,
- "dashboard_bytes": 7620281,
+ "dashboard_bytes": 7620107,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -2137,14 +2137,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 40,
-  "in_the_process": 36,
-  "lapsed_on_the_list": 4,
+  "qualified": 34,
+  "in_the_process": 31,
+  "lapsed_on_the_list": 3,
   "reviewed": 241,
   "measures": 69,
   "outcomes": 26,
   "improved_every_year": 10,
   "lapsed_longer_ago": 33
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }

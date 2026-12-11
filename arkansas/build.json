@@ -2,12 +2,12 @@
  "state": "AR",
  "name": "Arkansas",
  "folder": "arkansas",
- "built": "2026-12-10",
- "seconds": 76,
+ "built": "2026-12-11",
+ "seconds": 82,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 40,
- "schools": 1166,
+ "schools": 1182,
  "years": [
   2015,
   2026
@@ -63,8 +63,11 @@
   "Proficiency_AR_2026/",
   "School Grade_AR_2026/",
   "Teacher Retention_AR/",
-  "ar_2026_subjects.csv",
-  "ar_2026_subjects_audit.json"
+  "ar_2026_schooldigger_source_audit.json",
+  "ar_2026_subjects (state file fold, not in use).csv",
+  "ar_2026_subjects_audit (state file fold, not in use).json",
+  "sd_newest_audit.json",
+  "sd_newest_subjects.csv"
  ],
  "start_dates": {
   "applied": 75,
@@ -77,7 +80,7 @@
  },
  "extras_module": "ar_core_extras",
  "verified": true,
- "dashboard_bytes": 4013687,
+ "dashboard_bytes": 4122949,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -88,7 +91,7 @@
    "Science"
   ],
   "missing": [],
-  "rows_share_of_prior": 0.83,
+  "rows_share_of_prior": 1.04,
   "prior_year": 2025
  },
  "measure_years": {
@@ -106,7 +109,7 @@
     "2023": 4017,
     "2024": 4023,
     "2025": 3915,
-    "2026": 3230
+    "2026": 4086
    }
   },
   "percent_level4": {
@@ -123,7 +126,7 @@
     "2023": 4017,
     "2024": 4023,
     "2025": 3915,
-    "2026": 2048
+    "2026": 4085
    }
   },
   "percent_level3": {
@@ -140,7 +143,7 @@
     "2023": 4017,
     "2024": 4023,
     "2025": 3915,
-    "2026": 2048
+    "2026": 4085
    }
   },
   "percent_level2": {
@@ -157,7 +160,7 @@
     "2023": 4017,
     "2024": 4023,
     "2025": 3915,
-    "2026": 2048
+    "2026": 4085
    }
   },
   "percent_below": {
@@ -174,7 +177,7 @@
     "2023": 4017,
     "2024": 4023,
     "2025": 3915,
-    "2026": 2048
+    "2026": 4085
    }
   },
   "standard_score": {
@@ -191,7 +194,7 @@
     "2023": 3427,
     "2024": 3459,
     "2025": 3340,
-    "2026": 2743
+    "2026": 3309
    }
   },
   "grad_rate": {
@@ -221,10 +224,10 @@
     "2018": 4035,
     "2019": 4084,
     "2022": 4004,
-    "2023": 4041,
+    "2023": 4039,
     "2024": 4029,
     "2025": 3923,
-    "2026": 3155
+    "2026": 3863
    }
   },
   "oss_per100": {
@@ -238,10 +241,10 @@
     "2018": 3871,
     "2019": 3952,
     "2022": 3752,
-    "2023": 3878,
+    "2023": 3876,
     "2024": 3847,
     "2025": 3819,
-    "2026": 3054
+    "2026": 3748
    }
   },
   "iss_per100": {
@@ -255,10 +258,10 @@
     "2018": 3871,
     "2019": 3952,
     "2022": 3752,
-    "2023": 3878,
+    "2023": 3876,
     "2024": 3847,
     "2025": 3819,
-    "2026": 3054
+    "2026": 3748
    }
   },
   "wsi": {
@@ -280,7 +283,7 @@
     "2018": 4047,
     "2019": 4107,
     "2022": 4041,
-    "2023": 4108
+    "2023": 4106
    }
   },
   "growth_score": {
@@ -291,7 +294,7 @@
     "2018": 4047,
     "2019": 4107,
     "2022": 4041,
-    "2023": 4108,
+    "2023": 4106,
     "2024": 4094,
     "2025": 3987
    }
@@ -371,7 +374,7 @@
     "2018": 987,
     "2019": 984,
     "2022": 984,
-    "2023": 994,
+    "2023": 993,
     "2024": 991,
     "2025": 981,
     "2026": 964
@@ -388,7 +391,7 @@
     "2018": 987,
     "2019": 984,
     "2022": 984,
-    "2023": 994,
+    "2023": 993,
     "2024": 991,
     "2025": 981,
     "2026": 964
@@ -405,7 +408,7 @@
     "2018": 928,
     "2019": 938,
     "2022": 904,
-    "2023": 927,
+    "2023": 926,
     "2024": 928,
     "2025": 931,
     "2026": 909
@@ -422,7 +425,7 @@
     "2018": 928,
     "2019": 938,
     "2022": 904,
-    "2023": 926,
+    "2023": 925,
     "2024": 928,
     "2025": 930,
     "2026": 908
@@ -439,7 +442,7 @@
     "2018": 928,
     "2019": 938,
     "2022": 904,
-    "2023": 926,
+    "2023": 925,
     "2024": 928,
     "2025": 930,
     "2026": 908
@@ -456,7 +459,7 @@
     "2018": 928,
     "2019": 938,
     "2022": 904,
-    "2023": 927,
+    "2023": 926,
     "2024": 928,
     "2025": 931,
     "2026": 909
@@ -473,7 +476,7 @@
     "2018": 929,
     "2019": 938,
     "2022": 905,
-    "2023": 928,
+    "2023": 927,
     "2024": 929,
     "2025": 932,
     "2026": 911
@@ -490,7 +493,7 @@
     "2018": 929,
     "2019": 938,
     "2022": 905,
-    "2023": 928,
+    "2023": 927,
     "2024": 929,
     "2025": 932,
     "2026": 911
@@ -507,7 +510,7 @@
     "2018": 929,
     "2019": 938,
     "2022": 905,
-    "2023": 928,
+    "2023": 927,
     "2024": 929,
     "2025": 932,
     "2026": 911
@@ -524,7 +527,7 @@
     "2018": 929,
     "2019": 938,
     "2022": 905,
-    "2023": 928,
+    "2023": 927,
     "2024": 929,
     "2025": 932,
     "2026": 911
@@ -541,7 +544,7 @@
     "2018": 929,
     "2019": 938,
     "2022": 905,
-    "2023": 927,
+    "2023": 926,
     "2024": 929,
     "2025": 931,
     "2026": 910
@@ -558,7 +561,7 @@
     "2018": 929,
     "2019": 938,
     "2022": 905,
-    "2023": 927,
+    "2023": 926,
     "2024": 929,
     "2025": 931,
     "2026": 910
@@ -636,7 +639,7 @@
     "2018": 982,
     "2019": 982,
     "2022": 980,
-    "2023": 992,
+    "2023": 991,
     "2024": 989
    }
   },
@@ -649,7 +652,7 @@
     "2018": 982,
     "2019": 982,
     "2022": 980,
-    "2023": 992
+    "2023": 991
    }
   },
   "quality": {
@@ -661,7 +664,7 @@
     "2018": 983,
     "2019": 983,
     "2022": 984,
-    "2023": 994
+    "2023": 993
    }
   },
   "grade_essa": {
@@ -673,7 +676,7 @@
     "2018": 972,
     "2019": 967,
     "2022": 967,
-    "2023": 974
+    "2023": 973
    }
   },
   "pct_ineffective": {
@@ -698,7 +701,7 @@
    "kind": "pack",
    "family": "academic",
    "years": {
-    "2023": 989
+    "2023": 988
    }
   },
   "experience_years": {
@@ -706,7 +709,7 @@
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2023": 989
+    "2023": 988
    }
   },
   "pct_experienced_1plus": {
@@ -714,7 +717,7 @@
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2023": 989
+    "2023": 988
    }
   },
   "attainment_rank": {
@@ -722,7 +725,7 @@
    "kind": "pack",
    "family": "academic",
    "years": {
-    "2023": 989
+    "2023": 988
    }
   },
   "pct_masters": {
@@ -730,7 +733,7 @@
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2023": 989
+    "2023": 988
    }
   },
   "pct_nbct": {
@@ -738,7 +741,7 @@
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2023": 989
+    "2023": 988
    }
   },
   "licensure_rank": {
@@ -746,7 +749,7 @@
    "kind": "pack",
    "family": "academic",
    "years": {
-    "2023": 989
+    "2023": 988
    }
   },
   "pct_no_awl_exception": {
@@ -754,7 +757,7 @@
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2023": 989
+    "2023": 988
    }
   },
   "pct_no_exceptions": {
@@ -762,7 +765,7 @@
    "kind": "pack",
    "family": "culture",
    "years": {
-    "2023": 989
+    "2023": 988
    }
   },
   "retention_rank": {
@@ -774,52 +777,56 @@
    }
   },
   "met_growth": {
-   "label": "Students meeting growth, all subjects (LEARNS, 2024-25)",
+   "label": "Students meeting growth, all subjects (LEARNS, 2024-25 on)",
    "kind": "pack",
    "family": "academic",
    "years": {
-    "2025": 961
+    "2025": 961,
+    "2026": 956
    }
   },
   "met_achievement": {
-   "label": "Students meeting achievement, all subjects (LEARNS, 2024-25)",
+   "label": "Students meeting achievement, all subjects (LEARNS, 2024-25 on)",
    "kind": "pack",
    "family": "academic",
    "years": {
-    "2025": 960
+    "2025": 960,
+    "2026": 949
    }
   },
   "met_growth_low": {
-   "label": "Lowest-quartile students meeting growth (LEARNS, 2024-25)",
+   "label": "Lowest-quartile students meeting growth (LEARNS, 2024-25 on)",
    "kind": "pack",
    "family": "academic",
    "years": {
-    "2025": 925
+    "2025": 925,
+    "2026": 949
    }
   },
   "grade_learns": {
-   "label": "School letter grade, LEARNS A-F (2024-25)",
+   "label": "School letter grade, LEARNS A-F (2024-25 on)",
    "kind": "pack",
    "family": "academic",
    "years": {
-    "2025": 914
+    "2025": 914,
+    "2026": 950
    }
   }
  },
  "audits": {
   "levels": {
-   "rows": 125346,
-   "levels 3 and 4": 90.4,
+   "rows": 134143,
+   "levels 3 and 4": 93.5,
    "levels 2, 3 and 4": 0.8,
-   "level 4 alone": 1.6,
+   "level 4 alone": 1.7,
    "100 minus level 1": 0.6,
    "best": "levels 3 and 4",
-   "levels_sum_to_100_share": 90.3,
+   "levels_sum_to_100_share": 93.4,
    "structure": "four levels, numbered from the bottom; proficiency is the top 2",
    "n_levels": 4,
    "proficient_from": 3,
    "reversed_numbering": false,
-   "coverage": 90.3,
+   "coverage": 93.4,
    "years_ok": [
     2015,
     2016,
@@ -841,7 +848,7 @@
    "latest_year_ok": true,
    "reason": null,
    "combination_shares": {
-    "levels 3 and 4": 95.3,
+    "levels 3 and 4": 95.8,
     "levels 2, 3 and 4": 0.7,
     "levels 1 and 2 (1 the top)": 2.5,
     "levels 1, 2 and 3 (1 the top)": 1.3
@@ -1129,17 +1136,17 @@
     {
      "year": 2026,
      "subject": "ELA",
-     "rows": 3712,
-     "level_rows": 2166,
+     "rows": 7739,
+     "level_rows": 7739,
      "sum_to_100": 100.0,
-     "match": 100.0,
+     "match": 99.9,
      "ok": true
     },
     {
      "year": 2026,
      "subject": "Math",
-     "rows": 2035,
-     "level_rows": 1009,
+     "rows": 4778,
+     "level_rows": 4778,
      "sum_to_100": 100.0,
      "match": 100.0,
      "ok": true
@@ -1147,8 +1154,8 @@
     {
      "year": 2026,
      "subject": "Science",
-     "rows": 1793,
-     "level_rows": 1020,
+     "rows": 3820,
+     "level_rows": 3820,
      "sum_to_100": 100.0,
      "match": 100.0,
      "ok": true
@@ -1203,19 +1210,19 @@
     "y0": 2022,
     "y1": 2026,
     "lim_n": 40,
-    "comp_n": 807,
-    "lim_change": -4.06,
-    "comp_change": -4.76,
-    "p": 0.681
+    "comp_n": 833,
+    "lim_change": -3.06,
+    "comp_change": -3.78,
+    "p": 0.636
    },
    "without": {
     "y0": 2022,
     "y1": 2026,
     "lim_n": 36,
-    "comp_n": 806,
-    "lim_change": -3.82,
-    "comp_change": -4.76,
-    "p": 0.595
+    "comp_n": 832,
+    "lim_change": -2.77,
+    "comp_change": -3.78,
+    "p": 0.513
    },
    "schools": 6
   },
@@ -1223,14 +1230,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 2,
-  "in_the_process": 2,
+  "qualified": 3,
+  "in_the_process": 3,
   "lapsed_on_the_list": 0,
   "reviewed": 45,
   "measures": 67,
   "outcomes": 19,
-  "improved_every_year": 1,
+  "improved_every_year": 2,
   "lapsed_longer_ago": 27
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }

@@ -2,6 +2,7 @@
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state SC --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/SC --data /tmp/work2/SC/data --cache /tmp/limcache --extras sc_core_extras
 reading the core for South Carolina ...
 [core] subjects: 97,269 school rows kept; dropped 19,323 rows with no school id and 2,126 with an id but no school record
+[core] SC subjects: 230 2021-22 rows read as English 2 (DOMO label English 1); 226 2021-22 rows read as U.S. History and the Constitution (DOMO label English 2); 238 2022-23 rows read as English 2 (DOMO label English 1); 235 2022-23 rows read as U.S. History and the Constitution (DOMO label English 2); 234 2023-24 rows read as Biology 1/Applied Biology 2 (DOMO label English 1); 237 2024-25 rows read as Biology 1/Applied Biology 2 (DOMO label English 1)
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 1 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 240 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 2,270 rows
@@ -10,9 +11,9 @@ reading the core for South Carolina ...
 [core] comparison: 49 rows set aside for 25 schools the roster now carries in the same years (joined after the comparison export)
 [core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 18, '2019': 17, '2020': 24, '2021': 28, '2022': 30, '2023': 32, '2024': 32, '2025': 32, '2026': 884}
 [core] MRA surveys: 283 rows
-  newest-year like-for-like: 4 grade-test pairs not in the state's newest file; 827 rows at 242 schools left out of that year
-  subject rows added from the state's own file: 5,822 (South Carolina 2025-26 SC READY reading and math (SC Department of Education))
-  subject rows 103,091 · roster rows 2,299 (240 schools) · comparison rows 9,863 (1081 schools) · MRA surveys 283
+  newest-year like-for-like: 1 grade-test pairs not in the state's newest file; 698 rows at 238 schools left out of that year
+  subject rows added from the state's own file: 6,998 (South Carolina 2025-26 SC READY and end-of-course results (SchoolDigger bulk file, the source of DOMO's subject file))
+  subject rows 104,267 · roster rows 2,299 (240 schools) · comparison rows 9,863 (1081 schools) · MRA surveys 283
   identity: Brookdale Elementary (Orangeburg): 450321000866 -> 450391000866
   identity: Denmark-Olar Elementary (Denmark): 450391601426 -> 450096001426
   identity: Elloree Elementary (Elloree): 450315000877 -> 450391000877
@@ -83,41 +84,40 @@ reading the core for South Carolina ...
   exits: 223 of 240 roster schools carry an expiration date; 59 past it by more than 30 days (exited), 0 inside the grace window, 164 in the future, 17 undated (16 with a start date)
   1,286 schools · 95 districts
 applying the cleaning rules ...
-[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 602, 'Stand Score MIDD': 312, 'Stand Score HIGH': 44, 'Chronic Absence': 845, 'Grad Rate': 39}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 683}
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 603, 'Stand Score MIDD': 317, 'Stand Score HIGH': 240, 'Chronic Absence': 1049, 'Grad Rate': 239}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 863}
 [core] SC roster: 2,271 rows -> LIM Schools (Current_Active) (11).csv
-[core] SC comparison: 9,477 rows -> All Other Schools (Non-LiM & Exited).csv
-  SchoolDigger measures settled on 10,529 school-years with test rows: new {'Stand Score ELEM': 602, 'Stand Score MIDD': 312, 'Stand Score HIGH': 44, 'Chronic Absence': 845, 'Grad Rate': 39}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
-  Math 2026: 732 rows kept out of the combined figure (South Carolina reset its mathematics cut scores in 2026, so the 2026 mathematics score is a new baseline and is not comparable to prior years)
-  ELA 2026: 919 rows kept out of the combined figure (2026 is kept out of the combined reading-and-math figure because mathematics reset its cut scores that year and the combined figure needs both subjects; 2025-26 reading still shows on the reading view, where its 2025 cut scores make it comparable)
-  43,942 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+[core] SC comparison: 9,657 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 10,781 school-years with test rows: new {'Stand Score ELEM': 603, 'Stand Score MIDD': 317, 'Stand Score HIGH': 240, 'Chronic Absence': 1049, 'Grad Rate': 239}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
+  Math 2026: 781 rows kept out of the combined figure (South Carolina reset its mathematics cut scores in 2026, so the 2026 mathematics score is a new baseline and is not comparable to prior years)
+  ELA 2026: 1,258 rows kept out of the combined figure (2026 is kept out of the combined reading-and-math figure because mathematics reset its cut scores that year and the combined figure needs both subjects; 2025-26 reading still shows on the reading view, where its 2025 cut scores make it comparable)
+  45,783 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 794 of 2400 reviewed
-  no start date: 1 schools · dated exits: 46 (school-years after an exit with rows: 123) · aggregate 'All grades' rows used 0, skipped 0
-  achievement levels as measures: yes (four levels, numbered from the bottom; proficiency is the top 2; 61.8% of rows in years and subjects whose levels add up)
-  level values blanked on 45 year-subject cells that do not add up: 2014-15 ELA (end-of-course), 2014-15 Math (end-of-course), 2014-15 Science (end-of-course), 2014-15 Science, 2014-15 Social Studies (end-of-course), 2014-15 Social Studies, 2015-16 ELA (end-of-course), 2015-16 ELA ...
-  proficiency = levels 3 and 4 on 60.7% of rows
+  no start date: 1 schools · dated exits: 46 (school-years after an exit with rows: 127) · aggregate 'All grades' rows used 0, skipped 0
+  achievement levels as measures: yes (four levels, numbered from the bottom; proficiency is the top 2; 61.5% of rows in years and subjects whose levels add up)
+  level values blanked on 52 year-subject cells that do not add up: 2014-15 ELA (end-of-course), 2014-15 Math (end-of-course), 2014-15 Science (end-of-course), 2014-15 Science, 2014-15 Social Studies (end-of-course), 2014-15 Social Studies, 2015-16 ELA (end-of-course), 2015-16 ELA ...
+  proficiency = levels 3 and 4 on 60.4% of rows
 folding in South Carolina's own measures (sc_core_extras) ...
   rows gain: suspension on 1,243 schools, 7,663 school-year-bands (7,663 with an out-of-school rate); 0 school-years had no band to sit in
   card: 15 South Carolina measures, each group on each year's own membership
-  chronic absence, the state's report card against DOMO's value on the same school-years (an independent check of the crosswalk): r = 1.0 across 6,977 school-years, 100.0% within a point
+  chronic absence, the state's report card against DOMO's value on the same school-years (an independent check of the crosswalk): r = 1.0 across 7,181 school-years, 100.0% within a point
   per-school report-card records for the pack: 10,215
-  South Carolina's measures on 7,663 school-year-bands: 6,922 joined to existing rows, 741 school-year-bands added with no test rows of their own
-  school type from NCES: Title I on 1,246 schools (618 yes), charter 125, magnet 121, alternative 1; Title I published 2017-2022, carried forward after
+  South Carolina's measures on 7,663 school-year-bands: 7,127 joined to existing rows, 536 school-year-bands added with no test rows of their own
+  school type from NCES: Title I on 1,250 schools (619 yes), charter 126, magnet 121, alternative 1; Title I published 2017-2022, carried forward after
   funders: 117 South Carolina schools carry a funding source (117 on the page; Kern 84, 84 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
   pairs 83  by band {'Primary': {'pairs': 66, 'unmatched': 2}, 'Secondary': {'pairs': 17, 'unmatched': 1}}
   MRA: 263 surveys · 110 schools · 960 sentinel values · 12 shells
-  headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 116, 'comp_n': 860, 'lim_change': 9.7, 'comp_change': 8.59, 'p': 0.193} · without the 16 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 102, 'comp_n': 860, 'lim_change': 9.8, 'comp_change': 8.59, 'p': 0.196}
+  headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 116, 'comp_n': 860, 'lim_change': 9.77, 'comp_change': 8.41, 'p': 0.113} · without the 16 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 102, 'comp_n': 860, 'lim_change': 9.88, 'comp_change': 8.41, 'p': 0.118}
   roster: 135 counted, 59 exited, 45 not counted yet, 1 not counted
-best-performing schools: 16 of 148 counted schools, 69 measures in 27 outcomes
-payload carried NaN or infinite values; written as null
+best-performing schools: 15 of 148 counted schools, 69 measures in 27 outcomes
 
-wrote sc_payload.json  (27.9 MB, 44,683 rows) · page kind full (116 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote sc_payload.json  (28.7 MB, 46,319 rows) · page kind full (116 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
 
 $ python3 build2.py sc_payload.json SC_Dashboard.html SC_Methods.html
-payload 27.9 MB -> 2.23 MB gzip
-SC_Dashboard.html: 3224 KB
-SC_Methods.html: 66 KB
+payload 28.7 MB -> 2.27 MB gzip
+SC_Dashboard.html: 3273 KB
+SC_Methods.html: 71 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state SC --work /tmp/work2/SC
 
@@ -160,9 +160,9 @@ ok   the straight-numbers window starts in 2022 or later
 note the headline window settles on 2022-2025 (the window's edges are 2022-2026)
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 212 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 231 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [212 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [231 Year 0 rows]
 ok   schools with no start date appear in neither group  [1 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -174,34 +174,34 @@ ok   the roster section's exited count matches (a school with no start date stay
 ok   an exited school's reason names its expiration and the grace rule, or DOMO's own flag
 ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
-ok   the poverty share rides on most rows for the look-alike caliper  [100%]
+ok   the poverty share rides on most rows for the look-alike caliper  [99%]
 ok   every offered measure is carried by at least one school-year
 ok   the composite flag keeps science, social studies and writing out of the no-filter view  [declared exclusions: [('ELA', 2026), ('Math', 2026)]]
 ok   the grade table lists tested grades in order and every school in it has a name
-ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [598 schools]
+ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [623 schools]
 ok   the grade table carries no school-year the rules dropped
 ok   the 4 achievement levels are measures of their own  [percent_below, percent_level2, percent_level3, percent_level4]
-ok   the level shares sum to 100 on the grade rows that carry them  [48,625 grade rows, 100.0% within 1.5 points]
+ok   the level shares sum to 100 on the grade rows that carry them  [49,138 grade rows, 100.0% within 1.5 points]
 ok   the levels from the proficiency cut up add up to the proficiency rate  [cut at canonical level 3 of 4; 100.0% of grade rows within 1.5]
 ok   the grade table carries the level columns
 ok   the level labels carry the state's own numbering  [Level 1: below the standard; Level 2: approaching the standard; Level 3: meeting the standard; Level 4: exceeding the standard]
 ok   the levels at or above the standard count up, the levels below count down
 ok   the proficiency label names the levels it adds
-ok   years and subjects whose levels do not add up carry no level values  [45 cells set aside, 35,086 grade rows in them]
+ok   years and subjects whose levels do not add up carry no level values  [52 cells set aside, 36,740 grade rows in them]
 ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [5,793 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [5,894 rows]
 ok   Lighthouse schools are inside the Leader in Me family
-ok   combined-grade schools appear in both bands  [180 schools]
+ok   combined-grade schools appear in both bands  [187 schools]
 ok   the school count never exceeds the band-slice count  [996 schools vs 1069 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
-ok   the signed baseline gap recomputes to the payload's  [offline -0.008 vs payload -0.010 on 83 pairs]
-ok   the mean signed baseline gap is under one point  [-0.008]
+ok   the signed baseline gap recomputes to the payload's  [offline -0.007 vs payload -0.010 on 83 pairs]
+ok   the mean signed baseline gap is under one point  [-0.007]
 ok   the widest single baseline gap is inside the caliper's reach  [2.3 points]
 ok   the printed signed gap is not a negative zero  [-0.01]
 ok   no MRA value of exactly 100 survives into the payload
@@ -215,7 +215,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.7s]
+ok   load time is workable  [0.5s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -225,15 +225,15 @@ ok   the incidents card shows exactly when the payload carries an incident trend
 ok   the state extras card shows exactly when the payload carries state measures  [15 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.1936 scipy 0.1936 · window 2022-2025 · LiM n=116 mean +9.70 · comparison n=860 mean +8.59]
+ok   the headline p recomputes offline  [page 0.1140 scipy 0.1140 · window 2022-2025 · LiM n=116 mean +9.77 · comparison n=860 mean +8.41]
 ok   the headline counts schools, not band slices  [page 976 vs offline 976 on 2022-2025]
 ok   the page's Leader in Me count is the builder's  [116 vs 116]
 ok   the district filter re-renders the headline  [In Greenville 01 schools, between 2021-22 and 2024-25, Leader in Me schools rose 7.1% on M]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [573 of 1298 schools; In South Carolina Title I schools, between 2021-22 and 2024-25, Leader in Me sch]
+ok   choosing 'Title I schools' narrows the view and names it  [573 of 1345 schools; In South Carolina Title I schools, between 2021-22 and 2024-25, Leader in Me sch]
 ok   every school in the 'Title I schools' view carries that attribute
 ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In South Carolina schools (Leader in Me side: Kern Family Foundation schools), between 2021-22 and 2]
-ok   Title I status is known for most schools on the page  [96.0%]
+ok   Title I status is known for most schools on the page  [92.9%]
 ok   the Primary band filter re-renders without error
 ok   the Secondary band filter re-renders without error
 ok   measure 'percent_proficient' either draws or says why
@@ -251,7 +251,7 @@ ok   the matched view shrinks or equals the Leader in Me count  [66 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
 ok   Greenville 01 generates cards or says there is nothing to report  [5 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.19364099748282593, 'n1': 116, 'n2': 860}]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.11398868130684392, 'n1': 116, 'n2': 860}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -270,19 +270,19 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [7,594 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [213,576 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [212,470 bytes]
 ok   the pptx export is named for the state and chart  [SC_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_South_Carolina_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [215,454 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [215,332 bytes]
 ok   the docx export is named for the state and chart  [SC_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_South_Carolina_schools.docx]
-ok   the research pack downloads with its sections  [54,475 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [54,683 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [7 vs 7]
-ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In South Carolina schools like Horry 01’s, between 2021-22 and 2024-25, Leader in Me schools rose 5.6% on Meeting or exc]
-ok   the look-alike box reports both counts or says why not  [Schools like Horry 01’s: 15 Leader in Me schools and 121 comparison schools look like Horry 01’s 50 schools with results in these years (each matched at its fir]
+ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In South Carolina schools like Horry 01’s, between 2021-22 and 2024-25, Leader in Me schools rose 6.3% on Meeting or exc]
+ok   the look-alike box reports both counts or says why not  [Schools like Horry 01’s: 16 Leader in Me schools and 126 comparison schools look like Horry 01’s 50 schools with results in these years (each matched at its fir]
 ok   the matched switch is disabled while an anchor is set
 ok   no console errors in look-alike mode
-ok   the look-alike headline p recomputes offline  [p=0.6058]
+ok   the look-alike headline p recomputes offline  [p=0.8138]
 ok   the anchor's own schools are never inside the look-alike groups
-ok   the school list downloads with one row per school  [67 rows, 0 same-name pairs]
+ok   the school list downloads with one row per school  [68 rows, 0 same-name pairs]
 ok   the school list carries traits and change columns
 ok   the grade filter lists the tested grades
 ok   choosing a grade re-renders the headline and names the grade  [In South Carolina grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 3.4% on Me]
@@ -316,7 +316,7 @@ ok   the methods page carries the exit-dating box
 ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 
-  HEADLINE (statewide, 2022-2025, no filters): Leader in Me +9.70 pts (n=116) vs comparison +8.59 pts (n=860), p=0.1936 -> not significant
+  HEADLINE (statewide, 2022-2025, no filters): Leader in Me +9.77 pts (n=116) vs comparison +8.41 pts (n=860), p=0.1140 -> not significant
 
 ==========================================================================
 177 of 177 checks pass
@@ -336,13 +336,13 @@ ok   the Leader in Me schools the crosswalk cannot reach are named on the page
 ok   the poverty index on the page equals the 2025-26 financial page for Leader in Me schools (one state id)  [187 of 187 within a tenth of a point (older latest values excepted)]
 ok   Students meeting growth: the latest Leader in Me point recomputes from the state's table and the membership file  [2026: payload 45.73 (n=133) vs offline 45.73 (n=133)]
 ok   Teachers returning: the latest Leader in Me point recomputes from the state's table and the membership file  [2026: payload 84.69 (n=146) vs offline 84.69 (n=146)]
-ok   DOMO's chronic absence is the state's own rate on the crosswalked school-years (an independent check of the join)  [r = 1.0 across 6,977 school-years, 100.0% within a point]
-ok   suspension is a measure in the rows  [22,633 rows carry an out-of-school rate]
+ok   DOMO's chronic absence is the state's own rate on the crosswalked school-years (an independent check of the join)  [r = 1.0 across 7,181 school-years, 100.0% within a point]
+ok   suspension is a measure in the rows  [24,107 rows carry an out-of-school rate]
 ok   the rows carry the report card's own suspension rate  [6,674 of 6,674 agree]
 ok   suspension rows sit in the years the workbooks carry the counts (2018-19, then 2021-22 on)  [[2019, 2022, 2023, 2024, 2025, 2026]]
 ok   a combined school carries one whole-school rate on each band  [850 school-years on both bands]
 ok   the page says poverty is the state's own index  [South Carolina's poverty index]
-ok   the poverty share rides on nearly every row  [99.8%]
+ok   the poverty share rides on nearly every row  [99.4%]
 ok   the state's index covers nearly every school on the page  [1,263 of 1,286; DOMO's share was blank for 77 of 240 Leader in Me schools]
 ok   the methods page carries the poverty switch and the crosswalk note
 ok   the closure years are on no South Carolina card  [[2018, 2019, 2022, 2023, 2024, 2025, 2026]]
@@ -353,7 +353,7 @@ ok   career_cert reaches 2025-26 on the card  [years [2023, 2024, 2025, 2026]]
 ok   ell_exit_ready reaches 2025-26 on the card  [years [2022, 2023, 2024, 2025, 2026]]
 ok   the retention merge is named as absent, or present
 ok   the state file each year came from is in the build record  [{'researcher': 9, 'additional': 9, 'cra': 4, 'access': 6}]
-ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 7,671 school-years]
+ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 7,672 school-years]
 ok   no Leader in Me card member in a core year is a school-year the core dropped  [691 Leader in Me school-years on the cards]
 ok   every Leader in Me member in 2027 was a Leader in Me member in 2026 (status carried one year, exits honoured)  [0 carried]
 ok   Students meeting growth: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=133]
@@ -373,8 +373,20 @@ ok   Earning a career-ready credential: the Leader in Me point in 2026 rests on 
 ok   Graduates enrolled in college: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=11]
 ok   unfavourable-prone measures carry the poverty context line
 ok   the research pack's per-school South Carolina values are keyed to schools on the page  [10,215 records]
-ok   every school with a state id on the page has it in the pack  [1,279 of 1,298]
+ok   every school with a state id on the page has it in the pack  [1,279 of 1,345]
 ok   look-alike mode names the suspension rate as its behavior measure
 ok   the August card's measures are all still on the page  [15 on the card]
+ok   the 2025-26 rows the module reads have one row per school, grade and test and every value from 0 to 100  [7,696 rows, 1,154 schools]
+ok   the core read DOMO's mislabeled end-of-course rows under the right names, and the methods page says so  [2022 English 1 -> English 2 (230); 2022 English 2 -> U.S. History and the Constitution (226); 2023 English 1 -> English 2 (238); 2023 English 2 -> U.S. History and the Constitution (235); 2024 English 1 -> Biology 1/Applied Biology 2 (234); 2025 English 1 -> Biology 1/Applied Biology 2 (237)]
+ok   the module reads SC READY reading, math and science and the end-of-course tests it folds (Biology 1/Applied Biology 2, English 2, U.S. History and the Constitution), and no other end-of-course test  [English Language Arts 2,974, Mathematics 2,969, Science 1,004, U.S. History and the Constitution 253, English 2 250, Biology 1/Applied Biology 2 246]
+ok   every row of SchoolDigger's file the module leaves out is Algebra 1, English 2 or Biology 1, and the counts are the module's  [7,804 in the file, 7,696 read; held: Algebra 1/Mathematics for the Technologies 2 108, Biology 1 0]
+ok   SC READY rows carry four levels that add to 100, with Meets plus Exceeds equal to the percent meeting the standard  [6,947 rows]
+ok   the end-of-course rows are on the end-of-course bar of every earlier year: 100 minus the share scoring an F  [749 rows]
+ok   every 2025-26 row in the working subject file is SchoolDigger's own value, none is a held test, and every row the module reads is there except those the newest-year like-for-like rule leaves out  [6,998 of 6,998 agree; 7,696 rows read, 698 left out like for like]
+ok   the page carries 2025-26 reading, math, science and social studies (U.S. History) rows  [ELA 1,258, Math 781, Science 1,203, Social Studies 248]
+ok   the 2024-25 and 2025-26 end-of-course tests on the page are the same three, with Algebra 1 in 2024-25 only  [2024-25 ['Algebra 1/Mathematics for the Technologies 2', 'Biology 1/Applied Biology 2', 'English 2', 'U.S. History and the Constitution']; 2025-26 ['Biology 1/Applied Biology 2', 'English 2', 'U.S. History and the Constitution']]
+ok   2025-26 social studies on the page is the secondary band only (the end-of-course test)
+ok   the methods page carries the fold's note and rule, and counts the held end-of-course tests by name
+ok   2025-26 stays out of the combined reading-and-math figure, as the module declares (mathematics reset its cut scores)  [[('ELA', 2026), ('Math', 2026)]]
 
 ALL SOUTH CAROLINA CHECKS PASS

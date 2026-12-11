@@ -10,43 +10,42 @@ reading the core for Michigan ...
 [core] comparison: 2 rows set aside for 1 schools the roster now carries in the same years (joined after the comparison export)
 [core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2017': 30, '2018': 55, '2019': 138, '2020': 172, '2021': 159, '2022': 177, '2023': 172, '2024': 182, '2025': 231, '2026': 2423}
 [core] MRA surveys: 198 rows
-  newest-year like-for-like: 4 grade-test pairs not in the state's newest file; 1,225 rows at 226 schools left out of that year
-  subject rows added from the state's own file: 16,277 (Michigan 2025-26 M-STEP and PSAT 8/9 results (MI School Data))
-  subject rows 202,723 · roster rows 2,066 (201 schools) · comparison rows 27,516 (3015 schools) · MRA surveys 198
+  subject rows added from the state's own file: 20,375 (Michigan 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
+  subject rows 206,821 · roster rows 2,066 (201 schools) · comparison rows 27,516 (3015 schools) · MRA surveys 198
   identity: Carleton Elementary School (Detroit): 261200004880 -> 260110304880
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 1475, 'Stand Score MIDD': 887, 'Stand Score HIGH': 786, 'Chronic Absence': 1053, 'Grad Rate': 811}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2017': 30, '2018': 55, '2019': 138, '2020': 172, '2021': 159, '2022': 177, '2023': 172, '2024': 182, '2025': 231, '2026': 2423}
   exits: 166 of 201 roster schools carry an expiration date; 105 past it by more than 30 days (exited), 1 inside the grace window, 60 in the future, 35 undated (30 with a start date)
-  3,214 schools · 854 districts
+  3,214 schools · 858 districts
 applying the cleaning rules ...
-[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 1403, 'Stand Score MIDD': 782, 'Stand Score HIGH': 149, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1798}
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 1403, 'Stand Score MIDD': 871, 'Stand Score HIGH': 768, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 2409}
 [core] MI roster: 2,032 rows -> LIM Schools (Current_Active) (11).csv
-[core] MI comparison: 25,609 rows -> All Other Schools (Non-LiM & Exited).csv
-  SchoolDigger measures settled on 25,371 school-years with test rows: new {'Stand Score ELEM': 1403, 'Stand Score MIDD': 782, 'Stand Score HIGH': 149, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
-  107,796 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+[core] MI comparison: 26,220 rows -> All Other Schools (Non-LiM & Exited).csv
+  SchoolDigger measures settled on 26,039 school-years with test rows: new {'Stand Score ELEM': 1403, 'Stand Score MIDD': 871, 'Stand Score HIGH': 768, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
+  111,323 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 1133 of 2010 reviewed
-  no start date: 5 schools · dated exits: 83 (school-years after an exit with rows: 244) · aggregate 'All grades' rows used 0, skipped 0
-  achievement levels as measures: yes (four levels, numbered from the bottom; proficiency is the top 2; 64.8% of rows in years and subjects whose levels add up)
+  no start date: 5 schools · dated exits: 83 (school-years after an exit with rows: 247) · aggregate 'All grades' rows used 0, skipped 0
+  achievement levels as measures: yes (four levels, numbered from the bottom; proficiency is the top 2; 64.3% of rows in years and subjects whose levels add up)
   level values blanked on 10 year-subject cells that do not add up: 2015-16 Science, 2015-16 Social Studies, 2017-18 Social Studies, 2018-19 ELA, 2018-19 Math, 2018-19 Social Studies, 2021-22 ELA, 2021-22 Math ...
-  proficiency = levels 3 and 4 on 64.3% of rows
+  proficiency = levels 3 and 4 on 63.8% of rows
 folding in Michigan's own measures (mi_core_extras) ...
-  school type from NCES: Title I on 3,112 schools (1,733 yes), charter 393, magnet 364, alternative 246; Title I published 2017-2022, carried forward after
+  school type from NCES: Title I on 3,121 schools (1,734 yes), charter 394, magnet 364, alternative 255; Title I published 2017-2022, carried forward after
   funders: 73 Michigan schools carry a funding source (73 on the page; Kern 10, 10 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
   pairs 135  by band {'Primary': {'pairs': 104, 'unmatched': 1}, 'Secondary': {'pairs': 31, 'unmatched': 0}}
   MRA: 185 surveys · 67 schools · 601 sentinel values · 10 shells
-  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 90, 'comp_n': 1639, 'lim_change': -0.64, 'comp_change': -0.42, 'p': 0.781} · without the 30 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 68, 'comp_n': 1639, 'lim_change': -0.15, 'comp_change': -0.42, 'p': 0.767}
-  roster: 83 counted, 105 exited, 8 not counted yet, 5 not counted
-best-performing schools: 22 of 103 counted schools, 52 measures in 10 outcomes
+  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 95, 'comp_n': 2102, 'lim_change': -0.43, 'comp_change': -0.24, 'p': 0.81} · without the 30 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 72, 'comp_n': 2102, 'lim_change': 0.15, 'comp_change': -0.24, 'p': 0.654}
+  roster: 87 counted, 105 exited, 4 not counted yet, 5 not counted
+best-performing schools: 21 of 109 counted schools, 52 measures in 10 outcomes
 
-wrote mi_payload.json  (56.3 MB, 107,796 rows) · page kind full (90 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote mi_payload.json  (57.9 MB, 111,323 rows) · page kind full (95 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
 
 $ python3 build2.py mi_payload.json MI_Dashboard.html MI_Methods.html
-payload 56.3 MB -> 3.81 MB gzip
-MI_Dashboard.html: 5279 KB
+payload 57.9 MB -> 3.89 MB gzip
+MI_Dashboard.html: 5393 KB
 MI_Methods.html: 55 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state MI --work /tmp/work2/MI
@@ -99,7 +98,7 @@ ok   exited schools keep their true Leader in Me years  [102 exited schools with
 ok   the exit counts on the methods page match the rule  [105 exited (0 from DOMO's flags)]
 ok   lim_exit carries every exited school and nothing else
 ok   the roster section lists every roster school once
-ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'exited': 105, 'counted': 83, 'not counted yet': 8, 'not counted': 5}]
+ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'exited': 105, 'counted': 87, 'not counted': 5, 'not counted yet': 4}]
 ok   an exited school's reason names its expiration and the grace rule, or DOMO's own flag
 ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
@@ -107,10 +106,10 @@ ok   the poverty share rides on most rows for the look-alike caliper  [99%]
 ok   every offered measure is carried by at least one school-year
 ok   the composite flag keeps science, social studies and writing out of the no-filter view
 ok   the grade table lists tested grades in order and every school in it has a name
-ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [1373 schools]
+ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [1386 schools]
 ok   the grade table carries no school-year the rules dropped
 ok   the 4 achievement levels are measures of their own  [percent_below, percent_level2, percent_level3, percent_level4]
-ok   the level shares sum to 100 on the grade rows that carry them  [93,674 grade rows, 100.0% within 1.5 points]
+ok   the level shares sum to 100 on the grade rows that carry them  [94,226 grade rows, 100.0% within 1.5 points]
 ok   the levels from the proficiency cut up add up to the proficiency rate  [cut at canonical level 3 of 4; 100.0% of grade rows within 1.5]
 ok   the grade table carries the level columns
 ok   the level labels carry the state's own numbering  [Level 1: below the standard; Level 2: approaching the standard; Level 3: meeting the standard; Level 4: exceeding the standard]
@@ -123,8 +122,8 @@ ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
 ok   a Leader in Me school's years before launch count in the comparison group  [2,205 rows]
 ok   Lighthouse schools are inside the Leader in Me family
-ok   combined-grade schools appear in both bands  [848 schools]
-ok   the school count never exceeds the band-slice count  [1729 schools vs 2059 band slices]
+ok   combined-grade schools appear in both bands  [852 schools]
+ok   the school count never exceeds the band-slice count  [2197 schools vs 2568 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
@@ -138,13 +137,13 @@ ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
-  demo district: Farmington Public School District · prospect district: Detroit Public Schools Community District
+  demo district: Dearborn City School District · prospect district: Detroit Public Schools Community District
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.0s]
+ok   load time is workable  [0.8s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -153,15 +152,15 @@ ok   the discipline card shows exactly when the payload carries a discipline tre
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has no incidents]
 ok   the state extras card shows exactly when the payload carries state measures  [no state files]
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.7802 scipy 0.7802 · window 2022-2026 · LiM n=90 mean -0.64 · comparison n=1639 mean -0.42]
-ok   the headline counts schools, not band slices  [page 1729 vs offline 1729 on 2022-2026]
-ok   the page's Leader in Me count is the builder's  [90 vs 90]
-ok   the district filter re-renders the headline  [In Farmington Public School District schools, between 2021-22 and 2025-26, Leader in Me sc]
+ok   the headline p recomputes offline  [page 0.8082 scipy 0.8082 · window 2022-2026 · LiM n=95 mean -0.44 · comparison n=2102 mean -0.25]
+ok   the headline counts schools, not band slices  [page 2197 vs offline 2197 on 2022-2026]
+ok   the page's Leader in Me count is the builder's  [95 vs 95]
+ok   the district filter re-renders the headline  [In Dearborn City School District schools, between 2021-22 and 2025-26, Leader in Me school]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Alternative schools, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [1582 of 3278 schools; In Michigan Title I schools, between 2021-22 and 2025-26, Leader in Me schools f]
+ok   choosing 'Title I schools' narrows the view and names it  [1585 of 3309 schools; In Michigan Title I schools, between 2021-22 and 2025-26, Leader in Me schools f]
 ok   every school in the 'Title I schools' view carries that attribute
 ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Michigan schools (Leader in Me side: Kern Family Foundation schools), between 2024-25 and 2025-26]
-ok   Title I status is known for most schools on the page  [94.9%]
+ok   Title I status is known for most schools on the page  [94.3%]
 ok   the Primary band filter re-renders without error
 ok   the Secondary band filter re-renders without error
 ok   measure 'percent_proficient' either draws or says why
@@ -173,11 +172,11 @@ ok   measure 'standard_score' either draws or says why
 ok   measure 'chronic_absent' either draws or says why
 ok   measure 'grad_rate' either draws or says why
 ok   the matched toggle re-renders the headline  [In Michigan schools (matched to similar schools only), between 2021-22 and 2025-26, Leader]
-ok   the matched view shrinks or equals the Leader in Me count  [69 matched]
+ok   the matched view shrinks or equals the Leader in Me count  [71 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Farmington Public School District generates cards or says there is nothing to report  [5 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.7802080490464981, 'n1': 90, 'n2': 1639}]
+ok   Dearborn City School District generates cards or says there is nothing to report  [5 cards]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.8082099355641166, 'n1': 95, 'n2': 2102}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -196,17 +195,17 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [5,001 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [170,968 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [172,071 bytes]
 ok   the pptx export is named for the state and chart  [MI_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Michigan_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [171,174 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [172,112 bytes]
 ok   the docx export is named for the state and chart  [MI_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Michigan_schools.docx]
-ok   the research pack downloads with its sections  [26,300 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
+ok   the research pack downloads with its sections  [29,960 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'roster', 'school']]
 ok   the pack's Leader in Me count for the district is the page's  [3 vs 3]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Michigan schools like Detroit Public Schools Community District’s, between 2021-22 and 2025-26, Leader in Me schools ]
 ok   the look-alike box reports both counts or says why not  [Schools like Detroit Public Schools Community District’s: 35 Leader in Me schools and 430 comparison schools look like Detroit Public Schools Community District]
 ok   the matched switch is disabled while an anchor is set
 ok   no console errors in look-alike mode
-ok   the look-alike headline p recomputes offline  [p=0.6796]
+ok   the look-alike headline p recomputes offline  [p=0.7509]
 ok   the anchor's own schools are never inside the look-alike groups
 ok   the school list downloads with one row per school  [131 rows, 0 same-name pairs]
 ok   the school list carries traits and change columns
@@ -241,7 +240,7 @@ ok   the methods page carries the exit-dating box
 ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 
-  HEADLINE (statewide, 2022-2026, no filters): Leader in Me -0.64 pts (n=90) vs comparison -0.42 pts (n=1639), p=0.7802 -> not significant
+  HEADLINE (statewide, 2022-2026, no filters): Leader in Me -0.44 pts (n=95) vs comparison -0.25 pts (n=2102), p=0.8082 -> not significant
 
 ==========================================================================
 173 of 173 checks pass
@@ -251,21 +250,24 @@ $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/stat
 
 Michigan's own files
 --------------------------------------------------------------------------
-ok   the prepared 2025-26 file is in data/  [/tmp/work2/MI/data/mi_2026_subjects.csv]
-ok   the prepared file is 2025-26 grades 3-8 reading and math and grades 5 and 8 science and social studies only  [17,502 rows, 2,200 schools; 13,302 reading and math, 4,200 science and social studies]
+ok   the prepared 2025-26 file is in data/  [/tmp/work2/MI/data/sd_newest_subjects.csv]
+ok   the module reads SchoolDigger's newest-year rows, and every row it holds back is a grade 9 or 10 test DOMO did not carry the year before  [23,205 rows in the file, 20,375 read, 2,830 held: 10th Grade English Language Arts; 10th Grade Mathematics; 9th Grade English Language Arts; 9th Grade Mathematics]
+ok   the 2025-26 rows are grades 3-8 reading and math and grades 5 and 8 science and social studies, with grade 11 (SAT reading and mathematics, M-STEP science and social studies)  [20,375 rows, 2,775 schools; 14,638 reading and math, 5,737 science and social studies; 2,723 in grade 11]
 ok   the prepared file has no school-grade-subject twice
 ok   every prepared value is between 0 and 100
-ok   the working subject file carries 2025-26 rows, none twice  [16,277 rows in 2026]
-ok   every 2025-26 row in the working subject file is the prepared file's value  [16,277 of 16,277 found, largest difference 0.000]
+ok   the working subject file carries 2025-26 rows, none twice  [20,375 rows in 2026]
+ok   every 2025-26 row in the working subject file is the prepared file's value  [20,375 of 20,375 found, largest difference 0.000]
 ok   the page runs to 2025-26  [years 2015-2026]
-ok   the payload carries 2025-26 reading and math rows  [ELA 2,417 rows (1,977 schools), math 2,390 rows (1,963 schools)]
-ok   the payload carries the prepared file's 2025-26 science and social studies rows  [Science 1,881 rows, Social Studies 1,787 rows]
-ok   no 2025-26 school-band-subject row appears twice in the payload
+ok   the payload carries 2025-26 reading and math rows  [ELA 3,341 rows (2,629 schools), math 3,066 rows (2,463 schools)]
+ok   the payload carries the prepared file's 2025-26 science and social studies rows  [Science 2,820 rows, Social Studies 2,775 rows]
+ok   no 2025-26 school-band-subject appears more than once per grade span in the payload (two rows only in the secondary band, grades 6-8 and 9-12, as in 2024-25)  [742 secondary school-subjects with two grade spans in 2025-26, 746 in 2024-25]
 ok   every 2025-26 payload value is between 0 and 100
-ok   the grade table carries 2025-26 reading and math, no school-grade-subject twice  [15,668 rows]
+ok   the grade table carries 2025-26 reading and math, no school-grade-subject twice  [19,742 rows]
 ok   every 2025-26 grade-table value is between 0 and 100
-ok   the 2025-26 grade table reads back to the prepared file, to the tenth  [15,668 school-grade-subject values, largest difference 0.05]
-ok   the methods page names Michigan's 2025-26 source and its note
+ok   the 2025-26 grade table reads back to the prepared file, to the tenth  [19,742 school-grade-subject values, largest difference 0.05]
+ok   the methods page names SchoolDigger's file as the 2025-26 source, carries its note, and counts the held grade 9 and 10 rows  [2,830 rows held]
+ok   the grade table carries 2025-26 grade 11 reading and math  [2,707 grade 11 rows: Social Studies 761, Science 722, ELA 701, Math 523]
+ok   no grade 9 or 10 row for 2025-26 is in the grade table  [['Grade 11', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8']]
 ok   2025-26 is kept out of the combined figure only where the module declares it  [none]
 
 ALL MICHIGAN CHECKS PASS

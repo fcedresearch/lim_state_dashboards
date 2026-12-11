@@ -9,9 +9,8 @@ reading the core for Delaware ...
 [core] comparison schools: 1,312 rows
 [core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2016': 2, '2017': 5, '2018': 6, '2019': 7, '2020': 1, '2021': 10, '2022': 10, '2023': 10, '2024': 11, '2025': 11, '2026': 141}
 [core] MRA surveys: 82 rows
-  newest-year like-for-like: 2 grade-test pairs not in the state's newest file; 59 rows at 11 schools left out of that year
-  subject rows added from the state's own file: 1,514 (Delaware 2025-26 Smarter Balanced reading and math, and DeSSA science and social studies (Delaware Open Data Portal))
-  subject rows 12,988 · roster rows 374 (37 schools) · comparison rows 1,526 (163 schools) · MRA surveys 82
+  subject rows added from the state's own file: 1,696 (Delaware 2025-26 Smarter Balanced reading and math, and DeSSA science and social studies, and grade 11 SAT reading and math (Delaware Open Data Portal and SchoolDigger))
+  subject rows 13,170 · roster rows 374 (37 schools) · comparison rows 1,526 (163 schools) · MRA surveys 82
   subject labels excluded (not achievement tests): ['Essay']
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
@@ -24,19 +23,19 @@ applying the cleaning rules ...
 [core] DE roster: 374 rows -> LIM Schools (Current_Active) (11).csv
 [core] DE comparison: 1,453 rows -> All Other Schools (Non-LiM & Exited).csv
   SchoolDigger measures settled on 1,642 school-years with test rows: new {'Stand Score ELEM': 88, 'Stand Score MIDD': 56, 'Stand Score HIGH': 41, 'Chronic Absence': 0, 'Grad Rate': 63}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
-  5,794 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+  5,896 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 170 of 370 reviewed
   no start date: 0 schools · dated exits: 17 (school-years after an exit with rows: 36) · aggregate 'All grades' rows used 0, skipped 0
-  achievement levels as measures: no (four levels, numbered from the bottom; proficiency is the top 2; 28.3% of rows in years and subjects whose levels add up; not offered because the latest year's reading and math levels do not add up)
+  achievement levels as measures: no (four levels, numbered from the bottom; proficiency is the top 2; 28.0% of rows in years and subjects whose levels add up; not offered because the latest year's reading and math levels do not add up)
   level values blanked on 2 year-subject cells that do not add up: 2016-17 Math, 2016-17 Science
-  proficiency = levels 3 and 4 on 27.3% of rows
+  proficiency = levels 3 and 4 on 26.9% of rows
 folding in Delaware's own measures (de_core_extras) ...
   state files (Delaware Open Data exports, all-students school rows):
     NCES directory: 250 federal-to-state id triples from the cache (8 CCD files unchanged)
     attendance: 2,428 school-years from the cache (Student_Attendance_crb4-kdc7_school-level_all-students.csv unchanged)
     discipline: 2,235 school-years from the cache (Student_Discipline_yr4w-jdi4_school-level_all-students.csv unchanged)
     educator mobility: 2,636 school-years from the cache (Educator_Mobility_jdcc-w6wr_school-level_all-students.csv unchanged)
-    growth: 736 school-years from the cache (Student_Growth_kqmb-6xbs.csv unchanged)
+    growth: 1,122 school-years for 208 schools (2017-18, 2018-19, 2022-23, 2023-24, 2024-25, 2025-26) from Student_Growth_kqmb-6xbs_pulled_2026-11-20.csv (full export); the state row equals the student-weighted mean of the school rows to a tenth in every year; the pull before it (Student_Growth_kqmb-6xbs.csv) is reproduced on 5,650 of 5,650 all-students rows; code 644 set aside from 2025-26 (Central Middle School became Central Elementary School; 7 reported rows); code 353 read as code 350 (Maurice Pritchett SR. Academy; 5 reported rows); cached
   crosswalk: NCES's state district and school codes for each federal id, audited against the state files' own names within district
     200 of 200 schools carry a state school code (199 from NCES's directory, 1 by name within district); Leader in Me 37 of 37, comparison 163 of 163; 199 appear in at least one Delaware file
     names: the state files' own school name agrees with DOMO's on 198 of 199 crosswalked schools, the district name on 195 of 196; 0 triples re-pointed to a folded id; 0 shared school codes settled; 0 NCES placeholders set aside; 0 schools carry more than one school code across the years
@@ -49,9 +48,9 @@ folding in Delaware's own measures (de_core_extras) ...
     card line pct_oss: 9 Leader in Me points, latest 2025 n=14 (5.04)
     card line pct_iss: 9 Leader in Me points, latest 2025 n=17 (4.21)
     card line attendance_rate: 9 Leader in Me points, latest 2025 n=21 (94.15)
-    card line growth_ela: 4 Leader in Me points, latest 2024 n=28 (63.02)
-    card line growth_math: 4 Leader in Me points, latest 2024 n=28 (66.43)
-  per-school Delaware records for the pack: 2,085 (44 columns)
+    card line growth_ela: 6 Leader in Me points, latest 2026 n=17 (59.85)
+    card line growth_math: 6 Leader in Me points, latest 2026 n=17 (58.37)
+  per-school Delaware records for the pack: 2,266 (44 columns)
   Delaware's measures on 1,921 school-year-bands: 1,615 joined to existing rows, 306 school-year-bands added with no test rows of their own
   core measures filled from Delaware's own files where DOMO had none: chronic_absent 954 rows
   school type from NCES: Title I on 201 schools (139 yes), charter 26, magnet 3, alternative 2; Title I published 2017-2022, carried forward after
@@ -59,17 +58,17 @@ folding in Delaware's own measures (de_core_extras) ...
 building matched pairs, inside each band ...
   pairs 16  by band {'Primary': {'pairs': 15, 'unmatched': 9}, 'Secondary': {'pairs': 1, 'unmatched': 1}}
   MRA: 76 surveys · 26 schools · 292 sentinel values · 4 shells
-  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 16, 'comp_n': 99, 'lim_change': 1.08, 'comp_change': 1.86, 'p': 0.733} · without the 3 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 13, 'comp_n': 99, 'lim_change': -0.54, 'comp_change': 1.86, 'p': 0.329}
+  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 17, 'comp_n': 133, 'lim_change': 0.51, 'comp_change': 0.62, 'p': 0.96} · without the 3 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 14, 'comp_n': 133, 'lim_change': -1.12, 'comp_change': 0.62, 'p': 0.455}
   roster: 16 counted, 19 exited, 2 not counted yet, 0 not counted
 best-performing schools: 2 of 18 counted schools, 56 measures in 16 outcomes
 
-wrote de_payload.json  (5.0 MB, 6,100 rows) · page kind descriptive (16 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote de_payload.json  (5.1 MB, 6,202 rows) · page kind descriptive (17 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
 
 $ python3 build2.py de_payload.json DE_Dashboard.html DE_Methods.html
-payload 5.0 MB -> 0.39 MB gzip
-DE_Dashboard.html: 831 KB
-DE_Methods.html: 68 KB
+payload 5.1 MB -> 0.41 MB gzip
+DE_Dashboard.html: 852 KB
+DE_Methods.html: 69 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state DE --work /tmp/work2/DE
 
@@ -139,7 +138,7 @@ ok   look-alike settings are in the payload with their rationale
 ok   a Leader in Me school's years before launch count in the comparison group  [491 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [28 schools]
-ok   the school count never exceeds the band-slice count  [115 schools vs 127 band slices]
+ok   the school count never exceeds the band-slice count  [150 schools vs 167 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
@@ -159,7 +158,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.5s]
+ok   load time is workable  [0.2s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -169,9 +168,9 @@ ok   the incidents card shows exactly when the payload carries an incident trend
 ok   the state extras card shows exactly when the payload carries state measures  [7 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.7381 scipy 0.7381 · window 2022-2026 · LiM n=16 mean +1.10 · comparison n=99 mean +1.86]
-ok   the headline counts schools, not band slices  [page 115 vs offline 115 on 2022-2026]
-ok   the page's Leader in Me count is the builder's  [16 vs 16]
+ok   the headline p recomputes offline  [page 0.9643 scipy 0.9643 · window 2022-2026 · LiM n=17 mean +0.53 · comparison n=133 mean +0.62]
+ok   the headline counts schools, not band slices  [page 150 vs offline 150 on 2022-2026]
+ok   the page's Leader in Me count is the builder's  [17 vs 17]
 ok   the district filter re-renders the headline  [In Christina School District schools, between 2021-22 and 2025-26, Leader in Me schools ro]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Kern Family Foundation schools]
 ok   choosing 'Title I schools' narrows the view and names it  [143 of 206 schools; In Delaware Title I schools, between 2021-22 and 2025-26, Leader in Me schools r]
@@ -193,8 +192,8 @@ ok   the matched toggle re-renders the headline  [In Delaware schools (matched t
 ok   the matched view shrinks or equals the Leader in Me count  [11 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Christina School District generates cards or says there is nothing to report  [11 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.7380636774789379, 'n1': 16, 'n2': 99}]
+ok   Christina School District generates cards or says there is nothing to report  [9 cards]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.9643305393258926, 'n1': 17, 'n2': 133}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -213,11 +212,11 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [2,085 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [192,376 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [189,798 bytes]
 ok   the pptx export is named for the state and chart  [DE_Percent_meeting_the_standard_year_by_year_Delaware_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [195,623 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [193,317 bytes]
 ok   the docx export is named for the state and chart  [DE_Percent_meeting_the_standard_year_by_year_Delaware_schools.docx]
-ok   the research pack downloads with its sections  [24,066 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
+ok   the research pack downloads with its sections  [24,595 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
 ok   the pack's Leader in Me count for the district is the page's  [4 vs 4]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
@@ -251,7 +250,7 @@ ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 ok   a descriptive page says so on the methods page
 
-  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +1.10 pts (n=16) vs comparison +1.86 pts (n=99), p=0.7381 -> not significant
+  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +0.53 pts (n=17) vs comparison +0.62 pts (n=133), p=0.9643 -> not significant
 
 ==========================================================================
 160 of 160 checks pass · 1 skipped
@@ -308,20 +307,20 @@ ok   Teachers who left Delaware public schools: Leader in Me points on three or 
 ok   Students suspended out of school: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025], n [3, 6, 9, 10, 13, 17, 25, 21, 14]]
 ok   Students suspended in school: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025], n [3, 4, 6, 8, 10, 14, 21, 21, 17]]
 ok   Attendance rate: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025], n [4, 7, 9, 11, 13, 26, 29, 28, 21]]
-ok   Reading growth: share of the growth target met: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2018, 2019, 2023, 2024], n [11, 13, 29, 28]]
-ok   Math growth: share of the growth target met: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2018, 2019, 2023, 2024], n [11, 13, 29, 28]]
+ok   Reading growth: share of the growth target met: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2018, 2019, 2023, 2024, 2025, 2026], n [11, 13, 29, 28, 21, 17]]
+ok   Math growth: share of the growth target met: Leader in Me points on three or more counted schools, recomputed; closures out  [years [2018, 2019, 2023, 2024, 2025, 2026], n [11, 13, 29, 28, 21, 17]]
 ok   every Delaware chip says the filters do not apply and names its source
-ok   the growth chips carry the four published years only and no growth measure joins the rows  [growth years in the file [2018, 2019, 2023, 2024]]
+ok   the growth chips carry only the years the state publishes, reach the newest of them, and no growth measure joins the rows  [growth years in the file [2018, 2019, 2023, 2024, 2025, 2026]]
 ok   the card's growth values are the state's own (the 2023-24 state row rebuilds from the file)
 ok   no state acronym is left unexplained on the card
-ok   the research pack's per-school Delaware values are keyed to schools on the page  [2,085 records]
+ok   the research pack's per-school Delaware values are keyed to schools on the page  [2,266 records]
 ok   every pack key carries a plain-English label
-ok   the pack carries the growth measures in the four published years only
+ok   the pack carries the growth measures in the years the state publishes only, the newest included  [897 school-years, [2018, 2019, 2023, 2024, 2025, 2026]]
 ok   the pack carries the retention counts beside the rates and no 2023-24 retention
 ok   the pack carries the redaction flags beside the suspension rates
 ok   a school's 2023-24 math growth in the pack is the file's own value  [Allen Frear Elementary School: file 77.6923 vs pack 77.69]
 ok   a school's 2024-25 chronic absence in the pack is the file's own value  [Allen Frear Elementary School: file 8.56 vs pack 8.56]
-ok   the pack's published section carries the state's own growth rows  [4 state rows, 150 rows in all]
+ok   the pack's published section carries the state's own growth rows  [6 state rows, 187 rows in all]
 ok   the district codes the pack maps carry published growth rows  [46 districts mapped]
 ok   each school's state code is in the payload for the pack  [200 schools]
 ok   the methods page names the crosswalk reach and the value check
@@ -329,18 +328,18 @@ ok   the methods page names the exclusions: the 2023-24 shell, exact zeros, the 
 ok   the methods page says the fill never overwrites DOMO
 ok   the excluded counts name the shell year, the zero retention rates and the redacted suspension rows
 ok   the look-alike behavior measure is a Delaware row measure in the pack
-ok   2025-26 rows are in the working subject file, reading and math in grades 3-8 only, and the page runs to 2025-26  [891 rows for 148 schools; page runs to 2026]
+ok   2025-26 reading and math rows are in the working subject file, in grades 3-8 (and grade 11 once the SAT fold is in the folder) only, and the page runs to 2025-26  [950 grade 3-8 rows for 154 schools, 81 grade 11 rows; page runs to 2026]
 ok   no 2025-26 row carries achievement levels (the state's open data file has none, and DOMO has none for Delaware since 2017-18)
 ok   the prep proved the definition on 2024-25: every DOMO grade 3-8 reading and math row is in the state's file with the same percent proficient  [940 of 940 found, 940 agree]
 ok   DOMO's 2024-25 Delaware reading and math rows are the file's own percent proficient, through this build's crosswalk  [940 of 940 rows agree]
 ok   the prep's join is this build's crosswalk, apart from the school codes it reached by name within district  [153 of 154 codes are the crosswalk's own pair; by name: Maurice Pritchett SR. Academy (code 353) -> Maurice Pritchett Senior Academy (100020000233)]
-ok   every 2025-26 row is the state's own percent proficient for that school code, grade and subject, re-read from the open data file  [891 of 891 rows agree; DE_Student_Assessment_Performance_SBAC_2025_2026.csv]
+ok   every 2025-26 row is the state's own percent proficient for that school code, grade and subject, re-read from the open data file  [950 of 950 rows agree; DE_Student_Assessment_Performance_SBAC_2025_2026.csv]
 ok   no 2025-26 row comes from a row the state redacts  [0 rows on a redacted or missing state row]
 ok   a school code the state gave to another school puts no 2025-26 result on the old school's id (Capital's code 644)  [the file names code 644 Central Elementary School; the federal id 100019000049 is Central Middle School]
 ok   the Leader in Me schools with 2025-26 results are enough for a tested point  [17 Leader in Me schools in 2025-26; the prep counts 34 of 37 roster schools with rows]
 ok   the methods page names the 2025-26 source, its update date and the proof against 2024-25
 ok   the prepared science and social studies file, its audit and the state's two science and social studies files are all in data/
-ok   2025-26 science and social studies rows are in the working subject file, and 2025-26 carries no other subject  [623 rows for 183 schools; other subjects []]
+ok   2025-26 science and social studies rows are in the working subject file, and 2025-26 carries no other subject (the SAT essay only where the state's own report is behind it)  [623 rows for 183 schools; other subjects []]
 ok   every 2025-26 science and social studies row is on a test and grade DOMO carried for Delaware in 2024-25  [[]]
 ok   no 2025-26 science or social studies row carries achievement levels
 ok   the prep proved the definition on 2024-25: every DOMO science and social studies row is in the state's file with the same percent proficient  [611 of 611 found, 611 agree]
@@ -350,5 +349,25 @@ ok   no 2025-26 science or social studies row comes from a row the state redacts
 ok   a school code the state gave to another school puts no 2025-26 science or social studies result on the old school's id
 ok   the state redacts science and social studies rows at about the same rate in both years (the rule did not change)  [2024-25 223 of 852; 2025-26 198 of 821]
 ok   the methods page names the 2025-26 science and social studies source and its proof
+ok   every growth value in the pack, in every year, is the Student Growth file's own value for that school code, re-read from the file  [5,940 of 5,940 values agree; 1,964 of them in the years the newest pull adds (2025, 2026); Student_Growth_kqmb-6xbs_pulled_2026-11-20.csv]
+ok   every reported growth value of a school on the page reaches the pack (nothing is lost on the way)  [5,940 file values on page schools; 0 missing]
+ok   the newest pull adds years and reproduces the pull before it on every all-students row both carry  [5,650 of 5,650 rows identical against Student_Growth_kqmb-6xbs.csv; years added [2025, 2026]]
+ok   the state's own growth rows for the added years in the pack are the file's state rows as printed  [2025 reading 61.20, math 57.39; 2026 reading 59.20, math 57.49]
+ok   the growth card's points for the added years recompute from the file, both groups, on the core's own membership  [growth_ela 2025 lim: 65.18 on 21; growth_ela 2025 comparison: 61.97 on 119; growth_ela 2026 lim: 59.85 on 17; growth_ela 2026 comparison: 60.55 on 112; growth_math 2025 lim: 64.17 on 21; growth_math 2025 comparison: 59.15 on 119; growth_math 2026 lim: 58.37 on 17; growth_math 2026 comparison: 59.2 on 112]
+ok   a school code the state gave to another school puts no growth value on the old school's id from that year on (Capital's code 644 from 2025-26)  [code 644: Central Middle School through 2023, Central Elementary School from 2026, 7 reported rows set aside]
+ok   a school that moved to a new school code keeps its growth values on its own id (code 353 on the school code 350 held)  [Maurice Pritchett SR. Academy: code 350 to 353 in 2026, 5 of 5 values on its own id]
+ok   the growth join and the 2025-26 test fold's join agree on the codes that changed hands  [test fold set aside ['644']; growth set aside ['644']; moved {'353': '350'}]
+ok   the state redacts reading and math growth rows at about the same rate in the added years (a jump would hold the file)  [2018: 12 of 322; 2019: 14 of 324; 2023: 10 of 322; 2024: 12 of 326; 2025: 12 of 329; 2026: 16 of 324]
+ok   the methods page names the growth years from the file, the pull, and the code set aside
+ok   the prepared grade 11 file, its audit and the Delaware rows of SchoolDigger's table are all in data/
+ok   the grade 11 rows in SchoolDigger's table are the SAT in both years, under one test id  [244 rows; test id ['1187']]
+ok   2025-26 grade 11 reading and math rows are in the working subject file, one for each prepared row; the essay rows are there only with the state's own report behind them, each SchoolDigger's value, and the methods page names the state's figures  [81 rows for 42 schools; essay rows 42 of 42 agree; held: none]
+ok   no 2025-26 grade 11 row carries achievement levels
+ok   every 2025-26 grade 11 row is SchoolDigger's own percent meeting the standard for that federal id and subject, re-read from the table as printed  [81 of 81 rows agree; SchoolDigger_TestScores_DE_2025_2026_DOMO_pull_2026-12-09.tsv]
+ok   DOMO's 2024-25 grade 11 reading and math rows are SchoolDigger's 2024-25 values (the reader, re-proved inside the build)  [79 of 79 rows agree]
+ok   every 2025-26 grade 11 test is one DOMO carried for Delaware in 2024-25
+ok   the prep proved the reader on 2024-25, test by test, and no fold check failed  [11th Grade English Language Arts (SAT): median -3.16 on 42 schools; 11th Grade Essay (SAT): median +9.25 on 41 schools; 11th Grade Mathematics (SAT): median -1.30 on 37 schools]
+ok   every grade 11 reading and math value the page shows for 2025-26 is SchoolDigger's value for that school (the page prints one decimal)  [81 of 81 page values]
+ok   the methods page names the grade 11 source, its proof against 2024-25 and the held essay
 
 ALL DELAWARE CHECKS PASS

@@ -2,11 +2,11 @@
  "state": "WY",
  "name": "Wyoming",
  "folder": "wyoming",
- "built": "2026-12-10",
- "seconds": 43,
+ "built": "2026-12-11",
+ "seconds": 37,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
- "lim_headline_n": 14,
+ "lim_headline_n": 10,
  "schools": 316,
  "years": [
   2015,
@@ -74,7 +74,7 @@
  },
  "extras_module": "wy_core_extras",
  "verified": true,
- "dashboard_bytes": 873853,
+ "dashboard_bytes": 877435,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -535,21 +535,21 @@
   "sensitivity": {
    "with": {
     "y0": 2022,
-    "y1": 2026,
-    "lim_n": 14,
-    "comp_n": 246,
-    "lim_change": 5.15,
-    "comp_change": 4.94,
-    "p": 0.93
+    "y1": 2025,
+    "lim_n": 10,
+    "comp_n": 251,
+    "lim_change": 3.78,
+    "comp_change": 2.29,
+    "p": 0.542
    },
    "without": {
     "y0": 2022,
-    "y1": 2026,
-    "lim_n": 13,
-    "comp_n": 246,
-    "lim_change": 4.57,
-    "comp_change": 4.94,
-    "p": 0.878
+    "y1": 2025,
+    "lim_n": 9,
+    "comp_n": 251,
+    "lim_change": 3.36,
+    "comp_change": 2.29,
+    "p": 0.688
    },
    "schools": 1
   },
@@ -557,14 +557,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 2,
-  "in_the_process": 2,
+  "qualified": 3,
+  "in_the_process": 3,
   "lapsed_on_the_list": 0,
   "reviewed": 14,
   "measures": 48,
   "outcomes": 8,
-  "improved_every_year": 0,
+  "improved_every_year": 1,
   "lapsed_longer_ago": 1
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }

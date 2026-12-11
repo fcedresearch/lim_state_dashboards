@@ -100,15 +100,15 @@ building matched pairs, inside each band ...
   MRA: 575 surveys · 252 schools · 1587 sentinel values · 25 shells
   headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 206, 'comp_n': 1831, 'lim_change': 3.3, 'comp_change': 3.42, 'p': 0.813} · without the 19 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 188, 'comp_n': 1831, 'lim_change': 3.19, 'comp_change': 3.42, 'p': 0.653}
   roster: 229 counted, 45 exited, 85 not counted yet, 6 not counted
-best-performing schools: 40 of 241 counted schools, 69 measures in 26 outcomes
+best-performing schools: 34 of 241 counted schools, 69 measures in 26 outcomes
 
 wrote ga_payload.json  (62.7 MB, 88,166 rows) · page kind full (206 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
 
 $ python3 build2.py ga_payload.json GA_Dashboard.html GA_Methods.html
 payload 62.7 MB -> 5.47 MB gzip
 GA_Dashboard.html: 7442 KB
-GA_Methods.html: 80 KB
+GA_Methods.html: 81 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state GA --work /tmp/work2/GA
 
@@ -205,7 +205,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.1s]
+ok   load time is workable  [0.9s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why

@@ -33,17 +33,24 @@ folding in Hawaii's own measures (hi_core_extras) ...
     Strive HI 2023 (2022-23): 2022-23MasterDataFile.xls :: School Data 2023
     Strive HI 2024 (2023-24): 2023-24KPIMasterDataFile.xls :: KPI School Data 2024
     Strive HI 2025 (2024-25): 2024-25KPIMasterDataFileUpdate20251202.xls :: KPI School Data 2025
+    Strive HI 2026 (2025-26): 2025-26KPIMasterDataFile.xls :: KPI School Data 2026
     CCRI: CCRI_Data_2021-2022-2023-2024-2025-Public_Final.xlsx :: CCRI-2021-2025
+    discipline report (PDF, not read): SY-2025-26-discipline-report.pdf
     discipline report (PDF, not read): SY2022DisciplineTotal.pdf
     discipline report (PDF, not read): SY2022DisciplineUnduplicated.pdf
     discipline report (PDF, not read): SY2023DisciplineReport.pdf
     discipline report (PDF, not read): SY2024DisciplineReport.pdf
     NCES directory: 298 federal-to-state id pairs from the cache (8 CCD files unchanged)
-    Hawaii workbooks: 9,731 Strive HI school-measure rows and 5,958 CCRI school-class rows from the cache (workbooks unchanged)
-  Hawaii measures per school-year: 950 school-years; pooled values set aside 11; CCRI closure-class values set aside 783; chronic_absent_15d 2023-2023 (294 values); regular_attendance 2024-2025 (589 values); growth_ela 2024-2025 (499 values); science_prof 2023-2025 (849 values); mgp_ela 2023-2023 (247 values); climate_elem 2023-2023 (200 values)
-    KPI column kpi_grad_lag1 against CCRI on_time_grad (class = file year - 1): 166 pairs, median difference 0.0 pts, 100.0% within a point
+    reading 2022-23MasterDataFile.xls :: School Data 2023 (2.6 MB)
+    reading 2023-24KPIMasterDataFile.xls :: KPI School Data 2024 (0.7 MB)
+    reading 2024-25KPIMasterDataFileUpdate20251202.xls :: KPI School Data 2025 (0.8 MB)
+    reading 2025-26KPIMasterDataFile.xls :: KPI School Data 2026 (0.8 MB)
+    reading CCRI_Data_2021-2022-2023-2024-2025-Public_Final.xlsx :: CCRI-2021-2025
+    Hawaii workbooks: 12,395 Strive HI school-measure rows and 5,958 CCRI school-class rows, cached in modcache/
+  Hawaii measures per school-year: 1,245 school-years; pooled values set aside 11; CCRI closure-class values set aside 783; chronic_absent_15d 2023-2023 (294 values); regular_attendance 2024-2026 (884 values); growth_ela 2024-2026 (749 values); science_prof 2023-2026 (1,137 values); mgp_ela 2023-2023 (247 values); climate_elem 2023-2023 (200 values)
+    KPI column kpi_grad_lag1 against CCRI on_time_grad (class = file year - 1): 224 pairs, median difference 0.0 pts, 100.0% within a point
     KPI column kpi_grad_current against CCRI on_time_grad (class = file year - 0): 58 pairs, median difference 0.0 pts, 100.0% within a point
-    KPI column kpi_college_lag1 against CCRI college_fall (class = file year - 1): 157 pairs, median difference 0.0 pts, 91.7% within a point
+    KPI column kpi_college_lag1 against CCRI college_fall (class = file year - 1): 211 pairs, median difference 0.0 pts, 91.9% within a point
   crosswalk: NCES's DOE school code for each federal id, audited against the state files' own names
     294 of 294 schools carry a DOE code in NCES's directory; Leader in Me 22 of 22, comparison 272 of 272; 293 appear in at least one state file
     names: the state files' own school name agrees with DOMO's on 289 of 293 crosswalked schools; 0 pairs re-pointed to a folded id; 0 shared codes settled; 0 schools carry more than one code across the years
@@ -51,21 +58,21 @@ folding in Hawaii's own measures (hi_core_extras) ...
     name disagreement: DOMO 'Kula Aupuni Niihau A Kahelelani Aloha - NCPCS' vs state 'KANAKA' (code 466)
     name disagreement: DOMO 'Hawaii School for the Deaf and Blind' vs state 'HSDB' (code 470)
     name disagreement: DOMO 'School for Examining Essential Questions of Sustainability' vs state 'SEEQS' (code 567)
-  membership: Leader in Me schools counted per year on the cards {2022: 9, 2023: 9, 2024: 11, 2025: 15} (the core's own status)
-  value check of the join (files the map was not built from): DOMO's chronic absence is the complement of the state's regular attendance on 453 school-years (correlation 0.9998, median difference 0.1 pts, 100.0% within a point) -> the same measure; DOMO already carries the state figure; the 2022-23 chronic absenteeism (15 or more days) shares 0 school-years with DOMO's series, so it is a different cut on a year DOMO lacks and fills nothing; DOMO's proficiency against the state's own ELA-and-math mean on 728 school-years, r = 0.978
+  membership: Leader in Me schools counted per year on the cards {2022: 9, 2023: 9, 2024: 11, 2025: 15, 2026: 15} (the core's own status)
+  value check of the join (files the map was not built from): DOMO's chronic absence is the complement of the state's regular attendance on 625 school-years (correlation 0.9998, median difference 0.0 pts, 100.0% within a point) -> not read as the same measure; the 2022-23 chronic absenteeism (15 or more days) shares 0 school-years with DOMO's series, so it is a different cut on a year DOMO lacks and fills nothing; DOMO's proficiency against the state's own ELA-and-math mean on 900 school-years, r = 0.978
   graduation: DOMO's row is closest to 2023-24: the class of 2023 (93.1% within a point on 58); 2024-25: the class of 2025 (78.0% within a point on 41); 2025-26: the class of 2025 (100.0% within a point on 41) -> the keying changes between years; nothing fills DOMO's graduation column; the state's rate is in the pack keyed on the class
-  rows gain: growth_ela on 725 school-year-bands (16 Leader in Me schools ever), growth_math on 725 school-year-bands (16 Leader in Me schools ever), science_prof on 1,186 school-year-bands (16 Leader in Me schools ever); 0 school-years had no band to sit in
+  rows gain: growth_ela on 1,085 school-year-bands (17 Leader in Me schools ever), growth_math on 1,085 school-year-bands (17 Leader in Me schools ever), science_prof on 1,588 school-year-bands (17 Leader in Me schools ever); 0 school-years had no band to sit in
   card: 8 Hawaii measures, each group on each year's own membership
     card line chronic_absent_15d: 1 Leader in Me point, latest 2023 n=9 (29.78)
-    card line regular_attendance: 2 Leader in Me points, latest 2025 n=15 (77.8)
-    card line growth_ela: 2 Leader in Me points, latest 2025 n=15 (61.4)
-    card line growth_math: 2 Leader in Me points, latest 2025 n=15 (63.07)
-    card line science_prof: 3 Leader in Me points, latest 2025 n=15 (47.27)
+    card line regular_attendance: 3 Leader in Me points, latest 2026 n=15 (77.6)
+    card line growth_ela: 3 Leader in Me points, latest 2026 n=15 (62.33)
+    card line growth_math: 3 Leader in Me points, latest 2026 n=15 (58.13)
+    card line science_prof: 4 Leader in Me points, latest 2026 n=15 (46.87)
     card line mgp_ela: 1 Leader in Me point, latest 2023 n=9 (53.56)
     card line mgp_math: 1 Leader in Me point, latest 2023 n=9 (54.33)
     card line climate_elem: 1 Leader in Me point, latest 2023 n=9 (71.67)
-  per-school Hawaii records for the pack: 937 (34 columns, 18 of them CCRI)
-  Hawaii's measures on 1,211 school-year-bands: 944 joined to existing rows, 267 school-year-bands added with no test rows of their own
+  per-school Hawaii records for the pack: 1,227 (34 columns, 18 of them CCRI)
+  Hawaii's measures on 1,619 school-year-bands: 1,122 joined to existing rows, 497 school-year-bands added with no test rows of their own
   school type from NCES: Title I on 292 schools (186 yes), charter 37, magnet 0, alternative 1; Title I published 2017-2022, carried forward after
   funders: 18 Hawaii schools carry a funding source (18 on the page; Kern 7, 7 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -76,12 +83,12 @@ building matched pairs, inside each band ...
 measures not offered (no school-year carries a value): percent_below
 best-performing schools: 0 of 15 counted schools, 54 measures in 16 outcomes
 
-wrote hi_payload.json  (4.2 MB, 8,826 rows) · page kind descriptive (7 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote hi_payload.json  (4.3 MB, 9,056 rows) · page kind descriptive (7 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
 
 $ python3 build2.py hi_payload.json HI_Dashboard.html HI_Methods.html
-payload 4.2 MB -> 0.21 MB gzip
-HI_Dashboard.html: 597 KB
+payload 4.3 MB -> 0.22 MB gzip
+HI_Dashboard.html: 610 KB
 HI_Methods.html: 61 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state HI --work /tmp/work2/HI
@@ -150,7 +157,7 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [330 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [332 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [121 schools]
 ok   the school count never exceeds the band-slice count  [169 schools vs 169 band slices]
@@ -173,7 +180,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.5s]
+ok   load time is workable  [0.2s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -228,7 +235,7 @@ ok   export c1.pptx downloads, opens and carries the chart image  [175,551 bytes
 ok   the pptx export is named for the state and chart  [HI_Percent_meeting_the_standard_year_by_year_Hawaii_schools.pptx]
 ok   export c1.docx downloads, opens and carries the chart image  [177,796 bytes]
 ok   the docx export is named for the state and chart  [HI_Percent_meeting_the_standard_year_by_year_Hawaii_schools.docx]
-ok   the research pack downloads with its sections  [39,083 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [42,164 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [7 vs 7]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
@@ -276,59 +283,72 @@ ok   the crosswalk reaches every Leader in Me school  [22 of 22]
 ok   the crosswalk reaches most comparison schools  [272 of 272]
 ok   NCES's own id pairs anchor the crosswalk  [294 pairs for 294 schools]
 ok   the state files' own school names agree with DOMO's on nearly every crosswalked school  [289 of 293; 4 read one by one]
-ok   DOMO's chronic absence is the complement of the state's regular attendance on nearly every school-year both carry (an independent check of the join)  [r = 0.9998 on 453 school-years, 100.0% within a point]
-ok   DOMO's proficiency tracks the state's own ELA-and-math mean on the crosswalked schools  [r = 0.978 on 728 school-years]
+ok   DOMO's chronic absence is the complement of the state's regular attendance on nearly every school-year both carry (an independent check of the join)  [r = 0.9998 on 625 school-years, 100.0% within a point]
+ok   DOMO's proficiency tracks the state's own ELA-and-math mean on the crosswalked schools  [r = 0.978 on 900 school-years]
 ok   no school code is on two schools  [294 pairs, 294 schools]
 ok   the Leader in Me schools the crosswalk cannot reach are named on the page, or every one is reached and the page says so
 ok   the join note on the card carries the reach
 ok   each Leader in Me school's DOE code sits in the pack's state ids  [20 Leader in Me schools]
-ok   nearly every school in the Strive HI files is on the page through the crosswalk  [293 of 296 codes]
-ok   attendance 2024-25: the pack's regular_attendance is the workbook's own value re-read from the file  [291 of 291 agree (need 150); 20 Leader in Me schools among them]
-ok   growth 2024-25: the pack's growth_ela is the workbook's own value re-read from the file  [249 of 249 agree (need 150); 20 Leader in Me schools among them]
-ok   growth 2024-25: the rows' growth in ELA proficiency equals the pack's value  [355 of 355]
-ok   science 2024-25: the pack's science_prof is the workbook's own value re-read from the file  [283 of 283 agree (need 150); 20 Leader in Me schools among them]
-ok   science 2024-25: the rows' science proficiency equals the pack's value  [389 of 389]
+ok   nearly every school in the Strive HI files is on the page through the crosswalk  [293 of 297 codes]
+ok   attendance 2025-26: the pack's regular_attendance is the workbook's own value re-read from the file  [290 of 290 agree (need 150); 19 Leader in Me schools among them]
+ok   growth 2025-26: the pack's growth_ela is the workbook's own value re-read from the file  [248 of 248 agree (need 150); 19 Leader in Me schools among them]
+ok   growth 2025-26: the rows' growth in ELA proficiency equals the pack's value  [354 of 354]
+ok   science 2025-26: the pack's science_prof is the workbook's own value re-read from the file  [286 of 286 agree (need 150); 19 Leader in Me schools among them]
+ok   science 2025-26: the rows' science proficiency equals the pack's value  [396 of 396]
 ok   chronic absenteeism 2022-23 (15 or more days): the pack's chronic_absent_15d is the workbook's own value re-read from the file  [291 of 291 agree (need 150); 20 Leader in Me schools among them]
 ok   median growth percentile 2022-23: the pack's mgp_ela is the workbook's own value re-read from the file  [247 of 247 agree (need 150); 20 Leader in Me schools among them]
 ok   school climate 2022-23 (elementary): the pack's climate_elem is the workbook's own value re-read from the file  [200 of 200 agree (need 120); 19 Leader in Me schools among them]
 ok   CCRI on-time graduation, class of 2025: the pack's on_time_grad is the workbook's own value re-read from the file  [64 of 64 agree (need 40); 0 Leader in Me schools among them]
 ok   CCRI first-fall college enrollment, class of 2024: the pack's college_fall is the workbook's own value re-read from the file  [54 of 54 agree (need 40); 0 Leader in Me schools among them]
+ok   the fold checks were run on the newest KPI file before the build read it, and none failed (checklist item 27)  [hi_2026_kpi_audit.json: fold]
+ok   Growth in Math Proficiency 2025-26: the pack's growth_math is the workbook's own value re-read from the file  [248 of 248 agree (need 150); 19 Leader in Me schools among them]
+ok   LA Proficiency 2025-26: the pack's ela_prof_hi is the workbook's own value re-read from the file  [288 of 288 agree (need 200); 19 Leader in Me schools among them]
+ok   Math Proficiency 2025-26: the pack's math_prof_hi is the workbook's own value re-read from the file  [288 of 288 agree (need 200); 19 Leader in Me schools among them]
+ok   Extended High School Completion 2025-26: the pack's extended_completion is the workbook's own value re-read from the file  [57 of 57 agree (need 30); 0 Leader in Me schools among them]
+ok   growth_ela 2025-26: every school on the page that the file prints a number for carries it in the pack  [244 of 244 schools]
+ok   growth_math 2025-26: every school on the page that the file prints a number for carries it in the pack  [244 of 244 schools]
+ok   science_prof 2025-26: every school on the page that the file prints a number for carries it in the pack  [282 of 282 schools]
+ok   regular_attendance 2025-26: every school on the page that the file prints a number for carries it in the pack  [285 of 285 schools]
+ok   the newest KPI file carries every column the module reads for it, and its preliminary graduation column is not read  [9 columns read of 15]
+ok   the 2025-26 file's on-time graduation is the CCRI workbook's rate for the class a year behind, as in every earlier KPI file  [{'pairs': 58, 'within_1_pct': 100.0}]
+ok   the methods page carries the newest KPI year on the growth, science and attendance notes and names the preliminary rate it does not read
+ok   the discipline note names every report in the folder and the years they cover, and says they are not read  [5 PDFs]
 ok   no core measure was filled from the state's files (the audit found DOMO already carries the state's attendance, and the graduation keying differs)  [fill_measures {}]
 ok   chronic absence on the rows is DOMO's own value on every school-year (never overwritten, never filled)  [742 of 742]
 ok   chronic absence on the rows sits only in the years DOMO carries (2023-24 on for Hawaii)  [[2024, 2025, 2026]]
 ok   graduation on the rows is DOMO's own value on every school-year (never overwritten, never filled)  [161 of 161]
 ok   the audit found DOMO's graduation keyed to more than one class lag across its years, and the page says so  [{'2024': 2023, '2025': 2025, '2026': 2025}]
-ok   the KPI graduation columns are the CCRI cohort rate for the class a year behind (the check the page describes)  [lag-1 100.0% of 166; current 100.0%]
-ok   the KPI college-enrollment column is the CCRI first-fall figure for the class a year behind  [91.7% of 157 within a point]
+ok   the KPI graduation columns are the CCRI cohort rate for the class a year behind (the check the page describes)  [lag-1 100.0% of 224; current 100.0%]
+ok   the KPI college-enrollment column is the CCRI first-fall figure for the class a year behind  [91.9% of 211 within a point]
 ok   the KPI check-only columns are in neither the pack nor the card
-ok   Regular attendance (90% or more of days): the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 77.8 (n=15) vs offline 77.8 (n=15)]
-ok   Students making typical or better growth, ELA: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 61.4 (n=15) vs offline 61.4 (n=15)]
-ok   Students making typical or better growth, math: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 63.07 (n=15) vs offline 63.07 (n=15)]
-ok   Science proficiency: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 47.27 (n=15) vs offline 47.27 (n=15)]
+ok   Regular attendance (90% or more of days): the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 77.6 (n=15) vs offline 77.6 (n=15)]
+ok   Students making typical or better growth, ELA: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 62.33 (n=15) vs offline 62.33 (n=15)]
+ok   Students making typical or better growth, math: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 58.13 (n=15) vs offline 58.13 (n=15)]
+ok   Science proficiency: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 46.87 (n=15) vs offline 46.87 (n=15)]
 ok   Chronic absenteeism, 15 or more days (2022-23): the latest Leader in Me point recomputes from the long table and the membership file  [2023: payload 29.78 (n=9) vs offline 29.78 (n=9)]
 ok   Median growth percentile, ELA (2022-23): the latest Leader in Me point recomputes from the long table and the membership file  [2023: payload 53.56 (n=9) vs offline 53.56 (n=9)]
 ok   School climate, elementary students responding positively (2022-23): the latest Leader in Me point recomputes from the long table and the membership file  [2023: payload 71.67 (n=9) vs offline 71.67 (n=9)]
-ok   the closure years are on no Hawaii card  [[2023, 2024, 2025]]
-ok   no card year sits past the core's last year  [2025 vs 2026]
-ok   growth_ela sits in no closure year on the rows  [[2024, 2025]]
-ok   growth_math sits in no closure year on the rows  [[2024, 2025]]
-ok   science_prof sits in no closure year on the rows  [[2023, 2024, 2025]]
-ok   the pack carries no closure year and nothing past the page's last year  [[2022, 2023, 2024, 2025]]
+ok   the closure years are on no Hawaii card  [[2023, 2024, 2025, 2026]]
+ok   no card year sits past the core's last year  [2026 vs 2026]
+ok   growth_ela sits in no closure year on the rows  [[2024, 2025, 2026]]
+ok   growth_math sits in no closure year on the rows  [[2024, 2025, 2026]]
+ok   science_prof sits in no closure year on the rows  [[2023, 2024, 2025, 2026]]
+ok   the pack carries no closure year and nothing past the page's last year  [[2022, 2023, 2024, 2025, 2026]]
 ok   the class of 2021 (a closure-year class) carries no CCRI value in the pack, and the classes of 2022 on do
 ok   values the 2022-23 file pools over two or three years carry no value in the pack  [11 pooled values, 0 leaked]
 ok   one-year measures are single points and their captions say there is no trend
 ok   chronic absenteeism (15 or more days) and regular attendance are carried apart, and the note explains the two cuts
 ok   the discipline reports are named on the methods page as available in PDF form
 ok   every exclusion is counted on the cleaning audit
-ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 1,128 school-years]
-ok   no Leader in Me card member is a school-year the core dropped  [44 Leader in Me school-years on the cards]
-ok   every Leader in Me card member is a school the headline's roster counts  [17 schools]
-ok   no card member sits past the core's last year  [2025 vs 2026]
+ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 1,412 school-years]
+ok   no Leader in Me card member is a school-year the core dropped  [59 Leader in Me school-years on the cards]
+ok   every Leader in Me card member is a school the headline's roster counts  [18 schools]
+ok   no card member sits past the core's last year  [2026 vs 2026]
 ok   Chronic absenteeism, 15 or more days (2022-23): the Leader in Me point in 2023 rests on at least three counted schools and a comparison line exists  [n=9]
-ok   Regular attendance (90% or more of days): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=15]
-ok   Students making typical or better growth, ELA: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=15]
-ok   Students making typical or better growth, math: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=15]
-ok   Science proficiency: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=15]
+ok   Regular attendance (90% or more of days): the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=15]
+ok   Students making typical or better growth, ELA: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=15]
+ok   Students making typical or better growth, math: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=15]
+ok   Science proficiency: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=15]
 ok   Median growth percentile, ELA (2022-23): the Leader in Me point in 2023 rests on at least three counted schools and a comparison line exists  [n=9]
 ok   Median growth percentile, math (2022-23): the Leader in Me point in 2023 rests on at least three counted schools and a comparison line exists  [n=9]
 ok   School climate, elementary students responding positively (2022-23): the Leader in Me point in 2023 rests on at least three counted schools and a comparison line exists  [n=9]
@@ -337,8 +357,8 @@ ok   the card stays at a dozen measures or fewer  [8 on the card]
 ok   a line the Leader in Me side cannot fill is off the card and explained in the note  [thin: []]
 ok   no Leader in Me point is drawn before 2022-23, the first year Hawaii's files carry
 ok   the secondary climate rate is in the pack, not on the card, and the note says why
-ok   growth in ELA and math proficiency and science proficiency are measures in the rows with Leader in Me school-years behind them  [26 Leader in Me growth school-years]
-ok   the research pack's per-school Hawaii values are keyed to schools on the page  [937 records]
+ok   growth in ELA and math proficiency and science proficiency are measures in the rows with Leader in Me school-years behind them  [41 Leader in Me growth school-years]
+ok   the research pack's per-school Hawaii values are keyed to schools on the page  [1,227 records]
 ok   every school with a DOE code on the page has it in the pack  [292 of 292]
 ok   the research pack carries the CCRI families with the class named in the label  [18 CCRI columns]
 ok   look-alike mode names regular attendance as its behavior measure

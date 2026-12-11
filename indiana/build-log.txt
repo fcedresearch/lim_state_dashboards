@@ -23,6 +23,8 @@ applying the cleaning rules ...
 [core] IN roster: 1,108 rows -> LIM Schools (Current_Active) (11).csv
 [core] IN comparison: 17,630 rows -> All Other Schools (Non-LiM & Exited).csv
   SchoolDigger measures settled on 16,928 school-years with test rows: new {'Stand Score ELEM': 970, 'Stand Score MIDD': 467, 'Stand Score HIGH': 393, 'Chronic Absence': 1653, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
+  ELA 2026: 2,243 rows kept out of the combined figure (Indiana gave the new ILEARN Through-Year Assessment in spring 2026, with new cut scores)
+  Math 2026: 2,244 rows kept out of the combined figure (Indiana gave the new ILEARN Through-Year Assessment in spring 2026, with new cut scores)
   72,943 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 360 of 1070 reviewed
   no start date: 15 schools · dated exits: 25 (school-years after an exit with rows: 55) · aggregate 'All grades' rows used 0, skipped 21
@@ -91,23 +93,24 @@ folding in Indiana's own measures (in_core_extras) ...
     card line fed_chronic_meets: 5 Leader in Me points, latest 2025 n=57 (10.53)
     card line fed_csi: 5 Leader in Me points, latest 2025 n=63 (1.59)
   per-school Indiana records for the pack: 20,710
+  test changes named on the page: ELA, Math, Social Studies (2026) and Science (2024); Level 1 means ELA 41.3 to 25.8; Math 43.6 to 36.8; Social Studies 49.4 to 36.3
   Indiana's measures on 20,214 school-year-bands: 18,790 joined to existing rows, 1,424 school-year-bands added with no test rows of their own
   school type from NCES: Title I on 1,900 schools (999 yes), charter 155, magnet 28, alternative 10; Title I published 2017-2022, carried forward after
   funders: 48 Indiana schools carry a funding source (48 on the page; Kern 38, 38 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
   pairs 59  by band {'Primary': {'pairs': 34, 'unmatched': 0}, 'Secondary': {'pairs': 25, 'unmatched': 1}}
   MRA: 127 surveys · 52 schools · 370 sentinel values · 10 shells
-  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 57, 'comp_n': 1548, 'lim_change': 0.48, 'comp_change': 0.71, 'p': 0.843} · without the 6 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 52, 'comp_n': 1548, 'lim_change': -0.08, 'comp_change': 0.71, 'p': 0.517}
+  headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 61, 'comp_n': 1568, 'lim_change': -2.05, 'comp_change': 0.34, 'p': 0.035} · without the 6 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 56, 'comp_n': 1568, 'lim_change': -2.63, 'comp_change': 0.34, 'p': 0.012}
   roster: 47 counted, 39 exited, 6 not counted yet, 15 not counted
-best-performing schools: 12 of 60 counted schools, 57 measures in 13 outcomes
+best-performing schools: 9 of 60 counted schools, 57 measures in 13 outcomes
 
-wrote in_payload.json  (45.6 MB, 74,367 rows) · page kind full (57 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote in_payload.json  (45.7 MB, 74,367 rows) · page kind full (61 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
 
 $ python3 build2.py in_payload.json IN_Dashboard.html IN_Methods.html
-payload 45.6 MB -> 2.93 MB gzip
-IN_Dashboard.html: 4131 KB
-IN_Methods.html: 69 KB
+payload 45.7 MB -> 2.93 MB gzip
+IN_Dashboard.html: 4143 KB
+IN_Methods.html: 74 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state IN --work /tmp/work2/IN
 
@@ -147,6 +150,7 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+note the headline window settles on 2022-2025 (the window's edges are 2022-2026)
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
 ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 66 Year 0 rows]
@@ -165,7 +169,7 @@ ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
 ok   the poverty share rides on most rows for the look-alike caliper  [99%]
 ok   every offered measure is carried by at least one school-year
-ok   the composite flag keeps science, social studies and writing out of the no-filter view
+ok   the composite flag keeps science, social studies and writing out of the no-filter view  [declared exclusions: [('ELA', 2026), ('Math', 2026)]]
 ok   the grade table lists tested grades in order and every school in it has a name
 ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [972 schools]
 ok   the grade table carries no school-year the rules dropped
@@ -183,7 +187,7 @@ ok   look-alike settings are in the payload with their rationale
 ok   a Leader in Me school's years before launch count in the comparison group  [2,273 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [612 schools]
-ok   the school count never exceeds the band-slice count  [1607 schools vs 1927 band slices]
+ok   the school count never exceeds the band-slice count  [1631 schools vs 1978 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
@@ -203,7 +207,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.2s]
+ok   load time is workable  [0.9s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -213,14 +217,14 @@ ok   the incidents card shows exactly when the payload carries an incident trend
 ok   the state extras card shows exactly when the payload carries state measures  [8 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.8433 scipy 0.8433 · window 2022-2026 · LiM n=57 mean +0.48 · comparison n=1548 mean +0.71]
-ok   the headline counts schools, not band slices  [page 1605 vs offline 1605 on 2022-2026]
-ok   the page's Leader in Me count is the builder's  [57 vs 57]
+ok   the headline p recomputes offline  [page 0.0352 scipy 0.0352 · window 2022-2025 · LiM n=61 mean -2.05 · comparison n=1568 mean +0.34]
+ok   the headline counts schools, not band slices  [page 1629 vs offline 1629 on 2022-2025]
+ok   the page's Leader in Me count is the builder's  [61 vs 61]
 ok   the district filter re-renders the headline  [Not enough schools match these filters to compare anything yet. Remove a filter on the lef]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Alternative schools, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [952 of 1991 schools; In Indiana Title I schools, between 2021-22 and 2025-26, Leader in Me schools fe]
+ok   choosing 'Title I schools' narrows the view and names it  [933 of 1991 schools; In Indiana Title I schools, between 2021-22 and 2024-25, Leader in Me schools fe]
 ok   every school in the 'Title I schools' view carries that attribute
-ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Indiana schools (Leader in Me side: Kern Family Foundation schools), between 2021-22 and 2025-26,]
+ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Indiana schools (Leader in Me side: Kern Family Foundation schools), between 2021-22 and 2024-25,]
 ok   Title I status is known for most schools on the page  [95.4%]
 ok   the Primary band filter re-renders without error
 ok   the Secondary band filter re-renders without error
@@ -234,12 +238,12 @@ ok   measure 'chronic_absent' either draws or says why
 ok   measure 'grad_rate' either draws or says why
 ok   measure 'attendance_rate' either draws or says why
 ok   measure 'acc_points' either draws or says why
-ok   the matched toggle re-renders the headline  [In Indiana schools (matched to similar schools only), between 2021-22 and 2025-26, Leader ]
-ok   the matched view shrinks or equals the Leader in Me count  [31 matched]
+ok   the matched toggle re-renders the headline  [In Indiana schools (matched to similar schools only), between 2021-22 and 2024-25, Leader ]
+ok   the matched view shrinks or equals the Leader in Me count  [37 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
 ok   School City of Mishawaka generates cards or says there is nothing to report  [9 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.8433415547812835, 'n1': 57, 'n2': 1548}]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.035198865686261446, 'n1': 61, 'n2': 1568}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -258,22 +262,22 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [3,841 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [182,097 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [177,810 bytes]
 ok   the pptx export is named for the state and chart  [IN_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Indiana_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [184,720 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [181,508 bytes]
 ok   the docx export is named for the state and chart  [IN_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Indiana_schools.docx]
-ok   the research pack downloads with its sections  [31,602 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [31,211 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
-ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Indiana schools like Fort Wayne Community Schools’, between 2021-22 and 2025-26, Leader in Me schools rose 1.7% on Me]
-ok   the look-alike box reports both counts or says why not  [Schools like Fort Wayne Community Schools’: 10 Leader in Me schools and 308 comparison schools look like Fort Wayne Community Schools’ 48 schools with results i]
+ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Indiana schools like Fort Wayne Community Schools’, between 2021-22 and 2024-25, Leader in Me schools fell 3.0% on Me]
+ok   the look-alike box reports both counts or says why not  [Schools like Fort Wayne Community Schools’: 8 Leader in Me schools and 309 comparison schools look like Fort Wayne Community Schools’ 48 schools with results in]
 ok   the matched switch is disabled while an anchor is set
 ok   no console errors in look-alike mode
-ok   the look-alike headline p recomputes offline  [p=0.8217]
+ok   the look-alike headline p recomputes offline  [p=0.0396]
 ok   the anchor's own schools are never inside the look-alike groups
-ok   the school list downloads with one row per school  [58 rows, 0 same-name pairs]
+ok   the school list downloads with one row per school  [56 rows, 0 same-name pairs]
 ok   the school list carries traits and change columns
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In Indiana grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 1.7% on Meeting o]
+ok   choosing a grade re-renders the headline and names the grade  [In Indiana grade 4 results, between 2021-22 and 2025-26, Leader in Me schools fell 0.3% on Meeting o]
 ok   the level measures stay on while a grade is chosen
 ok   whole-school measures switch off while a grade is chosen  [5 whole-school measures in the payload]
 ok   dark mode re-renders without errors
@@ -304,7 +308,7 @@ ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 ok   a statewide jump is flagged on the methods page
 
-  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +0.48 pts (n=57) vs comparison +0.71 pts (n=1548), p=0.8433 -> not significant
+  HEADLINE (statewide, 2022-2025, no filters): Leader in Me -2.05 pts (n=61) vs comparison +0.34 pts (n=1568), p=0.0352 -> significant in the comparison group's favour
 
 ==========================================================================
 175 of 175 checks pass · 1 skipped
@@ -370,5 +374,12 @@ ok   every pack column carries a label
 ok   the pack carries the closure years' attendance, labelled and off the rows
 ok   the Indiana row measures are on the page  [attendance_rate, acc_points]
 ok   the join note on the card names the reach
+ok   the methods page names the spring 2026 ILEARN cut scores in the Department's own words
+ok   every subject with 2025-26 ILEARN rows on new cut scores is named  [ELA, Math, Social Studies]
+ok   the cleaning rules and the limits carry the test change
+ok   the page's test-change table (core/state_config.py) gives the years the note names, so the best-performing schools tab reads each subject on one test  [{'ELA': 2026, 'Math': 2026, 'Science': 2024, 'Social Studies': 2026}]
+ok   the Level 1 and proficiency means in the test-change note recompute from the rows on the page  [15 of 15; largest difference 0.049]
+ok   every one of those means is printed in the note  [15 of 15]
+ok   the best-performing schools tab names each changed subject
 
 ALL INDIANA CHECKS PASS

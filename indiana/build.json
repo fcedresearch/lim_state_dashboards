@@ -2,11 +2,11 @@
  "state": "IN",
  "name": "Indiana",
  "folder": "indiana",
- "built": "2026-12-10",
- "seconds": 94,
+ "built": "2026-12-11",
+ "seconds": 89,
  "builder": "build_payload_core.py",
  "page_kind": "full",
- "lim_headline_n": 57,
+ "lim_headline_n": 61,
  "schools": 1991,
  "years": [
   2015,
@@ -73,7 +73,7 @@
  },
  "extras_module": "in_core_extras",
  "verified": true,
- "dashboard_bytes": 4230649,
+ "dashboard_bytes": 4242007,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -1287,21 +1287,21 @@
   "sensitivity": {
    "with": {
     "y0": 2022,
-    "y1": 2026,
-    "lim_n": 57,
-    "comp_n": 1548,
-    "lim_change": 0.48,
-    "comp_change": 0.71,
-    "p": 0.843
+    "y1": 2025,
+    "lim_n": 61,
+    "comp_n": 1568,
+    "lim_change": -2.05,
+    "comp_change": 0.34,
+    "p": 0.035
    },
    "without": {
     "y0": 2022,
-    "y1": 2026,
-    "lim_n": 52,
-    "comp_n": 1548,
-    "lim_change": -0.08,
-    "comp_change": 0.71,
-    "p": 0.517
+    "y1": 2025,
+    "lim_n": 56,
+    "comp_n": 1568,
+    "lim_change": -2.63,
+    "comp_change": 0.34,
+    "p": 0.012
    },
    "schools": 6
   },
@@ -1309,14 +1309,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 12,
-  "in_the_process": 10,
+  "qualified": 9,
+  "in_the_process": 7,
   "lapsed_on_the_list": 2,
   "reviewed": 60,
   "measures": 57,
   "outcomes": 13,
-  "improved_every_year": 2,
+  "improved_every_year": 0,
   "lapsed_longer_ago": 25
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }

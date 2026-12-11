@@ -2,11 +2,11 @@
  "state": "DE",
  "name": "Delaware",
  "folder": "delaware",
- "built": "2026-12-10",
- "seconds": 49,
+ "built": "2026-12-11",
+ "seconds": 40,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
- "lim_headline_n": 16,
+ "lim_headline_n": 17,
  "schools": 206,
  "years": [
   2015,
@@ -61,6 +61,9 @@
   "PULL-MANIFEST_DE.csv",
   "Proficiency_DE_2026/",
   "Teacher Retention_DE/",
+  "de_2026_grade11_subjects.csv",
+  "de_2026_grade11_subjects_audit.json",
+  "de_2026_growth_audit.json",
   "de_2026_sci_soc_subjects.csv",
   "de_2026_sci_soc_subjects_audit.json",
   "de_2026_subjects.csv",
@@ -77,7 +80,7 @@
  },
  "extras_module": "de_core_extras",
  "verified": true,
- "dashboard_bytes": 851095,
+ "dashboard_bytes": 872921,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -89,7 +92,7 @@
    "Social Studies"
   ],
   "missing": [],
-  "rows_share_of_prior": 0.87,
+  "rows_share_of_prior": 1.0,
   "prior_year": 2025
  },
  "measure_years": {
@@ -107,7 +110,7 @@
     "2023": 599,
     "2024": 650,
     "2025": 759,
-    "2026": 660
+    "2026": 762
    }
   },
   "percent_below": {
@@ -135,7 +138,7 @@
     "2023": 588,
     "2024": 641,
     "2025": 749,
-    "2026": 612
+    "2026": 713
    }
   },
   "chronic_absent": {
@@ -256,7 +259,9 @@
     "2018": 2,
     "2019": 2,
     "2023": 2,
-    "2024": 2
+    "2024": 2,
+    "2025": 2,
+    "2026": 2
    }
   },
   "growth_math": {
@@ -267,7 +272,9 @@
     "2018": 2,
     "2019": 2,
     "2023": 2,
-    "2024": 2
+    "2024": 2,
+    "2025": 2,
+    "2026": 2
    }
   },
   "chronic_absent_de": {
@@ -736,7 +743,9 @@
     "2018": 147,
     "2019": 145,
     "2023": 130,
-    "2024": 130
+    "2024": 130,
+    "2025": 131,
+    "2026": 130
    }
   },
   "growth_students_ela": {
@@ -747,7 +756,9 @@
     "2018": 150,
     "2019": 150,
     "2023": 150,
-    "2024": 150
+    "2024": 150,
+    "2025": 151,
+    "2026": 146
    }
   },
   "growth_students_math": {
@@ -758,7 +769,9 @@
     "2018": 150,
     "2019": 150,
     "2023": 150,
-    "2024": 150
+    "2024": 150,
+    "2025": 151,
+    "2026": 146
    }
   },
   "principal_retained": {
@@ -786,7 +799,9 @@
     "2018": 146,
     "2019": 147,
     "2023": 128,
-    "2024": 129
+    "2024": 129,
+    "2025": 134,
+    "2026": 132
    }
   },
   "growth_ela_highq": {
@@ -797,7 +812,9 @@
     "2018": 144,
     "2019": 145,
     "2023": 127,
-    "2024": 128
+    "2024": 128,
+    "2025": 129,
+    "2026": 130
    }
   },
   "growth_math_highq": {
@@ -808,7 +825,9 @@
     "2018": 145,
     "2019": 144,
     "2023": 122,
-    "2024": 124
+    "2024": 124,
+    "2025": 125,
+    "2026": 126
    }
   },
   "growth_elp": {
@@ -819,7 +838,9 @@
     "2018": 133,
     "2019": 143,
     "2023": 159,
-    "2024": 160
+    "2024": 160,
+    "2025": 167,
+    "2026": 166
    }
   },
   "pct_oss_cdap": {
@@ -868,18 +889,18 @@
  },
  "audits": {
   "levels": {
-   "rows": 12081,
-   "levels 3 and 4": 27.3,
+   "rows": 12263,
+   "levels 3 and 4": 26.9,
    "levels 2, 3 and 4": 0.0,
    "level 4 alone": 0.1,
    "100 minus level 1": 0.0,
    "best": "levels 3 and 4",
-   "levels_sum_to_100_share": 27.4,
+   "levels_sum_to_100_share": 27.0,
    "structure": "four levels, numbered from the bottom; proficiency is the top 2",
    "n_levels": 4,
    "proficient_from": 3,
    "reversed_numbering": false,
-   "coverage": 28.3,
+   "coverage": 28.0,
    "years_ok": [
     2015,
     2016,
@@ -1189,7 +1210,7 @@
     {
      "year": 2026,
      "subject": "ELA",
-     "rows": 455,
+     "rows": 527,
      "level_rows": 0,
      "sum_to_100": 0.0,
      "match": 0.0,
@@ -1198,7 +1219,7 @@
     {
      "year": 2026,
      "subject": "Math",
-     "rows": 436,
+     "rows": 504,
      "level_rows": 0,
      "sum_to_100": 0.0,
      "match": 0.0,
@@ -1246,20 +1267,20 @@
    "with": {
     "y0": 2022,
     "y1": 2026,
-    "lim_n": 16,
-    "comp_n": 99,
-    "lim_change": 1.08,
-    "comp_change": 1.86,
-    "p": 0.733
+    "lim_n": 17,
+    "comp_n": 133,
+    "lim_change": 0.51,
+    "comp_change": 0.62,
+    "p": 0.96
    },
    "without": {
     "y0": 2022,
     "y1": 2026,
-    "lim_n": 13,
-    "comp_n": 99,
-    "lim_change": -0.54,
-    "comp_change": 1.86,
-    "p": 0.329
+    "lim_n": 14,
+    "comp_n": 133,
+    "lim_change": -1.12,
+    "comp_change": 0.62,
+    "p": 0.455
    },
    "schools": 3
   },
@@ -1278,5 +1299,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 17
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }

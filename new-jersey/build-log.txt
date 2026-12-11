@@ -23,6 +23,8 @@ applying the cleaning rules ...
 [core] NJ roster: 903 rows -> LIM Schools (Current_Active) (11).csv
 [core] NJ comparison: 22,273 rows -> All Other Schools (Non-LiM & Exited).csv
   SchoolDigger measures settled on 21,119 school-years with test rows: new {'Stand Score ELEM': 1300, 'Stand Score MIDD': 715, 'Stand Score HIGH': 420, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
+  ELA 2026: 2,688 rows kept out of the combined figure (New Jersey gave new English language arts tests in spring 2026, on a new scale with new cut scores; New Jersey gave new mathematics tests in spring 2026, on a new scale with new cut scores)
+  Math 2026: 3,192 rows kept out of the combined figure (New Jersey gave new English language arts tests in spring 2026, on a new scale with new cut scores; New Jersey gave new mathematics tests in spring 2026, on a new scale with new cut scores)
   70,664 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 330 of 1030 reviewed
   no start date: 2 schools · dated exits: 35 (school-years after an exit with rows: 81) · aggregate 'All grades' rows used 0, skipped 0
@@ -62,17 +64,17 @@ folding in New Jersey's own measures (nj_core_extras) ...
 building matched pairs, inside each band ...
   pairs 42  by band {'Primary': {'pairs': 28, 'unmatched': 2}, 'Secondary': {'pairs': 14, 'unmatched': 0}}
   MRA: 82 surveys · 42 schools · 247 sentinel values · 5 shells
-  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 45, 'comp_n': 1977, 'lim_change': 6.48, 'comp_change': 5.16, 'p': 0.283} · without the 9 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 37, 'comp_n': 1977, 'lim_change': 5.34, 'comp_change': 5.16, 'p': 0.892}
+  headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 46, 'comp_n': 1995, 'lim_change': 7.38, 'comp_change': 6.23, 'p': 0.308} · without the 9 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 38, 'comp_n': 1995, 'lim_change': 6.41, 'comp_change': 6.23, 'p': 0.882}
   roster: 39 counted, 55 exited, 7 not counted yet, 2 not counted
-best-performing schools: 6 of 57 counted schools, 61 measures in 18 outcomes
+best-performing schools: 7 of 57 counted schools, 61 measures in 18 outcomes
 
-wrote nj_payload.json  (44.8 MB, 72,092 rows) · page kind full (45 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote nj_payload.json  (44.9 MB, 72,092 rows) · page kind full (46 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
 
 $ python3 build2.py nj_payload.json NJ_Dashboard.html NJ_Methods.html
-payload 44.8 MB -> 3.06 MB gzip
-NJ_Dashboard.html: 4303 KB
-NJ_Methods.html: 69 KB
+payload 44.9 MB -> 3.07 MB gzip
+NJ_Dashboard.html: 4319 KB
+NJ_Methods.html: 71 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state NJ --work /tmp/work2/NJ
 
@@ -112,6 +114,7 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+note the headline window settles on 2022-2025 (the window's edges are 2022-2026)
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
 ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 85 Year 0 rows]
@@ -130,7 +133,7 @@ ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
 ok   the poverty share rides on most rows for the look-alike caliper  [100%]
 ok   every offered measure is carried by at least one school-year
-ok   the composite flag keeps science, social studies and writing out of the no-filter view
+ok   the composite flag keeps science, social studies and writing out of the no-filter view  [declared exclusions: [('ELA', 2026), ('Math', 2026)]]
 ok   the grade table lists tested grades in order and every school in it has a name
 ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [1220 schools]
 ok   the grade table carries no school-year the rules dropped
@@ -142,7 +145,7 @@ ok   look-alike settings are in the payload with their rationale
 ok   a Leader in Me school's years before launch count in the comparison group  [1,600 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [677 schools]
-ok   the school count never exceeds the band-slice count  [2023 schools vs 2532 band slices]
+ok   the school count never exceeds the band-slice count  [2044 schools vs 2570 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
@@ -162,7 +165,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.7s]
+ok   load time is workable  [0.6s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -172,14 +175,14 @@ ok   the incidents card shows exactly when the payload carries an incident trend
 ok   the state extras card shows exactly when the payload carries state measures  [11 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.2842 scipy 0.2842 · window 2022-2026 · LiM n=45 mean +6.47 · comparison n=1977 mean +5.16]
-ok   the headline counts schools, not band slices  [page 2022 vs offline 2022 on 2022-2026]
-ok   the page's Leader in Me count is the builder's  [45 vs 45]
-ok   the district filter re-renders the headline  [In Trenton Public School District schools, between 2022-23 and 2025-26, Leader in Me schoo]
+ok   the headline p recomputes offline  [page 0.3054 scipy 0.3054 · window 2022-2025 · LiM n=46 mean +7.39 · comparison n=1995 mean +6.23]
+ok   the headline counts schools, not band slices  [page 2041 vs offline 2041 on 2022-2025]
+ok   the page's Leader in Me count is the builder's  [46 vs 46]
+ok   the district filter re-renders the headline  [In Trenton Public School District schools, between 2022-23 and 2024-25, Leader in Me schoo]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Alternative schools, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [1528 of 2299 schools; In New Jersey Title I schools, between 2021-22 and 2025-26, Leader in Me schools]
+ok   choosing 'Title I schools' narrows the view and names it  [1528 of 2299 schools; In New Jersey Title I schools, between 2021-22 and 2024-25, Leader in Me schools]
 ok   every school in the 'Title I schools' view carries that attribute
-ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In New Jersey schools (Leader in Me side: Kern Family Foundation schools), between 2024-25 and 2025-]
+ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [Not enough schools match these filters to compare anything yet. Remove a filter on the left and it w]
 ok   Title I status is known for most schools on the page  [98.2%]
 ok   the Primary band filter re-renders without error
 ok   the Secondary band filter re-renders without error
@@ -193,12 +196,12 @@ ok   measure 'msgp_math' either draws or says why
 ok   measure 'pct_oss' either draws or says why
 ok   measure 'pct_susp' either draws or says why
 ok   measure 'dropout' either draws or says why
-ok   the matched toggle re-renders the headline  [In New Jersey schools (matched to similar schools only), between 2021-22 and 2025-26, Lead]
-ok   the matched view shrinks or equals the Leader in Me count  [18 matched]
+ok   the matched toggle re-renders the headline  [In New Jersey schools (matched to similar schools only), between 2021-22 and 2024-25, Lead]
+ok   the matched view shrinks or equals the Leader in Me count  [21 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
 ok   Trenton Public School District generates cards or says there is nothing to report  [12 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.28416460265561416, 'n1': 45, 'n2': 1977}]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.3054307877789467, 'n1': 46, 'n2': 1995}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -217,22 +220,22 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [2,394 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [195,217 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [189,692 bytes]
 ok   the pptx export is named for the state and chart  [NJ_Percent_meeting_the_standard_year_by_year_New_Jersey_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [198,079 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [192,554 bytes]
 ok   the docx export is named for the state and chart  [NJ_Percent_meeting_the_standard_year_by_year_New_Jersey_schools.docx]
-ok   the research pack downloads with its sections  [15,376 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
-ok   the pack's Leader in Me count for the district is the page's  [12 vs 12]
-ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In New Jersey schools like Newark Public School District’s, between 2021-22 and 2025-26, Leader in Me schools rose 5.7% ]
-ok   the look-alike box reports both counts or says why not  [Schools like Newark Public School District’s: 31 Leader in Me schools and 288 comparison schools look like Newark Public School District’s 59 schools with resul]
+ok   the research pack downloads with its sections  [15,218 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
+ok   the pack's Leader in Me count for the district is the page's  [9 vs 9]
+ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In New Jersey schools like Newark Public School District’s, between 2021-22 and 2024-25, Leader in Me schools rose 5.4% ]
+ok   the look-alike box reports both counts or says why not  [Schools like Newark Public School District’s: 30 Leader in Me schools and 285 comparison schools look like Newark Public School District’s 59 schools with resul]
 ok   the matched switch is disabled while an anchor is set
 ok   no console errors in look-alike mode
-ok   the look-alike headline p recomputes offline  [p=0.5398]
+ok   the look-alike headline p recomputes offline  [p=0.3103]
 ok   the anchor's own schools are never inside the look-alike groups
-ok   the school list downloads with one row per school  [92 rows, 0 same-name pairs]
+ok   the school list downloads with one row per school  [91 rows, 0 same-name pairs]
 ok   the school list carries traits and change columns
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In New Jersey grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 5.9% on Percen]
+ok   choosing a grade re-renders the headline and names the grade  [In New Jersey grade 4 results, between 2021-22 and 2024-25, Leader in Me schools rose 10.8% on Perce]
 ok   whole-school measures switch off while a grade is chosen  [8 whole-school measures in the payload]
 ok   dark mode re-renders without errors
 ok   no horizontal overflow at 900px  [0px]
@@ -261,7 +264,7 @@ ok   the methods page carries the exit-dating box
 ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 
-  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +6.47 pts (n=45) vs comparison +5.16 pts (n=1977), p=0.2842 -> not significant
+  HEADLINE (statewide, 2022-2025, no filters): Leader in Me +7.39 pts (n=46) vs comparison +6.23 pts (n=1995), p=0.3054 -> not significant
 
 ==========================================================================
 168 of 168 checks pass

@@ -2,8 +2,8 @@
  "state": "MA",
  "name": "Massachusetts",
  "folder": "massachusetts",
- "built": "2026-12-10",
- "seconds": 79,
+ "built": "2026-12-11",
+ "seconds": 80,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 4,
@@ -66,6 +66,7 @@
   "School Grade_MA/",
   "School Grade_MA_2026/",
   "Teacher Retention_MA/",
+  "ma_2026_accountability_audit.json",
   "sd_newest_audit.json",
   "sd_newest_subjects.csv"
  ],
@@ -80,7 +81,7 @@
  },
  "extras_module": "ma_core_extras",
  "verified": true,
- "dashboard_bytes": 4685165,
+ "dashboard_bytes": 4703931,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -303,7 +304,8 @@
     "2022": 2,
     "2023": 2,
     "2024": 2,
-    "2025": 2
+    "2025": 2,
+    "2026": 2
    }
   },
   "target_pct": {
@@ -314,7 +316,8 @@
     "2018": 2,
     "2023": 2,
     "2024": 2,
-    "2025": 2
+    "2025": 2,
+    "2026": 2
    }
   },
   "ap_3plus_jr_sr": {
@@ -921,7 +924,8 @@
     "2019": 1574,
     "2023": 1557,
     "2024": 1556,
-    "2025": 1534
+    "2025": 1534,
+    "2026": 1514
    }
   },
   "unexcused_10_days": {
@@ -975,13 +979,14 @@
    }
   },
   "target_pct_cumulative": {
-   "label": "Criterion-referenced target percentage, cumulative (blends the year before; 2018-19, 2023-24, 2024-25)",
+   "label": "Criterion-referenced target percentage, cumulative (blends the year before; 2018-19 and 2023-24 on)",
    "kind": "pack",
    "family": "academic",
    "years": {
     "2019": 1563,
     "2024": 1510,
-    "2025": 1505
+    "2025": 1505,
+    "2026": 1491
    }
   },
   "chronic_absent_20": {
@@ -1517,5 +1522,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 11
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }

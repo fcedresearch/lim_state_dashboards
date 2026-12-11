@@ -22,6 +22,8 @@ applying the cleaning rules ...
 [core] WY roster: 162 rows -> LIM Schools (Current_Active) (11).csv
 [core] WY comparison: 2,774 rows -> All Other Schools (Non-LiM & Exited).csv
   SchoolDigger measures settled on 2,542 school-years with test rows: new {'Stand Score ELEM': 144, 'Stand Score MIDD': 76, 'Stand Score HIGH': 79, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
+  ELA 2026: 361 rows kept out of the combined figure (Wyoming gave new WY-TOPP mathematics tests in spring 2026, with new cut scores)
+  Math 2026: 356 rows kept out of the combined figure (Wyoming gave new WY-TOPP mathematics tests in spring 2026, with new cut scores)
   9,269 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 59 of 150 reviewed
   no start date: 0 schools · dated exits: 1 (school-years after an exit with rows: 1) · aggregate 'All grades' rows used 0, skipped 0
@@ -33,18 +35,18 @@ folding in Wyoming's own measures (wy_core_extras) ...
 building matched pairs, inside each band ...
   pairs 4  by band {'Primary': {'pairs': 4, 'unmatched': 0}, 'Secondary': {'pairs': 0, 'unmatched': 0}}
   MRA: 24 surveys · 13 schools · 70 sentinel values · 1 shells
-  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 14, 'comp_n': 246, 'lim_change': 5.15, 'comp_change': 4.94, 'p': 0.93} · without the 1 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 13, 'comp_n': 246, 'lim_change': 4.57, 'comp_change': 4.94, 'p': 0.878}
+  headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 10, 'comp_n': 251, 'lim_change': 3.78, 'comp_change': 2.29, 'p': 0.542} · without the 1 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 9, 'comp_n': 251, 'lim_change': 3.36, 'comp_change': 2.29, 'p': 0.688}
   roster: 13 counted, 2 exited, 0 not counted yet, 0 not counted
 measures not offered (no school-year carries a value): chronic_absent
-best-performing schools: 2 of 14 counted schools, 48 measures in 8 outcomes
+best-performing schools: 3 of 14 counted schools, 48 measures in 8 outcomes
 
-wrote wy_payload.json  (4.9 MB, 9,269 rows) · page kind descriptive (14 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote wy_payload.json  (4.9 MB, 9,269 rows) · page kind descriptive (10 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
 
 $ python3 build2.py wy_payload.json WY_Dashboard.html WY_Methods.html
 payload 4.9 MB -> 0.41 MB gzip
-WY_Dashboard.html: 853 KB
-WY_Methods.html: 48 KB
+WY_Dashboard.html: 857 KB
+WY_Methods.html: 50 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state WY --work /tmp/work2/WY
 
@@ -84,6 +86,7 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+note the headline window settles on 2022-2025 (the window's edges are 2022-2026)
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
 ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 12 Year 0 rows]
@@ -103,7 +106,7 @@ ok   size bands are the NCES categories in the payload's order
 ok   the poverty share rides on most rows for the look-alike caliper  [100%]
 ok   every offered measure is carried by at least one school-year
 ok   a measure no school-year carries is named on the methods page as not offered  [Chronic absence]
-ok   the composite flag keeps science, social studies and writing out of the no-filter view
+ok   the composite flag keeps science, social studies and writing out of the no-filter view  [declared exclusions: [('ELA', 2026), ('Math', 2026)]]
 ok   the grade table lists tested grades in order and every school in it has a name
 ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [140 schools]
 ok   the grade table carries no school-year the rules dropped
@@ -121,7 +124,7 @@ ok   look-alike settings are in the payload with their rationale
 ok   a Leader in Me school's years before launch count in the comparison group  [311 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [86 schools]
-ok   the school count never exceeds the band-slice count  [260 schools vs 315 band slices]
+ok   the school count never exceeds the band-slice count  [264 schools vs 327 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
@@ -141,7 +144,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.3s]
+ok   load time is workable  [0.2s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -150,12 +153,12 @@ ok   the discipline card shows exactly when the payload carries a discipline tre
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has no incidents]
 ok   the state extras card shows exactly when the payload carries state measures  [no state files]
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.9326 scipy 0.9326 · window 2022-2026 · LiM n=14 mean +5.14 · comparison n=246 mean +4.94]
-ok   the headline counts schools, not band slices  [page 260 vs offline 260 on 2022-2026]
-ok   the page's Leader in Me count is the builder's  [14 vs 14]
+ok   the headline p recomputes offline  [page 0.5412 scipy 0.5412 · window 2022-2025 · LiM n=10 mean +3.79 · comparison n=251 mean +2.29]
+ok   the headline counts schools, not band slices  [page 261 vs offline 261 on 2022-2025]
+ok   the page's Leader in Me count is the builder's  [10 vs 10]
 ok   the district filter re-renders the headline  [Not enough schools match these filters to compare anything yet. Remove a filter on the lef]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Alternative schools]
-ok   choosing 'Title I schools' narrows the view and names it  [138 of 316 schools; In Wyoming Title I schools, between 2021-22 and 2025-26, Leader in Me schools ro]
+ok   choosing 'Title I schools' narrows the view and names it  [130 of 316 schools; In Wyoming Title I schools, between 2021-22 and 2024-25, Leader in Me schools ro]
 ok   every school in the 'Title I schools' view carries that attribute
 ok   Title I status is known for most schools on the page  [97.8%]
 ok   the Primary band filter re-renders without error
@@ -167,12 +170,12 @@ ok   measure 'percent_level2' either draws or says why
 ok   measure 'percent_below' either draws or says why
 ok   measure 'standard_score' either draws or says why
 ok   measure 'grad_rate' either draws or says why
-ok   the matched toggle re-renders the headline  [In Wyoming schools (matched to similar schools only), between 2021-22 and 2025-26, Leader ]
-ok   the matched view shrinks or equals the Leader in Me count  [3 matched]
+ok   the matched toggle re-renders the headline  [In Wyoming schools (matched to similar schools only), between 2021-22 and 2024-25, Leader ]
+ok   the matched view shrinks or equals the Leader in Me count  [4 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
 ok   Goshen County School District #1 generates cards or says there is nothing to report  [3 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.9326455758764973, 'n1': 14, 'n2': 246}]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.5411581392574591, 'n1': 10, 'n2': 251}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -191,15 +194,15 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [702 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [143,587 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [133,257 bytes]
 ok   the pptx export is named for the state and chart  [WY_Meeting_or_exceeding_the_standard_levels_1_and_2_year_by_year_Wyoming_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [143,575 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [133,245 bytes]
 ok   the docx export is named for the state and chart  [WY_Meeting_or_exceeding_the_standard_levels_1_and_2_year_by_year_Wyoming_schools.docx]
-ok   the research pack downloads with its sections  [13,674 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
+ok   the research pack downloads with its sections  [13,252 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In Wyoming grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 8.4% on Meeting o]
+ok   choosing a grade re-renders the headline and names the grade  [In Wyoming grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 7.4% on Meeting o]
 ok   the level measures stay on while a grade is chosen
 ok   whole-school measures switch off while a grade is chosen  [2 whole-school measures in the payload]
 ok   dark mode re-renders without errors
@@ -230,7 +233,7 @@ ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 ok   a descriptive page says so on the methods page
 
-  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +5.14 pts (n=14) vs comparison +4.94 pts (n=246), p=0.9326 -> not significant
+  HEADLINE (statewide, 2022-2025, no filters): Leader in Me +3.79 pts (n=10) vs comparison +2.29 pts (n=251), p=0.5412 -> not significant
 
 ==========================================================================
 161 of 161 checks pass · 4 skipped

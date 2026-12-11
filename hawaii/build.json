@@ -2,8 +2,8 @@
  "state": "HI",
  "name": "Hawaii",
  "folder": "hawaii",
- "built": "2026-12-10",
- "seconds": 48,
+ "built": "2026-12-11",
+ "seconds": 67,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 7,
@@ -59,6 +59,7 @@
   "LiM roster with start dates_HI.csv",
   "PULL-MANIFEST_HI.csv",
   "Strive HI KPI_HI/",
+  "hi_2026_kpi_audit.json",
   "sd_newest_audit.json",
   "sd_newest_subjects.csv"
  ],
@@ -73,7 +74,7 @@
  },
  "extras_module": "hi_core_extras",
  "verified": true,
- "dashboard_bytes": 611067,
+ "dashboard_bytes": 624209,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -129,7 +130,7 @@
    "years": {
     "2024": 1136,
     "2025": 744,
-    "2026": 516
+    "2026": 520
    }
   },
   "grad_rate": {
@@ -148,7 +149,8 @@
    "family": "academic",
    "years": {
     "2024": 1018,
-    "2025": 632
+    "2025": 632,
+    "2026": 630
    }
   },
   "growth_math": {
@@ -157,7 +159,8 @@
    "family": "academic",
    "years": {
     "2024": 1018,
-    "2025": 632
+    "2025": 632,
+    "2026": 630
    }
   },
   "science_prof": {
@@ -167,7 +170,8 @@
    "years": {
     "2023": 1106,
     "2024": 1120,
-    "2025": 733
+    "2025": 733,
+    "2026": 740
    }
   },
   "chronic_absent_15d": {
@@ -184,7 +188,8 @@
    "family": "attendance",
    "years": {
     "2024": 2,
-    "2025": 2
+    "2025": 2,
+    "2026": 2
    }
   },
   "mgp_ela": {
@@ -226,7 +231,8 @@
    "years": {
     "2023": 290,
     "2024": 287,
-    "2025": 288
+    "2025": 288,
+    "2026": 288
    }
   },
   "literacy_3": {
@@ -244,7 +250,8 @@
    "years": {
     "2023": 289,
     "2024": 288,
-    "2025": 288
+    "2025": 288,
+    "2026": 288
    }
   },
   "act_taken": {
@@ -462,7 +469,8 @@
    "family": "graduation",
    "years": {
     "2024": 55,
-    "2025": 54
+    "2025": 54,
+    "2026": 57
    }
   },
   "seal_biliteracy": {
@@ -547,5 +555,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 5
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }
