@@ -39,6 +39,7 @@ folding in Utah's own measures (ut_core_extras) ...
     attendance 2023: 2023Attendance.xlsx
     attendance 2024: 2024Attendance.xlsx
     attendance 2025: 2025Attendance.xlsx
+    attendance 2026: 2026Attendance.xlsx
     absences 2025: 2025Absences.xlsx
     growth 2017: SGP2017.xlsx
     growth 2018: SGP2018.xlsx
@@ -48,6 +49,7 @@ folding in Utah's own measures (ut_core_extras) ...
     growth 2023: SGP2023.xlsx
     growth 2024: SGP2024.xlsx
     growth 2025: SGP2025.xlsx
+    growth 2026: SGP2026.xlsx
     act 2018: ACTGrade112018.xlsx
     act 2019: ACTGrade112019.xlsx
     act 2020: ACTGrade112020.xlsx
@@ -56,30 +58,32 @@ folding in Utah's own measures (ut_core_extras) ...
     act 2023: ACTGrade112023.xlsx
     act 2024: ACTGrade112024.xlsx
     act 2025: ACTGrade112025.xlsx
+    act 2026: ACTGrade112026.xlsx
     NCES directory: 1,184 federal-to-state id triples from the cache (8 CCD files unchanged)
-    attendance: 8,095 rows from the cache (8 files unchanged)
+    attendance: 9,122 rows from the cache (9 files unchanged)
     absences: 1,019 school rows for 2024-25
-    growth: 42,672 rows from the cache (8 files unchanged)
-    ACT: 1,568 rows from the cache (8 files unchanged)
-  attendance: 8,095 school-years, 2017-18 to 2024-25; 33 rates at or above 99.9% and 9 of exactly zero read as unreported
-  growth: 7,846 school-years, 2016-17 to 2024-25 (no 2019-20 file); 1,643 masked cells; subjects ela, math, science
-  ACT: 1,568 school-years, 2017-18 to 2024-25; the benchmark share is exact on 1,100 and a range on 368
+    growth: 49,179 rows from the cache (9 files unchanged)
+    ACT: 1,774 rows from the cache (18 files unchanged)
+  attendance: 9,122 school-years, 2017-18 to 2025-26; 57 rates at or above 99.9% and 9 of exactly zero read as unreported
+  growth: 8,851 school-years, 2016-17 to 2025-26 (no 2019-20 file); 1,889 masked cells; subjects ela, math, science
+  ACT: 1,774 school-years, 2017-18 to 2025-26; the benchmark share is exact on 1,243 and a range on 417
   crosswalk: NCES's LEA and school numbers for each federal id, audited against a name-within-LEA join and the state files' own names
-    941 of 941 schools carry a state id in NCES's directory; Leader in Me 109 of 109, comparison 832 of 832; 931 appear in at least one Utah file
-    audit against the name-within-LEA join: both speak for 930 schools and agree on 930; the state files' own name agrees with DOMO's on 928 of 932 crosswalked ids; 0 triples re-pointed to a folded id; 0 shared state ids settled; 1 schools carry more than one state id
-  growth names: 7,823 of 7,846 school-years resolved to a state id by name within LEA, 7,083 of them to a school on the page (same year 6234, any year 847, not on the page 740, no state id 21, alike 2, ccd 2); refused (two schools alike): Minersville School (Beaver District); no state id found: BRYANT MIDDLE (SALT LAKE DISTRICT, 2016-17); Bryant Middle (Salt Lake District, 2017-18); Bryant Middle (Salt Lake District, 2018-19); DIXIE SUN SCHOOL (WASHINGTON DISTRICT, 2016-17); Dixie Sun School (Washington District, 2017-18); ESCHOOL@PROVO SCHOOL DISTRICT (PROVO DISTRICT, 2016-17); HORIZONTE INSTR & TRN CTR (SALT LAKE DISTRICT, 2016-17); Home School (Granite) (Granite District, 2023-24)
-  value check of the join (a value the map was not built from): DOMO's chronic absence against the state's attendance rate on 4,174 school-years (2018, 2019, 2022, 2023, 2024, 2025): r = -0.961, Spearman -0.977
-  rows gain: attendance_rate on 8,134 school-year-bands (88 Leader in Me schools ever), mgp on 9,407 school-year-bands (88 Leader in Me schools ever), act_composite on 948 school-year-bands (7 Leader in Me schools ever); 0 school-years had no band to sit in
+    941 of 941 schools carry a state id in NCES's directory; Leader in Me 109 of 109, comparison 832 of 832; 932 appear in at least one Utah file
+    audit against the name-within-LEA join: both speak for 930 schools and agree on 930; the state files' own name agrees with DOMO's on 928 of 933 crosswalked ids; 0 triples re-pointed to a folded id; 0 shared state ids settled; 1 schools carry more than one state id
+  growth names: 8,829 of 8,851 school-years resolved to a state id by name within LEA, 7,976 of them to a school on the page (same year 7121, any year 853, not on the page 853, no state id 19, alike 3, ccd 2); refused (two schools alike): Minersville School (Beaver District); no state id found: Canyon Support Services (Canyons District, 2025-26); DIXIE SUN SCHOOL (WASHINGTON DISTRICT, 2016-17); Dixie Sun School (Washington District, 2017-18); ESCHOOL@PROVO SCHOOL DISTRICT (PROVO DISTRICT, 2016-17); HORIZONTE INSTR & TRN CTR (SALT LAKE DISTRICT, 2016-17); Home School (Granite) (Granite District, 2023-24); JACKSON SCHOOL (SALT LAKE DISTRICT, 2016-17); LA VERKIN SCHOOL (WASHINGTON DISTRICT, 2016-17)
+  growth names against the file's own ids (2025-26): the name resolved to the file's state id on 1,003 of 1,003 schools and to the same school on the page on 890 of 890; reached by the file's id only: Canyon Support Services (Canyons District, 2025-26), state id 42-950: no state id
+  value check of the join (a value the map was not built from): DOMO's chronic absence against the state's attendance rate on 4,982 school-years (2018, 2019, 2022, 2023, 2024, 2025, 2026): r = -0.948, Spearman -0.976
+  rows gain: attendance_rate on 9,466 school-year-bands (91 Leader in Me schools ever), mgp on 10,754 school-year-bands (91 Leader in Me schools ever), act_composite on 1,111 school-year-bands (7 Leader in Me schools ever); 0 school-years had no band to sit in
   chronic absence: DOMO carries it for 2017-18, 2018-19, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26; Utah's attendance files carry an attendance rate, not a chronic-absence rate, so nothing is filled and nothing is overwritten
   card: 6 Utah measures, each group on each year's own membership
-    card line attendance_rate: 6 Leader in Me points, latest 2025 n=63 (92.04)
-    card line att_econ: 6 Leader in Me points, latest 2025 n=63 (90.89)
-    card line mgp_ela: 7 Leader in Me points, latest 2025 n=63 (48.82)
-    card line mgp_math: 7 Leader in Me points, latest 2025 n=63 (49.37)
-    card line act_composite: 4 Leader in Me points, latest 2025 n=7 (19.73)
-    card line act_18: 4 Leader in Me points, latest 2025 n=5 (63.22)
-  per-school Utah records for the pack: 6,175 (25 columns)
-  Utah's measures on 9,463 school-year-bands: 8,359 joined to existing rows, 1,104 school-year-bands added with no test rows of their own
+    card line attendance_rate: 7 Leader in Me points, latest 2026 n=56 (92.6)
+    card line att_econ: 7 Leader in Me points, latest 2026 n=56 (91.75)
+    card line mgp_ela: 8 Leader in Me points, latest 2026 n=56 (49.63)
+    card line mgp_math: 8 Leader in Me points, latest 2026 n=56 (50.14)
+    card line act_composite: 5 Leader in Me points, latest 2026 n=6 (20.35)
+    card line act_18: 5 Leader in Me points, latest 2026 n=5 (61.86)
+  per-school Utah records for the pack: 7,061 (25 columns)
+  Utah's measures on 10,816 school-year-bands: 9,572 joined to existing rows, 1,244 school-year-bands added with no test rows of their own
   school type from NCES: Title I on 921 schools (304 yes), charter 134, magnet 21, alternative 7; Title I published 2017-2022, carried forward after
   funders: 46 Utah schools carry a funding source (46 on the page; Kern 15, 15 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -87,15 +91,15 @@ building matched pairs, inside each band ...
   MRA: 97 surveys · 37 schools · 300 sentinel values · 10 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 54, 'comp_n': 704, 'lim_change': 1.33, 'comp_change': 1.14, 'p': 0.882} · without the 21 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 38, 'comp_n': 704, 'lim_change': 1.74, 'comp_change': 1.14, 'p': 0.707}
   roster: 48 counted, 46 exited, 12 not counted yet, 3 not counted
-best-performing schools: 12 of 59 counted schools, 58 measures in 13 outcomes
+best-performing schools: 12 of 59 counted schools, 58 measures in 15 outcomes
 
-wrote ut_payload.json  (21.2 MB, 36,773 rows) · page kind full (54 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote ut_payload.json  (21.6 MB, 36,913 rows) · page kind full (54 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
 
 $ python3 build2.py ut_payload.json UT_Dashboard.html UT_Methods.html
-payload 21.2 MB -> 1.58 MB gzip
-UT_Dashboard.html: 2375 KB
-UT_Methods.html: 66 KB
+payload 21.6 MB -> 1.62 MB gzip
+UT_Dashboard.html: 2436 KB
+UT_Methods.html: 69 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state UT --work /tmp/work2/UT
 
@@ -167,7 +171,7 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [1,819 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [1,823 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [503 schools]
 ok   the school count never exceeds the band-slice count  [760 schools vs 1045 band slices]
@@ -190,7 +194,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.4s]
+ok   load time is workable  [0.8s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -226,7 +230,7 @@ ok   the matched toggle re-renders the headline  [In Utah schools (matched to si
 ok   the matched view shrinks or equals the Leader in Me count  [41 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Davis District generates cards or says there is nothing to report  [6 cards]
+ok   Davis District generates cards or says there is nothing to report  [7 cards]
 ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.8815926067330229, 'n1': 54, 'n2': 704}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
@@ -250,7 +254,7 @@ ok   export c1.pptx downloads, opens and carries the chart image  [153,058 bytes
 ok   the pptx export is named for the state and chart  [UT_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Utah_schools.pptx]
 ok   export c1.docx downloads, opens and carries the chart image  [155,328 bytes]
 ok   the docx export is named for the state and chart  [UT_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Utah_schools.docx]
-ok   the research pack downloads with its sections  [50,797 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [52,587 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [4 vs 4]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Utah schools like Alpine District’s, between 2021-22 and 2025-26, Leader in Me schools rose 0.9% on Meeting or exceed]
 ok   the look-alike box reports both counts or says why not  [Schools like Alpine District’s: 36 Leader in Me schools and 381 comparison schools look like Alpine District’s 84 schools with results in these years (each matc]
@@ -305,35 +309,44 @@ ok   the crosswalk reaches nearly every Leader in Me school  [109 of 109]
 ok   the crosswalk reaches most comparison schools  [832 of 832]
 ok   NCES's own id pairs anchor the crosswalk  [942 pairs for 941 of 941 schools]
 ok   the name-within-LEA join (the second way) agrees with NCES on nearly every school both speak for  [930 of 930; 0 read one by one]
-ok   the state files' own school names agree with DOMO's on nearly every crosswalked id  [928 of 932; 4 read one by one]
-ok   DOMO's own chronic absence tracks the state's attendance rate through the crosswalk (an independent check of the join)  [r = -0.961 on 4,174 school-years, Spearman -0.977]
+ok   the state files' own school names agree with DOMO's on nearly every crosswalked id  [928 of 933; 5 read one by one]
+ok   DOMO's own chronic absence tracks the state's attendance rate through the crosswalk (an independent check of the join)  [r = -0.948 on 4,982 school-years, Spearman -0.976]
 ok   no state id is on two schools  [942 pairs, 941 schools]
 ok   every state id has NCES's two-character LEA and three-digit school form
 ok   the Leader in Me schools the crosswalk cannot reach are named on the page
 ok   the join note on the card carries the reach
-ok   the growth files' names resolve to a state id on nearly every school-year, and the refused names are on the methods page  [7,823 of 7,846; refused: Minersville School (Beaver District)]
-ok   a growth name two schools share within one LEA joins no school  [10 rows refused]
-ok   attendance 2024-25 (re-read from the xlsx, K-12 overall rate): the pack's attendance_rate is the state file's own value through the crosswalk  [887 of 887 agree (need 800); 90 Leader in Me schools among them]
-ok   attendance 2024-25 (re-read from the xlsx, economically disadvantaged students): the pack's att_econ is the state file's own value through the crosswalk  [884 of 884 agree (need 800); 90 Leader in Me schools among them]
-ok   attendance 2024-25: the 3 rates at or above 99.9% or of zero in the xlsx carry no attendance value in the pack  [2 of them on the page]
-ok   attendance_rate 2024-25: the rows' measure equals the pack's value on every band  [1309 of 1309]
-ok   attendance 2024-25: the published rate rebuilds from the days attended over the days enrolled on every row  [1019 of 1019]
+ok   the growth files' names resolve to a state id on nearly every school-year, and the refused names are on the methods page  [8,829 of 8,851; refused: Minersville School (Beaver District)]
+ok   a growth name two schools share within one LEA joins no school  [22 rows refused]
+ok   attendance 2025-26 (re-read from the xlsx, K-12 overall rate): the pack's attendance_rate is the state file's own value through the crosswalk  [872 of 872 agree (need 800); 90 Leader in Me schools among them]
+ok   attendance 2025-26 (re-read from the xlsx, economically disadvantaged students): the pack's att_econ is the state file's own value through the crosswalk  [879 of 879 agree (need 800); 90 Leader in Me schools among them]
+ok   attendance 2025-26: the 24 rates at or above 99.9% or of zero in the xlsx carry no attendance value in the pack  [13 of them on the page]
+ok   attendance_rate 2025-26: the rows' measure equals the pack's value on every band  [1268 of 1268]
+ok   attendance 2025-26: the published rate rebuilds from the days attended over the days enrolled on every row  [1027 of 1027]
 ok   no attendance rate in the pack sits at the ceiling or at zero  [min 35.28, max 99.89]
-ok   growth 2024-25 (re-read from the xlsx): the pack's subject medians are the state file's own values through the name join  [2646 of 2646 agree]
-ok   growth 2024-25: a masked cell (n<10) carries no median in the pack  [2 of 2 masked cells on the page]
-ok   growth 2024-25: the combined measure is the mean of the two subject medians, and a school with one subject masked has none  [883 of 883; 1 one-subject schools]
-ok   mgp 2024-25: the rows' measure equals the pack's value on every band  [1306 of 1306]
-ok   ACT 2024-25 (re-read from the xlsx, the grade 11 composite mean): the pack's act_composite is the state file's own value through the crosswalk  [160 of 160 agree (need 150); 8 Leader in Me schools among them]
-ok   ACT 2024-25 (re-read from the xlsx, the share scoring 18 or higher where printed as a value): the pack's act_18 is the state file's own value through the crosswalk  [138 of 138 agree (need 100); 6 Leader in Me schools among them]
-ok   ACT 2024-25: a benchmark share the state printed as a range carries no number in the pack, and the range travels as text  [23 ranged schools on the page]
-ok   act_composite 2024-25: the rows' measure equals the pack's value on every band (Secondary only)  [158 of 158]
+ok   growth 2025-26 (re-read from the xlsx): the pack's subject medians are the state file's own values through the name join  [2632 of 2632 agree]
+ok   growth 2025-26: a masked cell (n<10) carries no median in the pack  [8 of 8 masked cells on the page]
+ok   growth 2025-26: the combined measure is the mean of the two subject medians, and a school with one subject masked has none  [879 of 879; 1 one-subject schools]
+ok   mgp 2025-26: the rows' measure equals the pack's value on every band  [1280 of 1280]
+ok   ACT 2025-26: every row's district id finds its LEA number in the attendance files  [206 of 206 rows]
+ok   ACT 2025-26 (re-read from the xlsx, the grade 11 composite mean): the pack's act_composite is the state file's own value through the crosswalk  [163 of 163 agree (need 150); 8 Leader in Me schools among them]
+ok   ACT 2025-26 (re-read from the xlsx, the share scoring 18 or higher where printed as a value): the pack's act_18 is the state file's own value through the crosswalk  [137 of 137 agree (need 100); 6 Leader in Me schools among them]
+ok   ACT 2025-26: a benchmark share the state printed as a range carries no number in the pack, and the range travels as text  [25 ranged schools on the page]
+ok   act_composite 2025-26: the rows' measure equals the pack's value on every band (Secondary only)  [160 of 160]
 ok   the ACT composite sits on secondary rows only
+ok   USBE's district id and the LEA number pair one to one across the attendance files  [166 district ids, 166 LEA numbers]
+ok   the district-id bridge reproduces the LEA number on every row of the earlier ACT files that carry both ids  [1,378 of 1,378 rows]
+ok   no row of an ACT file read through the district id is left without a state id  [2025-26]
+ok   the methods page says the district id supplies the LEA number for the ACT file that lacks it
+ok   where a growth file carries its own ids, the name join leads to the same state id and the same school on the page  [1,003 of 1,003 state ids, 890 of 890 schools on the page; 1 reached by the file's id only]
+ok   a school the growth file's id reaches and the name join does not is named on the methods page and counted on the cleaning audit  [Canyon Support Services (Canyons District, 2025-26), state id 42-950: no state id]
+ok   the ACT composite follows the mean of its four subject scores in every year on file (an eighth of a point above it, tightly)  [2023-24: +0.129 sd 0.054 (three subjects: sd 0.193); 2024-25: +0.127 sd 0.068 (three subjects: sd 0.234); 2025-26: +0.129 sd 0.063 (three subjects: sd 0.200)]
+ok   the page names ACT's enhanced test from its first year: on the card caption, the methods note and the limits  [first year 2025-26]
 ok   absences 2024-25: the 48 schools reporting zero absences in every grade carry no average in the pack  [35 of them on the page]
 ok   absences 2024-25 (re-read from the xlsx, the mean of the school's grade averages): the pack's days_absent is the state file's own value through the crosswalk  [853 of 853 agree (need 500); 87 Leader in Me schools among them]
-ok   the closure years are on no Utah card  [[2017, 2018, 2019, 2022, 2023, 2024, 2025]]
-ok   attendance_rate sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025]]
-ok   mgp sits in no closure year on the rows  [[2017, 2018, 2019, 2022, 2023, 2024, 2025]]
-ok   act_composite sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025]]
+ok   the closure years are on no Utah card  [[2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]]
+ok   attendance_rate sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025, 2026]]
+ok   mgp sits in no closure year on the rows  [[2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]]
+ok   act_composite sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025, 2026]]
 ok   the pack carries no closure year
 ok   the 2016-17 growth file (SAGE) is drawn on the card as part of one series and the methods page says why
 ok   every exclusion is counted on the cleaning audit
@@ -341,28 +354,28 @@ ok   DOMO's own 2025-26 chronic absence was never overwritten by the state's fil
 ok   no school-year after DOMO's last chronic-absence year carries a chronic-absence value  [DOMO's last year 2025-26]
 ok   no chronic-absence value on the rows comes from anywhere but DOMO (nothing filled: Utah's files carry no chronic-absence rate)  [0 school-years not in the DOMO export]
 ok   the methods page says chronic absence is never filled or overwritten from Utah's files
-ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 6,085 school-years]
-ok   no Leader in Me card member is a school-year the core dropped  [405 Leader in Me school-years on the cards]
-ok   the card membership ends at the core's last year (Utah's files run no further)  [2025]
-ok   Attendance rate: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 92.04 (n=63) vs offline 92.04 (n=63)]
-ok   Attendance rate, economically disadvantaged students: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 90.89 (n=63) vs offline 90.89 (n=63)]
-ok   Median growth percentile, English language arts: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 48.82 (n=63) vs offline 48.82 (n=63)]
-ok   Median growth percentile, mathematics: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 49.37 (n=63) vs offline 49.37 (n=63)]
-ok   ACT composite, grade 11: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 19.73 (n=7) vs offline 19.73 (n=7)]
-ok   Grade 11 students scoring 18 or higher on the ACT: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 63.22 (n=5) vs offline 63.22 (n=5)]
-ok   Attendance rate: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=63]
-ok   Attendance rate, economically disadvantaged students: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=63]
-ok   Median growth percentile, English language arts: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=63]
-ok   Median growth percentile, mathematics: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=63]
-ok   ACT composite, grade 11: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=7]
-ok   Grade 11 students scoring 18 or higher on the ACT: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=5]
+ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 6,933 school-years]
+ok   no Leader in Me card member is a school-year the core dropped  [464 Leader in Me school-years on the cards]
+ok   the card membership ends at the core's last year (Utah's files run no further)  [2026]
+ok   Attendance rate: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 92.6 (n=56) vs offline 92.6 (n=56)]
+ok   Attendance rate, economically disadvantaged students: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 91.75 (n=56) vs offline 91.75 (n=56)]
+ok   Median growth percentile, English language arts: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 49.63 (n=56) vs offline 49.63 (n=56)]
+ok   Median growth percentile, mathematics: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 50.14 (n=56) vs offline 50.14 (n=56)]
+ok   ACT composite, grade 11: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 20.35 (n=6) vs offline 20.35 (n=6)]
+ok   Grade 11 students scoring 18 or higher on the ACT: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 61.86 (n=5) vs offline 61.86 (n=5)]
+ok   Attendance rate: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=56]
+ok   Attendance rate, economically disadvantaged students: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=56]
+ok   Median growth percentile, English language arts: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=56]
+ok   Median growth percentile, mathematics: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=56]
+ok   ACT composite, grade 11: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=6]
+ok   Grade 11 students scoring 18 or higher on the ACT: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=5]
 ok   every card measure carries the poverty context line
 ok   the card carries a manageable set, and the ones the files support  [6 on the card]
-ok   the attendance card's latest Leader in Me point counts roughly the Leader in Me schools the rows count in 2024-25  [card n=63 in 2024-25, rows 63, headline 54]
-ok   attendance_rate is a measure in the rows with Leader in Me school-years behind it  [351 Leader in Me school-years]
-ok   mgp is a measure in the rows with Leader in Me school-years behind it  [396 Leader in Me school-years]
-ok   act_composite is a measure in the rows with Leader in Me school-years behind it  [25 Leader in Me school-years]
-ok   the research pack's per-school Utah values are keyed to schools on the page  [6,175 records]
+ok   the attendance card's latest Leader in Me point counts roughly the schools the headline counts  [card n=56 in 2025-26, rows 56, headline 54]
+ok   attendance_rate is a measure in the rows with Leader in Me school-years behind it  [407 Leader in Me school-years]
+ok   mgp is a measure in the rows with Leader in Me school-years behind it  [452 Leader in Me school-years]
+ok   act_composite is a measure in the rows with Leader in Me school-years behind it  [31 Leader in Me school-years]
+ok   the research pack's per-school Utah values are keyed to schools on the page  [7,061 records]
 ok   every pack column carries a label  [25 columns]
 ok   every school with a state id on the page has it in the pack  [934 of 948]
 ok   look-alike mode names no behavior measure (Utah publishes none in this build), and the methods page says so
@@ -393,7 +406,9 @@ ok   every 2025-26 value on the page is a percentage from 0 to 100  [2,750 value
 ok   the grade table's 2025-26 English language arts is grades 9-10 only  [Grade 10, Grade 9]
 ok   the grade table carries 2025-26 math for grades 3-10 and science for grades 4-10
 ok   every Leader in Me school counted in 2024-25 is counted in 2025-26 unless its contract ended before 2025-26, and every roster school with DOMO 2024-25 rows has a 2025-26 row in the prepared file  [56 in 2025-26 against 63 in 2024-25; 10 not counted, 10 of them exited by contract date in 2025; roster 92 of 92 reached]
-ok   no 2025-26 Utah measure (attendance, growth, ACT) is on the rows: Utah's own files for 2025-26 are not out yet
+ok   attendance_rate: 2025-26 values are on the rows, from the state's own 2025-26 attendance file (2026Attendance.xlsx)  [2,803 rows]
+ok   mgp: 2025-26 values are on the rows, from the state's own 2025-26 growth file (SGP2026.xlsx)  [2,835 rows]
+ok   act_composite: 2025-26 values are on the rows, from the state's own 2025-26 act file (ACTGrade112026.xlsx)  [488 rows]
 ok   the methods page carries the 2025-26 fold's note, naming the tests and grades it covers and the held English language arts
 ok   the cleaning rules carry the 2025-26 fold's rule and the held English language arts count
 ok   the methods limits say grades 3-8 English language arts ends at 2023-24
