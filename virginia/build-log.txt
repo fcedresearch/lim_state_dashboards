@@ -32,6 +32,8 @@ applying the cleaning rules ...
   level values blanked on 3 year-subject cells that do not add up: 2014-15 Social Studies, 2015-16 Social Studies, 2016-17 Social Studies
   proficiency = levels 2, 3 and 4 on 99.8% of rows
 folding in Virginia's own measures (va_core_extras) ...
+  teacher quality join: 1,799 VDOE name pairs reach one federal id each (test-by-test numbers, NCES state id); 9 pairs have no federal id, 0 names sit on two numbers, 0 federal ids on two names
+  teacher quality: 5,263 school-years on the page (2023-24 to 2025-26), 25 Leader in Me schools (67 school-years); 2 card measures; 0 school-years at schools not on the page
   school type from NCES: Title I on 1,811 schools (723 yes), charter 7, magnet 120, alternative 6; Title I published 2017-2022, carried forward after
   funders: 22 Virginia schools carry a funding source (22 on the page; Kern 8, 8 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -39,15 +41,15 @@ building matched pairs, inside each band ...
   MRA: 39 surveys · 17 schools · 125 sentinel values · 5 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 23, 'comp_n': 1706, 'lim_change': 3.35, 'comp_change': 2.09, 'p': 0.483} · without the 12 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 12, 'comp_n': 1706, 'lim_change': 2.2, 'comp_change': 2.09, 'p': 0.963}
   roster: 22 counted, 10 exited, 3 not counted yet, 0 not counted
-best-performing schools: 4 of 24 counted schools, 55 measures in 11 outcomes
+best-performing schools: 4 of 24 counted schools, 57 measures in 13 outcomes
 
-wrote va_payload.json  (42.1 MB, 78,699 rows) · page kind full (23 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
+wrote va_payload.json  (42.6 MB, 78,699 rows) · page kind full (23 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
 
 $ python3 build2.py va_payload.json VA_Dashboard.html VA_Methods.html
-payload 42.1 MB -> 2.72 MB gzip
-VA_Dashboard.html: 3862 KB
-VA_Methods.html: 56 KB
+payload 42.6 MB -> 2.76 MB gzip
+VA_Dashboard.html: 3914 KB
+VA_Methods.html: 58 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state VA --work /tmp/work2/VA
 
@@ -144,14 +146,15 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.5s]
+ok   load time is workable  [1.3s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
 ok   the MRA card shows exactly when a trend line can be drawn
 ok   the discipline card shows exactly when the payload carries a discipline trend  [payload has no discipline_ga]
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has no incidents]
-ok   the state extras card shows exactly when the payload carries state measures  [no state files]
+ok   the state extras card shows exactly when the payload carries state measures  [2 state measures]
+ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
 ok   the headline p recomputes offline  [page 0.4803 scipy 0.4803 · window 2022-2026 · LiM n=23 mean +3.36 · comparison n=1706 mean +2.09]
 ok   the headline counts schools, not band slices  [page 1729 vs offline 1729 on 2022-2026]
@@ -197,9 +200,9 @@ ok   the MRA view downloads one row per school, year and measure  [1,011 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [169,227 bytes]
 ok   the pptx export is named for the state and chart  [VA_Meeting_or_exceeding_the_standard_levels_2_and_3_year_by_year_Virginia_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [169,524 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [170,124 bytes]
 ok   the docx export is named for the state and chart  [VA_Meeting_or_exceeding_the_standard_levels_2_and_3_year_by_year_Virginia_schools.docx]
-ok   the research pack downloads with its sections  [39,350 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
+ok   the research pack downloads with its sections  [39,987 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [5 vs 5]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Virginia schools like Norfolk City Public Schools’, between 2021-22 and 2025-26, Leader in Me schools rose 5.5% on Me]
 ok   the look-alike box reports both counts or says why not  [Schools like Norfolk City Public Schools’: 3 Leader in Me schools and 185 comparison schools look like Norfolk City Public Schools’ 41 schools with results in t]
@@ -243,7 +246,7 @@ ok   the undated schools are listed by name in the payload
   HEADLINE (statewide, 2022-2026, no filters): Leader in Me +3.36 pts (n=23) vs comparison +2.09 pts (n=1706), p=0.4803 -> not significant
 
 ==========================================================================
-172 of 172 checks pass
+173 of 173 checks pass
 ==========================================================================
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/va_core_verify.py --work /tmp/work2/VA
@@ -269,5 +272,12 @@ ok   the methods page carries the 2025-26 fold's note
 ok   the cleaning rules carry the fold's rule, and the held tests are counted by name  [Chemistry 49, VA and US History 157, World History I 259, World History II 73, Writing 342]
 ok   the sources list names SchoolDigger's file
 ok   the combined figure keeps exactly the exclusions the module declares (none: reading and mathematics kept their tests and passing score in 2025-26)  [2025-26 is in the combined figure]
+ok   the teacher quality card carries both measures  [['tq_inexperienced', 'tq_out_of_field']]
+ok   every teacher quality value in the pack is the export's printed percent for that school and year, read back through our own name join  [5,263 of 5,263 school-years]
+ok   every page school-year the export reaches carries its teacher quality values, and no other school-year does  [5,263 due, 5,263 in the pack]
+ok   the card's membership is the core's own status on every school-year with rows  [0 of 5,207 disagree]
+ok   Inexperienced teachers (first year of teaching): every card point recomputes from the export and the membership, and the latest Leader in Me point rests on three or more schools  [6 points; Leader in Me 2026: n=23]
+ok   Out-of-field teachers (outside their endorsement area): every card point recomputes from the export and the membership, and the latest Leader in Me point rests on three or more schools  [6 points; Leader in Me 2026: n=23]
+ok   the methods page and the sources name the School Quality Profiles teacher quality source
 
 ALL VIRGINIA CHECKS PASS

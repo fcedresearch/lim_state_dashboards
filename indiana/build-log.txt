@@ -53,12 +53,13 @@ folding in Indiana's own measures (in_core_extras) ...
     federal 2023: 2023-final-federal-accountability-20240424.xlsx
     federal 2024: 2024-Federal-Accountability-Final-Results.xlsx
     federal 2025: 2025-final-federal-accountability.xlsx
-    set aside: DOE-Chronic-Absenteeism-SY2013-26.xlsx: attendance file with no reading rule
+    chronic absenteeism: DOE-Chronic-Absenteeism-SY2013-26.xlsx
     set aside: 2018-state-school-grade-summary.xlsx: a second summary file for 2018, not read
     NCES directory: 2,115 federal-to-state id triples from the cache (8 CCD files unchanged)
     attendance: 43,800 rows from the cache (3 files unchanged)
     state grades: 14,417 rows from the cache (7 files unchanged)
     federal ratings: 10,870 rows from the cache (6 files unchanged)
+  chronic absenteeism: 30,912 school rows, 2012-13 to 2025-26; masked {'***': 91, '<=10%': 9, '<=25%': 3, '<=5%': 3, '<=20%': 2, '<=55%': 1, '<=15%': 1, '<=75%': 1, '<= 10.1%': 1, '<=40%': 1, '<=11.1%': 1}; 4,874 non-public rows set aside
     2021-22 federal report card: 2,133 rows from the cache (1 files unchanged)
   attendance: 43,800 school-years, 2005-06 to 2025-26 (no file for 2021-22); 454 rates of exactly 100% read as unreported
   state grades: 14,417 school-years, [2013, 2014, 2015, 2016, 2017, 2018, 2019]; points for [2017, 2018] (domain model) and [2013, 2014] (4-point scale)
@@ -83,6 +84,7 @@ folding in Indiana's own measures (in_core_extras) ...
   report_card_2022: 1,769 of 2,133 public-school rows reach a school on the page (0 school-years reached twice)
   value checks of the join (files the map was not built from): the 2021-22 federal graduation rate against DOMO's on 388 high schools, r = 0.906, medians 90.9 and 90.8; attendance against DOMO's chronic absence on 6,612 school-years, r = -0.863; the report card's absenteeism count against DOMO's chronic absence on 467 schools, r = 0.196 (means 3.8 and 27.4: a different count)
   rows gain: attendance_rate on 20,191 school-year-bands (83 Leader in Me schools ever), acc_points on 4,385 school-year-bands (20 Leader in Me schools ever); 0 schools had no band to sit in; 27 exclusively virtual schools kept out of the attendance rows
+  chronic absence fill: IDOE's workbook equals DOMO on 8,302 of 8,337 overlapping school-years within 0.1; fills 8,463 school-years for 2014-15 to 2018-19 ({2015: 1708, 2016: 1704, 2017: 1677, 2018: 1677, 2019: 1697}); 5 masked
   card: 8 Indiana measures, each group on each year's own membership
     card line attendance_rate: 9 Leader in Me points, latest 2026 n=59 (94.72)
     card line acc_points: 2 Leader in Me points, latest 2018 n=20 (82.67)
@@ -95,6 +97,7 @@ folding in Indiana's own measures (in_core_extras) ...
   per-school Indiana records for the pack: 20,710
   test changes named on the page: ELA, Math, Social Studies (2026) and Science (2024); Level 1 means ELA 41.3 to 25.8; Math 43.6 to 36.8; Social Studies 49.4 to 36.3
   Indiana's measures on 20,214 school-year-bands: 18,790 joined to existing rows, 1,424 school-year-bands added with no test rows of their own
+  core measures filled from Indiana's own files where DOMO had none: chronic_absent 38,471 rows
   school type from NCES: Title I on 1,900 schools (999 yes), charter 155, magnet 28, alternative 10; Title I published 2017-2022, carried forward after
   funders: 48 Indiana schools carry a funding source (48 on the page; Kern 38, 38 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -104,13 +107,13 @@ building matched pairs, inside each band ...
   roster: 47 counted, 39 exited, 6 not counted yet, 15 not counted
 best-performing schools: 9 of 60 counted schools, 57 measures in 13 outcomes
 
-wrote in_payload.json  (45.7 MB, 74,367 rows) · page kind full (61 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
+wrote in_payload.json  (46.5 MB, 74,367 rows) · page kind full (61 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
 
 $ python3 build2.py in_payload.json IN_Dashboard.html IN_Methods.html
-payload 45.7 MB -> 2.93 MB gzip
-IN_Dashboard.html: 4143 KB
-IN_Methods.html: 74 KB
+payload 46.5 MB -> 2.98 MB gzip
+IN_Dashboard.html: 4201 KB
+IN_Methods.html: 75 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state IN --work /tmp/work2/IN
 
@@ -207,7 +210,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.9s]
+ok   load time is workable  [1.0s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -264,9 +267,9 @@ ok   the MRA view downloads one row per school, year and measure  [3,841 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [177,810 bytes]
 ok   the pptx export is named for the state and chart  [IN_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Indiana_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [181,508 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [181,607 bytes]
 ok   the docx export is named for the state and chart  [IN_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Indiana_schools.docx]
-ok   the research pack downloads with its sections  [31,211 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [31,439 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Indiana schools like Fort Wayne Community Schools’, between 2021-22 and 2024-25, Leader in Me schools fell 3.0% on Me]
 ok   the look-alike box reports both counts or says why not  [Schools like Fort Wayne Community Schools’: 8 Leader in Me schools and 309 comparison schools look like Fort Wayne Community Schools’ 48 schools with results in]
@@ -381,5 +384,10 @@ ok   the page's test-change table (core/state_config.py) gives the years the not
 ok   the Level 1 and proficiency means in the test-change note recompute from the rows on the page  [15 of 15; largest difference 0.049]
 ok   every one of those means is printed in the note  [15 of 15]
 ok   the best-performing schools tab names each changed subject
+ok   every 2014-15 to 2018-19 chronic absence value on the page is IDOE's printed rate for that school and year, read back from the workbook  [8,463 of 8,463 school-years]
+ok   the workbook's overlap with DOMO (2021-22 on) holds at 99% or better within 0.1, the condition for the fill  [8302 of 8337]
+ok   chronic absence from 2021-22 on is still DOMO's own value (SchoolDigger's) on every school-year that table carries  [8,360 of 8,360; sd_measures_2026-12-09.parquet]
+ok   the page's 2014-15 to 2018-19 chronic absence school-years are the module's fill, and the payload counts the filled rows  [page school-years 8,463, module 8463, payload rows filled 38471]
+ok   the methods text and sources name IDOE's chronic absenteeism workbook as the 2014-15 to 2018-19 source
 
 ALL INDIANA CHECKS PASS

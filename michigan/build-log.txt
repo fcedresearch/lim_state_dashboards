@@ -145,7 +145,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.4s]
+ok   load time is workable  [0.8s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -275,7 +275,8 @@ ok   the prepared 2025-26 chronic absence file and its audit are in data/, and e
 ok   the state's file as received is in data/ with the sha256 the audit names  [MISchoolData_StudentAttendance_school-level_2025-26_all-entities_emailed_2026-12-11.csv (d12235373e38e23fac85ca89c7278da523b13bdea16dc7e8efe4f15d07741bfa)]
 ok   the prepared file has one row per federal id and per district and building code  [3,273 buildings]
 ok   every prepared rate is the state's printed building rate, and every blank one is a rate the state masks  [3,273 of 3,273; masks {'*': 209, '< 5%': 39, '> 95%': 4}]
-ok   every 2025-26 chronic absence value on the page is the state's printed rate for that building to the tenth, read back to the file as received  [2,584 of 2,584 school-years; one value per school-year True]
+ok   every 2025-26 chronic absence value on the page is the state's printed rate for that building cut to a tenth (SchoolDigger's convention for every earlier year), read back to the file as received  [2,584 of 2,584 school-years; one value per school-year True]
+ok   no 2025-26 value is the printed rate rounded up instead of cut  [0 rounded up]
 ok   no 2025-26 value sits at a building whose rate the state masks, or at a school the file does not carry  [0 masked, 0 not in the file]
 ok   every 2025-26 school-year with test results at a building that prints a rate carries it  [2,584 due, 2,584 carry one]
 ok   the count of filled school-years is the module's, and the payload counts the fill  [module 2584, page 2,584, rows filled 11597]
