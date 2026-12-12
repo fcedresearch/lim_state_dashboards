@@ -1,5 +1,5 @@
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state SD --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/SD --data /tmp/work2/SD/data --cache /tmp/limcache
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state SD --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/SD --data /tmp/work2/SD/data --cache /tmp/limcache --extras sd_core_extras
 reading the core for South Dakota ...
 [core] subjects: 38,140 school rows kept; dropped 26,202 rows with no school id and 2,367 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
@@ -27,6 +27,40 @@ applying the cleaning rules ...
   achievement levels as measures: yes (four levels, numbered from the bottom; proficiency is the top 2; 76.6% of rows in years and subjects whose levels add up)
   level values blanked on 7 year-subject cells that do not add up: 2015-16 Science, 2018-19 Science, 2021-22 ELA, 2021-22 Math, 2022-23 ELA, 2022-23 Science, 2023-24 ELA
   proficiency = levels 3 and 4 on 72.6% of rows
+folding in South Dakota's own measures (sd_core_extras) ...
+  state files (resolved by pattern):
+    Report Card_SD_2025/SDARC25_SchoolResults_ElementaryMiddleSchools.xlsx: 2024-25
+    Report Card_SD_2025/SDARC25_SchoolResults_EnglishLearnerProgress.xlsx: 2024-25
+    Report Card_SD_2025/SDARC25_SchoolResults_HighSchools.xlsx: 2024-25
+    Report Card_SD_2025/SDARC25_StaffingResults_EducatorQualifications.xlsx: 2024-25
+    Report Card_SD_2025/SDARC25_StateAssessmentResults_AllStudents.xlsx: 2024-25 (not read: pulled for the prior-year proof of the 2025-26 workbook; the page carries DOMO's 2024-25 results)
+    Report Card_SD_2025/SDARC25_StateAssessmentResults_FullAcademicYearStudents.xlsx: 2024-25 (not read: the state test workbook for full-academic-year students; the page reads the all-students results)
+    Report Card_SD_2025/SDARC25_SubgroupResults_CollegeCareerReadiness.xlsx: 2024-25
+    Report Card_SD_2025/SDARC25_SubgroupResults_HighSchoolCompletion.xlsx: 2024-25
+    Report Card_SD_2025/SDARC25_SubgroupResults_SchoolEnvironment.xlsx: 2024-25
+    Report Card_SD_2025/SDARC25_SubgroupResults_StudentPerformance.xlsx: 2024-25
+    Report Card_SD_2025/SDARC25_SubgroupResults_StudentProgress.xlsx: 2024-25
+    Report Card_SD_2026/SDARC26_SchoolResults_ElementaryMiddleSchools.xlsx: 2025-26
+    Report Card_SD_2026/SDARC26_SchoolResults_EnglishLearnerProgress.xlsx: 2025-26
+    Report Card_SD_2026/SDARC26_SchoolResults_HighSchools.xlsx: 2025-26
+    Report Card_SD_2026/SDARC26_SchoolResults_SmallSpecialSchools.xlsx: 2025-26
+    Report Card_SD_2026/SDARC26_StaffingResults_EducatorQualifications.xlsx: 2025-26
+    Report Card_SD_2026/SDARC26_StateAssessmentResults_AllStudents.xlsx: 2025-26 (not read: held: its masking selects the schools with the lowest results (States/State_SD/sd_2026_HELD_audit.json))
+    Report Card_SD_2026/SDARC26_StateAssessmentResults_FullAcademicYearStudents.xlsx: 2025-26 (not read: the state test workbook for full-academic-year students; the page reads the all-students results)
+    Report Card_SD_2026/SDARC26_SubgroupResults_CollegeCareerReadiness.xlsx: 2025-26
+    Report Card_SD_2026/SDARC26_SubgroupResults_HighSchoolCompletion.xlsx: 2025-26
+    Report Card_SD_2026/SDARC26_SubgroupResults_SchoolEnvironment.xlsx: 2025-26
+    Report Card_SD_2026/SDARC26_SubgroupResults_StudentPerformance.xlsx: 2025-26
+    Report Card_SD_2026/SDARC26_SubgroupResults_StudentProgress.xlsx: 2025-26
+    report card files: 215,372 cells from the cache (19 files unchanged)
+  join: 673 of 677 report card schools have a federal id in the NCES directory, 630 on this page; 5 of 5 Leader in Me schools reached; names agree with DOMO's on 627 of 629
+    name disagreement: 'Gracevale Colony - 07' against 'Graceville Colony - 07'
+    name disagreement: 'R.F. Pettigrew Elementary - 17' against 'RF Pettigrew Elementary - 17'
+  readiness keying: 2025-26 card's readiness denominator equals the completers of the card before at 47 of 132 schools, of its own card at 4 of 127
+  second sources against the page: chronic_state: 2024-25 file on the page's 2024-25 455/457, 2024-25 file on the page's 2023-24 4/342, 2025-26 file on the page's 2024-25 41/443; ontime_grad_state: 2024-25 file on the page's 2024-25 82/146, 2024-25 file on the page's 2023-24 9/137, 2025-26 file on the page's 2024-25 15/132
+  held by checklist item 23 (the masking selects low scorers): ccr_coursework 2024-25 (7 masked schools at 64.3 the year before against 129 at 79.7)
+  keyed on their own years: completion on the card's year (the class of that year); readiness and dropout a year before the card's (readiness for the class of that year, the dropouts of that school year): hs_completion 2024-25 146; ccr_both 2023-24 134, 2024-25 132; ccr_assessment 2023-24 138, 2024-25 132; ccr_coursework 2023-24 140; dropout_rate 2023-24 164, 2024-25 150
+  research pack: 762 school-years of South Dakota report card values (2023-24, 2024-25); 4,918 values past the page's last year (2024-25) wait for it; counted Leader in Me schools with a value: 2023-24 1, 2024-25 5
   school type from NCES: Title I on 635 schools (282 yes), charter 0, magnet 0, alternative 14; Title I published 2017-2022, carried forward after
   funders: 1 South Dakota schools carry a funding source (1 on the page; Kern 0, 0 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -36,13 +70,13 @@ building matched pairs, inside each band ...
   roster: 3 counted, 2 exited, 0 not counted yet, 0 not counted
 best-performing schools: 0 of 4 counted schools, 46 measures in 9 outcomes
 
-wrote sd_payload.json  (6.8 MB, 13,639 rows) · page kind descriptive (5 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote sd_payload.json  (7.0 MB, 13,639 rows) · page kind descriptive (5 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
 
 $ python3 build2.py sd_payload.json SD_Dashboard.html SD_Methods.html
-payload 6.8 MB -> 0.51 MB gzip
-SD_Dashboard.html: 989 KB
-SD_Methods.html: 45 KB
+payload 7.0 MB -> 0.54 MB gzip
+SD_Dashboard.html: 1027 KB
+SD_Methods.html: 53 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state SD --work /tmp/work2/SD
 
@@ -139,7 +173,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.3s]
+ok   load time is workable  [0.2s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -191,9 +225,9 @@ ok   the MRA view downloads one row per school, year and measure  [371 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [107,780 bytes]
 ok   the pptx export is named for the state and chart  [SD_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_South_Dakota_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [107,336 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [108,609 bytes]
 ok   the docx export is named for the state and chart  [SD_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_South_Dakota_schools.docx]
-ok   the research pack downloads with its sections  [7,690 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'roster', 'school']]
+ok   the research pack downloads with its sections  [7,804 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'report_card_school', 'roster']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
@@ -233,3 +267,24 @@ ok   a descriptive page says so on the methods page
 ==========================================================================
 159 of 159 checks pass · 6 skipped
 ==========================================================================
+
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/sd_core_verify.py --work /tmp/work2/SD
+
+South Dakota's report card files
+--------------------------------------------------------------------------
+ok   every report card file in the state folder is read, or named with the reason it is not  [23 files; unaccounted: []]
+ok   the 2025-26 State Assessment Results workbooks are not read (the tests are held)
+ok   every report card value in the research pack is the file's own value, re-read  [spi_overall 438/438; growth_ela 424/424; growth_ela_lowq 289/289; growth_math 421/421; growth_math_lowq 288/288; ccr_both 266/266; ccr_assessment 270/270; ccr_coursework 140/140; hs_completion 146/146; dropout_rate 314/314; teacher_inexperienced 581/581; teacher_provisional 581/581; teacher_out_of_field 581/581; teacher_avg_experience 581/581]
+ok   every support status in the pack is the file's own  [581 of 581]
+ok   nothing past the page's last year is carried (the 2025-26 files wait for the page's 2025-26 year)  [pack years [2024, 2025], page ends 2024-25]
+ok   no report card measure joins the rows or draws a card (one year on the page)
+ok   the research pack's report card values are keyed to schools on the page  [762 records]
+ok   completion sits on the card's own year and readiness and dropout a year before it: completion on 2024-25 only (the class of 2025), readiness and dropout on 2023-24 from the 2024-25 card and on 2024-25 from the 2025-26 card  [{'hs_completion': [2025], 'ccr_both': [2024, 2025], 'ccr_assessment': [2024, 2025], 'ccr_coursework': [2024], 'dropout_rate': [2024, 2025]}]
+ok   a card's readiness counts the completers of the card before: the 2025-26 card's readiness denominator equals the 2024-25 card's completers far more often than its own  [47 of 132 against 4 of 127]
+ok   a keyed year whose masking selects low scorers (item 23) carries no value, and the audit names the same years  [held [('ccr_coursework', 2025)]; leaked 0]
+ok   the report card's 2024-25 chronic absenteeism equals the page's own chronic absence at nearly every school both carry (the join, checked)  [455 of 457]
+ok   the 2024-25 report card's on-time graduation rate is the page's graduation series on the same year (within a point at three in four high schools, against few on the year before), so nothing in the pack sits a year off DOMO's  [same year 82 equal and 119 within a point of 146; year before 17 of 137]
+ok   the methods page explains the join, what the pack carries and what it does not
+ok   the page names the held 2025-26 tests as the reason the 2025-26 report card values wait
+
+ALL SOUTH DAKOTA CHECKS PASS

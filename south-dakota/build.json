@@ -2,8 +2,8 @@
  "state": "SD",
  "name": "South Dakota",
  "folder": "south-dakota",
- "built": "2026-12-10",
- "seconds": 44,
+ "built": "2026-12-12",
+ "seconds": 56,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 5,
@@ -69,9 +69,9 @@
   },
   "ledger": "school-start-dates-2026-11-23.csv"
  },
- "extras_module": null,
+ "extras_module": "sd_core_extras",
  "verified": true,
- "dashboard_bytes": 1013231,
+ "dashboard_bytes": 1052157,
  "latest_results": {
   "year": 2025,
   "label": "2024-25",
@@ -198,6 +198,129 @@
     "2023": 401,
     "2024": 408,
     "2025": 438
+   }
+  },
+  "spi_overall": {
+   "label": "School Performance Index, elementary and middle schools: percent of the possible points earned (South Dakota report card)",
+   "kind": "pack",
+   "family": "academic",
+   "years": {
+    "2025": 438
+   }
+  },
+  "growth_ela": {
+   "label": "Students meeting the growth standard in ELA, all students (%; keeping up, catching up or very high growth; South Dakota report card)",
+   "kind": "pack",
+   "family": "academic",
+   "years": {
+    "2025": 424
+   }
+  },
+  "growth_ela_lowq": {
+   "label": "Students meeting the growth standard in ELA, the lowest quartile on the prior year's test (%; South Dakota report card)",
+   "kind": "pack",
+   "family": "academic",
+   "years": {
+    "2025": 289
+   }
+  },
+  "growth_math": {
+   "label": "Students meeting the growth standard in mathematics, all students (%; South Dakota report card)",
+   "kind": "pack",
+   "family": "academic",
+   "years": {
+    "2025": 421
+   }
+  },
+  "growth_math_lowq": {
+   "label": "Students meeting the growth standard in mathematics, the lowest quartile on the prior year's test (%; South Dakota report card)",
+   "kind": "pack",
+   "family": "academic",
+   "years": {
+    "2025": 288
+   }
+  },
+  "teacher_inexperienced": {
+   "label": "Teachers with three or fewer years of experience (%; South Dakota report card)",
+   "kind": "pack",
+   "family": "culture",
+   "years": {
+    "2025": 581
+   }
+  },
+  "teacher_provisional": {
+   "label": "Teachers on a provisional or temporary certificate (%; South Dakota report card)",
+   "kind": "pack",
+   "family": "culture",
+   "years": {
+    "2025": 581
+   }
+  },
+  "teacher_out_of_field": {
+   "label": "Teachers out of field (%; South Dakota report card)",
+   "kind": "pack",
+   "family": "culture",
+   "years": {
+    "2025": 581
+   }
+  },
+  "teacher_avg_experience": {
+   "label": "Teachers' average years of experience (South Dakota report card)",
+   "kind": "pack",
+   "family": "culture",
+   "years": {
+    "2025": 581
+   }
+  },
+  "support_status": {
+   "label": "Federal support status (general, targeted or comprehensive support; South Dakota report card)",
+   "kind": "pack",
+   "family": "academic",
+   "years": {
+    "2025": 581
+   }
+  },
+  "ccr_both": {
+   "label": "Graduates ready by both assessment and coursework (%; college and career readiness, South Dakota report card), the class that graduated in the year shown (a card reports the class of the year before: the 2024-25 card's readiness is the class of 2024)",
+   "kind": "pack",
+   "family": "graduation",
+   "years": {
+    "2024": 134,
+    "2025": 132
+   }
+  },
+  "ccr_assessment": {
+   "label": "Graduates meeting the assessment readiness benchmark in both English and mathematics (%; South Dakota report card), the class that graduated in the year shown (the 2024-25 card's readiness is the class of 2024)",
+   "kind": "pack",
+   "family": "graduation",
+   "years": {
+    "2024": 138,
+    "2025": 132
+   }
+  },
+  "ccr_coursework": {
+   "label": "Graduates earning one or more advanced high school graduation endorsements (%; South Dakota report card), the class that graduated in the year shown (the 2024-25 card's readiness is the class of 2024)",
+   "kind": "pack",
+   "family": "graduation",
+   "years": {
+    "2024": 140
+   }
+  },
+  "dropout_rate": {
+   "label": "Dropout rate (%; South Dakota report card), the dropouts of the school year shown (a card reports the year before its own: the 2024-25 card's dropouts are 2023-24's)",
+   "kind": "pack",
+   "family": "graduation",
+   "years": {
+    "2024": 164,
+    "2025": 150
+   }
+  },
+  "hs_completion": {
+   "label": "High school completion: students attaining a diploma or a GED (%; South Dakota report card), the class of the year shown, the card's own year (the 2024-25 card's completion is the class of 2025)",
+   "kind": "pack",
+   "family": "graduation",
+   "years": {
+    "2025": 146
    }
   }
  },
@@ -525,5 +648,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 1
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-12"
 }

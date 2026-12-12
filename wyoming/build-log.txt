@@ -30,6 +30,18 @@ applying the cleaning rules ...
   achievement levels as measures: yes (four levels, numbered from the top; proficiency is the top 2; 100.0% of rows in years and subjects whose levels add up)
   proficiency = levels 3 and 4 on 100.0% of rows
 folding in Wyoming's own measures (wy_core_extras) ...
+  WAEA school performance levels (School Grade_WY)
+    WAEA performance levels: waea_overall_spl_last_three_years_20261112_071837.csv (md5 8a020fc5), 337 schools, 2023-24, 2024-25, 2025-26; 2 byte copies and 1 Excel download checked against it
+    NCES directory: 2,943 Wyoming school-years from the cache (8 CCD files unchanged)
+    336 of 337 schools carry a federal id; 295 of 321 schools on the page reached; Leader in Me 15 of 15; names agree with the directory's on 335 of 336 and DOMO's on 295 of 295; codes the directory does not carry: ['Antelope Creek School (Albany #1, 0101024)']
+    value check: the core's reading and math proficiency by performance level (1 Not Meeting to 4 Exceeding): 2023-24 1: 36.3 (n=42), 2: 47.9 (n=76), 3: 59.5 (n=102), 4: 68.4 (n=34); 2024-25 1: 36.6 (n=38), 2: 49.7 (n=69), 3: 60.1 (n=117), 4: 69.2 (n=31); 2025-26 1: 39.6 (n=35), 2: 50.8 (n=65), 3: 62.4 (n=135), 4: 68.1 (n=31)
+    WDE's published figures against the file: 2023-24: traditional Meeting 118 (39.9%), Meeting or Exceeding 52.4%; alternative Exceeding 8 (42.1%), Meeting or Exceeding 78.9%; WDE {'trad_meets_pct': 53, 'alt_meets_pct': 79}; 2024-25: traditional Meeting 129 (44.2%), Meeting or Exceeding 56.2%; alternative Exceeding 9 (47.4%), Meeting or Exceeding 94.7%; WDE {'alt_meets_pct': 95}; 2025-26: traditional Meeting 147 (50.2%), Meeting or Exceeding 62.5%; alternative Exceeding 11 (61.1%), Meeting or Exceeding 100.0%; WDE {'meeting_count': 147, 'meeting_pct': 50, 'alt_exceeding_count': 11, 'alt_exceeding_pct': 61}
+    small schools without a level (WDE's small-school rule, every year): 2023-24 14 of 310 traditional schools (4.5%); 2024-25 23 of 315 traditional schools (7.3%); 2025-26 26 of 319 traditional schools (8.2%)
+    crossing each way: 2023-24 to 2024-25: 13 without a level both years, 7 newly without (level the year before 2.43 against 2.46 for schools rated both years), 0 newly rated (level None against 2.53), 1 on to the alternative model, 2 new to the report without a level; 2024-25 to 2025-26: 21 without a level both years, 1 newly without (level the year before 3.0 against 2.52 for schools rated both years), 2 newly rated (level 3.5 against 2.62), 0 on to the alternative model, 3 new to the report without a level
+    the ten-point line as written would hold: 2023-24; not applied, since WDE leaves small schools without a level by rule every year (December 3, 2026 lesson)
+    small schools with no level against rated schools (every school in the report), on the year before's proficiency: 2023-24: 14 (1 with a prior year, mean 41.6) against rated 53.1; 2024-25: 22 (0 with a prior year, mean None) against rated 53.4; 2025-26: 25 (0 with a prior year, mean None) against rated 54.9
+  card: 2 Wyoming measures, each group on each year's own membership: waea_meets 2023-24 l 42.86 (n=7), 2023-24 c 53.66 (n=246), 2024-25 l 50.0 (n=10), 2024-25 c 58.26 (n=242), 2025-26 l 57.14 (n=14), 2025-26 c 62.7 (n=252); waea_level 2023-24 l 2.29 (n=7), 2023-24 c 2.51 (n=246), 2024-25 l 2.3 (n=10), 2024-25 c 2.56 (n=242), 2025-26 l 2.5 (n=14), 2025-26 c 2.62 (n=252)
+  per-school WAEA levels for the pack: 816 school-years; WDE codes for 315 schools
   school type from NCES: Title I on 309 schools (141 yes), charter 7, magnet 0, alternative 5; Title I published 2017-2022, carried forward after
   funders: 1 Wyoming schools carry a funding source (1 on the page; Kern 1, 1 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -40,13 +52,13 @@ building matched pairs, inside each band ...
 measures not offered (no school-year carries a value): chronic_absent
 best-performing schools: 3 of 14 counted schools, 48 measures in 8 outcomes
 
-wrote wy_payload.json  (4.9 MB, 9,269 rows) · page kind descriptive (10 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
+wrote wy_payload.json  (5.0 MB, 9,269 rows) · page kind descriptive (10 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
 
 $ python3 build2.py wy_payload.json WY_Dashboard.html WY_Methods.html
-payload 4.9 MB -> 0.41 MB gzip
-WY_Dashboard.html: 857 KB
-WY_Methods.html: 50 KB
+payload 5.0 MB -> 0.42 MB gzip
+WY_Dashboard.html: 869 KB
+WY_Methods.html: 57 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state WY --work /tmp/work2/WY
 
@@ -151,7 +163,8 @@ ok   chart c2 draws an svg or explains why
 ok   the MRA card shows exactly when a trend line can be drawn
 ok   the discipline card shows exactly when the payload carries a discipline trend  [payload has no discipline_ga]
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has no incidents]
-ok   the state extras card shows exactly when the payload carries state measures  [no state files]
+ok   the state extras card shows exactly when the payload carries state measures  [2 state measures]
+ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
 ok   the headline p recomputes offline  [page 0.5412 scipy 0.5412 · window 2022-2025 · LiM n=10 mean +3.79 · comparison n=251 mean +2.29]
 ok   the headline counts schools, not band slices  [page 261 vs offline 261 on 2022-2025]
@@ -196,9 +209,9 @@ ok   the MRA view downloads one row per school, year and measure  [702 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [133,257 bytes]
 ok   the pptx export is named for the state and chart  [WY_Meeting_or_exceeding_the_standard_levels_1_and_2_year_by_year_Wyoming_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [133,245 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [134,285 bytes]
 ok   the docx export is named for the state and chart  [WY_Meeting_or_exceeding_the_standard_levels_1_and_2_year_by_year_Wyoming_schools.docx]
-ok   the research pack downloads with its sections  [13,252 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
+ok   the research pack downloads with its sections  [13,320 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
@@ -236,5 +249,39 @@ ok   a descriptive page says so on the methods page
   HEADLINE (statewide, 2022-2025, no filters): Leader in Me +3.79 pts (n=10) vs comparison +2.29 pts (n=251), p=0.5412 -> not significant
 
 ==========================================================================
-161 of 161 checks pass · 4 skipped
+162 of 162 checks pass · 4 skipped
 ==========================================================================
+
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/wy_core_verify.py --work /tmp/work2/WY
+
+Wyoming's own measures
+--------------------------------------------------------------------------
+ok   the research pack carries Wyoming performance levels  [816 records]
+ok   one CSV download is read and every other CSV download is a byte copy of it  [waea_overall_spl_last_three_years_20261112_071837.csv md5 8a020fc55c82f5893f85361babb8efbc; copies ['waea_overall_spl_last_three_years_20261112_071906.csv', 'waea_overall_spl_last_three_years_20261112_073546.csv']]
+ok   the Excel download carries the same table, no cell different  [{'waea_overall_spl_last_three_years_20261112_073552.xlsx': {'schools': 337, 'cells_that_differ_from_the_csv': 0, 'notes': ['Overall School Performance Rating Report by Year', 'Due to the COVID pandemic, School Performance Ratings were not calculated for the 2019-2020 and 2020-2021 school years.', '(Under Review: Schools with small enrollment counts that do not meet the minimum n for either', 'achievement or growth, even after applying lookbacks, will undergo a small school review.)']}}]
+ok   the report covers 2023-24, 2024-25 and 2025-26 and lists no school twice  [[2024, 2025, 2026], 337 schools]
+ok   the file re-read here has the schools the module read  [337 schools]
+ok   the code join reaches nearly every school in the report  [336 of 337; not in the directory: ['Antelope Creek School (Albany #1, 0101024)']]
+ok   the join reaches nearly every Leader in Me school  [15 of 15]
+ok   the state's school name agrees with the directory's and DOMO's for the same code on nearly every school  [directory 335 of 336, DOMO 295 of 295]
+ok   the core's own proficiency rises with the level in every year (a check the join was not built from)  [2023-24: 1 36.3, 2 47.9, 3 59.5, 4 68.4; 2024-25: 1 36.6, 2 49.7, 3 60.1, 4 69.2; 2025-26: 1 39.6, 2 50.8, 3 62.4, 4 68.1]
+ok   2025-26: the file's 147 traditional schools at Meeting (50%) and 11 alternative schools at Exceeding (61%) are WDE's published counts (the weaker proof)  [{'traditional_rated': 293, 'meeting': 147, 'meeting_pct': 50.2, 'trad_meets_pct': 62.5, 'alternative_rated': 18, 'alt_exceeding': 11, 'alt_exceeding_pct': 61.1, 'alt_meets_pct': 100.0, 'published': {'meeting_count': 147, 'meeting_pct': 50, 'alt_exceeding_count': 11, 'alt_exceeding_pct': 61}}]
+ok   2024-25 and 2023-24: the alternative schools' share Meeting or Exceeding is WDE's published 95% and 79%  [94.7%, 78.9%]
+ok   2023-24: the traditional schools' share Meeting or Exceeding is within a point of WDE's published 53% (the gap is named on the methods page)  [52.4%]
+ok   the schools without a level are WDE's small schools (Under Review, Small School Decision: Approved), and their counts by year recompute from the file  [2023-24 14 of 310; 2024-25 23 of 315; 2025-26 26 of 319]
+ok   the schools crossing each way between each pair of years recompute from the file  [2023-24 to 2024-25: 13 both years, 7 newly without, 0 newly rated; 2024-25 to 2025-26: 21 both years, 1 newly without, 2 newly rated]
+ok   no year's share without a level rises five points or more over the year before, and every year is carried on the card and in the pack (the December 3, 2026 lesson)  [shares [4.5, 7.3, 8.2]; card years [2024, 2025, 2026]]
+ok   the ten-point line as written is still computed and recorded  [2023-24: 14 without a level (1 with a prior year) 41.6 against 53.1; 2024-25: 22 without a level (0 with a prior year) None against 53.4; 2025-26: 25 without a level (0 with a prior year) None against 54.9]
+ok   no Wyoming rating is offered at the top of the page and no row carries one
+ok   every school in the pack carries its WDE code in state_ids  [315 codes]
+ok   every level in the pack is WDE's own, word for word, for every rated school-year the page carries a row for in the years not held, and no other  [816 school-years; 0 off, 0 extra]
+ok   the card carries the share meeting or exceeding expectations and the mean level  [['waea_level', 'waea_meets']]
+ok   card line 'waea_meets' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each  [2024 l 42.86 (n=7); 2024 c 53.66 (n=246); 2025 l 50.0 (n=10); 2025 c 58.26 (n=242); 2026 l 57.14 (n=14); 2026 c 62.7 (n=252)]
+ok   card line 'waea_level' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each  [2024 l 2.29 (n=7); 2024 c 2.51 (n=246); 2025 l 2.3 (n=10); 2025 c 2.56 (n=242); 2026 l 2.5 (n=14); 2026 c 2.62 (n=252)]
+ok   every Leader in Me school-year in the pack is a roster school the payload rows count  [31 pack school-years]
+ok   every pack column carries a label
+ok   the methods page prints the crosswalk's reach
+ok   the methods page names the exclusions, the byte copies, the new tests and why the English learner file is not read
+ok   the sources name the ratings and the English learner file not read
+
+ALL WYOMING CHECKS PASS
