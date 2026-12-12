@@ -3,7 +3,7 @@
  "name": "Mississippi",
  "folder": "mississippi",
  "built": "2026-12-11",
- "seconds": 54,
+ "seconds": 69,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 35,
@@ -64,6 +64,7 @@
   "2024-2025ReportCardData.xlsx",
   "2025-ACT-Junior-Report.xlsx",
   "2026-ACT-Junior-Report.xlsx",
+  "Accountability_MS/",
   "LiM Materials/",
   "LiM roster with start dates_MS.csv",
   "MS Dashboard Build/",
@@ -86,7 +87,7 @@
  },
  "extras_module": "ms_core_extras",
  "verified": true,
- "dashboard_bytes": 1515351,
+ "dashboard_bytes": 1515839,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -346,7 +347,7 @@
     "2020": 761,
     "2022": 766,
     "2023": 755,
-    "2024": 759,
+    "2024": 758,
     "2025": 746
    }
   },

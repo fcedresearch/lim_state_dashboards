@@ -42,6 +42,8 @@ folding in Mississippi's own measures (ms_core_extras) ...
     act 2024-25: 2025-ACT-Junior-Report.xlsx
     act 2025-26: 2026-ACT-Junior-Report.xlsx
     report cards: 6,125 school-years from the cache (7 workbooks unchanged)
+    accountability re-post 2023-24: 2024_accountability_media_file_updated_2026_01.xlsx (Accountability_MS/), 861 schools matched to the workbook, 1 value differ and take the re-post's: Williams-Sullivan Middle School grade_letter C -> *
+    accountability re-post 2024-25: 2025-Accountability-Media-File-updated-2026_01.xlsx (Accountability_MS/), 847 schools matched to the workbook, 4 values differ and take the re-post's: Corinth High School growth_ela 0.9 -> 99.8; Corinth High School growth_math 0.3 -> 12.3; Corinth High School growth_ela_low25 0.8 -> 92.5; Corinth High School growth_math_low25 0.3 -> 5.6; 3 re-post schools are not in the workbook and are not added
   report cards: 967 schools, 6,125 school-years, 2017-18 to 2024-25
   ACT juniors: 914 school-springs for 231 schools (2022-23, 2023-24, 2024-25, 2025-26); 420 district roll-up rows and 21 summary rows set aside; 29 school-spring values matched no report-card school, 0 matched more than one
     ACT value not joined: Capital City Alternative School 2024 (under Jackson Public School District, 2023-2024-ACT-Results-for-Juniors.xlsx)
@@ -93,12 +95,12 @@ building matched pairs, inside each band ...
 best-performing schools: 6 of 38 counted schools, 56 measures in 18 outcomes
 
 wrote ms_payload.json  (15.4 MB, 29,841 rows) · page kind full (35 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
 
 $ python3 build2.py ms_payload.json MS_Dashboard.html MS_Methods.html
 payload 15.4 MB -> 0.89 MB gzip
 MS_Dashboard.html: 1480 KB
-MS_Methods.html: 61 KB
+MS_Methods.html: 62 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state MS --work /tmp/work2/MS
 
@@ -188,7 +190,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.3s]
+ok   load time is workable  [0.6s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -242,7 +244,7 @@ ok   export c1.pptx downloads, opens and carries the chart image  [184,721 bytes
 ok   the pptx export is named for the state and chart  [MS_Percent_meeting_the_standard_year_by_year_Mississippi_schools.pptx]
 ok   export c1.docx downloads, opens and carries the chart image  [187,138 bytes]
 ok   the docx export is named for the state and chart  [MS_Percent_meeting_the_standard_year_by_year_Mississippi_schools.docx]
-ok   the research pack downloads with its sections  [19,235 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [19,236 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [Not enough schools match these filters to compare anything yet. Remove a filter on the left and it will come back.]
 ok   the look-alike box reports both counts or says why not  [Schools like Rankin County School District’s: 5 Leader in Me schools and 218 comparison schools look like Rankin County School District’s 24 schools with result]
@@ -299,6 +301,8 @@ ok   the Leader in Me schools the crosswalk cannot reach are named on the page
 ok   the methods page says how the join works and audits it
 ok   the 2024-25 growth index, experienced-teacher share and letter grade on the page equal the state's workbook for Leader in Me schools  [63 of 63 Leader in Me schools with one state id]
 ok   the 2024-25 chronic-absence column on the rows is the state's own workbook value  [690 of 690 schools]
+ok   every letter grade and growth value on the page for a re-posted year is Mississippi's January 2026 re-post's  [1,505 of 1,505 school-years in [2024, 2025]]
+ok   the methods page names every value the January 2026 re-posts changed  [5 values]
 ok   Math growth (MDE): the latest Leader in Me point recomputes from the state's table and the membership file  [2025: payload 60.32 (n=42) vs offline 60.32 (n=42)]
 ok   Experienced teachers: the latest Leader in Me point recomputes from the state's table and the membership file  [2025: payload 65.97 (n=42) vs offline 65.97 (n=42)]
 ok   Suspensions kept low: the latest Leader in Me point recomputes from the state's table and the membership file  [2024: payload 32.35 (n=34) vs offline 32.35 (n=34)]

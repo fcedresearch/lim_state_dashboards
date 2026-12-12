@@ -18,14 +18,16 @@ reading the core for Florida ...
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
   SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 2, 'Stand Score MIDD': 5, 'Stand Score HIGH': 4, 'Chronic Absence': 7511, 'Grad Rate': 79}; revised since the exports {'Stand Score ELEM': 2098, 'Stand Score MIDD': 1177, 'Stand Score HIGH': 819, 'Chronic Absence': 0, 'Grad Rate': 5}; rows added {'2018': 11, '2019': 13, '2020': 29, '2021': 28, '2022': 45, '2023': 48, '2024': 48, '2025': 53, '2026': 82}
+  SIR26.xlsx: reading School Grades_FL/SIR26.xlsx, the release dated September 3, 2026; not read: SIR26.xlsx (an earlier, undated posting)
+  SchoolGrades26.xlsx: reading School Grades_FL/SchoolGrades26.xlsx, the release dated September 1, 2026; not read: SchoolGrades26.xlsx (an earlier, undated posting)
   crosswalk: FLDOE district and school numbers to the DOMO id (district, then name; SIR and Schools of Excellence widen the state universe)
-    DOMO schools 3,929 · state schools 3,952 · crosswalked 3,670 (district+name 3663, district+loose name 7) · Leader in Me 321 of 327
+    DOMO schools 3,929 · state schools 3,951 · crosswalked 3,670 (district+name 3663, district+loose name 7) · Leader in Me 321 of 327
     independent audit (state average daily membership vs DOMO enrollment, neither used to build the map): 3,549 schools, r = 0.999, median size difference 3.04%, 99.3% within 25%
   SESIR: school rows and state totals from the cache (the files have not changed)
   crosswalk: Gateway Charter School (Lee) shares state id 36-4103 with a Leader in Me school of the same name, so it is left without Florida measures
   crosswalk: 2 entries re-pointed to the id the core folded them into
-  poverty: Florida's economically-disadvantaged share on 3,453 schools (340 Leader in Me), latest year per school {2022: 41, 2024: 21, 2025: 34, 2026: 3357}; against the lunch share r = 0.853 on 3,443 schools, median +23.3 points; high-poverty 58.8% of Leader in Me schools on Florida's measure vs 14.2% on the lunch share
-  poverty: Florida's own measure (Florida economically-disadvantaged share (FLDOE school grades file)) replaces the lunch share on 3,453 schools (340 Leader in Me); 473 keep DOMO's
+  poverty: Florida's economically-disadvantaged share on 3,452 schools (340 Leader in Me), latest year per school {2022: 41, 2024: 21, 2025: 35, 2026: 3355}; against the lunch share r = 0.853 on 3,442 schools, median +23.3 points; high-poverty 58.8% of Leader in Me schools on Florida's measure vs 14.2% on the lunch share
+  poverty: Florida's own measure (Florida economically-disadvantaged share (FLDOE school grades file)) replaces the lunch share on 3,452 schools (340 Leader in Me); 474 keep DOMO's
   exits: 295 of 354 roster schools carry an expiration date; 126 past it by more than 30 days (exited), 1 inside the grace window, 168 in the future, 59 undated (48 with a start date)
   3,926 schools · 76 districts
 applying the cleaning rules ...
@@ -40,13 +42,13 @@ applying the cleaning rules ...
   proficiency = levels 3 and 4 on 8.3% of rows
 folding in Florida's own measures (fl_core_extras) ...
   crosswalk reach: 348 of 354 Leader in Me schools, 3,318 of 3,572 comparison schools; not reached: Innovation Preparatory Academy Of Naples (Collier); Jackson Alternative School (Jackson); Mater Gardens Academy Middle School (Miami-Dade); Renaissance Charter School At Palms West (Palm Beach); Rise Academy (Palm Beach); Somerset Oaks Leadership And Innovation (Miami-Dade)
-  report cards: 3,596 schools, years [2022, 2024, 2025, 2026] (2022-23 excluded by name) · attendance 4,136 · federal graduation 1,106 · Schools of Excellence 2022: 697 of 3,368 graded, 2024: 774 of 3,450 graded, 2025: 744 of 3,452 graded
+  report cards: 3,593 schools, years [2022, 2024, 2025, 2026] (2022-23 excluded by name) · attendance 4,136 · federal graduation 1,106 · Schools of Excellence 2022: 697 of 3,368 graded, 2024: 774 of 3,450 graded, 2025: 744 of 3,452 graded
   SESIR: 20,740 school-years, schools by year {2021: 2853, 2022: 4449, 2023: 4490, 2024: 4488, 2025: 4460}; school rows against the state's own totals: worst difference 0 incidents across 5 years
   card: 14 Florida measures, each group on each year's own membership
   incidents: 8 statewide points, 261 district-year rows
   2024-25 chronic absence from Florida's Survey 5 file: 3,604 schools joined (3,590 on the page); against DOMO's 2023-24 value r = 0.9 on 3,409 schools (means 29.3 and 31.4); the 21-days column r = 0.864, mean 17.8, so it is a different measure and is not used
   core measures filled from Florida's own file where DOMO had none: chronic_absent 4 rows (filled here rather than through fill_measures; see FILL_VIA_HOOK)
-  per-school report-card records for the pack: 17,620
+  per-school report-card records for the pack: 17,618
   school type from NCES: Title I on 3,767 schools (1,996 yes), charter 811, magnet 569, alternative 220; Title I published 2017-2022, carried forward after
   funders: 170 Florida schools carry a funding source (168 on the page; Kern 61, 61 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -57,11 +59,11 @@ building matched pairs, inside each band ...
 best-performing schools: 38 of 185 counted schools, 58 measures in 19 outcomes
 
 wrote fl_payload.json  (67.3 MB, 135,394 rows) · page kind full (180 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
 
 $ python3 build2.py fl_payload.json FL_Dashboard.html FL_Methods.html
 payload 67.3 MB -> 3.32 MB gzip
-FL_Dashboard.html: 4648 KB
+FL_Dashboard.html: 4650 KB
 FL_Methods.html: 60 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state FL --work /tmp/work2/FL
@@ -152,7 +154,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.0s]
+ok   load time is workable  [1.3s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -206,7 +208,7 @@ ok   export c1.pptx downloads, opens and carries the chart image  [190,304 bytes
 ok   the pptx export is named for the state and chart  [FL_Percent_meeting_the_standard_year_by_year_Florida_schools.pptx]
 ok   export c1.docx downloads, opens and carries the chart image  [192,185 bytes]
 ok   the docx export is named for the state and chart  [FL_Percent_meeting_the_standard_year_by_year_Florida_schools.docx]
-ok   the research pack downloads with its sections  [100,708 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [100,722 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [13 vs 13]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Florida schools like Pasco’s, between 2022-23 and 2025-26, Leader in Me schools rose 7.7% on Percent meeting the stan]
 ok   the look-alike box reports both counts or says why not  [Schools like Pasco’s: 59 Leader in Me schools and 855 comparison schools look like Pasco’s 100 schools with results in these years (each matched at its first ye]
@@ -264,6 +266,9 @@ ok   the resolved crosswalk attaches each DOMO id to one state id and each state
 ok   a state id claimed by two DOMO schools, if any, was resolved rather than joined twice  [3 shared ids in the raw map; set aside: ['Gateway Charter School (Lee)']]
 ok   every Leader in Me school the crosswalk cannot reach is named on the methods page  [6 unreached, 6 named]
 ok   the crosswalk reach is printed on the methods page
+ok   each Florida school-grades and improvement-rating file is read from the newest release on disk  [SIR26.xlsx: School Grades_FL/SIR26.xlsx; SchoolGrades26.xlsx: School Grades_FL/SchoolGrades26.xlsx]
+ok   the methods page names the release the 2025-26 school grades are read from  [as of September 1, 2026]
+ok   the 2025-26 letter grade on the page is the newest release's at every page school the crosswalk reaches  [3,346 schools compared, 0 differ]
 ok   every school-year on a card's Leader in Me line is one the page counts as Leader in Me  [0 disagreements across 896 school-years with rows]
 ok   every school-year on a card's comparison line is one the page counts as comparison  [0 disagreements]
 ok   a school-year on a card without test rows is a roster school the rules count, or a comparison school  [13 counted Leader in Me school-years without test rows]
@@ -271,7 +276,7 @@ ok   a roster school with no start date sits on no card, on either line  [11 und
 ok   no school-year after a dated exit sits on any card, on either line  [0 school-years across 126 exited schools]
 ok   an exited school keeps its true Leader in Me years on the cards  [101 exited schools with counted years on a card]
 ok   reading learning gains 2026, lim: the card's mean and count recompute from the state's file  [file 63.31 (n=178) vs card 63.31 (n=178)]
-ok   reading learning gains 2026, comparison: the card's mean and count recompute from the state's file  [file 62.00 (n=3014) vs card 62.0 (n=3014)]
+ok   reading learning gains 2026, comparison: the card's mean and count recompute from the state's file  [file 61.95 (n=3034) vs card 61.95 (n=3034)]
 ok   the school-grade means are unweighted means of schools, three or more a side
 ok   2022-23 school grades are excluded by name, not silently  [years on the card: [2022, 2024, 2025, 2026]]
 ok   the 2022-23 Schools of Excellence list is left out with the 2022-23 grades  [years [2022, 2024, 2025]]
@@ -292,9 +297,9 @@ ok   2023-24 chronic absence is still DOMO's own value (nothing overwritten)  [3
 ok   the state's absent-10%-or-more share is DOMO's measure (r >= 0.85 with 2023-24), and the 21-days column is not used  [r=0.9 on 3409 schools; means 29.3 vs 17.8 (21 days)]
 ok   the chronic absence measure and a methods note say where 2024-25 comes from
 ok   the 2024-25 fill is one of the cleaning rules
-ok   the research pack's per-school Florida values are keyed to schools on the page  [17,620 records]
+ok   the research pack's per-school Florida values are keyed to schools on the page  [17,618 records]
 ok   extras_school is one record per school-year
-ok   per-school records carry the incident rate, the letter grade and the learning gains  [14,244 incident rates, 13,414 letters]
+ok   per-school records carry the incident rate, the letter grade and the learning gains  [14,244 incident rates, 13,412 letters]
 ok   look-alike mode names the SESIR rate as its behavior measure, and the records carry it
 ok   every per-school key has a label for the school list  [unlabelled: []]
 ok   the state school code is in the payload for the pack
@@ -316,7 +321,7 @@ ok   the fourteen Florida measures are on the card  [attendance, bully_per1k, cc
 ok   every card's unfavorable gap travels with the poverty context line
 ok   the methods page owns the Title I-source limitation
 ok   the payload names Florida's own measure as the poverty source  [Florida economically-disadvantaged share (FLDOE school grades file)]
-ok   the rows' poverty share is the state's latest published value for every school the file reaches, to the tenth  [3,439 schools]
+ok   the rows' poverty share is the state's latest published value for every school the file reaches, to the tenth  [3,438 schools]
 ok   the poverty share covers nearly every Leader in Me school  [340 of 354]
 ok   the poverty source switch changes the picture materially (high-poverty Leader in Me share)  [58% on Florida's measure vs 14% on the lunch share]
 ok   the core's methods note on the state's own poverty measure carries the coverage and the audit
