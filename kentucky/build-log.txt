@@ -55,10 +55,14 @@ folding in Kentucky's own measures (ky_core_extras) ...
     survey_items (2023, 'MS'): quality_of_school_climate_and_safety_survey_middle_school_2023_school-level.csv
     survey_items (2024, 'ALL'): KYRC24_ACCT_Survey_Results_school-level.csv
     survey_items (2025, 'ALL'): KYRC25_ACCT_Survey_Results_school-level.csv
+    survey_items (2026, 'ES'): Quality_of_School_Climate_and_Safety_Survey_Elementary_School_2026.CSV
+    survey_items (2026, 'HS'): Quality_of_School_Climate_and_Safety_Survey_High_School_2026.CSV
+    survey_items (2026, 'MS'): Quality_of_School_Climate_and_Safety_Survey_Middle_School_2026.CSV
     survey_index 2022: quality_of_school_climate_and_safety_survey_index_scores_2022.csv
     survey_index 2023: quality_of_school_climate_and_safety_survey_index_scores_2023.csv
     survey_index 2024: KYRC24_ACCT_Index_Scores.csv
     survey_index 2025: KYRC25_ACCT_Index_Scores.csv
+    survey_index 2026: Quality_of_School_Climate_and_Safety_Survey_Index_Scores_2026.CSV
     discipline 2015: LEARNING_ENVIRONMENT_SAFETY_14-15.xlsx
     discipline 2016: LEARNING_ENVIRONMENT_SAFETY_15-16.xlsx
     discipline 2017: LEARNING_ENVIRONMENT_SAFETY_16-17.xlsx
@@ -81,12 +85,14 @@ folding in Kentucky's own measures (ky_core_extras) ...
     profile 2023: accountability_profile_2023.csv
     profile 2024: KYRC24_ACCT_Profile.csv
     profile 2025: KYRC25_ACCT_Profile.csv
+    profile 2026: Accountable_Profile_2026.CSV
     readiness 2018: TRANSITION_READINESS_ACCOUNTABILITY_17-18.xlsx
     readiness 2019: TRANSITION_READINESS_ACCOUNTABILITY_18-19.xlsx
     readiness 2022: postsecondary_readiness_2022.csv
     readiness 2023: postsecondary_readiness_2023.csv
     readiness 2024: KYRC24_ACCT_Postsecondary_Readiness.csv
     readiness 2025: KYRC25_ACCT_Postsecondary_Readiness.csv
+    readiness 2026: Postsecondary_Readiness_2026.CSV
     ccr_old 2015: ACCOUNTABILITY_CCR_HIGHSCHOOL_14-15.xlsx
     ccr_old 2016: ACCOUNTABILITY_CCR_HIGHSCHOOL_15-16.xlsx
     ccr_old 2017: ACCOUNTABILITY_CCR_HIGHSCHOOL_16-17.xlsx
@@ -97,6 +103,8 @@ folding in Kentucky's own measures (ky_core_extras) ...
     instate 2023: transition_in_state_postsecondary_education_2023.csv
     instate 2024: KYRC24_ADLF_Transition_to_In_State_Postsecondary_Education.csv
     instate 2025: KYRC25_ADLF_Transition_to_In_State_Postsecondary_Education.csv
+    survey_questions 2026: Quality_of_School_Climate_and_Safety_Survey_Questions_2026.CSV
+    grad_kde 2026: Graduation_Rate_2026.CSV
     profile_oaa 2025: Accountable_Profile_2025.CSV
     crdc 2024: KYRC24_OVW_Student_Suspensions.csv
     crdc 2025: KYRC25_OVW_Student_Suspensions.csv
@@ -172,28 +180,36 @@ folding in Kentucky's own measures (ky_core_extras) ...
     set aside: transition_to_adult_life_2021.csv: graduate-outcome survey, graduate counts or career readiness indicators, not carried
     set aside: transition_to_adult_life_2022.csv: graduate-outcome survey, graduate counts or career readiness indicators, not carried
     set aside: transition_to_adult_life_2023.csv: graduate-outcome survey, graduate counts or career readiness indicators, not carried
+    set aside: ACCT_CSI_TSI_ATSI_2026.xlsx (KY_2026_All_Datasets_Archive.zip, 2025-26): the list of CSI, TSI and ATSI schools: school by school and level by level the same classifications as the profile's federal classification column, which the pack carries; the list adds the Title I flag and the years identified, not carried
+    set aside: Accountable_Assessment_Performance_2026.CSV (KY_2026_All_Datasets_Archive.zip, 2025-26): the same Kentucky Summative Assessment results summarized by school level for accountable students, with the content index; the page reads the results by grade (Assessment_Performance_by_Grade), and the content index feeds the profile's reading and mathematics status, which the pack carries
+    set aside: Accountable_Summary_2026.CSV (KY_2026_All_Datasets_Archive.zip, 2025-26): the by-demographic summary; the profile carries the all-students figures
+    set aside: Assessment_Performance_by_Grade_2026.CSV (KY_2026_All_Datasets_Archive.zip, 2025-26): the test results by grade, read by Build/prep_2026/ky_2026.py into ky_2026_subjects.csv (the page's test rows for the year), not read again here
+    set aside: College Admissions Exam_2026.CSV (KY_2026_All_Datasets_Archive.zip, 2025-26): SAT results for juniors in spring 2026, the one year Kentucky gave the SAT in place of the ACT: the header names three of its four score columns as ACT scores while they hold SAT section and total scores, and the fourth matches neither scale, so no label can be taken from the state's own definition, and no year before or after is on the same test
+    set aside: English_Language_Proficiency_2026.CSV (KY_2026_All_Datasets_Archive.zip, 2025-26): the English learner progress value table (the shares of English learners at 0, 60 or 80, 100 and 140): four shares and no single rate, suppressed for a third of school-levels; the indicator built from it is the profile's English learners progress status, which this page has not carried in any year
+    set aside: English_Learners_Attainment_2026.CSV (KY_2026_All_Datasets_Archive.zip, 2025-26): English learner attainment by grade and school: the masking selects low scorers (the masked schools with twenty or more English learners tested sit about 23 points lower on the profile's English learners progress status than the unmasked), so it is not carried
+    set aside: Kindergarten_Screen_2026.CSV (KY_2026_All_Datasets_Archive.zip, 2025-26): the kindergarten readiness screen, given in the first weeks of kindergarten: it describes the children who arrive, before the school has taught them, so it is not a school outcome of any kind the pages carry
     set aside: 42 career and technical education files (pathways, participation, Perkins), not carried
     NCES directory: 1,679 federal-to-state id pairs from the cache (8 CCD files unchanged)
-    survey items: 160,610 school-level-item rows for 5 survey years from the cache (extracts unchanged)
+    survey items: 194,117 school-level-item rows for 6 survey years from the cache (extracts unchanged)
     HSFR: the High School Summary sheet (95,950 rows) from the cache (workbook unchanged)
-  survey: items for 2021, 2022, 2023, 2024, 2025 (5,786 school-level-years); the indexes for 2022, 2023, 2024, 2025 (4,499 school-years); card items in every drawn year: svy_caring 2021-2025 (5 yrs, ES/HS/MS); svy_adults_care 2021-2025 (5 yrs, ES/HS/MS); svy_safe_classes 2021-2025 (5 yrs, ES/HS/MS); svy_adult_listens 2021-2025 (5 yrs, ES/HS/MS)
-  attendance rate for 2015, 2016, 2017, 2018, 2019, 2023, 2024, 2025; discipline for 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025; accountability profile for 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025; readiness for 2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025; college-going for the classes of 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024
+  survey: items for 2021, 2022, 2023, 2024, 2025, 2026 (7,027 school-level-years); the indexes for 2022, 2023, 2024, 2025, 2026 (5,620 school-years); card items in every drawn year: svy_caring 2021-2026 (6 yrs, ES/HS/MS); svy_adults_care 2021-2026 (6 yrs, ES/HS/MS); svy_safe_classes 2021-2026 (6 yrs, ES/HS/MS); svy_adult_listens 2021-2026 (6 yrs, ES/HS/MS)
+  attendance rate for 2015, 2016, 2017, 2018, 2019, 2023, 2024, 2025; discipline for 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025; accountability profile for 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026; readiness for 2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026; college-going for the classes of 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024
   crosswalk: NCES's state school code for each federal id, confirmed by the state files' own NCES columns and audited against their names
     1,311 of 1,311 schools carry a state school code; Leader in Me 272 of 272, comparison 1,039 of 1,039; 1,311 appear in at least one Kentucky file
     pairs by source {'NCES and the state files': 1299, 'the state files only': 12, 'NCES only': 0}; the two sources disagree on 4 codes (renumbered schools, both ids kept with their years); 0 codes sit on two page schools; 0 schools carry more than one code
     names: the state files' own school name agrees with DOMO's on 1,310 of 1,311 crosswalked schools
-  value check of the join (files the map was not built from): the state's attendance rate against DOMO's chronic absence on 3,295 school-years (2022-23, 2023-24, 2024-25), Spearman -0.981 (mean DOMO chronic absence by attendance quarter {'lowest attendance quarter': 46.8, 'second': 30.4, 'third': 21.6, 'highest attendance quarter': 13.2}); the state's graduation indicator against DOMO's graduation rate on 450, Spearman 0.87, equal within 0.15 on 12.0% (so DOMO's rate is another measure and is not filled)
+  value check of the join (files the map was not built from): the state's attendance rate against DOMO's chronic absence on 3,295 school-years (2022-23, 2023-24, 2024-25), Spearman -0.981 (mean DOMO chronic absence by attendance quarter {'lowest attendance quarter': 46.8, 'second': 30.4, 'third': 21.6, 'highest attendance quarter': 13.2}); the state's graduation indicator against DOMO's graduation rate on 671, Spearman 0.868, equal within 0.15 on 13.4% (so DOMO's rate is another measure and is not filled)
   suspension denominator: events per 100 of DOMO's enrollment against events per 100 of the state's ADA on 5,305 school-years, Spearman 0.995; median ADA-to-DOMO ratio 0.923; 543 school-years at programs DOMO records under 50 students carry no rate
-  rows gain: climate_index on 4,789 school-year-bands (189 Leader in Me schools ever), safety_index on 4,789 school-year-bands (189 Leader in Me schools ever), attend_rate on 11,203 school-year-bands (218 Leader in Me schools ever), oss_per100 on 12,059 school-year-bands (215 Leader in Me schools ever), acct_overall on 3,589 school-year-bands (180 Leader in Me schools ever), grad_rate_ky on 1,365 school-year-bands (27 Leader in Me schools ever), postsec_ready on 1,362 school-year-bands (27 Leader in Me schools ever), college_going on 1,801 school-year-bands (22 Leader in Me schools ever); 0 school-years had no band to sit in
+  rows gain: climate_index on 5,976 school-year-bands (209 Leader in Me schools ever), safety_index on 5,976 school-year-bands (209 Leader in Me schools ever), attend_rate on 11,203 school-year-bands (218 Leader in Me schools ever), oss_per100 on 12,059 school-year-bands (215 Leader in Me schools ever), acct_overall on 4,776 school-year-bands (200 Leader in Me schools ever), grad_rate_ky on 1,592 school-year-bands (34 Leader in Me schools ever), postsec_ready on 1,589 school-year-bands (34 Leader in Me schools ever), college_going on 1,801 school-year-bands (22 Leader in Me schools ever); 0 school-years had no band to sit in
   card: 12 Kentucky measures, each group on each year's own membership
-    survey card line climate_index: 4 Leader in Me points, latest 2025 n=158 (75.99)
-    survey card line safety_index: 4 Leader in Me points, latest 2025 n=158 (70.5)
-    survey card line svy_caring: 4 Leader in Me points, latest 2025 n=136 (92.62)
-    survey card line svy_adults_care: 4 Leader in Me points, latest 2025 n=128 (93.16)
-    survey card line svy_safe_classes: 4 Leader in Me points, latest 2025 n=152 (89.66)
-    survey card line svy_adult_listens: 4 Leader in Me points, latest 2025 n=148 (93.1)
-  per-school Kentucky records for the pack: 11,072 (47 columns, 16 of them survey items)
-  Kentucky's measures on 12,806 school-year-bands: 12,145 joined to existing rows, 661 school-year-bands added with no test rows of their own
+    survey card line climate_index: 5 Leader in Me points, latest 2026 n=162 (76.36)
+    survey card line safety_index: 5 Leader in Me points, latest 2026 n=162 (71.02)
+    survey card line svy_caring: 5 Leader in Me points, latest 2026 n=143 (93.28)
+    survey card line svy_adults_care: 5 Leader in Me points, latest 2026 n=136 (94.04)
+    survey card line svy_safe_classes: 5 Leader in Me points, latest 2026 n=154 (90.87)
+    survey card line svy_adult_listens: 5 Leader in Me points, latest 2026 n=154 (93.89)
+  per-school Kentucky records for the pack: 12,178 (48 columns, 16 of them survey items)
+  Kentucky's measures on 13,993 school-year-bands: 13,330 joined to existing rows, 663 school-year-bands added with no test rows of their own
   school type from NCES: Title I on 1,277 schools (906 yes), charter 0, magnet 71, alternative 127; Title I published 2017-2022, carried forward after
   funders: 173 Kentucky schools carry a funding source (173 on the page; Kern 77, 77 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -201,15 +217,15 @@ building matched pairs, inside each band ...
   MRA: 213 surveys · 98 schools · 808 sentinel values · 10 shells
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 161, 'comp_n': 874, 'lim_change': 5.02, 'comp_change': 5.05, 'p': 0.972} · without the 37 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 128, 'comp_n': 874, 'lim_change': 5.13, 'comp_change': 5.05, 'p': 0.914}
   roster: 158 counted, 83 exited, 30 not counted yet, 1 not counted
-best-performing schools: 26 of 170 counted schools, 75 measures in 21 outcomes
+best-performing schools: 28 of 170 counted schools, 75 measures in 21 outcomes
 
-wrote ky_payload.json  (39.3 MB, 59,088 rows) · page kind full (161 Leader in Me schools on the headline)
+wrote ky_payload.json  (40.3 MB, 59,090 rows) · page kind full (161 Leader in Me schools on the headline)
 build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
 
 $ python3 build2.py ky_payload.json KY_Dashboard.html KY_Methods.html
-payload 39.3 MB -> 3.07 MB gzip
-KY_Dashboard.html: 4326 KB
-KY_Methods.html: 75 KB
+payload 40.3 MB -> 3.15 MB gzip
+KY_Dashboard.html: 4429 KB
+KY_Methods.html: 79 KB
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state KY --work /tmp/work2/KY
 
@@ -305,7 +321,7 @@ ok   movers are built on ten or more schools each
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.0s]
+ok   load time is workable  [0.6s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -368,9 +384,9 @@ ok   the MRA view downloads one row per school, year and measure  [6,231 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [181,918 bytes]
 ok   the pptx export is named for the state and chart  [KY_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Kentucky_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [185,226 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [185,762 bytes]
 ok   the docx export is named for the state and chart  [KY_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Kentucky_schools.docx]
-ok   the research pack downloads with its sections  [113,843 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [117,998 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [19 vs 19]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Kentucky schools like Kenton County’s, between 2021-22 and 2025-26, Leader in Me schools rose 5.8% on Meeting or exce]
 ok   the look-alike box reports both counts or says why not  [Schools like Kenton County’s: 15 Leader in Me schools and 64 comparison schools look like Kenton County’s 17 schools with results in these years (each matched a]
@@ -432,8 +448,8 @@ ok   the join note on the card carries the reach and names the defective 2024-25
 ok   the 2024-25 index file's NCES column is the district id padded with zeros for most schools, and is not used  [{"nces_column": "NCES ID", "twelve_digit": 33561, "district_id_padded": 32643, "distinct": 200, "defective": true}]
 ok   the 2023-24 index file's NCES column is sound, and is used  [{"nces_column": "NCES ID", "twelve_digit": 33588, "district_id_padded": 0, "distinct": 1124, "defective": false}]
 ok   the defective NCES columns are counted on the cleaning audit and named in the methods  [6 files]
-ok   survey index file (re-read from the csv) 2024-25: the pack's climate_index is the state file's own value through the crosswalk  [1109 of 1109 agree, 229 Leader in Me schools among them (need 800)]
-ok   survey index 2024-25: the rows carry the level's own index on its band (elementary on primary, middle and high on secondary)  [1139 of 1139]
+ok   survey index file (re-read from the csv) 2025-26: the pack's climate_index is the state file's own value through the crosswalk  [1105 of 1105 agree, 229 Leader in Me schools among them (need 800)]
+ok   survey index 2025-26: the rows carry the level's own index on its band (elementary on primary, middle and high on secondary)  [1118 of 1118]
 ok   survey item extract (re-read from the csv), the caring-place item 2024-25: the pack's svy_caring is the state file's own value through the crosswalk  [920 of 920 agree, 193 Leader in Me schools among them (need 800)]
 ok   survey items 2024-25: a school suppressed on the item at every level carries no value in the pack  [259 suppressed cells in the file, 196 schools suppressed at every level]
 ok   attendance 2024-25: the pack's attend_rate is the state file's own value through the crosswalk  [1196 of 1196 agree, 237 Leader in Me schools among them (need 900)]
@@ -447,86 +463,147 @@ ok   discipline 2024-25: a suppressed count carries no suspension rate in the pa
 ok   the suspension rate is events per 100 of DOMO's enrollment, exactly, on every pack record  [10,099 records]
 ok   no school DOMO records under 50 students carries a suspension rate  [439 such school-years carry events only]
 ok   DOMO's enrollment and the state's own ADA rank the schools' suspension rates alike (the denominator check)  [Spearman 0.995 on 5,305 school-years]
-ok   accountability profile, the overall combined indicator rate 2024-25: the pack's acct_overall is the state file's own value through the crosswalk  [1109 of 1109 agree, 229 Leader in Me schools among them (need 900)]
-ok   accountability profile, the graduation rate indicator 2024-25: the pack's grad_rate_ky is the state file's own value through the crosswalk  [227 of 227 agree, 34 Leader in Me schools among them (need 150)]
-ok   accountability profile (re-read from the csv) 2024-25: the pack's acct_overall is the state file's own value through the crosswalk  [1109 of 1109 agree, 229 Leader in Me schools among them (need 900)]
-ok   the OAA copy of the latest profile agrees with the report card file (a second copy of the same figures)  [{"pairs": 1263, "within_0_05": 100.0}]
-ok   postsecondary readiness 2024-25: the pack's postsec_ready is the state file's own value through the crosswalk  [227 of 227 agree, 34 Leader in Me schools among them (need 150)]
+ok   accountability profile, the overall combined indicator rate 2025-26: the pack's acct_overall is the state file's own value through the crosswalk  [1105 of 1105 agree, 229 Leader in Me schools among them (need 900)]
+ok   accountability profile, the graduation rate indicator 2025-26: the pack's grad_rate_ky is the state file's own value through the crosswalk  [227 of 227 agree, 34 Leader in Me schools among them (need 150)]
+ok   accountability profile (re-read from the csv) 2025-26: the pack's acct_overall is the state file's own value through the crosswalk  [1105 of 1105 agree, 229 Leader in Me schools among them (need 900)]
+ok   the OAA copy of a profile agrees with the report card file on every figure the pack carries (a second copy of the same figures)  [2025: {"pairs": 1263, "within_0_05": 100.0, "by_figure": {"acct_rating": {"pairs": 1263, "within_0_05": 100.0}, "grad_rate_ky": {"pairs": 228, "within_0_05": 100.0}, "qscs_status": {"pairs": 1263, "within_0_05": 100.0}, "rm_status": {"pairs": 1263, "within_0_05": 100.0}}}]
+ok   postsecondary readiness 2025-26: the pack's postsec_ready is the state file's own value through the crosswalk  [227 of 227 agree, 34 Leader in Me schools among them (need 150)]
 ok   transition readiness 2018-19: the pack's postsec_ready is the state file's own value through the crosswalk  [227 of 227 agree, 33 Leader in Me schools among them (need 150)]
 ok   KYSTATS college-going, the feedback report's class of 2023 2022-23: the pack's college_going is the state file's own value through the crosswalk  [225 of 225 agree, 33 Leader in Me schools among them (need 150)]
 ok   KYSTATS college-going, the July 2026 file's class of 2024 2023-24: the pack's college_going is the state file's own value through the crosswalk  [227 of 227 agree, 34 Leader in Me schools among them (need 150)]
 ok   the feedback report's any-college and in-state rates are the same number (so the page says in-state)  [checked on 2970 rows of the College Year 1 sheet]
-ok   the pack carries the feedback report's graduation rate under a five-year name only  [1588 five-year values in the pack]
+ok   the pack carries the feedback report's graduation rate under a five-year name only  [1904 five-year values in the pack]
 ok   KYSTATS five-year graduation rate printed in the class-of-2023 report, on the class of 2022's year 2021-22: the pack's grad_rate_5yr is the state file's own value through the crosswalk  [227 of 227 agree, 34 Leader in Me schools among them (need 150)]
 ok   KYSTATS five-year graduation rate printed in the class-of-2024 report, on the class of 2023's year 2022-23: the pack's grad_rate_5yr is the state file's own value through the crosswalk  [227 of 227 agree, 34 Leader in Me schools among them (need 150)]
-ok   KDE's graduation indicator rebuilds as the mean of DOMO's rate and the pack's five-year rate of the class before (so the five-year rate sits on its class's year)  [class before: 205 of 226 within 0.25; two classes before: 87 of 450]
-ok   the five-year rate's label names it and its year, the page no longer calls DOMO's rate neither figure, and the correction is dated  [Five-year cohort graduation rate (KDE's, as KYSTATS's feedback report prints it beside the]
-ok   School climate index (students, 0-100): the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 75.99 (n=158) vs offline 75.99 (n=158)]
-ok   School safety index (students, 0-100): the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 70.5 (n=158) vs offline 70.5 (n=158)]
-ok   Students who say their school is a caring place: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 92.62 (n=136) vs offline 92.62 (n=136)]
+ok   KDE's graduation indicator rebuilds as the mean of DOMO's rate and the pack's five-year rate of the class before (so the five-year rate sits on its class's year)  [class before: 426 of 447 within 0.25; two classes before: 87 of 450]
+ok   the five-year rate's label names it and its year, the page no longer calls DOMO's rate neither figure, and the correction is dated  [Five-year cohort graduation rate (KDE's: as KYSTATS's feedback report prints it beside the]
+ok   School climate index (students, 0-100): the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 76.36 (n=162) vs offline 76.36 (n=162)]
+ok   School safety index (students, 0-100): the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 71.02 (n=162) vs offline 71.02 (n=162)]
+ok   Students who say their school is a caring place: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 93.28 (n=143) vs offline 93.28 (n=143)]
 ok   Attendance rate: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 93.47 (n=165) vs offline 93.47 (n=165)]
 ok   Out-of-school suspension events per 100 students: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 7.94 (n=158) vs offline 7.94 (n=158)]
-ok   Overall accountability score: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 64.62 (n=158) vs offline 64.62 (n=158)]
-ok   Graduation rate indicator (4- and 5-year): the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 96.3 (n=24) vs offline 96.3 (n=24)]
-ok   Graduates postsecondary ready: the latest Leader in Me point recomputes from the long table and the membership file  [2025: payload 90.19 (n=24) vs offline 90.19 (n=24)]
+ok   Overall accountability score: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 63.72 (n=162) vs offline 63.72 (n=162)]
+ok   Graduation rate indicator (4- and 5-year): the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 96.62 (n=28) vs offline 96.62 (n=28)]
+ok   Graduates postsecondary ready: the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 91.37 (n=28) vs offline 91.37 (n=28)]
 ok   In-state college-going rate: the latest Leader in Me point recomputes from the long table and the membership file  [2024: payload 52.59 (n=21) vs offline 52.59 (n=21)]
-ok   the closure years are on no Kentucky card  [[2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]]
-ok   climate_index sits in no closure year on the rows  [[2022, 2023, 2024, 2025]]
-ok   safety_index sits in no closure year on the rows  [[2022, 2023, 2024, 2025]]
+ok   the closure years are on no Kentucky card  [[2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]]
+ok   climate_index sits in no closure year on the rows  [[2022, 2023, 2024, 2025, 2026]]
+ok   safety_index sits in no closure year on the rows  [[2022, 2023, 2024, 2025, 2026]]
 ok   attend_rate sits in no closure year on the rows  [[2015, 2016, 2017, 2018, 2019, 2023, 2024, 2025]]
 ok   oss_per100 sits in no closure year on the rows  [[2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]]
-ok   acct_overall sits in no closure year on the rows  [[2023, 2024, 2025]]
-ok   grad_rate_ky sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025]]
-ok   postsec_ready sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025]]
+ok   acct_overall sits in no closure year on the rows  [[2023, 2024, 2025, 2026]]
+ok   grad_rate_ky sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025, 2026]]
+ok   postsec_ready sits in no closure year on the rows  [[2018, 2019, 2022, 2023, 2024, 2025, 2026]]
 ok   college_going sits in no closure year on the rows  [[2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024]]
 ok   the pack carries no closure year
-ok   the 2020-21 survey (an NTI-era instrument) is drawn on no card line and carries no pack value  [item years [2021, 2022, 2023, 2024, 2025]]
-ok   the 2021-22 overall accountability rate (status alone) carries no value on the card, the rows or the pack  [card years [2023, 2024, 2025]]
+ok   the 2020-21 survey (an NTI-era instrument) is drawn on no card line and carries no pack value  [item years [2021, 2022, 2023, 2024, 2025, 2026]]
+ok   the 2021-22 overall accountability rate (status alone) carries no value on the card, the rows or the pack  [card years [2023, 2024, 2025, 2026]]
 ok   the 2014-15 to 2016-17 college and career readiness rate sits in the pack under its own name and not in the readiness series  [684 CCR values]
 ok   the civil-rights suspension files (a 2020-21 collection re-printed twice) are excluded by name and counted
 ok   the two civil-rights files carry the same collection year and the same counts (only the co-op label differs)  [collected ['20202021']; 14,960 rows each]
-ok   DOMO's graduation rate is not filled from the state's indicator (another measure)  [agree within 0.15 on 12.0% of 450 school-years]
+ok   DOMO's graduation rate is not filled from the state's indicator (another measure)  [agree within 0.15 on 13.4% of 671 school-years]
 ok   every exclusion is counted on the cleaning audit
-ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 10,705 school-years]
-ok   no Leader in Me card member is a school-year the core dropped  [1,107 Leader in Me school-years on the cards]
-ok   no card member sits past the core's last year  [2025 vs 2026]
-ok   School climate index (students, 0-100): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=158]
-ok   School safety index (students, 0-100): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=158]
-ok   Students who say their school is a caring place: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=136]
-ok   Students who say adults from their school care about them: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=128]
-ok   Students who feel safe in their classes: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=152]
-ok   Students with an adult at school who listens to them: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=148]
+ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 11,774 school-years]
+ok   no Leader in Me card member is a school-year the core dropped  [1,277 Leader in Me school-years on the cards]
+ok   no card member sits past the core's last year  [2026 vs 2026]
+ok   School climate index (students, 0-100): the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=162]
+ok   School safety index (students, 0-100): the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=162]
+ok   Students who say their school is a caring place: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=143]
+ok   Students who say adults from their school care about them: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=136]
+ok   Students who feel safe in their classes: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=154]
+ok   Students with an adult at school who listens to them: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=154]
 ok   Attendance rate: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=165]
 ok   Out-of-school suspension events per 100 students: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=158]
-ok   Overall accountability score: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=158]
-ok   Graduation rate indicator (4- and 5-year): the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=24]
-ok   Graduates postsecondary ready: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=24]
+ok   Overall accountability score: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=162]
+ok   Graduation rate indicator (4- and 5-year): the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=28]
+ok   Graduates postsecondary ready: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=28]
 ok   In-state college-going rate: the Leader in Me point in 2024 rests on at least three counted schools and a comparison line exists  [n=21]
 ok   every card measure carries the poverty context line
 ok   the card carries a dozen measures at most  [12 on the card]
 ok   the four Quality of School Climate and Safety Survey items and the two indexes are on the card  [svy_caring, svy_adults_care, svy_safe_classes, svy_adult_listens]
 ok   Students who say their school is a caring place: the item wording is quoted in the caption and the respondent group is named
-ok   Students who say their school is a caring place: four Leader in Me points, each on twenty or more schools, the latest in 2025  [4 points, latest n=136, survey years to 2025, page to 2026]
-ok   Students who say their school is a caring place: drawn only in years the item is worded the same, at every level  [item years [2022, 2023, 2024, 2025], levels ['ES', 'HS', 'MS']]
+ok   Students who say their school is a caring place: four Leader in Me points, each on twenty or more schools, the latest in 2026  [5 points, latest n=143, survey years to 2026, page to 2026]
+ok   Students who say their school is a caring place: drawn only in years the item is worded the same, at every level  [item years [2022, 2023, 2024, 2025, 2026], levels ['ES', 'HS', 'MS']]
 ok   Students who say adults from their school care about them: the item wording is quoted in the caption and the respondent group is named
-ok   Students who say adults from their school care about them: four Leader in Me points, each on twenty or more schools, the latest in 2025  [4 points, latest n=128, survey years to 2025, page to 2026]
-ok   Students who say adults from their school care about them: drawn only in years the item is worded the same, at every level  [item years [2022, 2023, 2024, 2025], levels ['ES', 'HS', 'MS']]
+ok   Students who say adults from their school care about them: four Leader in Me points, each on twenty or more schools, the latest in 2026  [5 points, latest n=136, survey years to 2026, page to 2026]
+ok   Students who say adults from their school care about them: drawn only in years the item is worded the same, at every level  [item years [2022, 2023, 2024, 2025, 2026], levels ['ES', 'HS', 'MS']]
 ok   Students who feel safe in their classes: the item wording is quoted in the caption and the respondent group is named
-ok   Students who feel safe in their classes: four Leader in Me points, each on twenty or more schools, the latest in 2025  [4 points, latest n=152, survey years to 2025, page to 2026]
-ok   Students who feel safe in their classes: drawn only in years the item is worded the same, at every level  [item years [2022, 2023, 2024, 2025], levels ['ES', 'HS', 'MS']]
+ok   Students who feel safe in their classes: four Leader in Me points, each on twenty or more schools, the latest in 2026  [5 points, latest n=154, survey years to 2026, page to 2026]
+ok   Students who feel safe in their classes: drawn only in years the item is worded the same, at every level  [item years [2022, 2023, 2024, 2025, 2026], levels ['ES', 'HS', 'MS']]
 ok   Students with an adult at school who listens to them: the item wording is quoted in the caption and the respondent group is named
-ok   Students with an adult at school who listens to them: four Leader in Me points, each on twenty or more schools, the latest in 2025  [4 points, latest n=148, survey years to 2025, page to 2026]
-ok   Students with an adult at school who listens to them: drawn only in years the item is worded the same, at every level  [item years [2022, 2023, 2024, 2025], levels ['ES', 'HS', 'MS']]
-ok   School climate index (students, 0-100): four Leader in Me points on a hundred or more schools each, the latest in 2025  [[(2022, 140), (2023, 145), (2024, 141), (2025, 158)], page to 2026]
-ok   School safety index (students, 0-100): four Leader in Me points on a hundred or more schools each, the latest in 2025  [[(2022, 140), (2023, 145), (2024, 141), (2025, 158)], page to 2026]
-ok   the survey's climate index is a measure in the rows with Leader in Me school-years behind it  [584 Leader in Me school-years]
+ok   Students with an adult at school who listens to them: four Leader in Me points, each on twenty or more schools, the latest in 2026  [5 points, latest n=154, survey years to 2026, page to 2026]
+ok   Students with an adult at school who listens to them: drawn only in years the item is worded the same, at every level  [item years [2022, 2023, 2024, 2025, 2026], levels ['ES', 'HS', 'MS']]
+ok   School climate index (students, 0-100): a Leader in Me point on a hundred or more schools in every index year (5), the latest in 2026  [[(2022, 140), (2023, 145), (2024, 141), (2025, 158), (2026, 162)], page to 2026]
+ok   School safety index (students, 0-100): a Leader in Me point on a hundred or more schools in every index year (5), the latest in 2026  [[(2022, 140), (2023, 145), (2024, 141), (2025, 158), (2026, 162)], page to 2026]
+ok   the survey's climate index is a measure in the rows with Leader in Me school-years behind it  [746 Leader in Me school-years]
 ok   the eight Kentucky measures are on the page beside the core's  [percent_proficient, percent_level4, percent_level3, percent_level2, percent_below, standard_score, chronic_absent, grad_rate, climate_index, safety_index, attend_rate, oss_per100, acct_overall, grad_rate_ky, postsec_ready, college_going]
 ok   the methods page carries the survey note with the index construction and the wording rule
 ok   the research pack carries every survey item worded the same in every year and level, labelled with the wording  [16 survey columns in the pack]
 ok   the banner names the survey and KYSTATS
-ok   the research pack's per-school Kentucky values are keyed to schools on the page  [11,072 records]
+ok   the research pack's per-school Kentucky values are keyed to schools on the page  [12,178 records]
 ok   every school with a state code on the page has it in the pack  [1,309 of 1,309]
 ok   look-alike mode names suspension events per 100 as its behavior measure
 ok   the measures the card can carry are on it: the survey, attendance, suspension, the accountability score, graduation, readiness and college-going  [12 on the card]
+ok   proof of source: the 2025 OAA profile copy read as the 2026 file is (overall combined indicator rate) 2024-25: the pack's acct_overall is the file's own value, re-read by the verifier  [1109 of 1109 agree, 229 Leader in Me schools among them (need 900); 0 schools with a value in the file and none in the pack]
+ok   proof of source: the 2025 OAA profile copy read as the 2026 file is (overall indicator rating) 2024-25: the pack's acct_rating is the file's own value, re-read by the verifier  [1109 of 1109 agree, 229 Leader in Me schools among them (need 900); 0 schools with a value in the file and none in the pack]
+ok   proof of source: the 2025 OAA profile copy read as the 2026 file is (graduation status) 2024-25: the pack's grad_rate_ky is the file's own value, re-read by the verifier  [227 of 227 agree, 34 Leader in Me schools among them (need 150); 0 schools with a value in the file and none in the pack]
+ok   proof of source: the 2025 OAA profile copy read as the 2026 file is (quality of school climate and safety status) 2024-25: the pack's qscs_status is the file's own value, re-read by the verifier  [1109 of 1109 agree, 229 Leader in Me schools among them (need 900); 0 schools with a value in the file and none in the pack]
+ok   proof of source: the 2025 OAA profile copy read as the 2026 file is (reading mathematics status) 2024-25: the pack's rm_status is the file's own value, re-read by the verifier  [1109 of 1109 agree, 229 Leader in Me schools among them (need 900); 0 schools with a value in the file and none in the pack]
+ok   accountability profile, archive member (overall combined indicator rate) 2025-26: the pack's acct_overall is the file's own value, re-read by the verifier  [1105 of 1105 agree, 229 Leader in Me schools among them (need 900); 0 schools with a value in the file and none in the pack]
+ok   accountability profile, archive member (overall indicator rating) 2025-26: the pack's acct_rating is the file's own value, re-read by the verifier  [1105 of 1105 agree, 229 Leader in Me schools among them (need 900); 0 schools with a value in the file and none in the pack]
+ok   accountability profile, archive member (graduation status) 2025-26: the pack's grad_rate_ky is the file's own value, re-read by the verifier  [227 of 227 agree, 34 Leader in Me schools among them (need 150); 0 schools with a value in the file and none in the pack]
+ok   accountability profile, archive member (quality of school climate and safety status) 2025-26: the pack's qscs_status is the file's own value, re-read by the verifier  [1105 of 1105 agree, 229 Leader in Me schools among them (need 900); 0 schools with a value in the file and none in the pack]
+ok   accountability profile, archive member (reading mathematics status) 2025-26: the pack's rm_status is the file's own value, re-read by the verifier  [1105 of 1105 agree, 229 Leader in Me schools among them (need 900); 0 schools with a value in the file and none in the pack]
+ok   federal classification 2021-22: the pack's classification is the profile's own, school by school (levels joined)  [439 of 439 classified schools on the page agree]
+ok   federal classification 2022-23: the pack's classification is the profile's own, school by school (levels joined)  [242 of 242 classified schools on the page agree]
+ok   federal classification 2023-24: the pack's classification is the profile's own, school by school (levels joined)  [152 of 152 classified schools on the page agree]
+ok   federal classification 2024-25: the pack's classification is the profile's own, school by school (levels joined)  [182 of 182 classified schools on the page agree]
+ok   federal classification 2025-26: the pack's classification is the profile's own, school by school (levels joined)  [200 of 200 classified schools on the page agree]
+ok   the 2025-26 CSI, TSI and ATSI list names the same schools, levels and classifications as the profile (why it is not carried)  [211 shared, 0 list only, 0 profile only]
+ok   postsecondary readiness, archive member 2025-26: the pack's postsec_ready is the file's own value, re-read by the verifier  [227 of 227 agree, 34 Leader in Me schools among them (need 150); 0 schools with a value in the file and none in the pack]
+ok   postsecondary readiness with the bonus, archive member 2025-26: the pack's postsec_ready_bonus is the file's own value, re-read by the verifier  [227 of 227 agree, 34 Leader in Me schools among them (need 150); 0 schools with a value in the file and none in the pack]
+ok   readiness 2025-26: the profile's postsecondary status is the readiness file's rate with the bonus (the two members agree)  [227 of 227]
+ok   survey climate index, archive member 2025-26: the pack's climate_index is the file's own value, re-read by the verifier  [1105 of 1105 agree, 229 Leader in Me schools among them (need 800); 0 schools with a value in the file and none in the pack]
+ok   survey safety index, archive member 2025-26: the pack's safety_index is the file's own value, re-read by the verifier  [1105 of 1105 agree, 229 Leader in Me schools among them (need 800); 0 schools with a value in the file and none in the pack]
+ok   survey index 2025-26, archive member: the rows carry the level's own index on its band  [1118 of 1118]
+ok   survey index 2025-26: the profile's climate-and-safety status is the mean of the two indexes, level by level (the two members agree)  [1241 of 1241]
+ok   survey items 2025-26: every item row finds its wording in the question key  [33,507 rows]
+ok   survey item, archive members with the question key: "My school is a caring place." 2025-26: the pack's svy_caring is the file's own value, re-read by the verifier  [920 of 920 agree, 202 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey item, archive members with the question key: "Adults from my school care about me." 2025-26: the pack's svy_adults_care is the file's own value, re-read by the verifier  [866 of 866 agree, 193 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey item, archive members with the question key: "I feel safe in my classes." 2025-26: the pack's svy_safe_classes is the file's own value, re-read by the verifier  [1009 of 1009 agree, 219 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey item, archive members with the question key: "There is at least one adult from my scho" 2025-26: the pack's svy_adult_listens is the file's own value, re-read by the verifier  [1011 of 1011 agree, 216 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey item, archive members with the question key: "The school rules are fair." 2025-26: the pack's svy_rules_fair is the file's own value, re-read by the verifier  [1081 of 1081 agree, 227 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey item, archive members with the question key: "A teacher or some other adult from my sc" 2025-26: the pack's svy_miss_day is the file's own value, re-read by the verifier  [1073 of 1073 agree, 226 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey item, archive members with the question key: "When I need help with schoolwork, I can " 2025-26: the pack's svy_ask_teacher is the file's own value, re-read by the verifier  [900 of 900 agree, 201 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey item, archive members with the question key: "If I have a problem, there is an adult f" 2025-26: the pack's svy_adult_to_talk is the file's own value, re-read by the verifier  [935 of 935 agree, 202 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey item, archive members with the question key: "My teachers expect me to do my best all " 2025-26: the pack's svy_expect_best is the file's own value, re-read by the verifier  [870 of 870 agree, 188 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey item, archive members with the question key: "When I want to give up, my teacher says " 2025-26: the pack's svy_keep_trying is the file's own value, re-read by the verifier  [960 of 960 agree, 208 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey item, archive members with the question key: "Adults from my school make sure all stud" 2025-26: the pack's svy_all_succeed is the file's own value, re-read by the verifier  [951 of 951 agree, 204 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey item, archive members with the question key: "Adults from my school work hard to make " 2025-26: the pack's svy_work_safe is the file's own value, re-read by the verifier  [822 of 822 agree, 176 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey item, archive members with the question key: "Adults from my school handle safety conc" 2025-26: the pack's svy_concerns_quickly is the file's own value, re-read by the verifier  [998 of 998 agree, 212 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey item, archive members with the question key: "Adults from my school stay calm when dea" 2025-26: the pack's svy_stay_calm is the file's own value, re-read by the verifier  [1093 of 1093 agree, 227 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey item, archive members with the question key: "Adults from my school care about my phys" 2025-26: the pack's svy_physical_safety is the file's own value, re-read by the verifier  [914 of 914 agree, 200 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey item, archive members with the question key: "I feel comfortable stating my opinion in" 2025-26: the pack's svy_state_opinion is the file's own value, re-read by the verifier  [1096 of 1096 agree, 228 Leader in Me schools among them (need 600); 0 schools with a value in the file and none in the pack]
+ok   survey items 2025-26: a school suppressed on the caring-place item at every level carries no value in the pack  [191 schools suppressed at every level]
+ok   KDE five-year graduation rate of the class of 2025, on its class's year 2024-25: the pack's grad_rate_5yr is the file's own value, re-read by the verifier  [316 of 316 agree, 41 Leader in Me schools among them (need 150); 0 schools with a value in the file and none in the pack]
+ok   class check (pre-publish item 31): KDE's 2025-26 four-year rate, the class of 2026, is DOMO's (SchoolDigger's) graduation rate on 2025-26  [221 of 221 high schools agree within 0.05]
+ok   graduation 2025-26: the profile's graduation indicator is the mean of the file's four- and five-year rates (the two members agree)  [228 of 228]
+ok   the feedback report and KDE's file never give a five-year rate for the same school-year (the series meet at no class)  [{"values": 317, "years": {"2025": 317}, "school_years_also_in_the_feedback_report": 0, "file": "Graduation_Rate_2026.CSV", "why": "the five-year rate in KDE's file for school year Y is the class of Y-1's, placed on its class's year"}]
+ok   archive member Accountable_Assessment_Performance_2026.CSV: read, or named with its reason  [Accountable_Assessment_Performance_2026.CSV (KY_2026_All_Datasets_Archive.zip, 2025-26): the same Kentucky Summative Assessment results summarized by ]
+ok   archive member Accountable_Profile_2026.CSV: read, or named with its reason  [read]
+ok   archive member Accountable_Summary_2026.CSV: read, or named with its reason  [Accountable_Summary_2026.CSV (KY_2026_All_Datasets_Archive.zip, 2025-26): the by-demographic summary; the profile carries the all-students figures]
+ok   archive member ACCT_CSI_TSI_ATSI_2026.xlsx: read, or named with its reason  [ACCT_CSI_TSI_ATSI_2026.xlsx (KY_2026_All_Datasets_Archive.zip, 2025-26): the list of CSI, TSI and ATSI schools: school by school and level by level th]
+ok   archive member Assessment_Performance_by_Grade_2026.CSV: read, or named with its reason  [Assessment_Performance_by_Grade_2026.CSV (KY_2026_All_Datasets_Archive.zip, 2025-26): the test results by grade, read by Build/prep_2026/ky_2026.py in]
+ok   archive member College Admissions Exam_2026.CSV: read, or named with its reason  [College Admissions Exam_2026.CSV (KY_2026_All_Datasets_Archive.zip, 2025-26): SAT results for juniors in spring 2026, the one year Kentucky gave the S]
+ok   archive member English_Language_Proficiency_2026.CSV: read, or named with its reason  [English_Language_Proficiency_2026.CSV (KY_2026_All_Datasets_Archive.zip, 2025-26): the English learner progress value table (the shares of English lea]
+ok   archive member English_Learners_Attainment_2026.CSV: read, or named with its reason  [English_Learners_Attainment_2026.CSV (KY_2026_All_Datasets_Archive.zip, 2025-26): English learner attainment by grade and school: the masking selects ]
+ok   archive member Graduation_Rate_2026.CSV: read, or named with its reason  [read]
+ok   archive member Kindergarten_Screen_2026.CSV: read, or named with its reason  [Kindergarten_Screen_2026.CSV (KY_2026_All_Datasets_Archive.zip, 2025-26): the kindergarten readiness screen, given in the first weeks of kindergarten:]
+ok   archive member Postsecondary_Readiness_2026.CSV: read, or named with its reason  [read]
+ok   archive member Quality_of_School_Climate_and_Safety_Survey_Elementary_School_2026.CSV: read, or named with its reason  [read]
+ok   archive member Quality_of_School_Climate_and_Safety_Survey_High_School_2026.CSV: read, or named with its reason  [read]
+ok   archive member Quality_of_School_Climate_and_Safety_Survey_Index_Scores_2026.CSV: read, or named with its reason  [read]
+ok   archive member Quality_of_School_Climate_and_Safety_Survey_Middle_School_2026.CSV: read, or named with its reason  [read]
+ok   archive member Quality_of_School_Climate_and_Safety_Survey_Questions_2026.CSV: read, or named with its reason  [read]
 
 ALL KENTUCKY CHECKS PASS
