@@ -2,12 +2,12 @@
  "state": "ID",
  "name": "Idaho",
  "folder": "idaho",
- "built": "2026-12-10",
- "seconds": 58,
+ "built": "2026-12-12",
+ "seconds": 62,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 5,
- "schools": 689,
+ "schools": 690,
  "years": [
   2015,
   2026
@@ -74,7 +74,7 @@
  },
  "extras_module": "id_core_extras",
  "verified": true,
- "dashboard_bytes": 787401,
+ "dashboard_bytes": 925275,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -125,9 +125,9 @@
     "2017": 1444,
     "2018": 1069,
     "2019": 542,
-    "2022": 877,
-    "2023": 1107,
-    "2024": 1317,
+    "2022": 878,
+    "2023": 1117,
+    "2024": 1336,
     "2025": 1737,
     "2026": 1741
    }
@@ -137,9 +137,9 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2022": 927,
-    "2023": 1086,
-    "2024": 1266,
+    "2022": 929,
+    "2023": 1103,
+    "2024": 1285,
     "2025": 1672,
     "2026": 1813
    }
@@ -151,10 +151,45 @@
    "years": {
     "2018": 206,
     "2019": 3,
-    "2022": 282,
-    "2023": 264,
-    "2024": 344,
+    "2022": 283,
+    "2023": 265,
+    "2024": 351,
     "2025": 484
+   }
+  },
+  "growth_ela": {
+   "label": "ELA growth: students on track (Idaho)",
+   "kind": "rows",
+   "family": "graduation",
+   "years": {
+    "2022": 1081,
+    "2023": 1215,
+    "2024": 1326,
+    "2025": 1789,
+    "2026": 1871
+   }
+  },
+  "growth_math": {
+   "label": "Math growth: students on track (Idaho)",
+   "kind": "rows",
+   "family": "graduation",
+   "years": {
+    "2022": 1081,
+    "2023": 1205,
+    "2024": 1306,
+    "2025": 1784,
+    "2026": 1873
+   }
+  },
+  "el_progress": {
+   "label": "English learner progress (Idaho)",
+   "kind": "rows",
+   "family": "academic",
+   "years": {
+    "2022": 548,
+    "2023": 465,
+    "2025": 718,
+    "2026": 728
    }
   },
   "college_3yr": {
@@ -244,6 +279,149 @@
     "2018": 162,
     "2019": 160,
     "2022": 168
+   }
+  },
+  "adv_coursetaking": {
+   "label": "Grade 8 students who completed pre-algebra or higher and grade 9 students who completed algebra or higher (%; Idaho Report Card)",
+   "kind": "pack",
+   "family": "academic",
+   "years": {
+    "2022": 98,
+    "2023": 103,
+    "2024": 100,
+    "2025": 97,
+    "2026": 101
+   }
+  },
+  "essa_status": {
+   "label": "Federal identification for support (Comprehensive, Targeted or Additional Targeted Support and Improvement, or Low Graduation Rate; Idaho Report Card)",
+   "kind": "pack",
+   "family": "graduation",
+   "years": {
+    "2022": 645,
+    "2023": 651,
+    "2024": 656,
+    "2026": 659
+   }
+  },
+  "grad5_class": {
+   "label": "Five-year cohort graduation rate (%; Idaho Report Card), on the year the class was due to graduate (the class of 2024)",
+   "kind": "pack",
+   "family": "graduation",
+   "years": {
+    "2024": 196
+   }
+  },
+  "teacher_retention": {
+   "label": "Certified teachers returning to the same school (%; Idaho Report Card, 2025-26)",
+   "kind": "pack",
+   "family": "culture",
+   "years": {
+    "2026": 658
+   }
+  },
+  "teacher_inexperienced": {
+   "label": "Teachers in their first year of practice (%; Idaho Report Card, 2025-26)",
+   "kind": "pack",
+   "family": null,
+   "years": {
+    "2026": 657
+   }
+  },
+  "teacher_emergency_temp": {
+   "label": "Teachers on an emergency or provisional certificate (%; Idaho Report Card, 2025-26)",
+   "kind": "pack",
+   "family": "culture",
+   "years": {
+    "2026": 657
+   }
+  },
+  "teacher_out_of_field": {
+   "label": "Teachers not certified or endorsed for the area they teach (%; Idaho Report Card, 2025-26)",
+   "kind": "pack",
+   "family": "culture",
+   "years": {
+    "2026": 657
+   }
+  },
+  "teacher_ineffective": {
+   "label": "Teachers rated ineffective (%; Idaho Report Card, 2025-26)",
+   "kind": "pack",
+   "family": "culture",
+   "years": {
+    "2026": 657
+   }
+  },
+  "teacher_exp_0_1": {
+   "label": "Teachers with 0-1 years of experience (%; Idaho Report Card, 2025-26)",
+   "kind": "pack",
+   "family": "culture",
+   "years": {
+    "2026": 657
+   }
+  },
+  "teacher_exp_2_3": {
+   "label": "Teachers with 2-3 years of experience (%; Idaho Report Card, 2025-26)",
+   "kind": "pack",
+   "family": "culture",
+   "years": {
+    "2026": 657
+   }
+  },
+  "teacher_exp_4_5": {
+   "label": "Teachers with 4-5 years of experience (%; Idaho Report Card, 2025-26)",
+   "kind": "pack",
+   "family": "culture",
+   "years": {
+    "2026": 657
+   }
+  },
+  "teacher_exp_6plus": {
+   "label": "Teachers with 6 or more years of experience (%; Idaho Report Card, 2025-26)",
+   "kind": "pack",
+   "family": "culture",
+   "years": {
+    "2026": 657
+   }
+  },
+  "iri_fall_istation": {
+   "label": "Idaho Reading Indicator, fall, students at grade level (Tier 1), grades K-3 (%; Istation's ISIP screener, 2024-25)",
+   "kind": "pack",
+   "family": "academic",
+   "years": {
+    "2025": 374
+   }
+  },
+  "iri_spring_amira": {
+   "label": "Idaho Reading Indicator, spring, students at grade level, grades K-3 (%; the Amira screener, 2025-26)",
+   "kind": "pack",
+   "family": "academic",
+   "years": {
+    "2026": 372
+   }
+  },
+  "essa_recognition": {
+   "label": "State recognition (Goal Maker, Top Performer; Idaho Report Card, 2025-26)",
+   "kind": "pack",
+   "family": "academic",
+   "years": {
+    "2026": 584
+   }
+  },
+  "iri_spring_istation": {
+   "label": "Idaho Reading Indicator, spring, students at grade level (Tier 1), grades K-3 (%; Istation's ISIP screener, 2024-25)",
+   "kind": "pack",
+   "family": "academic",
+   "years": {
+    "2025": 376
+   }
+  },
+  "el_access_proficient": {
+   "label": "English learners scoring proficient on the ACCESS English language test (%; Idaho Report Card, 2024-25)",
+   "kind": "pack",
+   "family": "academic",
+   "years": {
+    "2025": 107
    }
   }
  },
@@ -820,11 +998,11 @@
   "qualified": 0,
   "in_the_process": 0,
   "lapsed_on_the_list": 0,
-  "reviewed": 17,
-  "measures": 46,
-  "outcomes": 9,
+  "reviewed": 18,
+  "measures": 52,
+  "outcomes": 12,
   "improved_every_year": 0,
   "lapsed_longer_ago": 7
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }
