@@ -2,12 +2,12 @@
  "state": "AZ",
  "name": "Arizona",
  "folder": "arizona",
- "built": "2026-12-10",
- "seconds": 76,
+ "built": "2026-12-12",
+ "seconds": 77,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 79,
- "schools": 2094,
+ "schools": 2111,
  "years": [
   2015,
   2026
@@ -55,6 +55,7 @@
  },
  "state_files": [
   "LiM roster with start dates_AZ.csv",
+  "PULL-MANIFEST_AZ.csv",
   "School Grade_AZ/",
   "SchoolDigger API_AZ_2026/",
   "sd_newest_audit.json",
@@ -69,9 +70,9 @@
   },
   "ledger": "school-start-dates-2026-11-23.csv"
  },
- "extras_module": null,
+ "extras_module": "az_core_extras",
  "verified": true,
- "dashboard_bytes": 1930069,
+ "dashboard_bytes": 2207359,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -143,6 +144,106 @@
     "2023": 841,
     "2024": 561,
     "2025": 529
+   }
+  },
+  "az_points_k8": {
+   "label": "Arizona A-F points, K-8 model",
+   "kind": "rows",
+   "family": "academic",
+   "years": {
+    "2017": 5971,
+    "2018": 6026,
+    "2019": 5655,
+    "2022": 4692,
+    "2023": 6147,
+    "2024": 4824,
+    "2025": 4777,
+    "2026": 3527
+   }
+  },
+  "az_points_hybrid": {
+   "label": "Arizona A-F points, schools graded on both models",
+   "kind": "rows",
+   "family": "academic",
+   "years": {
+    "2017": 211,
+    "2018": 574,
+    "2019": 465,
+    "2022": 538,
+    "2023": 858,
+    "2024": 595,
+    "2025": 601
+   }
+  },
+  "az_points_alt": {
+   "label": "Arizona A-F points, alternative-school model",
+   "kind": "rows",
+   "family": "academic",
+   "years": {
+    "2019": 146,
+    "2022": 236,
+    "2023": 282,
+    "2024": 156,
+    "2025": 162,
+    "2026": 157
+   }
+  },
+  "az_grade_ab": {
+   "label": "Schools graded A or B",
+   "kind": "cards",
+   "family": "academic",
+   "years": {
+    "2017": 2,
+    "2018": 2,
+    "2019": 2,
+    "2022": 2,
+    "2023": 2,
+    "2025": 2,
+    "2026": 2
+   }
+  },
+  "az_letter": {
+   "label": "Arizona A-F letter grade (A to F; 'Under review' where an appeal or an issue reported before release was pending, 'Not rated' where the rules give no letter)",
+   "kind": "pack",
+   "family": "academic",
+   "years": {
+    "2017": 1627,
+    "2018": 1641,
+    "2019": 1727,
+    "2022": 1778,
+    "2023": 1826,
+    "2025": 1792,
+    "2026": 1726
+   }
+  },
+  "az_points": {
+   "label": "A-F points on the school's own model (az_model): percent of eligible points earned plus bonus points, schools with a letter; each model's points are a measure of their own",
+   "kind": "pack",
+   "family": "academic",
+   "years": {
+    "2017": 1603,
+    "2018": 1637,
+    "2019": 1726,
+    "2022": 1777,
+    "2023": 1826,
+    "2024": 1802,
+    "2025": 1791,
+    "2026": 1612
+   }
+  },
+  "az_model": {
+   "label": "The A-F model the school was graded on (K-8, 9-12, Hybrid for schools graded on both, Alternative)",
+   "kind": "pack",
+   "family": "academic",
+   "years": {
+    "2017": 1627,
+    "2018": 1641,
+    "2019": 1727,
+    "2022": 1778,
+    "2023": 1826,
+    "2024": 1802,
+    "2025": 1792,
+    "2026": 1726
    }
   }
  },
@@ -565,14 +666,14 @@
   "subjects_excluded": []
  },
  "best_schools": {
-  "qualified": 3,
-  "in_the_process": 3,
-  "lapsed_on_the_list": 0,
+  "qualified": 7,
+  "in_the_process": 6,
+  "lapsed_on_the_list": 1,
   "reviewed": 88,
-  "measures": 45,
-  "outcomes": 8,
-  "improved_every_year": 1,
+  "measures": 48,
+  "outcomes": 11,
+  "improved_every_year": 3,
   "lapsed_longer_ago": 26
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-11"
 }
