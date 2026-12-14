@@ -68,25 +68,29 @@ folding in Nebraska's own measures (ne_core_extras) ...
     card line pct_suspended: 3 Leader in Me points, latest 2026 n=16 (3.65)
     card line classification: 6 Leader in Me points, latest 2026 n=16 (3.22); not drawn (under three): {2018: 2}
   per-school Nebraska records for the pack: 7,913 (15 columns)
-  Nebraska's measures on 10,619 school-year-bands: 8,493 joined to existing rows, 2,126 school-year-bands added with no test rows of their own
+  whole-school values on bands: 473 school-year-bands that would have reached the page left off (473 of 2,136 without test rows), a grade band the school did not serve that year; by year {2016: 12, 2017: 42, 2018: 42, 2019: 46, 2022: 53, 2023: 57, 2024: 70, 2025: 77, 2026: 74}; by reason {'its grade span in the nearest directory year': 12, "its grade span in the nearest directory year and DOMO's current span": 151, 'its grade span that year (NCES directory)': 310}
+  Nebraska's measures on 10,619 school-year-bands: 8,966 joined to existing rows, 1,653 school-year-bands added with no test rows of their own
+  graduation rates at schools with no grade 12 that year set aside: 0 values on 0 school-years (0 of them exactly 0), by year {}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 0
+  exact-zero graduation rates: 0 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 0, 'untestable': 0, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 918 schools (432 yes), charter 0, magnet 0, alternative 0; Title I published 2017-2022, carried forward after
   funders: 19 Nebraska schools carry a funding source (19 on the page; Kern 18, 18 on the page); latest non-blank year per school
+  test window: the state's test results start at 2023-24 (every other measure at 2021-22): ELA 2023; Math 2023; Math 2024
 building matched pairs, inside each band ...
   pairs 4  by band {'Primary': {'pairs': 2, 'unmatched': 0}, 'Secondary': {'pairs': 2, 'unmatched': 1}}
   MRA: 9 surveys · 3 schools · 40 sentinel values · 0 shells
-  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 14, 'comp_n': 623, 'lim_change': 15.49, 'comp_change': 14.58, 'p': 0.701} · without the 1 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 13, 'comp_n': 623, 'lim_change': 14.94, 'comp_change': 14.58, 'p': 0.885}
+  headline 2023-24 to 2025-26: {'y0': 2024, 'y1': 2026, 'lim_n': 14, 'comp_n': 605, 'lim_change': 3.13, 'comp_change': 1.48, 'p': 0.133} · without the 1 undated schools {'y0': 2024, 'y1': 2026, 'lim_n': 13, 'comp_n': 605, 'lim_change': 2.48, 'comp_change': 1.48, 'p': 0.268}
   roster: 15 counted, 2 exited, 8 not counted yet, 0 not counted
 best-performing schools: 1 of 16 counted schools, 60 measures in 13 outcomes
 
-wrote ne_payload.json  (14.6 MB, 27,239 rows) · page kind descriptive (14 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
+wrote ne_payload.json  (14.5 MB, 26,766 rows) · page kind descriptive (14 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py ne_payload.json NE_Dashboard.html NE_Methods.html
-payload 14.6 MB -> 0.98 MB gzip
-NE_Dashboard.html: 1603 KB
-NE_Methods.html: 66 KB
+payload 14.5 MB -> 0.98 MB gzip
+NE_Dashboard.html: 1604 KB
+NE_Methods.html: 68 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state NE --work /tmp/work2/NE
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state NE --work /tmp/work2/NE --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -124,6 +128,13 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2024 vs 2024; reading or math changes inside the window: [2023, 2024]]
+ok   the straight-numbers window is labeled by its real start  [Since 2023-24]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2024, start_other 2022; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   the page says why the test results start late: the window's caution, the line under the headline and the methods page  [{'start': 2024, 'base': 2022, 'subjects': ['ELA', 'Math'], 'why': 'Nebraska gave a new mathematics test with new cut scores in 2023-24', 'changes': [{'subject':]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2024, 2025, 2026]; declared changes [2023, 2024]]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
 ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 19 Year 0 rows]
@@ -158,45 +169,55 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [546 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [544 rows]
 ok   Lighthouse schools are inside the Leader in Me family
-ok   combined-grade schools appear in both bands  [316 schools]
-ok   the school count never exceeds the band-slice count  [644 schools vs 748 band slices]
+ok   combined-grade schools appear in both bands  [315 schools]
+ok   the school count never exceeds the band-slice count  [626 schools vs 726 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
+ok   the matched comparison names every band that matches on mathematics  [{'Primary': 'ELA', 'Secondary': 'ELA'}; payload []]
 skip signed baseline gap recompute  [only 4 pairs; rounding alone can move the mean]
-skip mean signed gap under one point  [only 4 pairs; the gap is -0.12]
-ok   the widest single baseline gap is inside the caliper's reach  [0.5 points]
-ok   the printed signed gap is not a negative zero  [-0.12]
+skip mean signed gap under one point  [only 4 pairs; the gap is +0.20]
+ok   the widest single baseline gap is inside the caliper's reach  [1.2 points]
+ok   the printed signed gap is not a negative zero  [0.23]
 ok   no MRA value of exactly 100 survives into the payload
 ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'established', 'lighthouse'] absent=['early']]
 ok   movers are built on ten or more schools each
+ok   no row carrying only the state's measures sits on a band where the school has test rows that year (one row per band)  [0 rows]
+ok   every row carrying only the state's measures sits on a grade band the school served that year (NCES directory, re-read here)  [1,653 such rows; 0 off the school's span, by year {}; directory 2017-2024]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [1,630 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [0 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [0 named; 0 missing]
   demo district: Kearney Public Schools · prospect district: Lincoln Public Schools
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [1,630 of 1,630 school-years]
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.5s]
+ok   load time is workable  [0.3s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
+ok   the line under the headline says why the test results start late  [The test results start at 2023-24, the first year of Nebraska's current reading and math tests, because Nebraska gave a new mathematics test with new cut scores]
+ok   the window control is labeled by the test results' real start  [Since 2023-24]
+ok   a measure no test change touches (chronic_absent) reads the earlier window, and the control says so  [['Since 2021-22', 2022]]
 ok   the MRA card shows exactly when a trend line can be drawn
 ok   the discipline card shows exactly when the payload carries a discipline trend  [payload has no discipline_ga]
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has no incidents]
 ok   the state extras card shows exactly when the payload carries state measures  [5 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.7006 scipy 0.7006 · window 2022-2026 · LiM n=14 mean +15.49 · comparison n=623 mean +14.58]
-ok   the headline counts schools, not band slices  [page 637 vs offline 637 on 2022-2026]
+ok   the headline p recomputes offline  [page 0.1317 scipy 0.1317 · window 2024-2026 · LiM n=14 mean +3.13 · comparison n=605 mean +1.48]
+ok   the headline counts schools, not band slices  [page 619 vs offline 619 on 2024-2026]
 ok   the page's Leader in Me count is the builder's  [14 vs 14]
 ok   the district filter re-renders the headline  [Not enough schools match these filters to compare anything yet. Remove a filter on the lef]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [424 of 949 schools; In Nebraska Title I schools, between 2021-22 and 2025-26, Leader in Me schools r]
+ok   choosing 'Title I schools' narrows the view and names it  [424 of 949 schools; In Nebraska Title I schools, between 2023-24 and 2025-26, Leader in Me schools r]
 ok   every school in the 'Title I schools' view carries that attribute
 ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [Not enough schools match these filters to compare anything yet. Remove a filter on the left and it w]
 ok   Title I status is known for most schools on the page  [96.7%]
@@ -213,12 +234,12 @@ ok   measure 'attendance_rate' either draws or says why
 ok   measure 'growth' either draws or says why
 ok   measure 'science_prof' either draws or says why
 ok   measure 'pct_suspended' either draws or says why
-ok   the matched toggle re-renders the headline  [In Nebraska schools (matched to similar schools only), between 2021-22 and 2023-24, Leader]
-ok   the matched view shrinks or equals the Leader in Me count  [3 matched]
+ok   the matched toggle re-renders the headline  [Not enough schools match these filters to compare anything yet. Remove a filter on the lef]
+ok   the matched view shrinks or equals the Leader in Me count  [0 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Kearney Public Schools generates cards or says there is nothing to report  [8 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.7005616544367308, 'n1': 14, 'n2': 623}]
+ok   Kearney Public Schools generates cards or says there is nothing to report  [6 cards]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.1316956150869102, 'n1': 14, 'n2': 605}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -235,11 +256,11 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [272 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [175,507 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [110,401 bytes]
 ok   the pptx export is named for the state and chart  [NE_Meeting_or_exceeding_the_standard_levels_2_and_3_year_by_year_Nebraska_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [177,832 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [113,533 bytes]
 ok   the docx export is named for the state and chart  [NE_Meeting_or_exceeding_the_standard_levels_2_and_3_year_by_year_Nebraska_schools.docx]
-ok   the research pack downloads with its sections  [9,091 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'report_card_school', 'roster']]
+ok   the research pack downloads with its sections  [8,737 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'report_card_school', 'roster']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
@@ -275,10 +296,10 @@ ok   the undated schools are listed by name in the payload
 ok   a statewide jump is flagged on the methods page
 ok   a descriptive page says so on the methods page
 
-  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +15.49 pts (n=14) vs comparison +14.58 pts (n=623), p=0.7006 -> not significant
+  HEADLINE (statewide, 2024-2026, no filters): Leader in Me +3.13 pts (n=14) vs comparison +1.48 pts (n=605), p=0.1317 -> not significant
 
 ==========================================================================
-165 of 165 checks pass · 5 skipped
+182 of 182 checks pass · 5 skipped
 ==========================================================================
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/ne_core_verify.py --work /tmp/work2/NE
@@ -299,7 +320,7 @@ ok   the 2018-19 AQuESTT file, which carries no school code, joined by name with
 ok   Leader in Me schools carry a 2018-19 classification through the name join  [16 Leader in Me schools]
 ok   the attendance and AQuESTT files reach the page's last year or the year before, and each family is reconciled on its own latest year  [attendance 2025-26, AQuESTT 2025-26, discipline 2024-25, college-going 2024-25; page 2025-26]
 ok   attendance 2025-26: the pack's attendance_rate is the file's own value re-read from the csv  [876 of 876 agree (need 700); 16 Leader in Me schools among them]
-ok   attendance 2025-26: the rows' attendance rate equals the pack's value  [1174 of 1174]
+ok   attendance 2025-26: the rows' attendance rate equals the pack's value  [1100 of 1100]
 ok   the attendance rate on the rows and in the pack reaches 2025-26, the newest attendance file
 ok   the AQuESTT classification, science and discipline scores reach 2025-26, the newest AQuESTT file, and growth reaches 2024-25  [classification 2026, science 2026, discipline 2026, growth 2025]
 ok   AQuESTT growth 2024-25 (mean of the school's grade spans): the pack's growth is the file's own value re-read from the csv  [753 of 753 agree (need 600); 16 Leader in Me schools among them]

@@ -2,8 +2,8 @@
  "state": "NE",
  "name": "Nebraska",
  "folder": "nebraska",
- "built": "2026-12-11",
- "seconds": 61,
+ "built": "2026-12-12",
+ "seconds": 56,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 14,
@@ -74,7 +74,7 @@
  },
  "extras_module": "ne_core_extras",
  "verified": true,
- "dashboard_bytes": 1641397,
+ "dashboard_bytes": 1642101,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -168,11 +168,11 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2022": 2823,
-    "2023": 2794,
-    "2024": 2314,
-    "2025": 1623,
-    "2026": 1825
+    "2022": 2777,
+    "2023": 2744,
+    "2024": 2259,
+    "2025": 1591,
+    "2026": 1780
    }
   },
   "grad_rate": {
@@ -195,15 +195,15 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2016": 3987,
-    "2017": 3222,
-    "2018": 3172,
-    "2019": 3177,
-    "2022": 3129,
-    "2023": 3169,
-    "2024": 2768,
-    "2025": 2202,
-    "2026": 2302
+    "2016": 3975,
+    "2017": 3180,
+    "2018": 3130,
+    "2019": 3132,
+    "2022": 3077,
+    "2023": 3113,
+    "2024": 2699,
+    "2025": 2125,
+    "2026": 2228
    }
   },
   "growth": {
@@ -211,10 +211,10 @@
    "kind": "rows",
    "family": "academic",
    "years": {
-    "2019": 2401,
-    "2022": 2348,
-    "2023": 2357,
-    "2024": 2022,
+    "2019": 2400,
+    "2022": 2347,
+    "2023": 2356,
+    "2024": 2021,
     "2025": 1525
    }
   },
@@ -237,9 +237,9 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2024": 2768,
-    "2025": 2202,
-    "2026": 2302
+    "2024": 2699,
+    "2025": 2125,
+    "2026": 2228
    }
   },
   "classification": {
@@ -734,27 +734,237 @@
   ],
   "sensitivity": {
    "with": {
-    "y0": 2022,
+    "y0": 2024,
     "y1": 2026,
     "lim_n": 14,
-    "comp_n": 623,
-    "lim_change": 15.49,
-    "comp_change": 14.58,
-    "p": 0.701
+    "comp_n": 605,
+    "lim_change": 3.13,
+    "comp_change": 1.48,
+    "p": 0.133
    },
    "without": {
-    "y0": 2022,
+    "y0": 2024,
     "y1": 2026,
     "lim_n": 13,
-    "comp_n": 623,
-    "lim_change": 14.94,
-    "comp_change": 14.58,
-    "p": 0.885
+    "comp_n": 605,
+    "lim_change": 2.48,
+    "comp_change": 1.48,
+    "p": 0.268
    },
    "schools": 1
   },
   "subjects_by_keyword": [],
-  "subjects_excluded": []
+  "subjects_excluded": [],
+  "grad_without_grade12": {
+   "rule": "A graduation rate is shown only for a school whose grade span that year reaches grade 12 (the NCES directory that year; the nearest year's span or the school's current span in DOMO's exports where the directory does not list that year, with grade 11 counting after the directory's newest year, as a new high school adds a grade a year). A graduation rate at a school with no grade 12 that year is set aside.",
+   "since": "December 11, 2026 (bands; shared/school_bands.py)",
+   "keys": [
+    "grad_rate"
+   ],
+   "set_aside": 0,
+   "school_years": 0,
+   "by_key": {
+    "grad_rate": 0
+   },
+   "by_year": {},
+   "exact_zeros_set_aside": 0,
+   "rows_left_empty_and_dropped": 0,
+   "leader_in_me_school_years": [],
+   "examples": [],
+   "exact_zeros_at_schools_with_grade12": 0,
+   "exact_zero_examples": [],
+   "no_span_known": 0
+  },
+  "grad_zeros": {
+   "rule": "A graduation rate of exactly 0 is shown only where it can stand for the state's own zero. In New York, where SchoolDigger prints 0 whenever the state's June four-year outcome is missing, an exact 0 is set aside as not reported. Elsewhere an exact 0 stands unless the state's own files contradict it (a reviewed list); the zeros that stand are counted by whether the state's file confirms them.",
+   "since": "December 12, 2026 (gradzero; shared/grad_zeros.py)",
+   "key": "grad_rate",
+   "not_reported_state": false,
+   "exact_zero_school_years": 0,
+   "set_aside": 0,
+   "set_aside_school_years": 0,
+   "kept": {
+    "confirmed": 0,
+    "untestable": 0,
+    "unreviewed": 0
+   }
+  },
+  "whole_school_bands": {
+   "rule": "A row that carries only the state's own measures (no test results) is added only on a grade band the school serves that year: by the NCES directory's grade span that year (Primary is PreK to grade 5, Secondary grades 6 to 12); where the directory does not list the school that year, by the nearest year it does, and after the directory's newest year only where the school's current span in DOMO's exports agrees; where the directory never lists the school, by the bands of its own test results. A value is never copied onto another band or changed.",
+   "since": "December 11, 2026 (bands; shared/school_bands.py)",
+   "directory": {
+    "files": [
+     "ccd_sch_029_1617_w_1a_11212017.zip",
+     "ccd_sch_029_1718_w_1a_083118.zip",
+     "ccd_sch_029_1819_w_1a_091019.zip",
+     "ccd_sch_029_1920_w_1a_082120.zip",
+     "ccd_sch_029_2021_w_1a_080621.zip",
+     "ccd_sch_029_2122_w_1a_071722.zip",
+     "ccd_sch_029_2223_w_1a_083023.zip",
+     "ccd_sch_029_2324_w_1a_073124.zip"
+    ],
+    "years": [
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "first": 2017,
+    "newest": 2024,
+    "school_years": 7138
+   },
+   "candidates": 2136,
+   "kept": 1663,
+   "left_off": 473,
+   "left_off_counted": 473,
+   "left_off_by_year": {
+    "2016": 12,
+    "2017": 42,
+    "2018": 42,
+    "2019": 46,
+    "2022": 53,
+    "2023": 57,
+    "2024": 70,
+    "2025": 77,
+    "2026": 74
+   },
+   "left_off_by_reason": {
+    "its grade span in the nearest directory year": 12,
+    "its grade span in the nearest directory year and DOMO's current span": 151,
+    "its grade span that year (NCES directory)": 310
+   },
+   "left_off_by_band": {
+    "Primary": 74,
+    "Secondary": 399
+   },
+   "school_years_with_no_row_left": 0,
+   "examples": [
+    [
+     "310000200975",
+     2024,
+     "Secondary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "310000200975",
+     2025,
+     "Secondary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ],
+    [
+     "310000200975",
+     2026,
+     "Secondary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ],
+    [
+     "310000402195",
+     2025,
+     "Primary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ],
+    [
+     "310000402195",
+     2026,
+     "Primary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ],
+    [
+     "310000801733",
+     2016,
+     "Secondary",
+     "its grade span in the nearest directory year"
+    ],
+    [
+     "310000801733",
+     2017,
+     "Secondary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "310001800075",
+     2019,
+     "Primary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "310001800075",
+     2022,
+     "Primary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "310001800075",
+     2023,
+     "Primary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "310001800075",
+     2024,
+     "Primary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "310001800075",
+     2025,
+     "Primary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ],
+    [
+     "310001800075",
+     2026,
+     "Primary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ],
+    [
+     "310002902244",
+     2022,
+     "Secondary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "310002902244",
+     2023,
+     "Secondary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "310002902244",
+     2024,
+     "Secondary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "310002902244",
+     2025,
+     "Secondary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ],
+    [
+     "310002902244",
+     2026,
+     "Secondary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ],
+    [
+     "310006500970",
+     2023,
+     "Secondary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "310006500970",
+     2024,
+     "Secondary",
+     "its grade span that year (NCES directory)"
+    ]
+   ]
+  }
  },
  "best_schools": {
   "qualified": 1,

@@ -83,25 +83,29 @@ folding in Utah's own measures (ut_core_extras) ...
     card line act_composite: 5 Leader in Me points, latest 2026 n=6 (20.35)
     card line act_18: 5 Leader in Me points, latest 2026 n=5 (61.86)
   per-school Utah records for the pack: 7,061 (25 columns)
-  Utah's measures on 10,816 school-year-bands: 9,572 joined to existing rows, 1,244 school-year-bands added with no test rows of their own
+  whole-school values on bands: 43 school-year-bands that would have reached the page left off (43 of 1,469 without test rows), a grade band the school did not serve that year; by year {2017: 10, 2018: 6, 2019: 6, 2022: 5, 2023: 4, 2024: 4, 2025: 4, 2026: 4}; by reason {"its grade span in the nearest directory year and DOMO's current span": 8, 'its grade span that year (NCES directory)': 35}
+  Utah's measures on 10,816 school-year-bands: 9,615 joined to existing rows, 1,201 school-year-bands added with no test rows of their own
+  graduation rates at schools with no grade 12 that year set aside: 0 values on 0 school-years (0 of them exactly 0), by year {}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 0
+  exact-zero graduation rates: 0 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 0, 'untestable': 0, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 921 schools (304 yes), charter 134, magnet 21, alternative 7; Title I published 2017-2022, carried forward after
   funders: 46 Utah schools carry a funding source (46 on the page; Kern 15, 15 on the page); latest non-blank year per school
+  test window: the state's test results start at 2024-25 (every other measure at 2021-22): ELA 2025
 building matched pairs, inside each band ...
-  pairs 89  by band {'Primary': {'pairs': 52, 'unmatched': 1}, 'Secondary': {'pairs': 37, 'unmatched': 3}}
+  pairs 59  by band {'Primary': {'pairs': 53, 'unmatched': 2}, 'Secondary': {'pairs': 6, 'unmatched': 2}}
   MRA: 97 surveys · 37 schools · 300 sentinel values · 10 shells
-  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 54, 'comp_n': 704, 'lim_change': 1.33, 'comp_change': 1.14, 'p': 0.882} · without the 21 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 38, 'comp_n': 704, 'lim_change': 1.74, 'comp_change': 1.14, 'p': 0.707}
+  headline 2024-25 to 2025-26: {'y0': 2025, 'y1': 2026, 'lim_n': 55, 'comp_n': 707, 'lim_change': 1.13, 'comp_change': 0.57, 'p': 0.472} · without the 21 undated schools {'y0': 2025, 'y1': 2026, 'lim_n': 39, 'comp_n': 707, 'lim_change': 1.68, 'comp_change': 0.57, 'p': 0.195}
   roster: 48 counted, 46 exited, 12 not counted yet, 3 not counted
-best-performing schools: 12 of 59 counted schools, 58 measures in 15 outcomes
+best-performing schools: 13 of 59 counted schools, 58 measures in 15 outcomes
 
-wrote ut_payload.json  (21.6 MB, 36,913 rows) · page kind full (54 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
+wrote ut_payload.json  (21.6 MB, 36,870 rows) · page kind full (55 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py ut_payload.json UT_Dashboard.html UT_Methods.html
-payload 21.6 MB -> 1.62 MB gzip
-UT_Dashboard.html: 2436 KB
-UT_Methods.html: 69 KB
+payload 21.6 MB -> 1.63 MB gzip
+UT_Dashboard.html: 2444 KB
+UT_Methods.html: 72 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state UT --work /tmp/work2/UT
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state UT --work /tmp/work2/UT --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -139,6 +143,13 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2025 vs 2025; reading or math changes inside the window: [2025]]
+ok   the straight-numbers window is labeled by its real start  [Since 2024-25]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2025, start_other 2022; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   the page says why the test results start late: the window's caution, the line under the headline and the methods page  [{'start': 2025, 'base': 2022, 'subjects': ['ELA'], 'why': 'Utah gave new RISE English language arts tests in grades 3 to 8 in spring 2025, on the 2023 standards]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2025, 2026]; declared changes [2025]]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
 ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 62 Year 0 rows]
@@ -174,44 +185,54 @@ ok   look-alike settings are in the payload with their rationale
 ok   a Leader in Me school's years before launch count in the comparison group  [1,823 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [503 schools]
-ok   the school count never exceeds the band-slice count  [760 schools vs 1045 band slices]
+ok   the school count never exceeds the band-slice count  [764 schools vs 1069 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
-ok   the signed baseline gap recomputes to the payload's  [offline +0.143 vs payload +0.140 on 89 pairs]
-ok   the mean signed baseline gap is under one point  [+0.143]
-ok   the widest single baseline gap is inside the caliper's reach  [3.5 points]
-ok   the printed signed gap is not a negative zero  [0.14]
+ok   the matched comparison names every band that matches on mathematics  [{'Primary': 'Math', 'Secondary': 'ELA'}; payload ['Primary']]
+ok   the signed baseline gap recomputes to the payload's  [offline +0.151 vs payload +0.150 on 59 pairs]
+ok   the mean signed baseline gap is under one point  [+0.151]
+ok   the widest single baseline gap is inside the caliper's reach  [2.5 points]
+ok   the printed signed gap is not a negative zero  [0.15]
 ok   no MRA value of exactly 100 survives into the payload
 ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
+ok   no row carrying only the state's measures sits on a band where the school has test rows that year (one row per band)  [0 rows]
+ok   every row carrying only the state's measures sits on a grade band the school served that year (NCES directory, re-read here)  [1,201 such rows; 0 off the school's span, by year {}; directory 2017-2024]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [744 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [0 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [0 named; 0 missing]
   demo district: Davis District · prospect district: Alpine District
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [743 of 743 school-years]
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.8s]
+ok   load time is workable  [0.4s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
+ok   the line under the headline says why the test results start late  [The test results start at 2024-25, the first year of Utah's current reading and math tests, because Utah gave new RISE English language arts tests in grades 3 t]
+ok   the window control is labeled by the test results' real start  [Since 2024-25]
+ok   a measure no test change touches (chronic_absent) reads the earlier window, and the control says so  [['Since 2021-22', 2022]]
 ok   the MRA card shows exactly when a trend line can be drawn
 ok   the discipline card shows exactly when the payload carries a discipline trend  [payload has no discipline_ga]
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has no incidents]
 ok   the state extras card shows exactly when the payload carries state measures  [6 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.8816 scipy 0.8816 · window 2022-2026 · LiM n=54 mean +1.33 · comparison n=704 mean +1.13]
-ok   the headline counts schools, not band slices  [page 758 vs offline 758 on 2022-2026]
-ok   the page's Leader in Me count is the builder's  [54 vs 54]
-ok   the district filter re-renders the headline  [In Davis District schools, between 2023-24 and 2025-26, Leader in Me schools fell 1.1% on ]
+ok   the headline p recomputes offline  [page 0.4733 scipy 0.4733 · window 2025-2026 · LiM n=55 mean +1.13 · comparison n=707 mean +0.57]
+ok   the headline counts schools, not band slices  [page 762 vs offline 762 on 2025-2026]
+ok   the page's Leader in Me count is the builder's  [55 vs 55]
+ok   the district filter re-renders the headline  [In Davis District schools, between 2024-25 and 2025-26, Leader in Me schools rose 7.2% on ]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Alternative schools, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [280 of 948 schools; In Utah Title I schools, between 2021-22 and 2025-26, Leader in Me schools fell ]
+ok   choosing 'Title I schools' narrows the view and names it  [264 of 948 schools; In Utah Title I schools, between 2024-25 and 2025-26, Leader in Me schools rose ]
 ok   every school in the 'Title I schools' view carries that attribute
-ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Utah schools (Leader in Me side: Kern Family Foundation schools), between 2023-24 and 2025-26, Le]
+ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Utah schools (Leader in Me side: Kern Family Foundation schools), between 2024-25 and 2025-26, Le]
 ok   Title I status is known for most schools on the page  [97.2%]
 ok   the Primary band filter re-renders without error
 ok   the Secondary band filter re-renders without error
@@ -226,12 +247,12 @@ ok   measure 'grad_rate' either draws or says why
 ok   measure 'attendance_rate' either draws or says why
 ok   measure 'mgp' either draws or says why
 ok   measure 'act_composite' either draws or says why
-ok   the matched toggle re-renders the headline  [In Utah schools (matched to similar schools only), between 2021-22 and 2025-26, Leader in ]
-ok   the matched view shrinks or equals the Leader in Me count  [41 matched]
+ok   the matched toggle re-renders the headline  [In Utah schools (matched to similar schools only), between 2024-25 and 2025-26, Leader in ]
+ok   the matched view shrinks or equals the Leader in Me count  [50 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Davis District generates cards or says there is nothing to report  [7 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.8815926067330229, 'n1': 54, 'n2': 704}]
+ok   Davis District generates cards or says there is nothing to report  [6 cards]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.4732878795447335, 'n1': 55, 'n2': 707}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -250,22 +271,22 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [2,514 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [153,058 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [124,556 bytes]
 ok   the pptx export is named for the state and chart  [UT_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Utah_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [155,328 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [127,635 bytes]
 ok   the docx export is named for the state and chart  [UT_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Utah_schools.docx]
-ok   the research pack downloads with its sections  [52,587 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [50,813 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [4 vs 4]
-ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Utah schools like Alpine District’s, between 2021-22 and 2025-26, Leader in Me schools rose 0.9% on Meeting or exceed]
-ok   the look-alike box reports both counts or says why not  [Schools like Alpine District’s: 36 Leader in Me schools and 381 comparison schools look like Alpine District’s 84 schools with results in these years (each matc]
+ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Utah schools like Alpine District’s, between 2024-25 and 2025-26, Leader in Me schools rose 1.6% on Meeting or exceed]
+ok   the look-alike box reports both counts or says why not  [Schools like Alpine District’s: 33 Leader in Me schools and 385 comparison schools look like Alpine District’s 82 schools with results in these years (each matc]
 ok   the matched switch is disabled while an anchor is set
 ok   no console errors in look-alike mode
-ok   the look-alike headline p recomputes offline  [p=0.8733]
+ok   the look-alike headline p recomputes offline  [p=0.3762]
 ok   the anchor's own schools are never inside the look-alike groups
-ok   the school list downloads with one row per school  [120 rows, 0 same-name pairs]
+ok   the school list downloads with one row per school  [115 rows, 0 same-name pairs]
 ok   the school list carries traits and change columns
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In Utah grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 6.7% on Meeting or e]
+ok   choosing a grade re-renders the headline and names the grade  [In Utah grade 4 results, between 2024-25 and 2025-26, Leader in Me schools rose 3.2% on Meeting or e]
 ok   the level measures stay on while a grade is chosen
 ok   whole-school measures switch off while a grade is chosen  [6 whole-school measures in the payload]
 ok   dark mode re-renders without errors
@@ -295,10 +316,10 @@ ok   the methods page carries the exit-dating box
 ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 
-  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +1.33 pts (n=54) vs comparison +1.13 pts (n=704), p=0.8816 -> not significant
+  HEADLINE (statewide, 2025-2026, no filters): Leader in Me +1.13 pts (n=55) vs comparison +0.57 pts (n=707), p=0.4733 -> not significant
 
 ==========================================================================
-175 of 175 checks pass
+192 of 192 checks pass
 ==========================================================================
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/ut_core_verify.py --work /tmp/work2/UT
@@ -320,13 +341,13 @@ ok   a growth name two schools share within one LEA joins no school  [22 rows re
 ok   attendance 2025-26 (re-read from the xlsx, K-12 overall rate): the pack's attendance_rate is the state file's own value through the crosswalk  [872 of 872 agree (need 800); 90 Leader in Me schools among them]
 ok   attendance 2025-26 (re-read from the xlsx, economically disadvantaged students): the pack's att_econ is the state file's own value through the crosswalk  [879 of 879 agree (need 800); 90 Leader in Me schools among them]
 ok   attendance 2025-26: the 24 rates at or above 99.9% or of zero in the xlsx carry no attendance value in the pack  [13 of them on the page]
-ok   attendance_rate 2025-26: the rows' measure equals the pack's value on every band  [1268 of 1268]
+ok   attendance_rate 2025-26: the rows' measure equals the pack's value on every band  [1264 of 1264]
 ok   attendance 2025-26: the published rate rebuilds from the days attended over the days enrolled on every row  [1027 of 1027]
 ok   no attendance rate in the pack sits at the ceiling or at zero  [min 35.28, max 99.89]
 ok   growth 2025-26 (re-read from the xlsx): the pack's subject medians are the state file's own values through the name join  [2632 of 2632 agree]
 ok   growth 2025-26: a masked cell (n<10) carries no median in the pack  [8 of 8 masked cells on the page]
 ok   growth 2025-26: the combined measure is the mean of the two subject medians, and a school with one subject masked has none  [879 of 879; 1 one-subject schools]
-ok   mgp 2025-26: the rows' measure equals the pack's value on every band  [1280 of 1280]
+ok   mgp 2025-26: the rows' measure equals the pack's value on every band  [1276 of 1276]
 ok   ACT 2025-26: every row's district id finds its LEA number in the attendance files  [206 of 206 rows]
 ok   ACT 2025-26 (re-read from the xlsx, the grade 11 composite mean): the pack's act_composite is the state file's own value through the crosswalk  [163 of 163 agree (need 150); 8 Leader in Me schools among them]
 ok   ACT 2025-26 (re-read from the xlsx, the share scoring 18 or higher where printed as a value): the pack's act_18 is the state file's own value through the crosswalk  [137 of 137 agree (need 100); 6 Leader in Me schools among them]
@@ -371,7 +392,7 @@ ok   ACT composite, grade 11: the Leader in Me point in 2026 rests on at least t
 ok   Grade 11 students scoring 18 or higher on the ACT: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=5]
 ok   every card measure carries the poverty context line
 ok   the card carries a manageable set, and the ones the files support  [6 on the card]
-ok   the attendance card's latest Leader in Me point counts roughly the schools the headline counts  [card n=56 in 2025-26, rows 56, headline 54]
+ok   the attendance card's latest Leader in Me point counts roughly the schools the headline counts  [card n=56 in 2025-26, rows 56, headline 55]
 ok   attendance_rate is a measure in the rows with Leader in Me school-years behind it  [407 Leader in Me school-years]
 ok   mgp is a measure in the rows with Leader in Me school-years behind it  [452 Leader in Me school-years]
 ok   act_composite is a measure in the rows with Leader in Me school-years behind it  [31 Leader in Me school-years]
@@ -406,8 +427,8 @@ ok   every 2025-26 value on the page is a percentage from 0 to 100  [2,750 value
 ok   the grade table's 2025-26 English language arts is grades 9-10 only  [Grade 10, Grade 9]
 ok   the grade table carries 2025-26 math for grades 3-10 and science for grades 4-10
 ok   every Leader in Me school counted in 2024-25 is counted in 2025-26 unless its contract ended before 2025-26, and every roster school with DOMO 2024-25 rows has a 2025-26 row in the prepared file  [56 in 2025-26 against 63 in 2024-25; 10 not counted, 10 of them exited by contract date in 2025; roster 92 of 92 reached]
-ok   attendance_rate: 2025-26 values are on the rows, from the state's own 2025-26 attendance file (2026Attendance.xlsx)  [2,803 rows]
-ok   mgp: 2025-26 values are on the rows, from the state's own 2025-26 growth file (SGP2026.xlsx)  [2,835 rows]
+ok   attendance_rate: 2025-26 values are on the rows, from the state's own 2025-26 attendance file (2026Attendance.xlsx)  [2,799 rows]
+ok   mgp: 2025-26 values are on the rows, from the state's own 2025-26 growth file (SGP2026.xlsx)  [2,831 rows]
 ok   act_composite: 2025-26 values are on the rows, from the state's own 2025-26 act file (ACTGrade112026.xlsx)  [488 rows]
 ok   the methods page carries the 2025-26 fold's note, naming the tests and grades it covers and the held English language arts
 ok   the cleaning rules carry the 2025-26 fold's rule and the held English language arts count

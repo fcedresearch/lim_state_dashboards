@@ -36,7 +36,7 @@ reading the core for North Carolina ...
   crosswalk: Moss Street Elementary (Rockingham County Schools, 370399001540) shares state code 790358 with the same school under its current id, so it keeps its DOMO measures and no North Carolina measures
   poverty: North Carolina's economically-disadvantaged share on 2,686 schools (199 Leader in Me), latest year per school {2017: 11, 2018: 23, 2019: 19, 2020: 11, 2021: 6, 2022: 25, 2023: 13, 2024: 29, 2025: 2549}; against the lunch share r = 0.629 on 2,667 schools, lunch share +29.3 points above it at the median; high-poverty 9.5% of Leader in Me schools on the state's measure vs 69.3% on the lunch share
   poverty: North Carolina's own measure (North Carolina economically-disadvantaged share (NC DPI report cards, rcd_acc_eds)) replaces the lunch share on 2,686 schools (199 Leader in Me); 76 keep DOMO's
-  exits: 173 of 199 roster schools carry an expiration date; 54 past it by more than 30 days (exited), 0 inside the grace window, 119 in the future, 26 undated (25 with a start date)
+  exits: 173 of 199 roster schools carry an expiration date; 54 past it by more than 30 days (exited), 1 inside the grace window, 118 in the future, 26 undated (25 with a start date)
   districts: 232 charter schools grouped as "Charter schools (statewide)" (225 flagged CH by the state, 7 one-school DOMO districts the crosswalk could not reach)
   districts regrouped by North Carolina's module on 232 schools (Charter schools (statewide))
   2,762 schools · 118 districts
@@ -58,6 +58,8 @@ folding in North Carolina's own measures (nc_core_extras) ...
   incidents: 12 statewide points, 678 district-year rows
   core measures filled from the state's tables where DOMO had none: chronic_absent 50,260 rows (DOMO carries 0 chronic-absence values for North Carolina), grad_rate 8,557 rows (DOMO's own value is the state's cohort rate within 0.15 on 98.0% of 2,906 overlapping school-years and is kept); filled here rather than through fill_measures, see FILL_VIA_HOOK
   per-school report-card records for the pack: 17,901 · student-group rows 105,705 · counts 27,844 · published agency-years 2440 for 116 districts · state schools with no DOMO record in 2024-25: 151
+  graduation rates at schools with no grade 12 that year set aside: 12 values on 3 school-years (0 of them exactly 0), by year {2018: 9, 2022: 3}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 0
+  exact-zero graduation rates: 0 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 0, 'untestable': 0, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 2,700 schools (1,452 yes), charter 220, magnet 169, alternative 77; Title I published 2017-2022, carried forward after
   funders: 116 North Carolina schools carry a funding source (115 on the page; Kern 50, 50 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -65,17 +67,17 @@ building matched pairs, inside each band ...
   MRA: 275 surveys · 126 schools · 839 sentinel values · 19 shells
   headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 138, 'comp_n': 2291, 'lim_change': 4.86, 'comp_change': 5.41, 'p': 0.401} · without the 25 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 115, 'comp_n': 2291, 'lim_change': 4.75, 'comp_change': 5.41, 'p': 0.384}
   roster: 136 counted, 54 exited, 8 not counted yet, 1 not counted
-best-performing schools: 41 of 143 counted schools, 54 measures in 17 outcomes
+best-performing schools: 40 of 143 counted schools, 54 measures in 17 outcomes
 
 wrote nc_payload.json  (54.5 MB, 85,253 rows) · page kind full (138 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py nc_payload.json NC_Dashboard.html NC_Methods.html
 payload 54.5 MB -> 4.71 MB gzip
-NC_Dashboard.html: 6457 KB
-NC_Methods.html: 74 KB
+NC_Dashboard.html: 6464 KB
+NC_Methods.html: 75 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state NC --work /tmp/work2/NC
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state NC --work /tmp/work2/NC --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -99,7 +101,7 @@ ok   the roster's '% White' is a count, not a percentage
 ok   one expiration date per roster school
 ok   every expiration date parsed
 ok   an expiration date that precedes the school's start date is set aside as stale, and counted  [0 stale]
-ok   the exit rule's counts recompute from the roster  [54 exited, 0 in grace, 119 future]
+ok   the exit rule's counts recompute from the roster  [54 exited, 1 in grace, 118 future]
 ok   the grace window is the 30 days Eve set
 ok   MRA exact-100 values were counted as sentinels  [50 composite cells at 100, 1 in 90-99.9]
 ok   name-and-city collisions between the two groups were handled (folded or kept apart)  [0 collisions]
@@ -113,6 +115,12 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2022 vs 2022]
+ok   the straight-numbers window is labeled by its real start  [Since 2021-22]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2022, start_other None; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2022, 2023, 2024, 2025]; declared changes [2026]]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 note the headline window settles on 2022-2025 (the window's edges are 2022-2026)
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
@@ -149,6 +157,7 @@ ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
+ok   the matched comparison names every band that matches on mathematics  [{'Primary': 'ELA', 'Secondary': 'ELA'}; payload []]
 ok   the signed baseline gap recomputes to the payload's  [offline -0.035 vs payload -0.040 on 125 pairs]
 ok   the mean signed baseline gap is under one point  [-0.035]
 ok   the widest single baseline gap is inside the caliper's reach  [3.2 points]
@@ -158,13 +167,18 @@ ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
+skip every row carrying only the state's measures sits on a band the school served that year  [no row carries only the state's measures]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [5,442 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [0 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [0 named; 0 missing]
   demo district: Charter schools (statewide) · prospect district: Cumberland County Schools
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [2,974 of 2,974 school-years]
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.8s]
+ok   load time is workable  [0.7s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -216,9 +230,9 @@ ok   the MRA view downloads one row per school, year and measure  [7,949 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [188,602 bytes]
 ok   the pptx export is named for the state and chart  [NC_Percent_meeting_the_standard_year_by_year_North_Carolina_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [192,633 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [193,296 bytes]
 ok   the docx export is named for the state and chart  [NC_Percent_meeting_the_standard_year_by_year_North_Carolina_schools.docx]
-ok   the research pack downloads with its sections  [64,417 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [64,409 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [4 vs 4]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In North Carolina schools like Cumberland County Schools’, between 2021-22 and 2024-25, Leader in Me schools rose 5.4% o]
 ok   the look-alike box reports both counts or says why not  [Schools like Cumberland County Schools’: 51 Leader in Me schools and 583 comparison schools look like Cumberland County Schools’ 85 schools with results in thes]
@@ -262,7 +276,7 @@ ok   the undated schools are listed by name in the payload
   HEADLINE (statewide, 2022-2025, no filters): Leader in Me +4.86 pts (n=138) vs comparison +5.41 pts (n=2291), p=0.4024 -> not significant
 
 ==========================================================================
-164 of 164 checks pass
+175 of 175 checks pass · 1 skipped
 ==========================================================================
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/nc_core_verify.py --work /tmp/work2/NC
@@ -309,7 +323,7 @@ ok   DOMO carries no chronic absence for North Carolina, and the page says so
 ok   chronic absence on the page is the state's own value to the tenth, in every year from 2017-18  [14,599 school-years checked, years [2018, 2019, 2022, 2023, 2024, 2025]]
 ok   no chronic absence value sits on a school the crosswalk does not reach
 ok   chronic absence rows are on the percent scale  [mean 23.1]
-ok   where DOMO carries a graduation rate the page keeps DOMO's value (nothing overwritten)  [2,976 school-years]
+ok   where DOMO carries a graduation rate the page keeps DOMO's value (nothing overwritten)  [2,974 school-years]
 ok   the years DOMO lacks (2014-15, 2015-16) carry the state's cohort rate to the tenth  [930 school-years]
 ok   DOMO's graduation rate is the state's cohort rate on nearly every overlapping school-year (the identity on the methods page)  [98.0% of 2,906]
 ok   graduation never rides on a primary row, and never exceeds the state's 95 cap
@@ -383,7 +397,7 @@ ok   the 2025-26 graduation rate on the page is the workbook's four-year cohort 
 ok   the state's published 2025-26 ACT, WorkKeys and graduation rate are the workbook's state row; nothing else is claimed for 2025-26  [pack [31.8, 59.1, 89.0]]
 ok   the demo district's published 2025-26 graduation rate is the workbook's district row  [Wake County Schools: pack 91.4 vs tab 91.4]
 ok   every 2024-25-or-earlier value of the folded measures is the report-card table's own, record for record  [66,956 records; page-only 0, table-only 0]
-ok   every 2024-25-or-earlier graduation rate on the page is DOMO's value or, where DOMO has none, the state table's  [4,819 school-years]
+ok   every 2024-25-or-earlier graduation rate on the page is DOMO's value or, where DOMO has none, the state table's  [4,816 school-years]
 ok   the methods page says which North Carolina measures run to 2025-26, gives the proof, and names what stays at 2024-25
 ok   Met or exceeded growth (EVAAS): the Leader in Me point in 2026 rests on at least three counted schools  [n=142]
 ok   EVAAS growth index: the Leader in Me point in 2026 rests on at least three counted schools  [n=142]

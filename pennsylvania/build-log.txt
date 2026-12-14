@@ -1,5 +1,5 @@
 
-$ python3 /home/claude/sdf/Build/build_payload_core.py --state PA --core /home/claude/sdf/Core --out /home/claude/sdf/work/PA --data /home/claude/sdf/work/PA/data --cache /home/claude/sdf/cache --extras pa_core_extras
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state PA --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/PA --data /tmp/work2/PA/data --cache /tmp/limcache --extras pa_core_extras
 reading the core for Pennsylvania ...
 [core] subjects: 243,376 school rows kept; dropped 28,534 rows with no school id and 6,128 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 5 with no date, 0 not in the ledger
@@ -36,24 +36,8 @@ folding in Pennsylvania's own measures (pa_core_extras) ...
     Future Ready PA 2022-23: Datafile_20222023.xlsx
     Future Ready PA 2023-24: Datafile_20232024.xlsx
     Future Ready PA 2024-25: Datafile_20242025.xlsx
-    NCES directory: 3,190 federal-to-state id pairs for Pennsylvania from 8 CCD files (2016-17 to 2023-24), cached
-    reading Datafile_20172018.xlsx (34.8 MB, long layout)
-      1,177,655 rows, 2,984 schools, 87,764 values kept, 0 rows with no id dropped
-    reading Datafile_20182019.xlsx (37.1 MB, long layout)
-      1,251,289 rows, 2,966 schools, 94,876 values kept, 0 rows with no id dropped
-    reading Datafile_20192020.xlsx (35.5 MB, long layout)
-      1,301,220 rows, 2,952 schools, 94,874 values kept, 0 rows with no id dropped
-    reading Datafile_20202021.xlsx (22.3 MB, long layout)
-      782,306 rows, 2,941 schools, 62,743 values kept, 0 rows with no id dropped
-    reading Datafile_20212022.xlsx (4.8 MB, wide layout)
-      8,805 rows, 2,935 schools, 86,717 values kept, 0 rows with no id dropped, empty columns: 5
-    reading Datafile_20222023.xlsx (4.9 MB, wide layout)
-      8,793 rows, 2,931 schools, 97,632 values kept, 0 rows with no id dropped
-    reading Datafile_20232024.xlsx (4.9 MB, wide layout)
-      8,751 rows, 2,917 schools, 98,517 values kept, 4 rows with no id dropped
-    reading Datafile_20242025.xlsx (5.1 MB, wide layout)
-      8,763 rows, 2,921 schools, 90,969 values kept, 0 rows with no id dropped, empty columns: 12
-    Future Ready PA files: 714,092 values for 8 years, cached in modcache/
+    NCES directory: 3,190 federal-to-state id pairs from the cache (8 CCD files unchanged)
+    Future Ready PA files: 714,092 values for 8 years from the cache (workbooks unchanged)
     designations ATSI: atsi schools.xlsx (251 rows, 169 schools)
     designations CSI: csi schools.xlsx (160 rows, 160 schools)
     designations TSI: tsi schools.xlsx (589 rows, 382 schools)
@@ -79,8 +63,11 @@ folding in Pennsylvania's own measures (pa_core_extras) ...
     card line el_progress: 6 Leader in Me points, latest 2025 n=34 (39.22)
     card line designated: 1 Leader in Me points, latest 2025 n=84 (23.81)
   per-school Pennsylvania records for the pack: 19,472 (39 columns); student-group rows 96,004; published statewide years 4; designations scored for 2,669 schools in 2024-25
-  Pennsylvania's measures on 21,773 school-year-bands: 20,876 joined to existing rows, 897 school-year-bands added with no test rows of their own
-  core measures filled from Pennsylvania's own files where DOMO had none: chronic_absent 60,460 rows, grad_rate 2,690 rows
+  whole-school values on bands: 544 school-year-bands that would have reached the page left off (547 of 996 without test rows), a grade band the school did not serve that year; by year {2018: 73, 2019: 73, 2022: 92, 2023: 100, 2024: 100, 2025: 106}; by reason {"its grade span in the nearest directory year and DOMO's current span": 106, 'its grade span that year (NCES directory)': 438}
+  Pennsylvania's measures on 21,773 school-year-bands: 21,420 joined to existing rows, 353 school-year-bands added with no test rows of their own
+  core measures filled from Pennsylvania's own files where DOMO had none: chronic_absent 60,024 rows, grad_rate 2,690 rows
+  graduation rates at schools with no grade 12 that year set aside: 4 values on 1 school-years (0 of them exactly 0), by year {2022: 4}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 2
+  exact-zero graduation rates: 2 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 0, 'untestable': 2, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 2,812 schools (1,632 yes), charter 194, magnet 51, alternative 0; Title I published 2017-2022, carried forward after
   funders: 71 Pennsylvania schools carry a funding source (71 on the page; Kern 17, 17 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -90,15 +77,15 @@ building matched pairs, inside each band ...
   roster: 74 counted, 43 exited, 12 not counted yet, 5 not counted
 best-performing schools: 14 of 80 counted schools, 65 measures in 18 outcomes
 
-wrote pa_payload.json  (64.6 MB, 88,627 rows) · page kind full (83 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote pa_payload.json  (64.4 MB, 88,083 rows) · page kind full (83 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py pa_payload.json PA_Dashboard.html PA_Methods.html
-payload 64.6 MB -> 5.87 MB gzip
-PA_Dashboard.html: 7965 KB
-PA_Methods.html: 66 KB
+payload 64.4 MB -> 5.86 MB gzip
+PA_Dashboard.html: 7957 KB
+PA_Methods.html: 67 KB
 
-$ python3 /home/claude/sdf/Build/verify_core.py --state PA --work /home/claude/sdf/work/PA
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state PA --work /tmp/work2/PA --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -136,11 +123,17 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2022 vs 2022]
+ok   the straight-numbers window is labeled by its real start  [Since 2021-22]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2022, start_other None; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2022, 2023, 2024, 2025]; declared changes []]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 151 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 145 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [151 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [145 Year 0 rows]
 ok   schools with no start date appear in neither group  [5 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -169,7 +162,7 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [1,791 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [1,780 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [834 schools]
 ok   the school count never exceeds the band-slice count  [2507 schools vs 3118 band slices]
@@ -177,6 +170,7 @@ ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
+ok   the matched comparison names every band that matches on mathematics  [{'Secondary': 'ELA', 'Primary': 'ELA'}; payload []]
 ok   the signed baseline gap recomputes to the payload's  [offline +0.045 vs payload +0.050 on 62 pairs]
 ok   the mean signed baseline gap is under one point  [+0.045]
 ok   the widest single baseline gap is inside the caliper's reach  [2.5 points]
@@ -186,13 +180,19 @@ ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
+ok   no row carrying only the state's measures sits on a band where the school has test rows that year (one row per band)  [0 rows]
+ok   every row carrying only the state's measures sits on a grade band the school served that year (NCES directory, re-read here)  [353 such rows; 0 off the school's span, by year {}; directory 2017-2024]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [4,712 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [2 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [2 named; 0 missing]
   demo district: Philadelphia City School District · prospect district: Pittsburgh School District
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [3,990 of 3,990 school-years]
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.2s]
+ok   load time is workable  [0.9s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -250,11 +250,11 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [5,628 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [178,874 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [175,593 bytes]
 ok   the pptx export is named for the state and chart  [PA_Meeting_or_exceeding_the_standard_levels_1_and_2_year_by_year_Pennsylvania_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [181,648 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [179,839 bytes]
 ok   the docx export is named for the state and chart  [PA_Meeting_or_exceeding_the_standard_levels_1_and_2_year_by_year_Pennsylvania_schools.docx]
-ok   the research pack downloads with its sections  [114,322 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'report_card_school', 'report_card_subgroup']]
+ok   the research pack downloads with its sections  [114,263 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'report_card_school', 'report_card_subgroup']]
 ok   the pack's Leader in Me count for the district is the page's  [3 vs 3]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Pennsylvania schools like Pittsburgh School District’s, between 2021-22 and 2024-25, Leader in Me schools rose 1.8% o]
 ok   the look-alike box reports both counts or says why not  [Schools like Pittsburgh School District’s: 12 Leader in Me schools and 432 comparison schools look like Pittsburgh School District’s 51 schools with results in ]
@@ -298,10 +298,10 @@ ok   the undated schools are listed by name in the payload
   HEADLINE (statewide, 2022-2025, no filters): Leader in Me -0.82 pts (n=83) vs comparison -1.45 pts (n=2413), p=0.5010 -> not significant
 
 ==========================================================================
-178 of 178 checks pass
+191 of 191 checks pass
 ==========================================================================
 
-$ python3 /home/claude/sdf/Build/states/pa_core_verify.py --work /home/claude/sdf/work/PA
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/pa_core_verify.py --work /tmp/work2/PA
 
 Pennsylvania's own measures
 --------------------------------------------------------------------------
@@ -337,7 +337,7 @@ ok   the pack keeps the closure years out
 ok   attendance and graduation end a year before the newest file, the postsecondary shares two (the lags undone)  [chronic to 2024]
 ok   the graduation fill added the 2016-17 cohort (the year DOMO lacks) and nothing more there  [2569 rows in 2016-17 vs 2569 expected (test rows plus added school-year-bands)]
 ok   graduation sits on secondary rows only
-ok   chronic absence fills every row the state reaches (test rows plus the added school-year-bands)  [60,460 rows vs 59,733 + 721 + 6 added in a Year 0]
+ok   chronic absence fills every row the state reaches (test rows plus the added school-year-bands)  [60,024 rows vs 59,733 + 721 + 0 added in a Year 0]
 ok   postsec_trans sits on secondary rows only
 ok   rigorous sits on secondary rows only
 ok   pvaas_ela is carried on both bands  [bands ['Primary', 'Secondary']]

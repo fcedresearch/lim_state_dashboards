@@ -5,9 +5,11 @@ reading the core for Ohio ...
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 13 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 274 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 2,785 rows
+[core] OH roster: the export's graduation rates moved to their class's year {'2018->2017': 57, '2019->2018': 59, '2021->2020': 61, '2022->2021': 60, '2023->2022': 59, '2024->2023': 60, '2025->2024': 61}; set aside for a later figure of the same class {}; no row for the class year {'2017': 1, '2018': 2, '2020': 61, '2022': 1, '2023': 2}
 [core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 3, '2019': 4, '2020': 7, '2021': 7, '2022': 8, '2023': 8, '2024': 9, '2025': 9, '2026': 12}
 [core] comparison schools: 27,381 rows
 [core] comparison: 10 rows set aside for 5 schools the roster now carries in the same years (joined after the comparison export)
+[core] OH comparison: the export's graduation rates moved to their class's year {'2018->2017': 725, '2019->2018': 751, '2021->2020': 752, '2022->2021': 775, '2023->2022': 794, '2024->2023': 795, '2025->2024': 792}; set aside for a later figure of the same class {}; no row for the class year {'2017': 37, '2018': 29, '2020': 752, '2021': 20, '2022': 27, '2023': 9, '2024': 9}
 [core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 13, '2019': 25, '2020': 49, '2021': 42, '2022': 57, '2023': 79, '2024': 93, '2025': 115, '2026': 2790}
 [core] MRA surveys: 371 rows
   subject rows added from SchoolDigger's bulk file: 23,458 (Ohio 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
@@ -16,14 +18,15 @@ reading the core for Ohio ...
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
-  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 1546, 'Stand Score MIDD': 1037, 'Stand Score HIGH': 786, 'Chronic Absence': 3512, 'Grad Rate': 899}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2018': 13, '2019': 25, '2020': 49, '2021': 42, '2022': 57, '2023': 79, '2024': 93, '2025': 115, '2026': 2790}
+  graduation on the class's year: SchoolDigger's 2017-18 to 2025-26 values moved {'2018->2017': 1408, '2019->2018': 1431, '2020->2019': 1442, '2021->2020': 1449, '2022->2021': 1459, '2023->2022': 1483, '2024->2023': 1479, '2025->2024': 1481, '2026->2025': 1482}; set aside for a later figure of the same class {}
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 1546, 'Stand Score MIDD': 1037, 'Stand Score HIGH': 786, 'Chronic Absence': 3512, 'Grad Rate': 1737}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2018': 13, '2019': 25, '2020': 49, '2021': 42, '2022': 57, '2023': 79, '2024': 93, '2025': 115, '2026': 2790}
   exits: 229 of 274 roster schools carry an expiration date; 115 past it by more than 30 days (exited), 0 inside the grace window, 114 in the future, 45 undated (32 with a start date)
   3,354 schools · 991 districts
 applying the cleaning rules ...
-[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 1490, 'Stand Score MIDD': 1004, 'Stand Score HIGH': 761, 'Chronic Absence': 2815, 'Grad Rate': 759}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 2661}
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 1490, 'Stand Score MIDD': 1004, 'Stand Score HIGH': 761, 'Chronic Absence': 2815, 'Grad Rate': 1680}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 2661}
 [core] OH roster: 2,786 rows -> LIM Schools (Current_Active) (11).csv
 [core] OH comparison: 30,031 rows -> All Other Schools (Non-LiM & Exited).csv
-  SchoolDigger measures settled on 29,623 school-years with test rows: new {'Stand Score ELEM': 1490, 'Stand Score MIDD': 1004, 'Stand Score HIGH': 761, 'Chronic Absence': 2815, 'Grad Rate': 759}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
+  SchoolDigger measures settled on 29,623 school-years with test rows: new {'Stand Score ELEM': 1490, 'Stand Score MIDD': 1004, 'Stand Score HIGH': 761, 'Chronic Absence': 2815, 'Grad Rate': 1680}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   134,142 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 1155 of 2740 reviewed
   no start date: 13 schools · dated exits: 94 (school-years after an exit with rows: 206) · aggregate 'All grades' rows used 0, skipped 0
@@ -84,10 +87,10 @@ folding in Ohio's own measures (oh_core_extras) ...
     joined by name within district: North Elementary School (Poland Local) -> IRN 027482 North Elementary School (Poland Local, 2015-2015)
     name join refused: Barnesville Middle School (Barnesville Exempted Village): building IRN 064600 belongs to Barnesville Middle School (390452010822), another id on the page
     name join refused: Tuscarawas Valley Middle School (Tuscarawas Valley Local): building IRN 122887 belongs to Tuscarawas Valley Middle School (390503010724), another id on the page
-  value check of the join (files the map was not built from): the state's chronic absenteeism against DOMO's chronic absence on 20,302 school-years, r = 1.0, 100.0% within half a point; the state's four-year graduation rate against DOMO's on 5,685, 100.0% within 0.15; the state's 2024-25 enrollment against DOMO's one count per school on 2,855, r = 0.998, 91.9% within 10%
+  value check of the join (files the map was not built from): the state's chronic absenteeism against DOMO's chronic absence on 20,302 school-years, r = 1.0, 100.0% within half a point; the state's four-year graduation rate against DOMO's on 5,607, 100.0% within 0.15; the state's 2024-25 enrollment against DOMO's one count per school on 2,855, r = 0.998, 91.9% within 10%
   discipline denominator: the report card's own enrollment for the year (DOMO's Student Count is one figure per school in every year for 3,276 of 3,276 schools with two or more years); 0 building-years with occurrences but no usable enrollment carry no rate
   rows gain: attendance_rate on 41,005 school-year-bands (239 Leader in Me schools ever), perf_index on 19,972 school-year-bands (225 Leader in Me schools ever), va_growth on 19,638 school-year-bands (223 Leader in Me schools ever), oss_per100 on 20,733 school-year-bands (215 Leader in Me schools ever), disc_per100 on 20,733 school-year-bands (215 Leader in Me schools ever); 0 school-years had no band to sit in; 2025-26: 2,817 school-years on the bands of their own test rows, 218 with no test row on the bands their grade span allows, 233 history bands not used
-  core measures offered for the years DOMO lacks (filled by the core only where the row has none): chronic absence 11,470 school-year-bands in 2014-15, 2015-16, 2016-17; graduation 2,291 secondary school-year-bands in 2014-15, 2015-16, 2016-17
+  core measures offered for the years DOMO lacks (filled by the core only where the row has none): chronic absence 11,470 school-year-bands in 2014-15, 2015-16, 2016-17; graduation 1,529 secondary school-year-bands in 2014-15, 2015-16, 2025-26
   card: 8 Ohio measures, each group on each year's own membership
     card line perf_index: 5 Leader in Me points, latest 2026 n=142 (72.57)
     card line perf_index_old: 5 Leader in Me points, latest 2019 n=112 (69.44)
@@ -95,11 +98,14 @@ folding in Ohio's own measures (oh_core_extras) ...
     card line overall_stars: 4 Leader in Me points, latest 2026 n=146 (3.42)
     card line early_literacy_pct: 5 Leader in Me points, latest 2026 n=90 (55.28)
     card line oss_per100: 5 Leader in Me points, latest 2024 n=179 (9.9)
-    card line ccwmr: 3 Leader in Me points, latest 2026 n=32 (74.59)
+    card line ccwmr: 3 Leader in Me points, latest 2025 n=29 (74.45)
     card line college_2yr: 4 Leader in Me points, latest 2023 n=28 (43.54)
-  per-school Ohio records for the pack: 31,112 (53 columns)
-  Ohio's measures on 41,006 school-year-bands: 37,765 joined to existing rows, 3,241 school-year-bands added with no test rows of their own
-  core measures filled from Ohio's own files where DOMO had none: chronic_absent 47,026 rows, grad_rate 11,724 rows
+  per-school Ohio records for the pack: 31,116 (53 columns)
+  whole-school values on bands: 1,592 school-year-bands that would have reached the page left off (1,611 of 3,522 without test rows), a grade band the school did not serve that year; by year {2015: 135, 2016: 140, 2017: 175, 2018: 168, 2019: 168, 2022: 195, 2023: 199, 2024: 204, 2025: 208}; by reason {'its grade span in the nearest directory year': 274, "its grade span in the nearest directory year and DOMO's current span": 207, 'its grade span that year (NCES directory)': 1105, 'not a band of its test rows that year (not in the NCES directory)': 6}
+  Ohio's measures on 41,006 school-year-bands: 39,357 joined to existing rows, 1,649 school-year-bands added with no test rows of their own
+  core measures filled from Ohio's own files where DOMO had none: chronic_absent 47,026 rows, grad_rate 8,102 rows
+  graduation rates at schools with no grade 12 that year set aside: 50 values on 9 school-years (2 of them exactly 0), by year {2015: 16, 2016: 21, 2017: 4, 2022: 9}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 9
+  exact-zero graduation rates: 9 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 9, 'untestable': 0, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 3,342 schools (2,180 yes), charter 390, magnet 0, alternative 0; Title I published 2017-2022, carried forward after
   funders: 105 Ohio schools carry a funding source (102 on the page; Kern 44, 44 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -108,17 +114,17 @@ building matched pairs, inside each band ...
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 138, 'comp_n': 2567, 'lim_change': 5.39, 'comp_change': 4.59, 'p': 0.261} · without the 32 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 112, 'comp_n': 2567, 'lim_change': 4.7, 'comp_change': 4.59, 'p': 0.875}
   roster: 130 counted, 115 exited, 16 not counted yet, 13 not counted
 measures not offered (no school-year carries a value): percent_below
-best-performing schools: 38 of 150 counted schools, 58 measures in 21 outcomes
+best-performing schools: 37 of 150 counted schools, 58 measures in 21 outcomes
 
-wrote oh_payload.json  (81.9 MB, 137,383 rows) · page kind full (138 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
+wrote oh_payload.json  (81.2 MB, 135,791 rows) · page kind full (138 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py oh_payload.json OH_Dashboard.html OH_Methods.html
-payload 81.9 MB -> 4.56 MB gzip
-OH_Dashboard.html: 6263 KB
-OH_Methods.html: 68 KB
+payload 81.2 MB -> 4.52 MB gzip
+OH_Dashboard.html: 6219 KB
+OH_Methods.html: 72 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state OH --work /tmp/work2/OH
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state OH --work /tmp/work2/OH --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -157,11 +163,17 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2022 vs 2022]
+ok   the straight-numbers window is labeled by its real start  [Since 2021-22]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2022, start_other None; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2022, 2023, 2024, 2025, 2026]; declared changes []]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 148 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 146 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [148 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [146 Year 0 rows]
 ok   schools with no start date appear in neither group  [13 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -185,7 +197,7 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [5,525 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [5,447 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [1151 schools]
 ok   the school count never exceeds the band-slice count  [2717 schools vs 3370 band slices]
@@ -193,6 +205,7 @@ ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
+ok   the matched comparison names every band that matches on mathematics  [{'Primary': 'ELA', 'Secondary': 'ELA'}; payload []]
 ok   the signed baseline gap recomputes to the payload's  [offline -0.011 vs payload -0.010 on 194 pairs]
 ok   the mean signed baseline gap is under one point  [-0.011]
 ok   the widest single baseline gap is inside the caliper's reach  [5.6 points]
@@ -202,13 +215,21 @@ ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
+ok   no row carrying only the state's measures sits on a band where the school has test rows that year (one row per band)  [0 rows]
+ok   every row carrying only the state's measures sits on a grade band the school served that year (NCES directory, re-read here)  [1,649 such rows; 0 off the school's span, by year {}; directory 2017-2024]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [7,194 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [9 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [9 named; 0 missing]
   demo district: Cincinnati Public Schools · prospect district: Toledo City
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table: 2017-18 to 2016-17, 2018-19 to 2017-18, 2019-20 to 2018-19, 2020-21 to 2019-20, 2021-22 to 2020-21, 2022-23 to 2021-22, 2023-24 to 2022-23, 2024-25 to 2023-24, 2025-26 to 2024-25)  [5,670 of 5,670 school-years]
+ok   no graduation rate stays on the year SchoolDigger printed it when its class graduated in another year  [0 school-years]
+ok   the methods page says graduation rates were moved to the year their class graduated, and the payload records the move
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.1s]
+ok   load time is workable  [0.8s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -264,9 +285,9 @@ ok   the MRA view downloads one row per school, year and measure  [10,396 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [211,087 bytes]
 ok   the pptx export is named for the state and chart  [OH_Percent_meeting_the_standard_year_by_year_Ohio_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [213,233 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [215,192 bytes]
 ok   the docx export is named for the state and chart  [OH_Percent_meeting_the_standard_year_by_year_Ohio_schools.docx]
-ok   the research pack downloads with its sections  [39,155 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [38,972 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [6 vs 6]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Ohio schools like Toledo City’s, between 2021-22 and 2025-26, Leader in Me schools rose 7.4% on Percent meeting the s]
 ok   the look-alike box reports both counts or says why not  [Schools like Toledo City’s: 39 Leader in Me schools and 576 comparison schools look like Toledo City’s 53 schools with results in these years (each matched at i]
@@ -310,7 +331,7 @@ ok   a statewide jump is flagged on the methods page
   HEADLINE (statewide, 2022-2026, no filters): Leader in Me +5.39 pts (n=138) vs comparison +4.59 pts (n=2567), p=0.2618 -> not significant
 
 ==========================================================================
-170 of 170 checks pass
+185 of 185 checks pass
 ==========================================================================
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/oh_core_verify.py --work /tmp/work2/OH
@@ -322,7 +343,7 @@ ok   the crosswalk reaches most comparison schools  [3,078 of 3,080]
 ok   NCES's own id pairs anchor the crosswalk  [3,334 pairs for 3,354 schools]
 ok   the report card's own building names agree with DOMO's on nearly every crosswalked school (the second way)  [3,337 of 3,352; 15 read one by one]
 ok   DOMO's chronic absence is the state's chronic absenteeism rate to the decimal (an independent check of the join)  [r = 1.0 on 20,302 school-years, 100.0% within half a point]
-ok   DOMO's graduation rate is the state's four-year rate for the class of the year before  [100.0% within 0.15 on 5,685]
+ok   DOMO's graduation rate, moved to the class's own year, is the state's four-year rate for that class (each report card names it)  [100.0% within 0.15 on 5,607]
 ok   DOMO's one enrollment per school is the state's latest count  [2024-25: r = 0.998 on 2,855 schools, 91.9% within 10%]
 ok   the DOMO export's one-count-per-school finding is measured and the rates use the state's own enrollment for the year  [3276 of 3276 schools]
 ok   no building IRN is on two schools  [3,352 pairs, 3,352 schools]
@@ -337,18 +358,18 @@ ok   attendance details 2025-26: the pack's attendance_rate is the state file's 
 ok   discipline 2023-24: the pack's out-of-school rate rebuilds from the workbook's published cells over the overview's own enrollment  [3083 of 3083 agree (233 Leader in Me schools among them)]
 ok   discipline 2023-24: the pack's count of withheld reasons matches the workbook  [3083 of 3083]
 ok   discipline 2023-24: buildings with every out-of-school reason withheld read as a floor of zero, and their number is on the page  [1,702 buildings]
-ok   discipline 2023-24: the rows' suspension measure equals the pack's value  [4064 of 4064]
+ok   discipline 2023-24: the rows' suspension measure equals the pack's value  [3860 of 3860]
 ok   value-added 2025-26: the pack's va_effect is the state file's own value through the crosswalk, re-read from the workbook  [2864 of 2864 agree (need 2000)]
 ok   value-added 2025-26: the pack's va_growth is the state file's own value through the crosswalk, re-read from the workbook  [2864 of 2864 agree (need 2000)]
 ok   value-added 2025-26: the pack's va_index_reported is the state file's own value through the crosswalk, re-read from the workbook  [2865 of 2865 agree (need 2000)]
 ok   value-added 2025-26: the one-year figure comes from the one-year gains sheet, not the report card's pooled composite  [OVERALL_VA_1_YEAR_GAINS vs OVERALL_VALUE_ADDED_OVERVIEW]
 ok   value-added 2025-26: the rows' growth measure is the pack's published effect size times 100  [3528 of 3528]
-ok   readiness 2025-26: the pack's remediation_free_pct is the state file's own value through the crosswalk, re-read from the workbook  [784 of 784 agree (need 500)]
+ok   readiness 2025-26 (the class of 2025, on 2024-25): the pack's remediation_free_pct is the state file's own value through the crosswalk, re-read from the workbook  [784 of 784 agree (need 500)]
 ok   post-high-school 2025-26: the pack's college enrollment for the class of 2023 is the file's own value, on the class's own year  [781 of 781 agree]
-ok   chronic absence and graduation are filled only in the years DOMO lacks (2014-15 to 2016-17, and years after 2024-25)  [{'chronic_absent': [2015, 2016, 2017], 'grad_rate': [2015, 2016, 2017]}]
+ok   chronic absence and graduation are filled only in the years DOMO lacks (chronic absence 2014-15 to 2016-17, graduation 2014-15 and 2015-16, and years after 2024-25)  [{'chronic_absent': [2015, 2016, 2017], 'grad_rate': [2015, 2016, 2026]}]
 ok   the rows carry chronic absence in the three filled years and every DOMO year  [[2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]]
 ok   the filled 2015-16 chronic absence is the overview file's own value  [3007 of 3007]
-ok   the filled 2015-16 graduation rate is the overview file's class-of-2015 rate, on secondary rows only  [767 of 767]
+ok   the filled 2014-15 graduation rate is the 2015-16 overview file's class-of-2015 rate, on its class's own year and on secondary rows only  [758 of 758]
 ok   no DOMO chronic-absence value was overwritten (2018-19 rows carry DOMO's own value)  [2691 of 2691]
 ok   Performance index (2021-22 scale): the latest Leader in Me point recomputes from the long table and the membership file  [2026: payload 72.57 (n=142) vs offline 72.57 (n=142)]
 ok   Performance index (2014-15 to 2018-19 scale): the latest Leader in Me point recomputes from the long table and the membership file  [2019: payload 69.44 (n=112) vs offline 69.44 (n=112)]
@@ -367,13 +388,13 @@ ok   the 2014-15 value-added score carries no value in the pack, and the old com
 ok   the Performance Index redesign is measured: no school passed 100 before 2021-22, and the same schools correlate less across the redesign than within an era  [across 0.93 vs within [0.97, 0.98]; above 100 by year {2015: 0, 2016: 0, 2017: 0, 2018: 0, 2019: 0, 2022: 24, 2023: 27, 2024: 26, 2025: 26, 2026: 25}]
 ok   the old value-added composite behaves as a multi-year pool (adjacent years correlate more than the one-year composites do)  [old [0.89, 0.94, 0.85] vs one-year [0.61, 0.64, 0.65, 0.64]]
 ok   value-added on the rows is the one-year effect size (times 100) from 2021-22 on
-ok   the readiness component's first two years are excluded by name and kept under their own column  [card years [2024, 2024, 2025, 2025, 2026, 2026]]
+ok   the readiness component's first two classes are excluded by name and kept under their own column, each class on its own year  [card years [2023, 2023, 2024, 2024, 2025, 2025]]
 ok   the technical-assessment pathway that re-specified the component is documented with its means
 ok   the 2019-20 Prepared for Success column (a defect) is out and 2019-20 is on nothing
 ok   no attendance rate in the pack or the rows is exactly zero
 ok   college enrollment sits on the class's own year (classes of 2015 to 2023, none in the closure years)  [[2015, 2016, 2017, 2018, 2019, 2022, 2023]]
 ok   every exclusion is counted on the cleaning audit
-ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 30,680 school-years]
+ok   the card membership is the core's own status wherever a school has rows that year  [0 mismatches over 30,678 school-years]
 ok   no Leader in Me card member is a school-year the core dropped  [1,155 Leader in Me school-years on the cards]
 ok   no card member sits past the core's last year  [2026 vs 2026]
 ok   Performance index (2021-22 scale): the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=142]
@@ -382,7 +403,7 @@ ok   Value-added growth (one year, effect size × 100): the Leader in Me point i
 ok   Overall star rating (1-5): the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=146]
 ok   Early literacy component percent: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=90]
 ok   Out-of-school suspension occurrences per 100 students: the Leader in Me point in 2024 rests on at least three counted schools and a comparison line exists  [n=179]
-ok   College, career, workforce and military readiness: the Leader in Me point in 2026 rests on at least three counted schools and a comparison line exists  [n=32]
+ok   College, career, workforce and military readiness: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=29]
 ok   Graduates enrolled in college within two years: the Leader in Me point in 2023 rests on at least three counted schools and a comparison line exists  [n=28]
 ok   every card measure carries the poverty context line
 ok   the early literacy card names the 2025-26 change in how promotion to fourth grade counts (House Bill 96)  [The Early Literacy component score, for schools with grades K-3: third-grade reading proficiency, the share of off-track]
@@ -391,7 +412,7 @@ ok   the five Ohio row measures are on the page  [attendance_rate, perf_index, v
 ok   attendance carries Leader in Me school-years on the rows across the window
 ok   look-alike mode names the published suspension rate as its behavior measure and the pack carries it
 ok   the pack carries the withheld-reason count beside every suspension rate
-ok   the research pack's per-school Ohio values are keyed to schools on the page  [31,112 records]
+ok   the research pack's per-school Ohio values are keyed to schools on the page  [31,116 records]
 ok   every school with a building IRN on the page has it in the pack  [3,337 of 3,447]
 ok   the methods page carries the join note with NCES, the second-way name audit and the value checks
 ok   the methods page says the suspension rate is a floor and counts the withheld cells
@@ -405,12 +426,12 @@ The 2025-26 building files (Report Card_OH_2026)
 ok   each family reads its 2025-26 building file from the report card folder  [{'grades': 'BUILDING_HIGH_LEVEL_2526.xlsx', 'growth': '2526_VA_ORG_DETAILS.xlsx', 'attendance': '2026_Building_Details.xlsx', 'ccr': 'Building_CCWMR_2026.xlsx', 'posths': 'Building Post High School Data 2025-2026.xlsx'}]
 ok   no community-school value-added edition, gifted workbook or enrollment-by-disability file is read as a family file  [52 files read]
 ok   every report card file no family reads is listed in the files audit with its reason  [20 unread, 20 listed]
-ok   2025-26 overview: the pack's perf_index is the workbook's own value at every school on the page that has one (re-read here)  [2920 of 2920 agree; 0 of 2920 schools with a value left out of the pack]
-ok   2025-26 overview: the pack's overall_stars is the workbook's own value at every school on the page that has one (re-read here)  [2957 of 2957 agree; 0 of 2957 schools with a value left out of the pack]
-ok   2025-26 overview: the pack's early_literacy_pct is the workbook's own value at every school on the page that has one (re-read here)  [1545 of 1545 agree; 0 of 1545 schools with a value left out of the pack]
-ok   2025-26 overview: the pack's ccwmr is the workbook's own value at every school on the page that has one (re-read here)  [784 of 784 agree; 0 of 784 schools with a value left out of the pack]
-ok   2025-26 overview: the pack's grad4 is the workbook's own value at every school on the page that has one (re-read here)  [784 of 784 agree; 0 of 784 schools with a value left out of the pack]
-ok   2025-26 overview: the pack's enrollment is the workbook's own value at every school on the page that has one (re-read here)  [2957 of 2957 agree; 0 of 2957 schools with a value left out of the pack]
+ok   2025-26 overview: the pack's perf_index is the workbook's own value at every school on the page that has one, on 2025-26 (re-read here)  [2920 of 2920 agree; 0 of 2920 schools with a value left out of the pack]
+ok   2025-26 overview: the pack's overall_stars is the workbook's own value at every school on the page that has one, on 2025-26 (re-read here)  [2957 of 2957 agree; 0 of 2957 schools with a value left out of the pack]
+ok   2025-26 overview: the pack's early_literacy_pct is the workbook's own value at every school on the page that has one, on 2025-26 (re-read here)  [1545 of 1545 agree; 0 of 1545 schools with a value left out of the pack]
+ok   2025-26 overview: the pack's ccwmr is the workbook's own value at every school on the page that has one, on 2024-25 (re-read here)  [784 of 784 agree; 0 of 784 schools with a value left out of the pack]
+ok   2025-26 overview: the pack's grad4 is the workbook's own value at every school on the page that has one, on 2024-25 (re-read here)  [784 of 784 agree; 0 of 784 schools with a value left out of the pack]
+ok   2025-26 overview: the pack's enrollment is the workbook's own value at every school on the page that has one, on 2025-26 (re-read here)  [2957 of 2957 agree; 0 of 2957 schools with a value left out of the pack]
 ok   2025-26 attendance details (all students): the pack's attendance_rate is the workbook's own value (re-read here)  [3035 of 3035 agree; 0 of 3035 left out]
 ok   2025-26 attendance details (all students): the pack's chronic_absent is the workbook's own value (re-read here)  [3034 of 3034 agree; 0 of 3034 left out]
 ok   2025-26 attendance details (all students): the pack's mobility_rate is the workbook's own value (re-read here)  [3035 of 3035 agree; 0 of 3035 left out]
@@ -418,17 +439,18 @@ ok   2025-26 value-added: the pack's va_effect is the workbook's own value (re-r
 ok   2025-26 value-added: the pack's va_index is the workbook's own value (re-read here)  [2864 of 2864 agree]
 ok   2025-26 value-added: the pack's va_index_reported is the workbook's own value (re-read here)  [2865 of 2865 agree]
 ok   2025-26 value-added: the pack's va_effect_reported is the workbook's own value (re-read here)  [2865 of 2865 agree]
-ok   2025-26 readiness file: the pack's remediation_free_pct is the workbook's own value (re-read here)  [784 of 784 agree]
-ok   2025-26 readiness file: the pack's honors_diploma_pct is the workbook's own value (re-read here)  [784 of 784 agree]
-ok   2025-26 readiness file: the pack's ccwmr_cohort is the workbook's own value (re-read here)  [784 of 784 agree]
-ok   2025-26 readiness: the overview's component percent on the card is the readiness file's own pathway percent  [784 of 784]
+ok   2025-26 readiness file: the pack's remediation_free_pct is the workbook's own value, on 2024-25, the class of 2025's year (re-read here)  [784 of 784 agree]
+ok   2025-26 readiness file: the pack's honors_diploma_pct is the workbook's own value, on 2024-25, the class of 2025's year (re-read here)  [784 of 784 agree]
+ok   2025-26 readiness file: the pack's ccwmr_cohort is the workbook's own value, on 2024-25, the class of 2025's year (re-read here)  [784 of 784 agree]
+ok   2025-26 readiness: the overview's component percent on the card is the readiness file's own pathway percent, on the class of 2025's year  [784 of 784]
+ok   2025-26 readiness: the four-year cohort is the class of 2025 (the graduation file's class-of-2025 denominator), so it sits on 2024-25  [799 of 799 buildings]
 ok   2025-26 post-high-school file: the class of 2023's college enrollment sits on 2022-23, the year the class graduated, as the file's own value  [781 of 781]
 ok   2025-26 post-high-school file: the class of 2019's six-year completion sits on 2018-19 as the file's own value  [735 of 735]
 ok   2025-26 rows: attendance_rate on every school-year-band is the pack's value  [3703 of 3703]
 ok   2025-26 rows: perf_index on every school-year-band is the pack's value  [3586 of 3586]
 ok   2025-26 rows: va_growth on every school-year-band is the pack's value  [3528 of 3528]
 ok   second source: the page's 2025-26 chronic absence (SchoolDigger) is the state's 2025-26 chronic absenteeism rate to the decimal  [2815 of 2815]
-ok   second source: the page's 2025-26 graduation rate (SchoolDigger) is the class of 2025's four-year rate, the class of the year before, as DOMO carries every earlier year  [overview 759 of 759; graduation file 759 of 759; against the page's 2024-25 value 54 of 826]
+ok   second source: the class of 2025's four-year rate in the 2025-26 files is the page's graduation rate on 2024-25, the class's own year (SchoolDigger's 2026 value, moved), and 2025-26 carries none  [overview 761 of 761; graduation file 828 of 828; schools with a 2025-26 graduation rate 0]
 ok   2025-26: a whole-school value sits on a band without test rows only for a school with no test row that year, and only on a band its grade span allows  [143 such school-year-bands; 0 beside the school's own test bands; 0 against the grade span]
 ok   DOMO's enrollment is checked in the year its count matches the state's best, and the note names that year  [{'2015': 37.3, '2016': 38.7, '2017': 40.4, '2018': 43.2, '2019': 46.0, '2022': 63.2, '2023': 71.7, '2024': 81.9, '2025': 91.9, '2026': 76.4}]
 

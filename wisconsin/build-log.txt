@@ -64,25 +64,29 @@ folding in Wisconsin's own measures (wi_core_extras) ...
   rows gain: attend_rate on 21,617 school-year-bands (49 Leader in Me schools ever), oss_per100 on 16,940 school-year-bands (49 Leader in Me schools ever), overall_score on 18,838 school-year-bands (49 Leader in Me schools ever), growth_score on 17,468 school-year-bands (49 Leader in Me schools ever), act_composite on 4,788 school-year-bands (10 Leader in Me schools ever), college_first_fall on 4,190 school-year-bands (9 Leader in Me schools ever); 0 school-years had no band to sit in; two-band schools split {'exact': 5712, 'by_subtraction': 808, 'left_to_whole_school': 1416}
   card: 11 Wisconsin measures, each group on each year's own membership
   per-school Wisconsin records for the pack: 18,097 (57 columns)
-  Wisconsin's measures on 22,294 school-year-bands: 20,441 joined to existing rows, 1,853 school-year-bands added with no test rows of their own
+  whole-school values on bands: 806 school-year-bands that would have reached the page left off (806 of 1,867 without test rows), a grade band the school did not serve that year; by year {2015: 64, 2016: 75, 2017: 75, 2018: 83, 2019: 82, 2022: 107, 2023: 105, 2024: 101, 2025: 114}; by reason {'its grade span in the nearest directory year': 139, "its grade span in the nearest directory year and DOMO's current span": 114, 'its grade span that year (NCES directory)': 553}
+  Wisconsin's measures on 22,294 school-year-bands: 21,247 joined to existing rows, 1,047 school-year-bands added with no test rows of their own
+  graduation rates at schools with no grade 12 that year set aside: 9 values on 2 school-years (0 of them exactly 0), by year {2016: 5, 2017: 4}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 0
+  exact-zero graduation rates: 0 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 0, 'untestable': 0, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 2,035 schools (1,139 yes), charter 237, magnet 8, alternative 16; Title I published 2017-2022, carried forward after
   funders: 19 Wisconsin schools carry a funding source (19 on the page; Kern 13, 13 on the page); latest non-blank year per school
+  test window: the state's test results start at 2023-24 (every other measure at 2021-22): ELA 2024; Math 2024
 building matched pairs, inside each band ...
-  pairs 40  by band {'Primary': {'pairs': 27, 'unmatched': 0}, 'Secondary': {'pairs': 13, 'unmatched': 0}}
+  pairs 48  by band {'Primary': {'pairs': 32, 'unmatched': 0}, 'Secondary': {'pairs': 16, 'unmatched': 0}}
   MRA: 140 surveys · 42 schools · 402 sentinel values · 1 shells
-  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 34, 'comp_n': 1731, 'lim_change': 9.5, 'comp_change': 12.84, 'p': 0.047} · without the 4 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 31, 'comp_n': 1731, 'lim_change': 8.59, 'comp_change': 12.84, 'p': 0.016}
+  headline 2023-24 to 2025-26: {'y0': 2024, 'y1': 2026, 'lim_n': 33, 'comp_n': 1783, 'lim_change': -1.49, 'comp_change': 0.03, 'p': 0.268} · without the 4 undated schools {'y0': 2024, 'y1': 2026, 'lim_n': 30, 'comp_n': 1783, 'lim_change': -1.96, 'comp_change': 0.03, 'p': 0.179}
   roster: 34 counted, 18 exited, 2 not counted yet, 0 not counted
-best-performing schools: 8 of 37 counted schools, 66 measures in 17 outcomes
+best-performing schools: 3 of 37 counted schools, 66 measures in 17 outcomes
 
-wrote wi_payload.json  (64.3 MB, 87,512 rows) · page kind full (34 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
+wrote wi_payload.json  (63.9 MB, 86,706 rows) · page kind full (33 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py wi_payload.json WI_Dashboard.html WI_Methods.html
-payload 64.3 MB -> 4.98 MB gzip
-WI_Dashboard.html: 6803 KB
-WI_Methods.html: 71 KB
+payload 63.9 MB -> 4.96 MB gzip
+WI_Dashboard.html: 6785 KB
+WI_Methods.html: 75 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state WI --work /tmp/work2/WI
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state WI --work /tmp/work2/WI --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -120,6 +124,13 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2024 vs 2024; reading or math changes inside the window: [2024]]
+ok   the straight-numbers window is labeled by its real start  [Since 2023-24]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2024, start_other 2022; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   the page says why the test results start late: the window's caution, the line under the headline and the methods page  [{'start': 2024, 'base': 2022, 'subjects': ['ELA', 'Math'], 'why': 'Wisconsin gave new Forward English language arts tests in spring 2024 with new cut scores, an]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2024, 2025, 2026]; declared changes [2024]]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
 ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 24 Year 0 rows]
@@ -154,47 +165,57 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [1,198 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [1,186 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [506 schools]
-ok   the school count never exceeds the band-slice count  [1765 schools vs 2065 band slices]
+ok   the school count never exceeds the band-slice count  [1816 schools vs 2141 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
-ok   the signed baseline gap recomputes to the payload's  [offline -0.026 vs payload -0.020 on 40 pairs]
-ok   the mean signed baseline gap is under one point  [-0.026]
-ok   the widest single baseline gap is inside the caliper's reach  [4.1 points]
-ok   the printed signed gap is not a negative zero  [-0.02]
+ok   the matched comparison names every band that matches on mathematics  [{'Primary': 'ELA', 'Secondary': 'ELA'}; payload []]
+ok   the signed baseline gap recomputes to the payload's  [offline -0.008 vs payload -0.010 on 48 pairs]
+ok   the mean signed baseline gap is under one point  [-0.008]
+ok   the widest single baseline gap is inside the caliper's reach  [0.8 points]
+ok   the printed signed gap is not a negative zero  [-0.01]
 ok   no MRA value of exactly 100 survives into the payload
 ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
+ok   no row carrying only the state's measures sits on a band where the school has test rows that year (one row per band)  [0 rows]
+ok   every row carrying only the state's measures sits on a grade band the school served that year (NCES directory, re-read here)  [1,047 such rows; 0 off the school's span, by year {}; directory 2017-2024]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [3,577 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [0 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [0 named; 0 missing]
   demo district: Wausau School District · prospect district: Milwaukee School District
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [3,577 of 3,577 school-years]
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.0s]
+ok   load time is workable  [0.8s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
+ok   the line under the headline says why the test results start late  [The test results start at 2023-24, the first year of Wisconsin's current reading and math tests, because Wisconsin gave new Forward English language arts tests ]
+ok   the window control is labeled by the test results' real start  [Since 2023-24]
+ok   a measure no test change touches (chronic_absent) reads the earlier window, and the control says so  [['Since 2021-22', 2022]]
 ok   the MRA card shows exactly when a trend line can be drawn
 ok   the discipline card shows exactly when the payload carries a discipline trend  [payload has no discipline_ga]
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has no incidents]
 ok   the state extras card shows exactly when the payload carries state measures  [11 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.0472 scipy 0.0472 · window 2022-2026 · LiM n=34 mean +9.50 · comparison n=1731 mean +12.84]
-ok   the headline counts schools, not band slices  [page 1765 vs offline 1765 on 2022-2026]
-ok   the page's Leader in Me count is the builder's  [34 vs 34]
+ok   the headline p recomputes offline  [page 0.2668 scipy 0.2668 · window 2024-2026 · LiM n=33 mean -1.49 · comparison n=1783 mean +0.03]
+ok   the headline counts schools, not band slices  [page 1816 vs offline 1816 on 2024-2026]
+ok   the page's Leader in Me count is the builder's  [33 vs 33]
 ok   the district filter re-renders the headline  [Not enough schools match these filters to compare anything yet. Remove a filter on the lef]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Alternative schools, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [1072 of 2069 schools; In Wisconsin Title I schools, between 2021-22 and 2025-26, Leader in Me schools ]
+ok   choosing 'Title I schools' narrows the view and names it  [1050 of 2069 schools; In Wisconsin Title I schools, between 2023-24 and 2025-26, Leader in Me schools ]
 ok   every school in the 'Title I schools' view carries that attribute
-ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Wisconsin schools (Leader in Me side: Kern Family Foundation schools), between 2021-22 and 2025-2]
+ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Wisconsin schools (Leader in Me side: Kern Family Foundation schools), between 2023-24 and 2025-2]
 ok   Title I status is known for most schools on the page  [98.4%]
 ok   the Primary band filter re-renders without error
 ok   the Secondary band filter re-renders without error
@@ -212,12 +233,12 @@ ok   measure 'overall_score' either draws or says why
 ok   measure 'growth_score' either draws or says why
 ok   measure 'act_composite' either draws or says why
 ok   measure 'college_first_fall' either draws or says why
-ok   the matched toggle re-renders the headline  [In Wisconsin schools (matched to similar schools only), between 2021-22 and 2025-26, Leade]
-ok   the matched view shrinks or equals the Leader in Me count  [27 matched]
+ok   the matched toggle re-renders the headline  [In Wisconsin schools (matched to similar schools only), between 2023-24 and 2025-26, Leade]
+ok   the matched view shrinks or equals the Leader in Me count  [30 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
 ok   Wausau School District generates cards or says there is nothing to report  [9 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.04724557876976849, 'n1': 34, 'n2': 1731}]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.2668324124140983, 'n1': 33, 'n2': 1783}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -236,22 +257,22 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [4,061 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [150,463 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [117,297 bytes]
 ok   the pptx export is named for the state and chart  [WI_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Wisconsin_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [153,659 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [121,499 bytes]
 ok   the docx export is named for the state and chart  [WI_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Wisconsin_schools.docx]
-ok   the research pack downloads with its sections  [44,984 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [44,291 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
-ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Wisconsin schools like Milwaukee School District’s, between 2021-22 and 2025-26, Leader in Me schools rose 1.5% on Me]
-ok   the look-alike box reports both counts or says why not  [Schools like Milwaukee School District’s: 5 Leader in Me schools and 174 comparison schools look like Milwaukee School District’s 143 schools with results in th]
+ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Wisconsin schools like Milwaukee School District’s, between 2023-24 and 2024-25, Leader in Me schools rose 1.1% on Me]
+ok   the look-alike box reports both counts or says why not  [Schools like Milwaukee School District’s: 5 Leader in Me schools and 195 comparison schools look like Milwaukee School District’s 143 schools with results in th]
 ok   the matched switch is disabled while an anchor is set
 ok   no console errors in look-alike mode
-ok   the look-alike headline p recomputes offline  [p=0.0099]
+ok   the look-alike headline p recomputes offline  [p=0.5497]
 ok   the anchor's own schools are never inside the look-alike groups
 ok   the school list downloads with one row per school  [148 rows, 0 same-name pairs]
 ok   the school list carries traits and change columns
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In Wisconsin grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 1.9% on Meeting]
+ok   choosing a grade re-renders the headline and names the grade  [In Wisconsin grade 4 results, between 2023-24 and 2025-26, Leader in Me schools fell 1.5% on Meeting]
 ok   the level measures stay on while a grade is chosen
 ok   whole-school measures switch off while a grade is chosen  [9 whole-school measures in the payload]
 ok   dark mode re-renders without errors
@@ -282,10 +303,10 @@ ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 ok   a statewide jump is flagged on the methods page
 
-  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +9.50 pts (n=34) vs comparison +12.84 pts (n=1731), p=0.0472 -> significant in the comparison group's favour
+  HEADLINE (statewide, 2024-2026, no filters): Leader in Me -1.49 pts (n=33) vs comparison +0.03 pts (n=1783), p=0.2668 -> not significant
 
 ==========================================================================
-180 of 180 checks pass · 1 skipped
+197 of 197 checks pass · 1 skipped
 ==========================================================================
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/wi_core_verify.py --work /tmp/work2/WI
