@@ -2,11 +2,11 @@
  "state": "MT",
  "name": "Montana",
  "folder": "montana",
- "built": "2026-12-10",
- "seconds": 46,
+ "built": "2026-12-12",
+ "seconds": 35,
  "builder": "build_payload_core.py",
- "page_kind": "descriptive",
- "lim_headline_n": 6,
+ "page_kind": "territory",
+ "lim_headline_n": 2,
  "schools": 614,
  "years": [
   2015,
@@ -68,7 +68,7 @@
  },
  "extras_module": null,
  "verified": true,
- "dashboard_bytes": 725969,
+ "dashboard_bytes": 733823,
  "latest_results": {
   "year": 2025,
   "label": "2024-25",
@@ -475,20 +475,20 @@
   "sensitivity": {
    "with": {
     "y0": 2022,
-    "y1": 2025,
-    "lim_n": 6,
-    "comp_n": 434,
-    "lim_change": -8.73,
-    "comp_change": 1.55,
+    "y1": 2024,
+    "lim_n": 2,
+    "comp_n": 312,
+    "lim_change": -4.62,
+    "comp_change": 2.99,
     "p": 0.0
    },
    "without": {
     "y0": 2022,
-    "y1": 2025,
-    "lim_n": 6,
-    "comp_n": 434,
-    "lim_change": -8.73,
-    "comp_change": 1.55,
+    "y1": 2024,
+    "lim_n": 2,
+    "comp_n": 312,
+    "lim_change": -4.62,
+    "comp_change": 2.99,
     "p": 0.0
    },
    "schools": 1
@@ -509,5 +509,5 @@
   "improved_every_year": 0,
   "lapsed_longer_ago": 0
  },
- "best_schools_added": "2026-12-10"
+ "best_schools_added": "2026-12-12"
 }

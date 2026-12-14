@@ -5,25 +5,28 @@ reading the core for Mississippi ...
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 1 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 82 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 769 rows
+[core] MS roster: the export's graduation rates moved to their class's year {'2018->2017': 13, '2019->2018': 12, '2021->2020': 13, '2022->2021': 13, '2023->2022': 14, '2024->2023': 15, '2025->2024': 16}; set aside for a later figure of the same class {}; no row for the class year {'2020': 13, '2023': 2}
 [core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2026': 2}
 [core] comparison schools: 6,722 rows
 [core] comparison: 8 rows set aside for 4 schools the roster now carries in the same years (joined after the comparison export)
-[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2026': 674, '2018': 2, '2019': 3, '2021': 6, '2022': 10, '2023': 18, '2024': 21, '2025': 26}
+[core] MS comparison: the export's graduation rates moved to their class's year {'2018->2017': 202, '2019->2018': 209, '2021->2020': 214, '2022->2021': 215, '2023->2022': 210, '2024->2023': 212, '2025->2024': 212}; set aside for a later figure of the same class {}; no row for the class year {'2017': 2, '2018': 9, '2020': 214, '2022': 1, '2023': 5, '2024': 1}
+[core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2026': 673, '2018': 2, '2019': 3, '2021': 6, '2022': 10, '2023': 18, '2024': 21, '2025': 26}
 [core] MRA surveys: 107 rows
   newest-year like-for-like: 1 grade-test pairs not in the state's newest file; 0 rows at 0 schools left out of that year
   subject rows added from the state's own file: 4,883 (Mississippi 2025-26 MAAP results (Mississippi Department of Education))
-  subject rows 58,463 · roster rows 771 (82 schools) · comparison rows 7,472 (816 schools) · MRA surveys 107
+  subject rows 58,463 · roster rows 771 (82 schools) · comparison rows 7,471 (816 schools) · MRA surveys 107
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
-  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 382, 'Stand Score MIDD': 266, 'Stand Score HIGH': 224, 'Chronic Absence': 1526, 'Grad Rate': 232}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 674, '2018': 2, '2019': 3, '2021': 6, '2022': 10, '2023': 18, '2024': 21, '2025': 26}
+  graduation on the class's year: SchoolDigger's 2017-18 to 2025-26 values moved {'2018->2017': 361, '2019->2018': 364, '2020->2019': 357, '2021->2020': 369, '2022->2021': 375, '2023->2022': 369, '2024->2023': 373, '2025->2024': 371, '2026->2025': 369}; set aside for a later figure of the same class {}
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 382, 'Stand Score MIDD': 266, 'Stand Score HIGH': 224, 'Chronic Absence': 1526, 'Grad Rate': 462}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 673, '2018': 2, '2019': 3, '2021': 6, '2022': 10, '2023': 18, '2024': 21, '2025': 26}
   exits: 70 of 82 roster schools carry an expiration date; 37 past it by more than 30 days (exited), 0 inside the grace window, 33 in the future, 12 undated (11 with a start date)
   894 schools · 165 districts
 applying the cleaning rules ...
-[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 342, 'Stand Score MIDD': 240, 'Stand Score HIGH': 211, 'Chronic Absence': 1341, 'Grad Rate': 213}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 629}
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 342, 'Stand Score MIDD': 240, 'Stand Score HIGH': 211, 'Chronic Absence': 1341, 'Grad Rate': 451}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 629}
 [core] MS roster: 770 rows -> LIM Schools (Current_Active) (11).csv
 [core] MS comparison: 7,342 rows -> All Other Schools (Non-LiM & Exited).csv
-  SchoolDigger measures settled on 7,282 school-years with test rows: new {'Stand Score ELEM': 342, 'Stand Score MIDD': 240, 'Stand Score HIGH': 211, 'Chronic Absence': 1341, 'Grad Rate': 213}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
+  SchoolDigger measures settled on 7,282 school-years with test rows: new {'Stand Score ELEM': 342, 'Stand Score MIDD': 240, 'Stand Score HIGH': 211, 'Chronic Absence': 1341, 'Grad Rate': 451}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   29,841 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 290 of 820 reviewed
   no start date: 1 schools · dated exits: 36 (school-years after an exit with rows: 86) · aggregate 'All grades' rows used 0, skipped 0
@@ -80,11 +83,13 @@ folding in Mississippi's own measures (ms_core_extras) ...
     disagreement (new_federal_id): Leland School Park (Leland School District, comparison): NCES says 7612-006 None (None) and the name join says 7612-008 Leland School Park (Leland School District), which belongs to Leland School Park
   out-of-school suspension excluded by name: the 2024-25 out-of-school suspension column reads '<5%' for 100% of reporting schools
   chronic absence, the state's report card against DOMO's value on the same school-years (an independent check of the crosswalk): r = 1.0 across 4,137 school-years, 100.0% within a point
-  graduation rate, the same check: r = 1.0 across 1,325 school-years, 100.0% within a point
-  fill offered to the core: chronic absence on 4,490 school-years (DOMO has none in no year), graduation rate on 1,391; the core keeps DOMO's value wherever it has one
+  graduation rate, the same check: r = 1.0 across 1,317 school-years, 100.0% within a point
+  fill offered to the core: chronic absence on 4,490 school-years (DOMO has none in no year), graduation rate on 1,385; the core keeps DOMO's value wherever it has one
   card: 10 Mississippi measures, each group on each year's own membership
-  per-school report-card records for the pack: 5,639
-  core measures filled from Mississippi's own files where DOMO had none: chronic_absent 464 rows, grad_rate 125 rows
+  per-school report-card records for the pack: 6,116
+  core measures filled from Mississippi's own files where DOMO had none: chronic_absent 464 rows, grad_rate 162 rows
+  graduation rates at schools with no grade 12 that year set aside: 21 values on 5 school-years (5 of them exactly 0), by year {2022: 8, 2024: 4, 2025: 9}; Leader in Me school-years [('Robert L Merritt Junior High', 2025), ('Armstrong Junior High School', 2024), ('Armstrong Junior High School', 2025)]; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 0
+  exact-zero graduation rates: 0 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 0, 'untestable': 0, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 857 schools (687 yes), charter 7, magnet 13, alternative 3; Title I published 2017-2022, carried forward after
   funders: 28 Mississippi schools carry a funding source (28 on the page; Kern 11, 11 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -94,15 +99,15 @@ building matched pairs, inside each band ...
   roster: 38 counted, 37 exited, 5 not counted yet, 2 not counted
 best-performing schools: 6 of 38 counted schools, 56 measures in 18 outcomes
 
-wrote ms_payload.json  (15.4 MB, 29,841 rows) · page kind full (35 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
+wrote ms_payload.json  (15.5 MB, 29,841 rows) · page kind full (35 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py ms_payload.json MS_Dashboard.html MS_Methods.html
-payload 15.4 MB -> 0.89 MB gzip
-MS_Dashboard.html: 1480 KB
-MS_Methods.html: 62 KB
+payload 15.5 MB -> 0.89 MB gzip
+MS_Dashboard.html: 1491 KB
+MS_Methods.html: 64 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state MS --work /tmp/work2/MS
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state MS --work /tmp/work2/MS --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -140,6 +145,12 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2022 vs 2022]
+ok   the straight-numbers window is labeled by its real start  [Since 2021-22]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2022, start_other None; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2022, 2023, 2024, 2025, 2026]; declared changes []]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
 ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 65 Year 0 rows]
@@ -175,6 +186,7 @@ ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
+ok   the matched comparison names every band that matches on mathematics  [{'Secondary': 'ELA', 'Primary': 'ELA'}; payload []]
 ok   the signed baseline gap recomputes to the payload's  [offline -0.009 vs payload -0.010 on 54 pairs]
 ok   the mean signed baseline gap is under one point  [-0.009]
 ok   the widest single baseline gap is inside the caliper's reach  [2.0 points]
@@ -184,13 +196,20 @@ ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
+skip every row carrying only the state's measures sits on a band the school served that year  [no row carries only the state's measures]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [1,562 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [0 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [0 named; 0 missing]
   demo district: Vicksburg Warren School District · prospect district: Rankin County School District
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table: 2017-18 to 2016-17, 2018-19 to 2017-18, 2019-20 to 2018-19, 2020-21 to 2019-20, 2021-22 to 2020-21, 2022-23 to 2021-22, 2023-24 to 2022-23, 2024-25 to 2023-24, 2025-26 to 2024-25)  [1,531 of 1,531 school-years]
+ok   no graduation rate stays on the year SchoolDigger printed it when its class graduated in another year  [0 school-years]
+ok   the methods page says graduation rates were moved to the year their class graduated, and the payload records the move
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.6s]
+ok   load time is workable  [0.3s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -242,9 +261,9 @@ ok   the MRA view downloads one row per school, year and measure  [2,837 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [184,721 bytes]
 ok   the pptx export is named for the state and chart  [MS_Percent_meeting_the_standard_year_by_year_Mississippi_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [187,138 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [188,381 bytes]
 ok   the docx export is named for the state and chart  [MS_Percent_meeting_the_standard_year_by_year_Mississippi_schools.docx]
-ok   the research pack downloads with its sections  [19,236 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [19,237 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [Not enough schools match these filters to compare anything yet. Remove a filter on the left and it will come back.]
 ok   the look-alike box reports both counts or says why not  [Schools like Rankin County School District’s: 5 Leader in Me schools and 218 comparison schools look like Rankin County School District’s 24 schools with result]
@@ -284,7 +303,7 @@ ok   the undated schools are listed by name in the payload
   HEADLINE (statewide, 2022-2026, no filters): Leader in Me +6.42 pts (n=35) vs comparison +5.26 pts (n=597), p=0.3724 -> not significant
 
 ==========================================================================
-158 of 158 checks pass · 2 skipped
+171 of 171 checks pass · 3 skipped
 ==========================================================================
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/ms_core_verify.py --work /tmp/work2/MS
@@ -308,7 +327,7 @@ ok   Experienced teachers: the latest Leader in Me point recomputes from the sta
 ok   Suspensions kept low: the latest Leader in Me point recomputes from the state's table and the membership file  [2024: payload 32.35 (n=34) vs offline 32.35 (n=34)]
 ok   ACT composite, four subjects (juniors): the latest Leader in Me point recomputes from the state's table and the membership file  [2026: payload 15.81 (n=5) vs offline 15.81 (n=5)]
 ok   DOMO's chronic absence is the state's own rate on the crosswalked school-years (an independent check of the join)  [r = 1.0 across 4,137 school-years, 100.0% within a point]
-ok   DOMO's graduation rate is the state's own rate on the crosswalked school-years  [r = 1.0 across 1,325 school-years]
+ok   DOMO's graduation rate is the state's own rate on the crosswalked school-years, both on the class's own year  [r = 1.0 across 1,317 school-years]
 ok   chronic absence reaches 2024-25 on the rows (the state's report card fills only where DOMO has none)  [690 schools; years DOMO lacks []]
 ok   no DOMO chronic-absence value was overwritten by the fill  [3,447 of 3,447 school-years keep DOMO's value]
 ok   the fill before 2024-25 only touches school-years DOMO had no value for  [104 of 3,551 school-years came from the report card]
@@ -339,7 +358,7 @@ ok   College & career ready: the Leader in Me point in 2025 rests on at least th
 ok   Went on to college: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=5]
 ok   Experienced teachers: the Leader in Me point in 2025 rests on at least three counted schools and a comparison line exists  [n=42]
 ok   level measures carry the poverty context line and the growth-index measures do not
-ok   the research pack's per-school Mississippi values are keyed to schools on the page  [5,639 records]
+ok   the research pack's per-school Mississippi values are keyed to schools on the page  [6,116 records]
 ok   every school with a state id on the page has it in the pack  [877 of 890]
 ok   look-alike mode names no behavior measure, and the page says why (the suspension mask)
 ok   the August card's eight measures are all still on the page  [10 on the card]

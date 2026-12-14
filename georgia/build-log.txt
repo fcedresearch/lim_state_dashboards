@@ -91,8 +91,11 @@ folding in Georgia's own measures (ga_core_extras) ...
   rows gain: absent more than 15 days on 13,699 school-year-bands, HOPE eligibility on 3,688; chronic absence filled on 591 school-years; college-going extended on 1,680
   rows gain: suspension on 19,633 school-year-bands, college-going on 3,412, absent more than 15 days on 13,699, HOPE eligibility on 3,688
   per-school report-card records for the pack: 25,770 (238,518 values from the September 4 families)
-  Georgia's measures on 20,319 school-year-bands: 19,538 joined to existing rows, 781 school-year-bands added with no test rows of their own
-  core measures filled from Georgia's own files where DOMO had none: chronic_absent 869 rows
+  whole-school values on bands: 185 school-year-bands that would have reached the page left off (185 of 916 without test rows), a grade band the school did not serve that year; by year {2015: 3, 2016: 3, 2017: 3, 2018: 32, 2019: 30, 2022: 26, 2023: 26, 2024: 27, 2025: 35}; by reason {'its grade span in the nearest directory year': 10, "its grade span in the nearest directory year and DOMO's current span": 34, 'its grade span that year (NCES directory)': 141}
+  Georgia's measures on 20,319 school-year-bands: 19,723 joined to existing rows, 596 school-year-bands added with no test rows of their own
+  core measures filled from Georgia's own files where DOMO had none: chronic_absent 854 rows
+  graduation rates at schools with no grade 12 that year set aside: 10 values on 2 school-years (0 of them exactly 0), by year {2018: 3, 2022: 7}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 16
+  exact-zero graduation rates: 16 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 8, 'untestable': 8, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 2,280 schools (1,628 yes), charter 125, magnet 15, alternative 19; Title I published 2017-2022, carried forward after
   funders: 213 Georgia schools carry a funding source (213 on the page; Kern 172, 172 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -100,17 +103,17 @@ building matched pairs, inside each band ...
   MRA: 575 surveys · 252 schools · 1587 sentinel values · 25 shells
   headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 206, 'comp_n': 1831, 'lim_change': 3.3, 'comp_change': 3.42, 'p': 0.813} · without the 19 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 188, 'comp_n': 1831, 'lim_change': 3.19, 'comp_change': 3.42, 'p': 0.653}
   roster: 229 counted, 45 exited, 85 not counted yet, 6 not counted
-best-performing schools: 34 of 241 counted schools, 69 measures in 26 outcomes
+best-performing schools: 32 of 241 counted schools, 69 measures in 26 outcomes
 
-wrote ga_payload.json  (62.7 MB, 88,166 rows) · page kind full (206 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
+wrote ga_payload.json  (62.6 MB, 87,981 rows) · page kind full (206 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py ga_payload.json GA_Dashboard.html GA_Methods.html
-payload 62.7 MB -> 5.47 MB gzip
-GA_Dashboard.html: 7442 KB
-GA_Methods.html: 81 KB
+payload 62.6 MB -> 5.47 MB gzip
+GA_Dashboard.html: 7446 KB
+GA_Methods.html: 83 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state GA --work /tmp/work2/GA
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state GA --work /tmp/work2/GA --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -148,12 +151,18 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2022 vs 2022]
+ok   the straight-numbers window is labeled by its real start  [Since 2021-22]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2022, start_other None; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2022, 2023, 2024, 2025]; declared changes [2026]]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 note the headline window settles on 2022-2025 (the window's edges are 2022-2026)
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 302 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 299 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [302 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [299 Year 0 rows]
 ok   schools with no start date appear in neither group  [6 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -182,14 +191,15 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [9,802 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [9,798 rows]
 ok   Lighthouse schools are inside the Leader in Me family
-ok   combined-grade schools appear in both bands  [175 schools]
+ok   combined-grade schools appear in both bands  [172 schools]
 ok   the school count never exceeds the band-slice count  [2067 schools vs 2161 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
+ok   the matched comparison names every band that matches on mathematics  [{'Secondary': 'ELA', 'Primary': 'ELA'}; payload []]
 ok   the signed baseline gap recomputes to the payload's  [offline +0.049 vs payload +0.050 on 84 pairs]
 ok   the mean signed baseline gap is under one point  [+0.049]
 ok   the widest single baseline gap is inside the caliper's reach  [3.4 points]
@@ -199,13 +209,19 @@ ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
+ok   no row carrying only the state's measures sits on a band where the school has test rows that year (one row per band)  [0 rows]
+ok   every row carrying only the state's measures sits on a grade band the school served that year (NCES directory, re-read here)  [596 such rows; 0 off the school's span, by year {}; directory 2017-2024]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [3,041 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [16 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [16 named; 0 missing]
   demo district: Cobb County · prospect district: Gwinnett County
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [3,041 of 3,041 school-years]
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.9s]
+ok   load time is workable  [0.8s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -266,9 +282,9 @@ ok   the MRA view downloads one row per school, year and measure  [16,642 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [191,357 bytes]
 ok   the pptx export is named for the state and chart  [GA_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Georgia_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [193,513 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [194,985 bytes]
 ok   the docx export is named for the state and chart  [GA_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Georgia_schools.docx]
-ok   the research pack downloads with its sections  [79,755 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
+ok   the research pack downloads with its sections  [79,738 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
 ok   the pack's Leader in Me count for the district is the page's  [10 vs 10]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Georgia schools like Gwinnett County’s, between 2021-22 and 2024-25, Leader in Me schools rose 0.9% on Meeting or exc]
 ok   the look-alike box reports both counts or says why not  [Schools like Gwinnett County’s: 26 Leader in Me schools and 221 comparison schools look like Gwinnett County’s 139 schools with results in these years (each mat]
@@ -313,7 +329,7 @@ ok   a statewide jump is flagged on the methods page
   HEADLINE (statewide, 2022-2025, no filters): Leader in Me +3.30 pts (n=206) vs comparison +3.41 pts (n=1831), p=0.8146 -> not significant
 
 ==========================================================================
-180 of 180 checks pass
+193 of 193 checks pass
 ==========================================================================
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/ga_core_verify.py --work /tmp/work2/GA
@@ -323,7 +339,7 @@ Georgia's own measures
 ok   the crosswalk reaches nearly every Leader in Me school  [358 of 365]
 ok   the crosswalk's independent value check holds (DOMO dropout vs GaDOE dropout)  [95.0% within half a point]
 ok   the band split rebuilds the reported school rate on combined schools  [114 schools, median difference 0.000 pts]
-ok   single-band schools carry GaDOE's own suspension rate in the rows  [2005 of 2006 agree]
+ok   single-band schools carry GaDOE's own suspension rate in the rows  [2004 of 2005 agree]
 ok   college-going carries no 2024-25 values (a different measure, excluded by name)  [14,243 rows, years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024]]
 ok   college-going sits on secondary rows only
 ok   Dropout rate (7-12): the Leader in Me point in 2025 rests on at least three counted schools  [n=27]
@@ -369,8 +385,8 @@ ok   the closure-year survey reports are counted and kept off the card
 ok   the attendance file reaches nearly every school and Leader in Me school  [2,263 of 2,411; 358 Leader in Me]
 ok   the state's chronic absence matches DOMO's on the same school-years before it fills anything  [corr 0.998, median |diff| 0.2 on 12,376]
 ok   the chronic-absence fill never overwrote a DOMO value  [14477 of 14,477 DOMO school-years unchanged]
-ok   the chronic-absence fill landed on every row DOMO lacked  [455 of 455 filled school-years with rows carry the state's value (136 had no row to land on)]
-ok   absent more than 15 days sits on the rows in the attendance years only, closures out  [50,865 rows, years [2018, 2019, 2022, 2023, 2024, 2025]]
+ok   the chronic-absence fill landed on every row DOMO lacked  [454 of 454 filled school-years with rows carry the state's value (137 had no row to land on)]
+ok   absent more than 15 days sits on the rows in the attendance years only, closures out  [50,699 rows, years [2018, 2019, 2022, 2023, 2024, 2025]]
 ok   absent more than 15 days is carried on both bands of a combined school
 ok   the rows carry GOSA's own more-than-15-days share (five schools reconciled to the file)  [5 of 5 agree]
 ok   HOPE eligibility sits on secondary rows only, closures out  [15,512 rows, years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]]

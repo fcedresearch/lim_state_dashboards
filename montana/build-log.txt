@@ -22,6 +22,8 @@ applying the cleaning rules ...
 [core] MT roster: 59 rows -> LIM Schools (Current_Active) (11).csv
 [core] MT comparison: 4,969 rows -> All Other Schools (Non-LiM & Exited).csv
   SchoolDigger measures settled on 3,354 school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
+  ELA 2025: 546 rows kept out of the combined figure (Montana gave new MAST tests in grades 3 to 8 in 2024-25, with new proficiency standards; the state says comparisons with earlier years' proficiency rates are not valid)
+  Math 2025: 546 rows kept out of the combined figure (Montana gave new MAST tests in grades 3 to 8 in 2024-25, with new proficiency standards; the state says comparisons with earlier years' proficiency rates are not valid)
   9,014 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]
   Leader in Me school-years counted: 24 of 63 reviewed
   no start date: 0 schools · dated exits: 0 (school-years after an exit with rows: 0) · aggregate 'All grades' rows used 5359, skipped 2477
@@ -33,20 +35,20 @@ applying the cleaning rules ...
 building matched pairs, inside each band ...
   pairs 2  by band {'Primary': {'pairs': 2, 'unmatched': 0}, 'Secondary': {'pairs': 0, 'unmatched': 0}}
   MRA: 15 surveys · 6 schools · 36 sentinel values · 0 shells
-  headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 6, 'comp_n': 434, 'lim_change': -8.73, 'comp_change': 1.55, 'p': 0.0} · without the 1 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 6, 'comp_n': 434, 'lim_change': -8.73, 'comp_change': 1.55, 'p': 0.0}
+  headline 2021-22 to 2023-24: {'y0': 2022, 'y1': 2024, 'lim_n': 2, 'comp_n': 312, 'lim_change': -4.62, 'comp_change': 2.99, 'p': 0.0} · without the 1 undated schools {'y0': 2022, 'y1': 2024, 'lim_n': 2, 'comp_n': 312, 'lim_change': -4.62, 'comp_change': 2.99, 'p': 0.0}
   roster: 3 counted, 3 exited, 0 not counted yet, 1 not counted
 measures not offered (no school-year carries a value): chronic_absent, grad_rate
 best-performing schools: 0 of 6 counted schools, 47 measures in 7 outcomes
 
-wrote mt_payload.json  (4.0 MB, 9,014 rows) · page kind descriptive (6 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+wrote mt_payload.json  (4.0 MB, 9,014 rows) · page kind territory (2 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py mt_payload.json MT_Dashboard.html MT_Methods.html
 payload 4.0 MB -> 0.30 MB gzip
-MT_Dashboard.html: 709 KB
-MT_Methods.html: 45 KB
+MT_Dashboard.html: 717 KB
+MT_Methods.html: 47 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state MT --work /tmp/work2/MT
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state MT --work /tmp/work2/MT --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -84,6 +86,13 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2022 vs 2022]
+ok   the straight-numbers window is labeled by its real start  [Since 2021-22]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2022, start_other None; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2022, 2023, 2024]; declared changes [2025]]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
+note the headline window settles on 2022-2024 (the window's edges are 2022-2025)
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
 ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 6 Year 0 rows]
@@ -103,7 +112,7 @@ ok   size bands are the NCES categories in the payload's order
 ok   the poverty share rides on most rows for the look-alike caliper  [100%]
 ok   every offered measure is carried by at least one school-year
 ok   a measure no school-year carries is named on the methods page as not offered  [Chronic absence, Graduation rate]
-ok   the composite flag keeps science, social studies and writing out of the no-filter view
+ok   the composite flag keeps science, social studies and writing out of the no-filter view  [declared exclusions: [('ELA', 2025), ('Math', 2025)]]
 ok   the grade table lists tested grades in order and every school in it has a name
 ok   the grade table carries no school-year the rules dropped
 ok   the 4 achievement levels are measures of their own  [percent_below, percent_level2, percent_level3, percent_level4]
@@ -121,11 +130,12 @@ ok   look-alike settings are in the payload with their rationale
 ok   a Leader in Me school's years before launch count in the comparison group  [76 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [113 schools]
-ok   the school count never exceeds the band-slice count  [440 schools vs 440 band slices]
+ok   the school count never exceeds the band-slice count  [316 schools vs 316 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
+ok   the matched comparison names every band that matches on mathematics  [{'Primary': 'ELA', 'Secondary': 'ELA'}; payload []]
 skip signed baseline gap recompute  [only 2 pairs; rounding alone can move the mean]
 skip mean signed gap under one point  [only 2 pairs; the gap is -1.60]
 skip widest baseline gap  [only 2 pairs; the matched view is not offered under three]
@@ -135,13 +145,17 @@ ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early'] absent=['lighthouse', 'established']]
 ok   movers are built on ten or more schools each
-  demo district: Missoula Elementary · prospect district: Billings Elementary
+skip every row carrying only the state's measures sits on a band the school served that year  [no row carries only the state's measures]
+skip every graduation rate sits at a school whose grade span that year reaches grade 12  [no graduation rate on the rows]
+skip no graduation rate of exactly 0 stands where it means not reported  [no graduation rate on the rows]
+  demo district: Elysian Elementary · prospect district: Billings Elementary
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [0 of 0 school-years]
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.4s]
+ok   load time is workable  [0.1s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -150,12 +164,14 @@ ok   the discipline card shows exactly when the payload carries a discipline tre
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has no incidents]
 ok   the state extras card shows exactly when the payload carries state measures  [no state files]
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-skip headline recompute  [fewer than two schools a side]
+ok   the headline p recomputes offline  [page 0.0000 scipy 0.0000 · window 2022-2024 · LiM n=2 mean -4.60 · comparison n=312 mean +2.99]
+ok   the headline counts schools, not band slices  [page 314 vs offline 314 on 2022-2024]
+ok   the page's Leader in Me count is the builder's  [2 vs 2]
 ok   the district filter re-renders the headline  [Not enough schools match these filters to compare anything yet. Remove a filter on the lef]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [455 of 614 schools; Not enough schools match these filters to compare anything yet. Remove a filter ]
+ok   choosing 'Title I schools' narrows the view and names it  [405 of 614 schools; In Montana Title I schools, between 2021-22 and 2023-24, schools rose 3.1% on Me]
 ok   every school in the 'Title I schools' view carries that attribute
-ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [Not enough schools match these filters to compare anything yet. Remove a filter on the left and it w]
+ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Montana schools (Leader in Me side: Kern Family Foundation schools), between 2021-22 and 2023-24,]
 ok   Title I status is known for most schools on the page  [96.4%]
 ok   the Primary band filter re-renders without error
 ok   the Secondary band filter re-renders without error
@@ -168,7 +184,8 @@ ok   measure 'standard_score' either draws or says why
 skip matched view  [fewer than three pairs, or a territory page]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Missoula Elementary generates cards or says there is nothing to report  [2 cards]
+ok   Elysian Elementary generates cards or says there is nothing to report  [2 cards]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 3.0939764369840535e-19, 'n1': 2, 'n2': 312}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -187,11 +204,11 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [466 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [92,022 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [84,903 bytes]
 ok   the pptx export is named for the state and chart  [MT_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Montana_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [90,801 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [83,682 bytes]
 ok   the docx export is named for the state and chart  [MT_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Montana_schools.docx]
-ok   the research pack downloads with its sections  [7,796 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
+ok   the research pack downloads with its sections  [6,941 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'roster']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
@@ -224,8 +241,10 @@ ok   the poverty audit is on the methods page
 ok   the methods page carries the exit-dating box
 ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
-ok   a descriptive page says so on the methods page
+ok   a territory page says so on the methods page
+
+  HEADLINE (statewide, 2022-2024, no filters): Leader in Me -4.60 pts (n=2) vs comparison +2.99 pts (n=312), p=0.0000 -> significant in the comparison group's favour
 
 ==========================================================================
-154 of 154 checks pass · 7 skipped
+166 of 166 checks pass · 9 skipped
 ==========================================================================

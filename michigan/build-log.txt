@@ -33,6 +33,8 @@ applying the cleaning rules ...
 folding in Michigan's own measures (mi_core_extras) ...
   chronic absence 2025-26 from MI School Data's building file: 2,584 school-years filled of 2,691 with test rows (101 Leader in Me); 86 masked by the state, 21 not in the file; 0 already carry a value
   core measures filled from Michigan's own files where DOMO had none: chronic_absent 11,597 rows
+  graduation rates at schools with no grade 12 that year set aside: 4 values on 1 school-years (1 of them exactly 0), by year {2023: 4}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 14
+  exact-zero graduation rates: 14 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 0, 'untestable': 14, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 3,121 schools (1,734 yes), charter 394, magnet 364, alternative 255; Title I published 2017-2022, carried forward after
   funders: 73 Michigan schools carry a funding source (73 on the page; Kern 10, 10 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -43,14 +45,14 @@ building matched pairs, inside each band ...
 best-performing schools: 18 of 109 counted schools, 52 measures in 10 outcomes
 
 wrote mi_payload.json  (58.1 MB, 111,323 rows) · page kind full (95 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py mi_payload.json MI_Dashboard.html MI_Methods.html
 payload 58.1 MB -> 3.91 MB gzip
-MI_Dashboard.html: 5410 KB
+MI_Dashboard.html: 5417 KB
 MI_Methods.html: 59 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state MI --work /tmp/work2/MI
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state MI --work /tmp/work2/MI --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -88,6 +90,12 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2022 vs 2022]
+ok   the straight-numbers window is labeled by its real start  [Since 2021-22]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2022, start_other None; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2022, 2023, 2024, 2025, 2026]; declared changes []]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
 ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 65 Year 0 rows]
@@ -130,6 +138,7 @@ ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
+ok   the matched comparison names every band that matches on mathematics  [{'Secondary': 'ELA', 'Primary': 'ELA'}; payload []]
 ok   the signed baseline gap recomputes to the payload's  [offline +0.044 vs payload +0.040 on 135 pairs]
 ok   the mean signed baseline gap is under one point  [+0.044]
 ok   the widest single baseline gap is inside the caliper's reach  [4.1 points]
@@ -139,13 +148,18 @@ ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
+skip every row carrying only the state's measures sits on a band the school served that year  [no row carries only the state's measures]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [5,067 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [14 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [14 named; 0 missing]
   demo district: Dearborn City School District · prospect district: Detroit Public Schools Community District
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [5,067 of 5,067 school-years]
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.8s]
+ok   load time is workable  [0.7s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -199,9 +213,9 @@ ok   the MRA view downloads one row per school, year and measure  [5,001 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [172,071 bytes]
 ok   the pptx export is named for the state and chart  [MI_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Michigan_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [172,579 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [173,242 bytes]
 ok   the docx export is named for the state and chart  [MI_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Michigan_schools.docx]
-ok   the research pack downloads with its sections  [30,003 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'roster', 'school']]
+ok   the research pack downloads with its sections  [30,005 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'roster', 'school']]
 ok   the pack's Leader in Me count for the district is the page's  [3 vs 3]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Michigan schools like Detroit Public Schools Community District’s, between 2021-22 and 2025-26, Leader in Me schools ]
 ok   the look-alike box reports both counts or says why not  [Schools like Detroit Public Schools Community District’s: 35 Leader in Me schools and 430 comparison schools look like Detroit Public Schools Community District]
@@ -245,7 +259,7 @@ ok   the undated schools are listed by name in the payload
   HEADLINE (statewide, 2022-2026, no filters): Leader in Me -0.44 pts (n=95) vs comparison -0.25 pts (n=2102), p=0.8082 -> not significant
 
 ==========================================================================
-173 of 173 checks pass
+184 of 184 checks pass · 1 skipped
 ==========================================================================
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/mi_core_verify.py --work /tmp/work2/MI

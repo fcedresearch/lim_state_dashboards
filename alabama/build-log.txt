@@ -5,8 +5,10 @@ reading the core for Alabama ...
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 3 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 158 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 1,611 rows
+[core] AL roster: the export's graduation rates moved to their class's year {'2022->2021': 24, '2023->2022': 24, '2024->2023': 25, '2025->2024': 24}; set aside for a later figure of the same class {}; no row for the class year {'2023': 1}
 [core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2022': 2, '2023': 2, '2024': 2, '2025': 2, '2026': 3}
 [core] comparison schools: 10,682 rows
+[core] AL comparison: the export's graduation rates moved to their class's year {'2022->2021': 335, '2023->2022': 340, '2024->2023': 347, '2025->2024': 342}; set aside for a later figure of the same class {}; no row for the class year {'2022': 4, '2023': 1}
 [core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2022': 22, '2023': 26, '2024': 26, '2025': 32, '2026': 1103}
 [core] MRA surveys: 112 rows
   subject rows added from the state's own file: 8,982 (Alabama 2025-26 assessment results (Alabama State Department of Education))
@@ -19,15 +21,16 @@ reading the core for Alabama ...
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
-  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 673, 'Stand Score MIDD': 439, 'Stand Score HIGH': 376, 'Chronic Absence': 1357, 'Grad Rate': 372}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2022': 22, '2023': 26, '2024': 26, '2025': 32, '2026': 1103}
+  graduation on the class's year: SchoolDigger's 2021-22 to 2025-26 values moved {'2022->2021': 506, '2023->2022': 510, '2024->2023': 522, '2025->2024': 515, '2026->2025': 524}; set aside for a later figure of the same class {}
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 673, 'Stand Score MIDD': 439, 'Stand Score HIGH': 376, 'Chronic Absence': 1357, 'Grad Rate': 373}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2022': 22, '2023': 26, '2024': 26, '2025': 32, '2026': 1103}
   exits: 83 of 158 roster schools carry an expiration date; 70 past it by more than 30 days (exited), 8 inside the grace window, 5 in the future, 75 undated (72 with a start date)
   1,330 schools · 147 districts
   2 roster schools have comparison-export rows after their roster years (DOMO's own flag says they left): read as exited after [2015, 2016]
 applying the cleaning rules ...
-[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 625, 'Stand Score MIDD': 423, 'Stand Score HIGH': 368, 'Chronic Absence': 1173, 'Grad Rate': 363}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1083}
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 625, 'Stand Score MIDD': 423, 'Stand Score HIGH': 368, 'Chronic Absence': 1173, 'Grad Rate': 366}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1083}
 [core] AL roster: 1,611 rows -> LIM Schools (Current_Active) (11).csv
 [core] AL comparison: 11,765 rows -> All Other Schools (Non-LiM & Exited).csv
-  SchoolDigger measures settled on 11,957 school-years with test rows: new {'Stand Score ELEM': 625, 'Stand Score MIDD': 423, 'Stand Score HIGH': 368, 'Chronic Absence': 1173, 'Grad Rate': 363}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
+  SchoolDigger measures settled on 11,957 school-years with test rows: new {'Stand Score ELEM': 625, 'Stand Score MIDD': 423, 'Stand Score HIGH': 368, 'Chronic Absence': 1173, 'Grad Rate': 366}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
   47,463 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 905 of 1580 reviewed
   no start date: 3 schools · dated exits: 62 (school-years after an exit with rows: 200) · aggregate 'All grades' rows used 0, skipped 0
@@ -42,22 +45,7 @@ folding in Alabama's own measures (al_core_extras) ...
     5,319 school-year rows, 64,100 offense rows, offense vocabulary of 51 labels; 0 reconciliation problems; systems relabelled from the sheet name: Tarrant City - Thomasville City -> Tarrant City
     NCES directory: 12,324 Alabama school-years from the cache (8 files unchanged)
   accountability files (School Grade_AL): 15 files
-    RD_2023329_2018-2019-Accountability-Data_V1.0.xlsx: indicator scores (state codes), 2018-19, 1330 schools
-    RD_2023329_2018-2019-Accountability-Letter-Grades_V1.0.xlsx: letter grades (state codes), 2018-19, 1332 schools
-    RD_SP_20231218_2022-2023-State-Accountability-Inidcator-Scores_V1.0.xlsb: indicator scores (state codes), 2022-23, 1346 schools
-    RD_SP_20231218_2022-2023-State-Accountability-Letter-Grades_V1.0.xlsb: letter grades (state codes), 2022-23, 1363 schools
-    RD_SP_2023526_2021-2022_State_Accountability_Indicator_Scores_v2.xlsb: indicator scores (state codes), 2021-22, 1353 schools
-    RD_SP_2023526_2021-2022_State_Letter_Grades_v2.xlsb: letter grades (state codes), 2021-22, 1354 schools
-    RD_SP_20241114_2023-2024-State-Accountability-Indicator-Scores_v1.0.xlsb: indicator scores (state codes), 2023-24, 1359 schools
-    RD_SP_20241114_2023-2024-State-Accountability-Letter-Grades_v1.0.xlsb: letter grades (state codes), 2023-24, 1360 schools
-    RD_SP_20251113_2024-2025StateAccountabilityIndicatorScores_v1.xlsx: indicator scores (state codes), 2024-25, 1365 schools
-    RD_SP_20251113_2024-2025StateAccountabilityLetterGrades_v1.xlsx: letter grades (state codes), 2024-25, 1368 schools
-    RD_SP_2026114_2025-2026StateAccountabilityIndicatorScores_v1.xlsx: indicator scores (state codes), 2025-26, 1363 schools
-    RD_SP_2026114_2025-2026StateAccountabilityLetterGrades_v1.xlsx: letter grades (state codes), 2025-26, 1366 schools
-    SupportingData_Accountability_2016_2017.csv: indicator scores (report-card export, names only), 2016-17, 1247 schools
-    SupportingData_Accountability_2017_2018.csv: indicator scores (report-card export, names only), 2017-18, 1335 schools
-    SupportingData_Accountability_2020_2021.csv: indicator scores (report-card export, names only), 2020-21, 1338 schools
-    accountability: 12,036 school-years of indicator scores and 8,143 letter grades from 15 files, cached
+    accountability: 12,036 school-years of indicator scores and 8,143 letter grades from the cache (15 files unchanged)
   CCR files (CCR_AL): 10 files
     CCR files: 3,806 all-students school rows from the cache (10 files unchanged)
   college-going file (Postsecondary Enrollment_AL): 1 file(s)
@@ -71,35 +59,39 @@ folding in Alabama's own measures (al_core_extras) ...
   accountability indicator files: 12,000 of 12,036 rows reach a DOMO id (one 8,081, both spellings 3,581, state spelling 331, code not in the directory 28, unmatched 6, by year 4, latest id 2, code not in the directory (its name is another school's) 1, ambiguous 1, domo spelling 1); code and name agree on 8,039 of 8,039 rows both reach
   letter-grade files: 8,110 of 8,143 rows reach a DOMO id (one 8,104, code not in the directory 32, by year 4, latest id 2, code not in the directory (its name is another school's) 1); code and name agree on 8,037 of 8,037 rows both reach
   CCR files: 3,799 of 3,806 rows reach a DOMO id (both spellings 3,664, state spelling 133, ambiguous 4, unmatched 2, domo spelling 2, disagree 1)
-  value checks: DOMO's graduation rate matches the state's file 2016-17: labelled Y+1; 2017-18: labelled Y+1; 2018-19: labelled Y+1; 2021-22: labelled Y+0; 2022-23: labelled Y+0; 2023-24: labelled Y+0; 2024-25: labelled Y+0; 2025-26: labelled Y+0; chronic absence at the same label on 2021-22 100.0% of 1,195, 2022-23 100.0% of 1,187, 2023-24 100.0% of 1,190, 2024-25 100.0% of 1,169, 2025-26 100.0% of 1,173
-  graduation fill (only where DOMO has none): 2015-16 from the 2016-17 file (class of 2016), 353 school-years DOMO lacks; 2016-17 from the 2017-18 file (class of 2017), 87 school-years DOMO lacks; 2017-18 from the 2018-19 file (class of 2018), 99 school-years DOMO lacks; 2021-22 from the 2021-22 file (class of 2021), 6 school-years DOMO lacks; 2022-23 from the 2022-23 file (class of 2022), 4 school-years DOMO lacks; 2023-24 from the 2023-24 file (class of 2023), 6 school-years DOMO lacks; 2024-25 from the 2024-25 file (class of 2024), 7 school-years DOMO lacks; 2025-26 from the 2025-26 file (class of 2025), 8 school-years DOMO lacks
+  value checks: DOMO's graduation rate matches the state's file 2016-17: labelled Y+1; 2017-18: labelled Y+1; 2018-19: labelled Y+1; 2021-22: labelled Y+1; 2022-23: labelled Y+1; 2023-24: labelled Y+1; 2024-25: labelled Y+1; chronic absence at the same label on 2021-22 100.0% of 1,195, 2022-23 100.0% of 1,187, 2023-24 100.0% of 1,190, 2024-25 100.0% of 1,169, 2025-26 100.0% of 1,173
+  graduation fill (only where DOMO has none): 2015-16 from the 2016-17 file (class of 2016), 353 school-years DOMO lacks; 2016-17 from the 2017-18 file (class of 2017), 87 school-years DOMO lacks; 2017-18 from the 2018-19 file (class of 2018), 99 school-years DOMO lacks; 2021-22 from the 2022-23 file (class of 2022), 8 school-years DOMO lacks; 2022-23 from the 2023-24 file (class of 2023), 6 school-years DOMO lacks; 2023-24 from the 2024-25 file (class of 2024), 6 school-years DOMO lacks; 2024-25 from the 2025-26 file (class of 2025), 6 school-years DOMO lacks
   college-going join: 367 of 374 high schools reach a school on the page (unique name 286, unique name (loose) 60, shared name, settled by county 11, name contained, inside the county 8, unmatched 7, name contained, system's county unplaced 2)
   reach: indicator scores 158 of 158 Leader in Me schools and 1,147 of 1,172 comparison schools; letter grades 158 of 158; the CCR files 29 Leader in Me high schools
   rows gain: ccr_rate on 2,543 school-year-bands (21 Leader in Me schools ever), acc_points on 9,963 school-year-bands (149 Leader in Me schools ever)
   card: 8 Alabama measures, each group on each year's own membership
   per-school accountability records for the pack: 12,574 school-years
   per-school records for the pack after the accountability families: 12,589
-  Alabama's measures on 11,044 school-year-bands: 10,306 joined to existing rows, 738 school-year-bands added with no test rows of their own
-  core measures filled from Alabama's own files where DOMO had none: grad_rate 2,226 rows
+  whole-school values on bands: 444 school-year-bands that would have reached the page left off (457 of 1,041 without test rows), a grade band the school did not serve that year; by year {2019: 66, 2022: 64, 2023: 74, 2024: 69, 2025: 88, 2026: 83}; by reason {"its grade span in the nearest directory year and DOMO's current span": 171, 'its grade span that year (NCES directory)': 273}
+  Alabama's measures on 11,044 school-year-bands: 10,750 joined to existing rows, 294 school-year-bands added with no test rows of their own
+  core measures filled from Alabama's own files where DOMO had none: grad_rate 2,224 rows
+  graduation rates at schools with no grade 12 that year set aside: 21 values on 6 school-years (5 of them exactly 0), by year {2017: 15, 2023: 6}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 5
+  exact-zero graduation rates: 5 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 5, 'untestable': 0, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 1,318 schools (926 yes), charter 18, magnet 38, alternative 5; Title I published 2017-2022, carried forward after
   funders: 81 Alabama schools carry a funding source (81 on the page; Kern 11, 11 on the page); latest non-blank year per school
+  test window: the state's test results start at 2022-23 (every other measure at 2021-22): ELA 2023
 building matched pairs, inside each band ...
-  pairs 137  by band {'Primary': {'pairs': 90, 'unmatched': 2}, 'Secondary': {'pairs': 47, 'unmatched': 2}}
+  pairs 149  by band {'Primary': {'pairs': 87, 'unmatched': 0}, 'Secondary': {'pairs': 62, 'unmatched': 1}}
   MRA: 107 surveys · 58 schools · 352 sentinel values · 3 shells
-  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 89, 'comp_n': 1039, 'lim_change': 10.27, 'comp_change': 8.7, 'p': 0.075} · without the 72 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 21, 'comp_n': 1039, 'lim_change': 8.49, 'comp_change': 8.7, 'p': 0.87}
+  headline 2022-23 to 2025-26: {'y0': 2023, 'y1': 2026, 'lim_n': 89, 'comp_n': 1050, 'lim_change': 6.44, 'comp_change': 6.41, 'p': 0.964} · without the 72 undated schools {'y0': 2023, 'y1': 2026, 'lim_n': 21, 'comp_n': 1050, 'lim_change': 6.07, 'comp_change': 6.41, 'p': 0.779}
   roster: 83 counted, 72 exited, 0 not counted yet, 3 not counted
-best-performing schools: 32 of 93 counted schools, 58 measures in 15 outcomes
+best-performing schools: 29 of 93 counted schools, 58 measures in 14 outcomes
 payload carried NaN or infinite values; written as null
 
-wrote al_payload.json  (29.0 MB, 48,201 rows) · page kind full (89 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
+wrote al_payload.json  (28.8 MB, 47,757 rows) · page kind full (89 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py al_payload.json AL_Dashboard.html AL_Methods.html
-payload 29.0 MB -> 2.43 MB gzip
-AL_Dashboard.html: 3483 KB
-AL_Methods.html: 81 KB
+payload 28.8 MB -> 2.42 MB gzip
+AL_Dashboard.html: 3482 KB
+AL_Methods.html: 85 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state AL --work /tmp/work2/AL
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state AL --work /tmp/work2/AL --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -137,11 +129,18 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2023 vs 2023; reading or math changes inside the window: [2023]]
+ok   the straight-numbers window is labeled by its real start  [Since 2022-23]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2023, start_other 2022; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   the page says why the test results start late: the window's caution, the line under the headline and the methods page  [{'start': 2023, 'base': 2022, 'subjects': ['ELA'], 'why': 'Alabama put ACAP English language arts on a new scale with new cut scores in spring 2023, on the 2021]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2023, 2024, 2025, 2026]; declared changes [2023]]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 115 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 113 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [115 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [113 Year 0 rows]
 ok   schools with no start date appear in neither group  [3 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -170,45 +169,57 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [1,408 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [1,401 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [447 schools]
-ok   the school count never exceeds the band-slice count  [1128 schools vs 1367 band slices]
+ok   the school count never exceeds the band-slice count  [1139 schools vs 1386 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
-ok   the signed baseline gap recomputes to the payload's  [offline -0.099 vs payload -0.090 on 137 pairs]
-ok   the mean signed baseline gap is under one point  [-0.099]
-ok   the widest single baseline gap is inside the caliper's reach  [4.4 points]
-ok   the printed signed gap is not a negative zero  [-0.09]
+ok   the matched comparison names every band that matches on mathematics  [{'Secondary': 'ELA', 'Primary': 'ELA'}; payload []]
+ok   the signed baseline gap recomputes to the payload's  [offline +0.015 vs payload +0.010 on 149 pairs]
+ok   the mean signed baseline gap is under one point  [+0.015]
+ok   the widest single baseline gap is inside the caliper's reach  [4.1 points]
+ok   the printed signed gap is not a negative zero  [0.01]
 ok   no MRA value of exactly 100 survives into the payload
 ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
+ok   no row carrying only the state's measures sits on a band where the school has test rows that year (one row per band)  [0 rows]
+ok   every row carrying only the state's measures sits on a grade band the school served that year (NCES directory, re-read here)  [294 such rows; 0 off the school's span, by year {}; directory 2017-2024]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [2,764 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [5 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [5 named; 0 missing]
   demo district: Mobile County · prospect district: Huntsville City
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table: 2021-22 to 2020-21, 2022-23 to 2021-22, 2023-24 to 2022-23, 2024-25 to 2023-24, 2025-26 to 2024-25)  [2,223 of 2,223 school-years]
+ok   no graduation rate stays on the year SchoolDigger printed it when its class graduated in another year  [0 school-years]
+ok   the methods page says graduation rates were moved to the year their class graduated, and the payload records the move
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.4s]
+ok   load time is workable  [0.5s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
+ok   the line under the headline says why the test results start late  [The test results start at 2022-23, the first year of Alabama's current reading and math tests, because Alabama put ACAP English language arts on a new scale wit]
+ok   the window control is labeled by the test results' real start  [Since 2022-23]
+ok   a measure no test change touches (chronic_absent) reads the earlier window, and the control says so  [['Since 2021-22', 2022]]
 ok   the MRA card shows exactly when a trend line can be drawn
 ok   the discipline card shows exactly when the payload carries a discipline trend  [payload has no discipline_ga]
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has incidents]
 ok   the state extras card shows exactly when the payload carries state measures  [8 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.0752 scipy 0.0752 · window 2022-2026 · LiM n=89 mean +10.26 · comparison n=1039 mean +8.70]
-ok   the headline counts schools, not band slices  [page 1128 vs offline 1128 on 2022-2026]
+ok   the headline p recomputes offline  [page 0.9666 scipy 0.9666 · window 2023-2026 · LiM n=89 mean +6.44 · comparison n=1050 mean +6.41]
+ok   the headline counts schools, not band slices  [page 1139 vs offline 1139 on 2023-2026]
 ok   the page's Leader in Me count is the builder's  [89 vs 89]
-ok   the district filter re-renders the headline  [In Mobile County schools, between 2021-22 and 2025-26, Leader in Me schools rose 13.1% on ]
+ok   the district filter re-renders the headline  [In Mobile County schools, between 2022-23 and 2025-26, Leader in Me schools rose 9.5% on M]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Alternative schools, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [901 of 1359 schools; In Alabama Title I schools, between 2021-22 and 2025-26, Leader in Me schools ro]
+ok   choosing 'Title I schools' narrows the view and names it  [884 of 1359 schools; In Alabama Title I schools, between 2022-23 and 2025-26, Leader in Me schools ro]
 ok   every school in the 'Title I schools' view carries that attribute
 ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Alabama schools (Leader in Me side: Kern Family Foundation schools), between 2023-24 and 2025-26,]
 ok   Title I status is known for most schools on the page  [97.0%]
@@ -224,12 +235,12 @@ ok   measure 'chronic_absent' either draws or says why
 ok   measure 'grad_rate' either draws or says why
 ok   measure 'ccr_rate' either draws or says why
 ok   measure 'acc_points' either draws or says why
-ok   the matched toggle re-renders the headline  [In Alabama schools (matched to similar schools only), between 2021-22 and 2025-26, Leader ]
-ok   the matched view shrinks or equals the Leader in Me count  [66 matched]
+ok   the matched toggle re-renders the headline  [In Alabama schools (matched to similar schools only), between 2022-23 and 2025-26, Leader ]
+ok   the matched view shrinks or equals the Leader in Me count  [80 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
 ok   Mobile County generates cards or says there is nothing to report  [12 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.07523664100792092, 'n1': 89, 'n2': 1039}]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.9665845029322314, 'n1': 89, 'n2': 1050}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -248,22 +259,22 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [3,133 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [184,446 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [176,434 bytes]
 ok   the pptx export is named for the state and chart  [AL_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Alabama_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [189,339 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [183,288 bytes]
 ok   the docx export is named for the state and chart  [AL_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Alabama_schools.docx]
-ok   the research pack downloads with its sections  [45,930 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [45,529 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [8 vs 8]
-ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Alabama schools like Huntsville City’s, between 2021-22 and 2025-26, Leader in Me schools rose 14.7% on Meeting or ex]
-ok   the look-alike box reports both counts or says why not  [Schools like Huntsville City’s: 22 Leader in Me schools and 167 comparison schools look like Huntsville City’s 43 schools with results in these years (each matc]
+ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Alabama schools like Huntsville City’s, between 2022-23 and 2025-26, Leader in Me schools rose 12.7% on Meeting or ex]
+ok   the look-alike box reports both counts or says why not  [Schools like Huntsville City’s: 17 Leader in Me schools and 131 comparison schools look like Huntsville City’s 43 schools with results in these years (each matc]
 ok   the matched switch is disabled while an anchor is set
 ok   no console errors in look-alike mode
-ok   the look-alike headline p recomputes offline  [p=0.0726]
+ok   the look-alike headline p recomputes offline  [p=0.0947]
 ok   the anchor's own schools are never inside the look-alike groups
-ok   the school list downloads with one row per school  [65 rows, 0 same-name pairs]
+ok   the school list downloads with one row per school  [60 rows, 0 same-name pairs]
 ok   the school list carries traits and change columns
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In Alabama grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 10.2% on Meeting ]
+ok   choosing a grade re-renders the headline and names the grade  [In Alabama grade 4 results, between 2022-23 and 2025-26, Leader in Me schools rose 7.8% on Meeting o]
 ok   the level measures stay on while a grade is chosen
 ok   whole-school measures switch off while a grade is chosen  [5 whole-school measures in the payload]
 ok   dark mode re-renders without errors
@@ -293,10 +304,10 @@ ok   the methods page carries the exit-dating box
 ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 
-  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +10.26 pts (n=89) vs comparison +8.70 pts (n=1039), p=0.0752 -> not significant
+  HEADLINE (statewide, 2023-2026, no filters): Leader in Me +6.44 pts (n=89) vs comparison +6.41 pts (n=1050), p=0.9666 -> not significant
 
 ==========================================================================
-175 of 175 checks pass
+194 of 194 checks pass
 ==========================================================================
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/al_core_verify.py --work /tmp/work2/AL
@@ -357,16 +368,16 @@ ok   every 2025-26 letter grade and points value in the pack equals the state's 
 ok   every 2025-26 indicator score in the pack (the lagged ones on the class of 2025) equals the state's workbook, re-read here in full  [compared {'acc_achievement': 1277, 'acc_chronic': 1280, 'ccr_rate': 370, 'acc_grad': 370, 'acc_growth': 1277, 'acc_elp': 355} of {'acc_achievement': 1277, 'acc_growth': 1277, 'acc_chronic': 1280, 'acc_elp': 355, 'ccr_rate': 370, 'acc_grad': 370} in the pack, one workbook row each, 0 off; 365 CCR row measures compared; 0 cells the state marks (AW) at schools the join reaches, none with a value on the page; 236 workbook values the join reaches carry no pack record (school not on the page, or counted in neither group)]
 ok   the 2024-25 supporting data's published graduation rates and cohorts in the pack equal the file, re-read here (class of 2024)  [113 published rates compared, 0 off; none at 95 or above: True]
 ok   the accountability indicator's graduation and CCR rates equal the supporting data's to the hundredth wherever it publishes one (2018-19 on)  [2019: grad 148 rows, ccr 281 rows; 2022: grad 140 rows, ccr 257 rows; 2023: grad 156 rows, ccr 221 rows; 2024: grad 146 rows, ccr 190 rows; 2025: grad 113 rows, ccr 159 rows]
-ok   DOMO's graduation rate is the state's file labelled a year later through 2018-19 and the same-labelled file from 2021-22 (the lag, established)  [{'through_2018_19': [1], 'from_2021_22': [0]}]
+ok   DOMO's graduation rate, with SchoolDigger's 2021-22 to 2025-26 values moved to their class's year, is the state's file labelled a year later in every year (the class's own year)  [{'through_2018_19': [1], 'from_2021_22': [1]}]
 ok   DOMO's chronic absence equals the state's chronic absenteeism indicator on the same label year (a value check the join was not built from)  [2022: 100.0% of 1,195; 2023: 100.0% of 1,187; 2024: 100.0% of 1,190; 2025: 100.0% of 1,169; 2026: 100.0% of 1,173]
 ok   the CCR share and the accountability points are measures of their own  [['ccr_rate', 'acc_points']]
 ok   the CCR share sits on the secondary band only, on the class's own year, never in a closure class or a class no complete file carries  [10,464 rows, years [2016, 2017, 2018, 2022, 2023, 2024, 2025]; classes the files carry [2016, 2017, 2018, 2022, 2023, 2024, 2025]]
-ok   the accountability points sit only on the years the state graded, within 0 and 100  [28,941 rows, years [2019, 2022, 2023, 2024, 2025, 2026]; graded years in the files [2019, 2022, 2023, 2024, 2025, 2026]]
+ok   the accountability points sit only on the years the state graded, within 0 and 100  [28,497 rows, years [2019, 2022, 2023, 2024, 2025, 2026]; graded years in the files [2019, 2022, 2023, 2024, 2025, 2026]]
 ok   the letter bands hold on every graded school in the pack (A 90+, B 80-89, C 70-79, D 60-69, F under 60)  [7,658 graded school-years]
 ok   every row's accountability points equal the pack's for that school-year  [7,283 school-years]
 ok   each Alabama row measure stands on three or more counted Leader in Me schools  [{'ccr_rate': 21, 'acc_points': 149}]
-ok   no DOMO graduation rate was overwritten by the fill  [2,585 DOMO school-years kept to the hundredth]
-ok   every graduation rate DOMO lacked and the state supplied equals the state's file for the year DOMO's convention names  [538 filled school-years across [2016, 2017, 2018, 2022], 0 off]
+ok   no DOMO graduation rate was overwritten by the fill  [2,223 DOMO school-years kept to the hundredth]
+ok   every graduation rate DOMO lacked and the state supplied equals the state's file for the year DOMO's convention names  [541 filled school-years across [2016, 2017, 2018, 2022, 2023], 0 off]
 ok   no graduation rate was filled for 2014-15 or 2018-19 (the masked supporting data is their only source)
 ok   the card carries the Alabama measures  [['acc_achievement', 'acc_chronic', 'acc_grad', 'acc_growth', 'acc_points', 'ccr_rate', 'college_going', 'grade_ab']]
 ok   no card year is a closure year  [{'acc_achievement': [2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026], 'acc_growth': [2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026], 'acc_chronic': [2019, 2022, 2023, 2024, 2025, 2026], 'acc_grad': [2016, 2017, 2018, 2022, 2023, 2024, 2025], 'ccr_rate': [2016, 2017, 2018, 2022, 2023, 2024, 2025], 'grade_ab': [2019, 2022, 2023, 2024, 2025, 2026], 'acc_points': [2019, 2022, 2023, 2024, 2025, 2026], 'college_going': [2025]}]
@@ -400,6 +411,6 @@ ok   what each step removed adds up to the workbook's rows (read, no federal id,
 ok   the reading is proved in the prep audit: it gives back the grade 11 science rows already on the page, and it is identical to SchoolDigger's rows for the same year  [375 of 375 rows on the page reproduced; SchoolDigger identical on 674 of 674 4th Grade rows, 433 of 433 8th Grade rows]
 ok   every grade 4 and grade 8 science value on the page for 2025-26 is the file's value for that school and grade  [1,043 grade rows on the page, 0 off; the file has 1,103 rows at schools on the page and 2 at schools that are not]
 ok   the new science test is named on the methods page and in the page's notes, rules and limits
-ok   no science story on the best-performing list crosses the change of test (science is read on the earlier test only, and the tab says so)  [31 science stories at 24 schools, latest year 2025; 0 cross into 2025-26; the tab's test changes: [('Science', 2026)]]
+ok   no science story on the best-performing list crosses the change of test (science is read on the earlier test only, and the tab says so)  [28 science stories at 21 schools, latest year 2025; 0 cross into 2025-26; the tab's test changes: [('Science', 2026)]]
 
 ALL ALABAMA CHECKS PASS

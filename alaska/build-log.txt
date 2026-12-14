@@ -30,24 +30,27 @@ applying the cleaning rules ...
   statewide jump: ELA 2014->2015: 72.6 -> 33.9 (-38.7)
   statewide jump: Math 2014->2015: 64.6 -> 29.9 (-34.7)
   statewide jump: Math 2022->2023: 29.6 -> 37.9 (+8.3)
+  graduation rates at schools with no grade 12 that year set aside: 3 values on 1 school-years (0 of them exactly 0), by year {2026: 3}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 6
+  exact-zero graduation rates: 6 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 0, 'untestable': 6, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 382 schools (203 yes), charter 31, magnet 32, alternative 15; Title I published 2017-2022, carried forward after
+  test window: the state's test results start at 2022-23 (every other measure at 2021-22): ELA 2023; Math 2023
 building matched pairs, inside each band ...
-  pairs 0  by band {'Primary': {'pairs': 0, 'unmatched': 0}, 'Secondary': {'pairs': 0, 'unmatched': 1}}
+  pairs 1  by band {'Primary': {'pairs': 0, 'unmatched': 0}, 'Secondary': {'pairs': 1, 'unmatched': 0}}
   MRA: 1 surveys · 1 schools · 0 sentinel values · 0 shells
-  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 0, 'comp_n': 249, 'lim_change': None, 'comp_change': 4.18, 'p': None} · without the 0 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 0, 'comp_n': 249, 'lim_change': None, 'comp_change': 4.18, 'p': None}
+  headline 2022-23 to 2025-26: {'y0': 2023, 'y1': 2026, 'lim_n': 0, 'comp_n': 255, 'lim_change': None, 'comp_change': -0.87, 'p': None} · without the 0 undated schools {'y0': 2023, 'y1': 2026, 'lim_n': 0, 'comp_n': 255, 'lim_change': None, 'comp_change': -0.87, 'p': None}
   roster: 0 counted, 3 exited, 0 not counted yet, 0 not counted
 measures not offered (no school-year carries a value): chronic_absent
 best-performing schools: 0 of 0 counted schools, 28 measures in 9 outcomes
 
 wrote ak_payload.json  (5.5 MB, 12,522 rows) · page kind territory (0 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'b51762d77a84'}
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py ak_payload.json AK_Dashboard.html AK_Methods.html
 payload 5.5 MB -> 0.25 MB gzip
-AK_Dashboard.html: 650 KB
-AK_Methods.html: 45 KB
+AK_Dashboard.html: 659 KB
+AK_Methods.html: 48 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state AK --work /tmp/work2/AK
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state AK --work /tmp/work2/AK --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -85,6 +88,13 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2023 vs 2023; reading or math changes inside the window: [2023]]
+ok   the straight-numbers window is labeled by its real start  [Since 2022-23]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2023, start_other 2022; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   the page says why the test results start late: the window's caution, the line under the headline and the methods page  [{'start': 2023, 'base': 2022, 'subjects': ['ELA', 'Math'], 'why': 'Alaska scored AK STAR English language arts on new cut scores from spring 2023; Alaska scored]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2023, 2024, 2025, 2026]; declared changes [2023]]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
 ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 0 Year 0 rows]
@@ -116,31 +126,47 @@ ok   look-alike settings are in the payload with their rationale
 ok   a Leader in Me school's years before launch count in the comparison group  [26 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [219 schools]
-ok   the school count never exceeds the band-slice count  [249 schools vs 301 band slices]
-skip matching contract  [no pairs (too few Leader in Me schools)]
+ok   the school count never exceeds the band-slice count  [255 schools vs 309 band slices]
+ok   pairs are built inside bands
+ok   the by-band pair counts sum to the total
+ok   no comparison school is used twice
+ok   no Leader in Me school is paired twice inside a band
+ok   the matched comparison names every band that matches on mathematics  [{'Secondary': 'ELA', 'Primary': 'ELA'}; payload []]
+skip signed baseline gap recompute  [only 1 pairs; rounding alone can move the mean]
+skip mean signed gap under one point  [only 1 pairs; the gap is +1.10]
+skip widest baseline gap  [only 1 pairs; the matched view is not offered under three]
+ok   the printed signed gap is not a negative zero  [1.13]
 ok   no MRA value of exactly 100 survives into the payload
 ok   every MRA value sits on the published scale
 ok   every promised MRA group either draws or is explained with real counts  [drawn=[] absent=['all', 'lighthouse', 'early', 'established']]
 ok   movers are built on ten or more schools each
+skip every row carrying only the state's measures sits on a band the school served that year  [no row carries only the state's measures]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [472 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [6 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [6 named; 0 missing]
   demo district: Anchorage School District · prospect district: Anchorage School District
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [472 of 472 school-years]
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.6s]
+ok   load time is workable  [0.1s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
+ok   the line under the headline says why the test results start late  [The test results start at 2022-23, the first year of Alaska's current reading and math tests, because Alaska scored AK STAR English language arts on new cut sco]
+ok   the window control is labeled by the test results' real start  [Since 2022-23]
+ok   a measure no test change touches (grad_rate) reads the earlier window, and the control says so  [['Since 2021-22', 2022]]
 ok   the MRA card shows exactly when a trend line can be drawn
 ok   the discipline card shows exactly when the payload carries a discipline trend  [payload has no discipline_ga]
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has no incidents]
 ok   the state extras card shows exactly when the payload carries state measures  [no state files]
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
 skip headline recompute  [fewer than two schools a side]
-ok   the district filter re-renders the headline  [In Anchorage School District schools, between 2021-22 and 2025-26, schools rose 1.6% on Pe]
+ok   the district filter re-renders the headline  [In Anchorage School District schools, between 2022-23 and 2025-26, schools fell 3.2% on Pe]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Alternative schools]
-ok   choosing 'Title I schools' narrows the view and names it  [127 of 389 schools; In Alaska Title I schools, between 2021-22 and 2025-26, schools rose 5.2% on Per]
+ok   choosing 'Title I schools' narrows the view and names it  [125 of 389 schools; In Alaska Title I schools, between 2022-23 and 2025-26, schools rose 1.0% on Per]
 ok   every school in the 'Title I schools' view carries that attribute
 ok   Title I status is known for most schools on the page  [98.2%]
 ok   the Primary band filter re-renders without error
@@ -168,15 +194,15 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [20 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [88,257 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [91,486 bytes]
 ok   the pptx export is named for the state and chart  [AK_Percent_meeting_the_standard_year_by_year_Alaska_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [87,448 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [91,340 bytes]
 ok   the docx export is named for the state and chart  [AK_Percent_meeting_the_standard_year_by_year_Alaska_schools.docx]
-ok   the research pack downloads with its sections  [11,320 rows, sections ['about', 'growth_test', 'look_alike', 'movement', 'mra', 'report_card', 'school', 'school_values']]
+ok   the research pack downloads with its sections  [11,309 rows, sections ['about', 'growth_test', 'look_alike', 'movement', 'mra', 'report_card', 'school', 'school_values']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In Alaska grade 4 results, between 2021-22 and 2025-26, schools rose 8.7% on Percent meeting the sta]
+ok   choosing a grade re-renders the headline and names the grade  [In Alaska grade 4 results, between 2022-23 and 2025-26, schools rose 2.4% on Percent meeting the sta]
 ok   whole-school measures switch off while a grade is chosen  [2 whole-school measures in the payload]
 ok   dark mode re-renders without errors
 ok   no horizontal overflow at 900px  [0px]
@@ -208,5 +234,5 @@ ok   a statewide jump is flagged on the methods page
 ok   a territory page says so on the methods page
 
 ==========================================================================
-135 of 135 checks pass · 6 skipped
+155 of 155 checks pass · 9 skipped
 ==========================================================================

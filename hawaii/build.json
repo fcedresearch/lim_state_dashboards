@@ -2,8 +2,8 @@
  "state": "HI",
  "name": "Hawaii",
  "folder": "hawaii",
- "built": "2026-12-11",
- "seconds": 67,
+ "built": "2026-12-12",
+ "seconds": 44,
  "builder": "build_payload_core.py",
  "page_kind": "descriptive",
  "lim_headline_n": 7,
@@ -74,7 +74,7 @@
  },
  "extras_module": "hi_core_extras",
  "verified": true,
- "dashboard_bytes": 624209,
+ "dashboard_bytes": 632457,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -128,9 +128,9 @@
    "kind": "rows",
    "family": "attendance",
    "years": {
-    "2024": 1136,
-    "2025": 744,
-    "2026": 520
+    "2024": 1133,
+    "2025": 740,
+    "2026": 516
    }
   },
   "grad_rate": {
@@ -138,9 +138,8 @@
    "kind": "rows",
    "family": "graduation",
    "years": {
-    "2024": 231,
-    "2025": 138,
-    "2026": 123
+    "2023": 214,
+    "2025": 138
    }
   },
   "growth_ela": {
@@ -148,9 +147,9 @@
    "kind": "rows",
    "family": "academic",
    "years": {
-    "2024": 1018,
-    "2025": 632,
-    "2026": 630
+    "2024": 1015,
+    "2025": 628,
+    "2026": 626
    }
   },
   "growth_math": {
@@ -158,9 +157,9 @@
    "kind": "rows",
    "family": "academic",
    "years": {
-    "2024": 1018,
-    "2025": 632,
-    "2026": 630
+    "2024": 1015,
+    "2025": 628,
+    "2026": 626
    }
   },
   "science_prof": {
@@ -168,10 +167,10 @@
    "kind": "rows",
    "family": "academic",
    "years": {
-    "2023": 1106,
-    "2024": 1120,
-    "2025": 733,
-    "2026": 740
+    "2023": 1103,
+    "2024": 1117,
+    "2025": 729,
+    "2026": 736
    }
   },
   "chronic_absent_15d": {
@@ -543,7 +542,175 @@
    "schools": 0
   },
   "subjects_by_keyword": [],
-  "subjects_excluded": []
+  "subjects_excluded": [],
+  "grad_without_grade12": {
+   "rule": "A graduation rate is shown only for a school whose grade span that year reaches grade 12 (the NCES directory that year; the nearest year's span or the school's current span in DOMO's exports where the directory does not list that year, with grade 11 counting after the directory's newest year, as a new high school adds a grade a year). A graduation rate at a school with no grade 12 that year is set aside.",
+   "since": "December 11, 2026 (bands; shared/school_bands.py)",
+   "keys": [
+    "grad_rate"
+   ],
+   "set_aside": 0,
+   "school_years": 0,
+   "by_key": {
+    "grad_rate": 0
+   },
+   "by_year": {},
+   "exact_zeros_set_aside": 0,
+   "rows_left_empty_and_dropped": 0,
+   "leader_in_me_school_years": [],
+   "examples": [],
+   "exact_zeros_at_schools_with_grade12": 0,
+   "exact_zero_examples": [],
+   "no_span_known": 0
+  },
+  "grad_zeros": {
+   "rule": "A graduation rate of exactly 0 is shown only where it can stand for the state's own zero. In New York, where SchoolDigger prints 0 whenever the state's June four-year outcome is missing, an exact 0 is set aside as not reported. Elsewhere an exact 0 stands unless the state's own files contradict it (a reviewed list); the zeros that stand are counted by whether the state's file confirms them.",
+   "since": "December 12, 2026 (gradzero; shared/grad_zeros.py)",
+   "key": "grad_rate",
+   "not_reported_state": false,
+   "exact_zero_school_years": 0,
+   "set_aside": 0,
+   "set_aside_school_years": 0,
+   "kept": {
+    "confirmed": 0,
+    "untestable": 0,
+    "unreviewed": 0
+   }
+  },
+  "whole_school_bands": {
+   "rule": "A row that carries only the state's own measures (no test results) is added only on a grade band the school serves that year: by the NCES directory's grade span that year (Primary is PreK to grade 5, Secondary grades 6 to 12); where the directory does not list the school that year, by the nearest year it does, and after the directory's newest year only where the school's current span in DOMO's exports agrees; where the directory never lists the school, by the bands of its own test results. A value is never copied onto another band or changed.",
+   "since": "December 11, 2026 (bands; shared/school_bands.py)",
+   "directory": {
+    "files": [
+     "ccd_sch_029_1617_w_1a_11212017.zip",
+     "ccd_sch_029_1718_w_1a_083118.zip",
+     "ccd_sch_029_1819_w_1a_091019.zip",
+     "ccd_sch_029_1920_w_1a_082120.zip",
+     "ccd_sch_029_2021_w_1a_080621.zip",
+     "ccd_sch_029_2122_w_1a_071722.zip",
+     "ccd_sch_029_2223_w_1a_083023.zip",
+     "ccd_sch_029_2324_w_1a_073124.zip"
+    ],
+    "years": [
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "first": 2017,
+    "newest": 2024,
+    "school_years": 2335
+   },
+   "candidates": 520,
+   "kept": 506,
+   "left_off": 14,
+   "left_off_counted": 14,
+   "left_off_by_year": {
+    "2023": 3,
+    "2024": 3,
+    "2025": 4,
+    "2026": 4
+   },
+   "left_off_by_reason": {
+    "its grade span in the nearest directory year and DOMO's current span": 8,
+    "its grade span that year (NCES directory)": 6
+   },
+   "left_off_by_band": {
+    "Primary": 2,
+    "Secondary": 12
+   },
+   "school_years_with_no_row_left": 0,
+   "examples": [
+    [
+     "150003000132",
+     2023,
+     "Secondary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "150003000132",
+     2024,
+     "Secondary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "150003000132",
+     2025,
+     "Secondary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ],
+    [
+     "150003000132",
+     2026,
+     "Secondary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ],
+    [
+     "150003000133",
+     2023,
+     "Secondary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "150003000133",
+     2024,
+     "Secondary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "150003000133",
+     2025,
+     "Secondary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ],
+    [
+     "150003000133",
+     2026,
+     "Secondary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ],
+    [
+     "150003000270",
+     2025,
+     "Primary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ],
+    [
+     "150003000270",
+     2026,
+     "Primary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ],
+    [
+     "150003000291",
+     2023,
+     "Secondary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "150003000291",
+     2024,
+     "Secondary",
+     "its grade span that year (NCES directory)"
+    ],
+    [
+     "150003000291",
+     2025,
+     "Secondary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ],
+    [
+     "150003000291",
+     2026,
+     "Secondary",
+     "its grade span in the nearest directory year and DOMO's current span"
+    ]
+   ]
+  }
  },
  "best_schools": {
   "qualified": 0,

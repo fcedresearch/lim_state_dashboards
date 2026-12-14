@@ -49,24 +49,27 @@ folding in Florida's own measures (fl_core_extras) ...
   2024-25 chronic absence from Florida's Survey 5 file: 3,604 schools joined (3,590 on the page); against DOMO's 2023-24 value r = 0.9 on 3,409 schools (means 29.3 and 31.4); the 21-days column r = 0.864, mean 17.8, so it is a different measure and is not used
   core measures filled from Florida's own file where DOMO had none: chronic_absent 4 rows (filled here rather than through fill_measures; see FILL_VIA_HOOK)
   per-school report-card records for the pack: 17,618
+  graduation rates at schools with no grade 12 that year set aside: 18 values on 3 school-years (3 of them exactly 0), by year {2022: 6, 2023: 6, 2024: 6}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 137
+  exact-zero graduation rates: 137 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 14, 'untestable': 123, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 3,767 schools (1,996 yes), charter 811, magnet 569, alternative 220; Title I published 2017-2022, carried forward after
   funders: 170 Florida schools carry a funding source (168 on the page; Kern 61, 61 on the page); latest non-blank year per school
+  test window: the state's test results start at 2023-24 (every other measure at 2022-23): ELA 2024; Math 2024
 building matched pairs, inside each band ...
-  pairs 236  by band {'Primary': {'pairs': 151, 'unmatched': 3}, 'Secondary': {'pairs': 85, 'unmatched': 0}}
+  pairs 217  by band {'Primary': {'pairs': 152, 'unmatched': 3}, 'Secondary': {'pairs': 65, 'unmatched': 0}}
   MRA: 407 surveys · 181 schools · 1051 sentinel values · 38 shells
-  headline 2022-23 to 2025-26: {'y0': 2023, 'y1': 2026, 'lim_n': 180, 'comp_n': 3121, 'lim_change': 7.44, 'comp_change': 6.9, 'p': 0.305} · without the 48 undated schools {'y0': 2023, 'y1': 2026, 'lim_n': 142, 'comp_n': 3116, 'lim_change': 7.58, 'comp_change': 6.9, 'p': 0.236}
+  headline 2023-24 to 2025-26: {'y0': 2024, 'y1': 2026, 'lim_n': 180, 'comp_n': 3170, 'lim_change': 7.32, 'comp_change': 6.1, 'p': 0.008} · without the 48 undated schools {'y0': 2024, 'y1': 2026, 'lim_n': 142, 'comp_n': 3165, 'lim_change': 7.18, 'comp_change': 6.1, 'p': 0.028}
   roster: 176 counted, 126 exited, 41 not counted yet, 11 not counted
-best-performing schools: 38 of 185 counted schools, 58 measures in 19 outcomes
+best-performing schools: 18 of 185 counted schools, 58 measures in 19 outcomes
 
-wrote fl_payload.json  (67.3 MB, 135,394 rows) · page kind full (180 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
+wrote fl_payload.json  (67.2 MB, 135,394 rows) · page kind full (180 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py fl_payload.json FL_Dashboard.html FL_Methods.html
-payload 67.3 MB -> 3.32 MB gzip
-FL_Dashboard.html: 4650 KB
-FL_Methods.html: 60 KB
+payload 67.2 MB -> 3.32 MB gzip
+FL_Dashboard.html: 4653 KB
+FL_Methods.html: 63 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state FL --work /tmp/work2/FL
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state FL --work /tmp/work2/FL --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -104,6 +107,13 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2024 vs 2024; reading or math changes inside the window: [2024]]
+ok   the straight-numbers window is labeled by its real start  [Since 2023-24]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2024, start_other 2023; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   the page says why the test results start late: the window's caution, the line under the headline and the methods page  [{'start': 2024, 'base': 2023, 'subjects': ['ELA', 'Math'], 'why': 'Florida reported its 2022-23 FAST results on provisional cut scores linked to the 2021-22 sca]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2024, 2025, 2026]; declared changes [2023, 2024]]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
 ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 239 Year 0 rows]
@@ -134,44 +144,53 @@ ok   look-alike settings are in the payload with their rationale
 ok   a Leader in Me school's years before launch count in the comparison group  [5,795 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [966 schools]
-ok   the school count never exceeds the band-slice count  [3312 schools vs 3917 band slices]
+ok   the school count never exceeds the band-slice count  [3361 schools vs 4008 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
-ok   the signed baseline gap recomputes to the payload's  [offline -0.050 vs payload -0.050 on 236 pairs]
-ok   the mean signed baseline gap is under one point  [-0.050]
-ok   the widest single baseline gap is inside the caliper's reach  [2.9 points]
-ok   the printed signed gap is not a negative zero  [-0.05]
+ok   the matched comparison names every band that matches on mathematics  [{'Primary': 'ELA', 'Secondary': 'ELA'}; payload []]
+ok   the signed baseline gap recomputes to the payload's  [offline +0.006 vs payload +0.010 on 217 pairs]
+ok   the mean signed baseline gap is under one point  [+0.006]
+ok   the widest single baseline gap is inside the caliper's reach  [4.0 points]
+ok   the printed signed gap is not a negative zero  [0.01]
 ok   no MRA value of exactly 100 survives into the payload
 ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
+skip every row carrying only the state's measures sits on a band the school served that year  [no row carries only the state's measures]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [5,005 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [137 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [137 named; 0 missing]
   demo district: Miami-Dade · prospect district: Pasco
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [5,005 of 5,005 school-years]
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [1.3s]
+ok   load time is workable  [0.7s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
+ok   the line under the headline says why the test results start late  [The test results start at 2023-24, the first year of Florida's current reading and math tests, because Florida reported its 2022-23 FAST results on provisional ]
+ok   the window control is labeled by the test results' real start  [Since 2023-24]
+ok   a measure no test change touches (chronic_absent) reads the earlier window, and the control says so  [['Since 2022-23', 2023]]
 ok   the MRA card shows exactly when a trend line can be drawn
 ok   the discipline card shows exactly when the payload carries a discipline trend  [payload has no discipline_ga]
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has incidents]
 ok   the state extras card shows exactly when the payload carries state measures  [14 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.3010 scipy 0.3010 · window 2023-2026 · LiM n=180 mean +7.44 · comparison n=3121 mean +6.90]
-ok   the headline counts schools, not band slices  [page 3301 vs offline 3301 on 2023-2026]
+ok   the headline p recomputes offline  [page 0.0084 scipy 0.0084 · window 2024-2026 · LiM n=180 mean +7.32 · comparison n=3170 mean +6.10]
+ok   the headline counts schools, not band slices  [page 3350 vs offline 3350 on 2024-2026]
 ok   the page's Leader in Me count is the builder's  [180 vs 180]
-ok   the district filter re-renders the headline  [In Miami-Dade schools, between 2022-23 and 2025-26, Leader in Me schools rose 9.5% on Perc]
+ok   the district filter re-renders the headline  [In Miami-Dade schools, between 2023-24 and 2025-26, Leader in Me schools rose 7.3% on Perc]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Alternative schools, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [2055 of 3902 schools; In Florida Title I schools, between 2022-23 and 2025-26, Leader in Me schools ro]
+ok   choosing 'Title I schools' narrows the view and names it  [2024 of 3902 schools; In Florida Title I schools, between 2023-24 and 2025-26, Leader in Me schools ro]
 ok   every school in the 'Title I schools' view carries that attribute
-ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Florida schools (Leader in Me side: Kern Family Foundation schools), between 2022-23 and 2025-26,]
+ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Florida schools (Leader in Me side: Kern Family Foundation schools), between 2023-24 and 2025-26,]
 ok   Title I status is known for most schools on the page  [96.5%]
 ok   the Primary band filter re-renders without error
 ok   the Secondary band filter re-renders without error
@@ -180,12 +199,12 @@ ok   measure 'percent_below' either draws or says why
 ok   measure 'standard_score' either draws or says why
 ok   measure 'chronic_absent' either draws or says why
 ok   measure 'grad_rate' either draws or says why
-ok   the matched toggle re-renders the headline  [In Florida schools (matched to similar schools only), between 2022-23 and 2025-26, Leader ]
-ok   the matched view shrinks or equals the Leader in Me count  [123 matched]
+ok   the matched toggle re-renders the headline  [In Florida schools (matched to similar schools only), between 2023-24 and 2025-26, Leader ]
+ok   the matched view shrinks or equals the Leader in Me count  [132 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   Miami-Dade generates cards or says there is nothing to report  [7 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.3009887468069906, 'n1': 180, 'n2': 3121}]
+ok   Miami-Dade generates cards or says there is nothing to report  [8 cards]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.008386321156720793, 'n1': 180, 'n2': 3170}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -204,22 +223,22 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [12,003 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [190,304 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [181,618 bytes]
 ok   the pptx export is named for the state and chart  [FL_Percent_meeting_the_standard_year_by_year_Florida_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [192,185 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [184,532 bytes]
 ok   the docx export is named for the state and chart  [FL_Percent_meeting_the_standard_year_by_year_Florida_schools.docx]
-ok   the research pack downloads with its sections  [100,722 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [101,778 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [13 vs 13]
-ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Florida schools like Pasco’s, between 2022-23 and 2025-26, Leader in Me schools rose 7.7% on Percent meeting the stan]
-ok   the look-alike box reports both counts or says why not  [Schools like Pasco’s: 59 Leader in Me schools and 855 comparison schools look like Pasco’s 100 schools with results in these years (each matched at its first ye]
+ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Florida schools like Pasco’s, between 2023-24 and 2025-26, Leader in Me schools rose 6.9% on Percent meeting the stan]
+ok   the look-alike box reports both counts or says why not  [Schools like Pasco’s: 56 Leader in Me schools and 857 comparison schools look like Pasco’s 100 schools with results in these years (each matched at its first ye]
 ok   the matched switch is disabled while an anchor is set
 ok   no console errors in look-alike mode
-ok   the look-alike headline p recomputes offline  [p=0.9191]
+ok   the look-alike headline p recomputes offline  [p=0.7887]
 ok   the anchor's own schools are never inside the look-alike groups
-ok   the school list downloads with one row per school  [159 rows, 0 same-name pairs]
+ok   the school list downloads with one row per school  [156 rows, 0 same-name pairs]
 ok   the school list carries traits and change columns
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In Florida grade 4 results, between 2022-23 and 2025-26, Leader in Me schools rose 3.6% on Percent m]
+ok   choosing a grade re-renders the headline and names the grade  [In Florida grade 4 results, between 2023-24 and 2025-26, Leader in Me schools rose 7.6% on Percent m]
 ok   whole-school measures switch off while a grade is chosen  [3 whole-school measures in the payload]
 ok   dark mode re-renders without errors
 ok   no horizontal overflow at 900px  [0px]
@@ -249,10 +268,10 @@ ok   the methods page carries the exit-dating box
 ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 
-  HEADLINE (statewide, 2023-2026, no filters): Leader in Me +7.44 pts (n=180) vs comparison +6.90 pts (n=3121), p=0.3010 -> not significant
+  HEADLINE (statewide, 2024-2026, no filters): Leader in Me +7.32 pts (n=180) vs comparison +6.10 pts (n=3170), p=0.0084 -> significant
 
 ==========================================================================
-164 of 164 checks pass
+179 of 179 checks pass · 1 skipped
 ==========================================================================
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/fl_core_verify.py --work /tmp/work2/FL

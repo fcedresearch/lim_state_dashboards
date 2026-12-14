@@ -209,7 +209,10 @@ folding in Kentucky's own measures (ky_core_extras) ...
     survey card line svy_safe_classes: 5 Leader in Me points, latest 2026 n=154 (90.87)
     survey card line svy_adult_listens: 5 Leader in Me points, latest 2026 n=154 (93.89)
   per-school Kentucky records for the pack: 12,178 (48 columns, 16 of them survey items)
-  Kentucky's measures on 13,993 school-year-bands: 13,330 joined to existing rows, 663 school-year-bands added with no test rows of their own
+  whole-school values on bands: 195 school-year-bands that would have reached the page left off (198 of 909 without test rows), a grade band the school did not serve that year; by year {2015: 12, 2016: 17, 2017: 24, 2018: 20, 2019: 23, 2022: 18, 2023: 21, 2024: 28, 2025: 32}; by reason {'its grade span in the nearest directory year': 29, "its grade span in the nearest directory year and DOMO's current span": 32, 'its grade span that year (NCES directory)': 134}
+  Kentucky's measures on 13,993 school-year-bands: 13,525 joined to existing rows, 468 school-year-bands added with no test rows of their own
+  graduation rates at schools with no grade 12 that year set aside: 1 values on 1 school-years (0 of them exactly 0), by year {2018: 1}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 11
+  exact-zero graduation rates: 11 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 0, 'untestable': 11, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 1,277 schools (906 yes), charter 0, magnet 71, alternative 127; Title I published 2017-2022, carried forward after
   funders: 173 Kentucky schools carry a funding source (173 on the page; Kern 77, 77 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -219,15 +222,15 @@ building matched pairs, inside each band ...
   roster: 158 counted, 83 exited, 30 not counted yet, 1 not counted
 best-performing schools: 28 of 170 counted schools, 75 measures in 21 outcomes
 
-wrote ky_payload.json  (40.3 MB, 59,090 rows) · page kind full (161 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
+wrote ky_payload.json  (40.2 MB, 58,895 rows) · page kind full (161 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py ky_payload.json KY_Dashboard.html KY_Methods.html
-payload 40.3 MB -> 3.15 MB gzip
-KY_Dashboard.html: 4429 KB
-KY_Methods.html: 79 KB
+payload 40.2 MB -> 3.15 MB gzip
+KY_Dashboard.html: 4433 KB
+KY_Methods.html: 80 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state KY --work /tmp/work2/KY
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state KY --work /tmp/work2/KY --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -265,11 +268,17 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2022 vs 2022]
+ok   the straight-numbers window is labeled by its real start  [Since 2021-22]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2022, start_other None; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2022, 2023, 2024, 2025, 2026]; declared changes []]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 137 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 136 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [137 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [136 Year 0 rows]
 ok   schools with no start date appear in neither group  [1 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -298,7 +307,7 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [5,382 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [5,363 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [245 schools]
 ok   the school count never exceeds the band-slice count  [1044 schools vs 1209 band slices]
@@ -306,6 +315,7 @@ ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
+ok   the matched comparison names every band that matches on mathematics  [{'Secondary': 'ELA', 'Primary': 'ELA'}; payload []]
 ok   the signed baseline gap recomputes to the payload's  [offline +0.007 vs payload +0.000 on 163 pairs]
 ok   the mean signed baseline gap is under one point  [+0.007]
 ok   the widest single baseline gap is inside the caliper's reach  [3.0 points]
@@ -315,7 +325,13 @@ ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
+ok   no row carrying only the state's measures sits on a band where the school has test rows that year (one row per band)  [0 rows]
+ok   every row carrying only the state's measures sits on a grade band the school served that year (NCES directory, re-read here)  [468 such rows; 0 off the school's span, by year {}; directory 2017-2024]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [1,638 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [11 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [11 named; 0 missing]
   demo district: Jefferson County · prospect district: Kenton County
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [728 of 728 school-years]
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
@@ -384,9 +400,9 @@ ok   the MRA view downloads one row per school, year and measure  [6,231 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [181,918 bytes]
 ok   the pptx export is named for the state and chart  [KY_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Kentucky_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [185,762 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [187,234 bytes]
 ok   the docx export is named for the state and chart  [KY_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Kentucky_schools.docx]
-ok   the research pack downloads with its sections  [117,998 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [117,981 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [19 vs 19]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Kentucky schools like Kenton County’s, between 2021-22 and 2025-26, Leader in Me schools rose 5.8% on Meeting or exce]
 ok   the look-alike box reports both counts or says why not  [Schools like Kenton County’s: 15 Leader in Me schools and 64 comparison schools look like Kenton County’s 17 schools with results in these years (each matched a]
@@ -430,7 +446,7 @@ ok   the undated schools are listed by name in the payload
   HEADLINE (statewide, 2022-2026, no filters): Leader in Me +5.03 pts (n=161) vs comparison +5.05 pts (n=874), p=0.9720 -> not significant
 
 ==========================================================================
-181 of 181 checks pass
+194 of 194 checks pass
 ==========================================================================
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/ky_core_verify.py --work /tmp/work2/KY

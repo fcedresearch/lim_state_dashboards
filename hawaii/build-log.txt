@@ -5,9 +5,11 @@ reading the core for Hawaii ...
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 0 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 22 schools in 1 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 229 rows
+[core] HI roster: the export's graduation rates moved to their class's year {}; set aside for a later figure of the same class {}; no row for the class year {}
 [core] roster: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {}
 [core] comparison schools: 2,591 rows
 [core] comparison: 2 rows set aside for 1 schools the roster now carries in the same years (joined after the comparison export)
+[core] HI comparison: the export's graduation rates moved to their class's year {'2024->2023': 66}; set aside for a later figure of the same class {}; no row for the class year {'2023': 11}
 [core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2025': 4, '2026': 270}
 [core] MRA surveys: 28 rows
   subject rows added from SchoolDigger's bulk file: 870 (Hawaii 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
@@ -15,14 +17,15 @@ reading the core for Hawaii ...
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
-  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 203, 'Stand Score MIDD': 84, 'Stand Score HIGH': 64, 'Chronic Absence': 295, 'Grad Rate': 60}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2025': 4, '2026': 270}
+  graduation on the class's year: SchoolDigger's 2023-24 and 2025-26 values moved {'2024->2023': 66, '2026->2025': 58}; set aside for a later figure of the same class {'2025->2025': 58}
+  SchoolDigger measures (sd_measures_2026-12-09.parquet): school-year values the exports lacked {'Stand Score ELEM': 203, 'Stand Score MIDD': 84, 'Stand Score HIGH': 64, 'Chronic Absence': 295, 'Grad Rate': 2}; revised since the exports {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 33}; rows added {'2025': 4, '2026': 270}
   exits: 22 of 22 roster schools carry an expiration date; 5 past it by more than 30 days (exited), 0 inside the grace window, 17 in the future, 0 undated (0 with a start date)
   294 schools · 1 districts
 applying the cleaning rules ...
-[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 88, 'Stand Score MIDD': 50, 'Stand Score HIGH': 43, 'Chronic Absence': 172, 'Grad Rate': 41}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 164}
+[core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 88, 'Stand Score MIDD': 50, 'Stand Score HIGH': 43, 'Chronic Absence': 172, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 25}; rows added {'2026': 164}
 [core] HI roster: 229 rows -> LIM Schools (Current_Active) (11).csv
 [core] HI comparison: 2,753 rows -> All Other Schools (Non-LiM & Exited).csv
-  SchoolDigger measures settled on 2,443 school-years with test rows: new {'Stand Score ELEM': 88, 'Stand Score MIDD': 50, 'Stand Score HIGH': 43, 'Chronic Absence': 172, 'Grad Rate': 41}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
+  SchoolDigger measures settled on 2,443 school-years with test rows: new {'Stand Score ELEM': 88, 'Stand Score MIDD': 50, 'Stand Score HIGH': 43, 'Chronic Absence': 172, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 25}
   8,559 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 91 of 220 reviewed
   no start date: 0 schools · dated exits: 5 (school-years after an exit with rows: 11) · aggregate 'All grades' rows used 2061, skipped 1355
@@ -41,12 +44,7 @@ folding in Hawaii's own measures (hi_core_extras) ...
     discipline report (PDF, not read): SY2023DisciplineReport.pdf
     discipline report (PDF, not read): SY2024DisciplineReport.pdf
     NCES directory: 298 federal-to-state id pairs from the cache (8 CCD files unchanged)
-    reading 2022-23MasterDataFile.xls :: School Data 2023 (2.6 MB)
-    reading 2023-24KPIMasterDataFile.xls :: KPI School Data 2024 (0.7 MB)
-    reading 2024-25KPIMasterDataFileUpdate20251202.xls :: KPI School Data 2025 (0.8 MB)
-    reading 2025-26KPIMasterDataFile.xls :: KPI School Data 2026 (0.8 MB)
-    reading CCRI_Data_2021-2022-2023-2024-2025-Public_Final.xlsx :: CCRI-2021-2025
-    Hawaii workbooks: 12,395 Strive HI school-measure rows and 5,958 CCRI school-class rows, cached in modcache/
+    Hawaii workbooks: 12,395 Strive HI school-measure rows and 5,958 CCRI school-class rows from the cache (workbooks unchanged)
   Hawaii measures per school-year: 1,245 school-years; pooled values set aside 11; CCRI closure-class values set aside 783; chronic_absent_15d 2023-2023 (294 values); regular_attendance 2024-2026 (884 values); growth_ela 2024-2026 (749 values); science_prof 2023-2026 (1,137 values); mgp_ela 2023-2023 (247 values); climate_elem 2023-2023 (200 values)
     KPI column kpi_grad_lag1 against CCRI on_time_grad (class = file year - 1): 224 pairs, median difference 0.0 pts, 100.0% within a point
     KPI column kpi_grad_current against CCRI on_time_grad (class = file year - 0): 58 pairs, median difference 0.0 pts, 100.0% within a point
@@ -60,7 +58,7 @@ folding in Hawaii's own measures (hi_core_extras) ...
     name disagreement: DOMO 'School for Examining Essential Questions of Sustainability' vs state 'SEEQS' (code 567)
   membership: Leader in Me schools counted per year on the cards {2022: 9, 2023: 9, 2024: 11, 2025: 15, 2026: 15} (the core's own status)
   value check of the join (files the map was not built from): DOMO's chronic absence is the complement of the state's regular attendance on 625 school-years (correlation 0.9998, median difference 0.0 pts, 100.0% within a point) -> not read as the same measure; the 2022-23 chronic absenteeism (15 or more days) shares 0 school-years with DOMO's series, so it is a different cut on a year DOMO lacks and fills nothing; DOMO's proficiency against the state's own ELA-and-math mean on 900 school-years, r = 0.978
-  graduation: DOMO's row is closest to 2023-24: the class of 2023 (93.1% within a point on 58); 2024-25: the class of 2025 (78.0% within a point on 41); 2025-26: the class of 2025 (100.0% within a point on 41) -> the keying changes between years; nothing fills DOMO's graduation column; the state's rate is in the pack keyed on the class
+  graduation: DOMO's row is closest to 2022-23: the class of 2023 (96.4% within a point on 55); 2024-25: the class of 2025 (100.0% within a point on 41) -> one keying; nothing fills DOMO's graduation column; the state's rate is in the pack keyed on the class
   rows gain: growth_ela on 1,085 school-year-bands (17 Leader in Me schools ever), growth_math on 1,085 school-year-bands (17 Leader in Me schools ever), science_prof on 1,588 school-year-bands (17 Leader in Me schools ever); 0 school-years had no band to sit in
   card: 8 Hawaii measures, each group on each year's own membership
     card line chronic_absent_15d: 1 Leader in Me point, latest 2023 n=9 (29.78)
@@ -72,7 +70,10 @@ folding in Hawaii's own measures (hi_core_extras) ...
     card line mgp_math: 1 Leader in Me point, latest 2023 n=9 (54.33)
     card line climate_elem: 1 Leader in Me point, latest 2023 n=9 (71.67)
   per-school Hawaii records for the pack: 1,227 (34 columns, 18 of them CCRI)
-  Hawaii's measures on 1,619 school-year-bands: 1,122 joined to existing rows, 497 school-year-bands added with no test rows of their own
+  whole-school values on bands: 14 school-year-bands that would have reached the page left off (14 of 520 without test rows), a grade band the school did not serve that year; by year {2023: 3, 2024: 3, 2025: 4, 2026: 4}; by reason {"its grade span in the nearest directory year and DOMO's current span": 8, 'its grade span that year (NCES directory)': 6}
+  Hawaii's measures on 1,619 school-year-bands: 1,136 joined to existing rows, 483 school-year-bands added with no test rows of their own
+  graduation rates at schools with no grade 12 that year set aside: 0 values on 0 school-years (0 of them exactly 0), by year {}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 0
+  exact-zero graduation rates: 0 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 0, 'untestable': 0, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 292 schools (186 yes), charter 37, magnet 0, alternative 1; Title I published 2017-2022, carried forward after
   funders: 18 Hawaii schools carry a funding source (18 on the page; Kern 7, 7 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -83,15 +84,15 @@ building matched pairs, inside each band ...
 measures not offered (no school-year carries a value): percent_below
 best-performing schools: 0 of 15 counted schools, 54 measures in 16 outcomes
 
-wrote hi_payload.json  (4.3 MB, 9,056 rows) · page kind descriptive (7 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '3489d599dabb'}
+wrote hi_payload.json  (4.3 MB, 9,042 rows) · page kind descriptive (7 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py hi_payload.json HI_Dashboard.html HI_Methods.html
 payload 4.3 MB -> 0.22 MB gzip
-HI_Dashboard.html: 610 KB
-HI_Methods.html: 61 KB
+HI_Dashboard.html: 618 KB
+HI_Methods.html: 63 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state HI --work /tmp/work2/HI
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state HI --work /tmp/work2/HI --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -130,6 +131,12 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2022 vs 2022]
+ok   the straight-numbers window is labeled by its real start  [Since 2021-22]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2022, start_other None; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2022, 2023, 2024, 2025, 2026]; declared changes []]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
 ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 17 Year 0 rows]
@@ -165,6 +172,7 @@ ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
+ok   the matched comparison names every band that matches on mathematics  [{'Primary': 'ELA', 'Secondary': 'ELA'}; payload []]
 ok   the signed baseline gap recomputes to the payload's  [offline -0.307 vs payload -0.320 on 14 pairs]
 ok   the mean signed baseline gap is under one point  [-0.307]
 ok   the widest single baseline gap is inside the caliper's reach  [3.0 points]
@@ -174,13 +182,21 @@ ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
+ok   no row carrying only the state's measures sits on a band where the school has test rows that year (one row per band)  [0 rows]
+ok   every row carrying only the state's measures sits on a grade band the school served that year (NCES directory, re-read here)  [483 such rows; 0 off the school's span, by year {}; directory 2017-2024]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [111 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [0 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [0 named; 0 missing]
   demo district: Hawaii Department of Education · prospect district: None
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table: 2023-24 to 2022-23, 2025-26 to 2024-25)  [96 of 96 school-years]
+ok   no graduation rate stays on the year SchoolDigger printed it when its class graduated in another year  [0 school-years]
+ok   the methods page says graduation rates were moved to the year their class graduated, and the payload records the move
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.2s]
+ok   load time is workable  [0.1s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -233,9 +249,9 @@ ok   the MRA view downloads one row per school, year and measure  [707 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [175,551 bytes]
 ok   the pptx export is named for the state and chart  [HI_Percent_meeting_the_standard_year_by_year_Hawaii_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [177,796 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [179,215 bytes]
 ok   the docx export is named for the state and chart  [HI_Percent_meeting_the_standard_year_by_year_Hawaii_schools.docx]
-ok   the research pack downloads with its sections  [42,164 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [42,063 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [7 vs 7]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
@@ -272,7 +288,7 @@ ok   a descriptive page says so on the methods page
   HEADLINE (statewide, 2022-2026, no filters): Leader in Me +5.58 pts (n=7) vs comparison +2.16 pts (n=161), p=0.3122 -> not significant
 
 ==========================================================================
-158 of 158 checks pass · 1 skipped
+173 of 173 checks pass · 1 skipped
 ==========================================================================
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/hi_core_verify.py --work /tmp/work2/HI
@@ -292,9 +308,9 @@ ok   each Leader in Me school's DOE code sits in the pack's state ids  [20 Leade
 ok   nearly every school in the Strive HI files is on the page through the crosswalk  [293 of 297 codes]
 ok   attendance 2025-26: the pack's regular_attendance is the workbook's own value re-read from the file  [290 of 290 agree (need 150); 19 Leader in Me schools among them]
 ok   growth 2025-26: the pack's growth_ela is the workbook's own value re-read from the file  [248 of 248 agree (need 150); 19 Leader in Me schools among them]
-ok   growth 2025-26: the rows' growth in ELA proficiency equals the pack's value  [354 of 354]
+ok   growth 2025-26: the rows' growth in ELA proficiency equals the pack's value  [350 of 350]
 ok   science 2025-26: the pack's science_prof is the workbook's own value re-read from the file  [286 of 286 agree (need 150); 19 Leader in Me schools among them]
-ok   science 2025-26: the rows' science proficiency equals the pack's value  [396 of 396]
+ok   science 2025-26: the rows' science proficiency equals the pack's value  [392 of 392]
 ok   chronic absenteeism 2022-23 (15 or more days): the pack's chronic_absent_15d is the workbook's own value re-read from the file  [291 of 291 agree (need 150); 20 Leader in Me schools among them]
 ok   median growth percentile 2022-23: the pack's mgp_ela is the workbook's own value re-read from the file  [247 of 247 agree (need 150); 20 Leader in Me schools among them]
 ok   school climate 2022-23 (elementary): the pack's climate_elem is the workbook's own value re-read from the file  [200 of 200 agree (need 120); 19 Leader in Me schools among them]
@@ -316,8 +332,8 @@ ok   the discipline note names every report in the folder and the years they cov
 ok   no core measure was filled from the state's files (the audit found DOMO already carries the state's attendance, and the graduation keying differs)  [fill_measures {}]
 ok   chronic absence on the rows is DOMO's own value on every school-year (never overwritten, never filled)  [742 of 742]
 ok   chronic absence on the rows sits only in the years DOMO carries (2023-24 on for Hawaii)  [[2024, 2025, 2026]]
-ok   graduation on the rows is DOMO's own value on every school-year (never overwritten, never filled)  [161 of 161]
-ok   the audit found DOMO's graduation keyed to more than one class lag across its years, and the page says so  [{'2024': 2023, '2025': 2025, '2026': 2025}]
+ok   graduation on the rows is DOMO's own value on every school-year (never overwritten, never filled)  [111 of 111]
+ok   the audit finds DOMO's graduation, once the core has moved it, on the class's own year in every year, and the page names the move and the missing class of 2024  [{'2023': 2023, '2025': 2025}]
 ok   the KPI graduation columns are the CCRI cohort rate for the class a year behind (the check the page describes)  [lag-1 100.0% of 224; current 100.0%]
 ok   the KPI college-enrollment column is the CCRI first-fall figure for the class a year behind  [91.9% of 211 within a point]
 ok   the KPI check-only columns are in neither the pack nor the card

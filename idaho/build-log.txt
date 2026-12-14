@@ -41,11 +41,14 @@ folding in Idaho's own measures (id_core_extras) ...
   Leader in Me high schools in the workbook: Carey Public School, Bliss School, Fruitland High School, Genesee School, Canyon Ridge High School; counted per class with a rate on 10 or more graduates: 2015: 1; 2016: 1; 2017: 1; 2018: 2; 2019: 2; 2022: 2 -> at most 2, under the three a card line or a row measure needs (classes under 10 graduates: Bliss School, Carey Public School)
   college-going on 962 school-classes (176 high schools, the classes of 2015 to 2022); 1817 rates on fewer than 10 graduates, 2160 closure-class values and 1230 values before the page set aside
   per-school Idaho records for the pack: 962 (7 columns); no card and no row measure, on the three-school floor
-  held by checklist item 23: el_progress 2023-24: the cells the state suppresses or bounds in 2023-24 sat 26.3 points below the printed schools the year before (34 schools at 32.7 against 138 at 59.0), so the masking selects low scorers (checklist item 23)
-  report card rows: growth_ela on 3,396 school-year-bands (counted Leader in Me schools by year: 2021-22 11, 2022-23 12, 2023-24 11, 2024-25 13, 2025-26 15), growth_math on 3,370 school-year-bands (counted Leader in Me schools by year: 2021-22 11, 2022-23 12, 2023-24 11, 2024-25 13, 2025-26 15), el_progress on 1,071 school-year-bands (counted Leader in Me schools by year: 2021-22 5, 2022-23 7, 2024-25 5, 2025-26 8); 669 school-years carry a value with no test rows that year and sit on the bands their NCES grade span covers that year; bands decided by the school's test rows that year 2,081, the directory's span that year 548, the nearest directory year's span and DOMO's current span 91, the nearest directory year's span 27, the bands it has reported (not in the directory) 3
-  report card card: 3 measures (growth_ela, growth_math, el_progress); thin, left off the card: adv_coursetaking; Leader in Me points: growth_ela: 2021-22 11, 2022-23 12, 2023-24 11, 2024-25 13, 2025-26 15; growth_math: 2021-22 11, 2022-23 12, 2023-24 11, 2024-25 13, 2025-26 15; el_progress: 2021-22 5, 2022-23 7, 2024-25 5, 2025-26 8
+  what the masking selects, read every year (a rise of 5 points or more in the masked share holds the year): growth_ela 2020-21 12.0%, 2021-22 6.8%, 2022-23 8.5%, 2023-24 9.2%, 2024-25 9.0%, 2025-26 11.0%; growth_math 2020-21 13.9%, 2021-22 8.1%, 2022-23 9.6%, 2023-24 11.1%, 2024-25 9.0%, 2025-26 11.3%; el_progress 2020-21 60.9%, 2021-22 58.8%, 2022-23 70.5%, 2023-24 68.2%, 2024-25 60.6%, 2025-26 63.1%; adv_coursetaking 2020-21 48.1%, 2021-22 51.4%, 2022-23 50.2%, 2023-24 50.9%, 2024-25 52.5%, 2025-26 49.6% | held: el_progress 2022-23: the share of listed schools with no printed rate rose from 58.8% to 70.5%: 84 schools were newly masked (31 now shown only as a bound above a ceiling, 14 below a floor), which had printed 55.7 the year before against 49.7 for the 151 printed in both years, and 21 newly printed; read December 12, 2026: the newly masked schools had printed above the schools printed in both years, so the year's printed schools lose more of their high scorers than of their low ones
+  report card rows: growth_ela on 3,396 school-year-bands (counted Leader in Me schools by year: 2021-22 11, 2022-23 12, 2023-24 11, 2024-25 13, 2025-26 15), growth_math on 3,370 school-year-bands (counted Leader in Me schools by year: 2021-22 11, 2022-23 12, 2023-24 11, 2024-25 13, 2025-26 15), el_progress on 1,089 school-year-bands (counted Leader in Me schools by year: 2021-22 5, 2023-24 8, 2024-25 5, 2025-26 8); 672 school-years carry a value with no test rows that year and sit on the bands their NCES grade span covers that year; bands decided by the school's test rows that year 2,080, the directory's span that year 551, the nearest directory year's span and DOMO's current span 91, the nearest directory year's span 27, the bands it has reported (not in the directory) 3
+  report card card: 3 measures (growth_ela, growth_math, el_progress); thin, left off the card: adv_coursetaking; Leader in Me points: growth_ela: 2021-22 11, 2022-23 12, 2023-24 11, 2024-25 13, 2025-26 15; growth_math: 2021-22 11, 2022-23 12, 2023-24 11, 2024-25 13, 2025-26 15; el_progress: 2021-22 5, 2023-24 8, 2024-25 5, 2025-26 8
   research pack: report card values on 3,237 school-years (3,071 new records)
-  Idaho's measures on 3,597 school-year-bands: 2,804 joined to existing rows, 793 school-year-bands added with no test rows of their own
+  whole-school values on bands: 0 school-year-bands that would have reached the page left off (0 of 950 without test rows), a grade band the school did not serve that year; by year {}; by reason {}
+  Idaho's measures on 3,599 school-year-bands: 2,804 joined to existing rows, 795 school-year-bands added with no test rows of their own
+  graduation rates at schools with no grade 12 that year set aside: 8 values on 4 school-years (4 of them exactly 0), by year {2022: 1, 2023: 2, 2024: 2, 2025: 3}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 1
+  exact-zero graduation rates: 1 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 1, 'untestable': 0, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 666 schools (420 yes), charter 81, magnet 18, alternative 28; Title I published 2017-2022, carried forward after
   funders: 16 Idaho schools carry a funding source (16 on the page; Kern 8, 8 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -55,15 +58,15 @@ building matched pairs, inside each band ...
   roster: 16 counted, 9 exited, 0 not counted yet, 0 not counted
 best-performing schools: 0 of 18 counted schools, 52 measures in 12 outcomes
 
-wrote id_payload.json  (7.2 MB, 14,458 rows) · page kind descriptive (5 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
+wrote id_payload.json  (7.2 MB, 14,460 rows) · page kind descriptive (5 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py id_payload.json ID_Dashboard.html ID_Methods.html
 payload 7.2 MB -> 0.45 MB gzip
-ID_Dashboard.html: 904 KB
-ID_Methods.html: 63 KB
+ID_Dashboard.html: 912 KB
+ID_Methods.html: 65 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state ID --work /tmp/work2/ID
+$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state ID --work /tmp/work2/ID --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -101,6 +104,12 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2022 vs 2022]
+ok   the straight-numbers window is labeled by its real start  [Since 2021-22]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2022, start_other None; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2022, 2023, 2024, 2025, 2026]; declared changes []]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
 ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 11 Year 0 rows]
@@ -136,6 +145,7 @@ ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
+ok   the matched comparison names every band that matches on mathematics  [{'Secondary': 'ELA', 'Primary': 'ELA'}; payload []]
 ok   the signed baseline gap recomputes to the payload's  [offline -0.540 vs payload -0.530 on 5 pairs]
 skip mean signed gap under one point  [only 5 pairs; the gap is -0.54]
 ok   the widest single baseline gap is inside the caliper's reach  [1.8 points]
@@ -145,13 +155,19 @@ ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established'] absent=['lighthouse']]
 ok   movers are built on ten or more schools each
+ok   no row carrying only the state's measures sits on a band where the school has test rows that year (one row per band)  [0 rows]
+ok   every row carrying only the state's measures sits on a grade band the school served that year (NCES directory, re-read here)  [795 such rows; 0 off the school's span, by year {}; directory 2017-2024]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [548 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [1 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [1 named; 0 missing]
   demo district: Bonneville Joint District · prospect district: Joint School District No. 2
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [538 of 538 school-years]
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.3s]
+ok   load time is workable  [0.2s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -206,9 +222,9 @@ ok   the MRA view downloads one row per school, year and measure  [627 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [157,978 bytes]
 ok   the pptx export is named for the state and chart  [ID_Percent_meeting_the_standard_year_by_year_Idaho_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [160,821 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [161,484 bytes]
 ok   the docx export is named for the state and chart  [ID_Percent_meeting_the_standard_year_by_year_Idaho_schools.docx]
-ok   the research pack downloads with its sections  [7,322 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [7,343 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 skip pack count against the page  [no district with three Leader in Me and three comparison schools in the end year]
 skip look-alike mode  [no prospect district with three or more schools, or not a full page]
 ok   the grade filter lists the tested grades
@@ -245,7 +261,7 @@ ok   a descriptive page says so on the methods page
   HEADLINE (statewide, 2022-2026, no filters): Leader in Me +5.64 pts (n=5) vs comparison +1.36 pts (n=314), p=0.4766 -> not significant
 
 ==========================================================================
-157 of 157 checks pass · 3 skipped
+170 of 170 checks pass · 3 skipped
 ==========================================================================
 
 $ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/id_core_verify.py --work /tmp/work2/ID
@@ -274,7 +290,7 @@ ok   no Idaho measure joins the rows
 ok   the methods page names the counted Leader in Me high schools per class and says the rate is in the pack only
 ok   the excluded counts carry the floor and the exclusions
 ok   chronic absence on the rows is DOMO's own value on every school-year (nothing filled)  [2109 of 2109]
-ok   graduation on the rows is DOMO's own value on every school-year (nothing filled)  [552 of 552]
+ok   graduation on the rows is DOMO's own value on every school-year (nothing filled)  [548 of 548]
 ok   no core measure was filled from the state's file
 ok   the research pack's per-school Idaho values are keyed to schools on the page  [4,033 records]
 ok   the pack carries a go-on rate for a counted Leader in Me high school  [25 Leader in Me school-classes]
@@ -288,7 +304,9 @@ Idaho's report card files
 --------------------------------------------------------------------------
 ok   every report card file the module read is recorded in the pull manifest with its md5 and size  [25 files; not matching: []]
 ok   every report card file in the state folder is recorded and read (none is left out quietly)  [25 on disk, 25 read]
-ok   a year whose masking selects low scorers (item 23: ten points or more below, five or more schools) carries no value on the rows, the card or the pack  [held: ['EL Progress 2023-24']; leaked 0; gaps: EL Progress 2023-24 -26.3 (34); Math Growth 2025-26 -8.8 (18)]
+ok   a year whose masked share rose five points or more carries no value on the rows, the card or the pack, and every other year is carried  [held: ['EL Progress 2022-23']; leaked 0; EL progress shares: 2020-21 60.9, 2021-22 58.8, 2022-23 70.5, 2023-24 68.2, 2024-25 60.6, 2025-26 63.1]
+ok   the crossers the methods page names for English learner progress 2022-23 and 2023-24 re-count with this verifier's own reader  [2022-23: 84 newly masked (31 above, 14 below), 21 newly printed, 151 printed both; 2023-24: 34 newly masked (1 above, 21 below), 51 newly printed, 138 printed both]
+ok   English learner progress 2023-24, held by the first reading, is carried now that its masked share fell  [537 school-year-bands]
 ok   ELA Growth: every value on the rows is the report card file's own value, re-read  [3253 of 3253 school-year-bands, years [2022, 2023, 2024, 2025, 2026]]
 ok   ELA Growth: no 2020-21 (closure-year) value and nothing past the page on the rows  [[2022, 2023, 2024, 2025, 2026]]
 ok   ELA Growth: every printed rate at a school-year on the page reaches the rows  [2446 of 2446]
@@ -297,20 +315,20 @@ ok   Math Growth: every value on the rows is the report card file's own value, r
 ok   Math Growth: no 2020-21 (closure-year) value and nothing past the page on the rows  [[2022, 2023, 2024, 2025, 2026]]
 ok   Math Growth: every printed rate at a school-year on the page reaches the rows  [2427 of 2427]
 ok   Math Growth: a bounded or suppressed cell carries no value  [0 rows read a bound]
-ok   EL Progress: every value on the rows is the report card file's own value, re-read  [1040 of 1040 school-year-bands, years [2022, 2023, 2025, 2026]]
-ok   EL Progress: no 2020-21 (closure-year) value and nothing past the page on the rows  [[2022, 2023, 2025, 2026]]
-ok   EL Progress: every printed rate at a school-year on the page reaches the rows  [826 of 826]
+ok   EL Progress: every value on the rows is the report card file's own value, re-read  [1056 of 1056 school-year-bands, years [2022, 2024, 2025, 2026]]
+ok   EL Progress: no 2020-21 (closure-year) value and nothing past the page on the rows  [[2022, 2024, 2025, 2026]]
+ok   EL Progress: every printed rate at a school-year on the page reaches the rows  [840 of 840]
 ok   EL Progress: a bounded or suppressed cell carries no value  [0 rows read a bound]
-ok   no Idaho state-only row (one with no test rows) sits on a band the school's NCES grade span rules out that year, in any year  [793 state-only school-year-bands; 0 outside the span: []]
+ok   no Idaho state-only row (one with no test rows) sits on a band the school's NCES grade span rules out that year, in any year  [795 state-only school-year-bands; 0 outside the span: []]
 ok   on a school-year with test rows, a report card value sits only on the bands those rows carry  [0 off-band]
-ok   every report card value in the research pack is the file's own value, re-read  [growth_ela 2550/2550; growth_math 2529/2529; el_progress 854/854; adv_coursetaking 499/499; iri_spring_amira 372/372; iri_spring_istation 376/376; iri_fall_istation 374/374; el_access_proficient 107/107; teacher_retention 658/658; teacher_inexperienced 657/657; teacher_emergency_temp 657/657; teacher_out_of_field 657/657; teacher_ineffective 657/657; grad5_class 196/196; teacher_exp_0_1 657/657; teacher_exp_2_3 657/657; teacher_exp_4_5 657/657; teacher_exp_6plus 657/657; essa_status 2611/2611; essa_recognition 584/584]
+ok   every report card value in the research pack is the file's own value, re-read  [growth_ela 2550/2550; growth_math 2529/2529; el_progress 870/870; adv_coursetaking 499/499; iri_spring_amira 372/372; iri_spring_istation 376/376; iri_fall_istation 374/374; el_access_proficient 107/107; teacher_retention 658/658; teacher_inexperienced 657/657; teacher_emergency_temp 657/657; teacher_out_of_field 657/657; teacher_ineffective 657/657; grad5_class 196/196; teacher_exp_0_1 657/657; teacher_exp_2_3 657/657; teacher_exp_4_5 657/657; teacher_exp_6plus 657/657; essa_status 2611/2611; essa_recognition 584/584]
 ok   the two reading screeners stay separate: Istation's only in 2024-25, Amira's only in 2025-26; nothing from fall 2026-27  [{'iri_spring_istation': [2025], 'iri_fall_istation': [2025], 'iri_spring_amira': [2026]}]
 ok   the teacher measures sit on 2025-26 only, and no 2020-21 value is in the pack
-ok   the five-year rate sits on the class's own year (at least DOMO's four-year rate for that class at nearly every high school)  [131 of 133]
+ok   the five-year rate sits on the class's own year (at least DOMO's four-year rate for that class at nearly every high school)  [130 of 132]
 ok   each card point is the mean of the files' own values over the schools counted in that group that year  [3 measures, 28 points]
 ok   the card carries growth in ELA and mathematics and English learner progress, and no go-on rate
 ok   the report card's 2025-26 chronic absenteeism equals the page's own chronic absence (SchoolDigger's) at every school both carry  [507 of 507]
-ok   the report card's four-year rate for the class of 2025 equals DOMO's graduation rate on 2024-25 at every high school both carry (the class's own year)  [124 of 124]
+ok   the report card's four-year rate for the class of 2025 equals DOMO's graduation rate on 2024-25 at every high school both carry (the class's own year)  [123 of 123]
 ok   no report card value fills or overwrites a core column
 ok   the schools' own counts add up to their district's published counts in nearly every district where every school prints a rate (2021-22 to 2025-26)  [EL Progress 2021-22 19/21; EL Progress 2022-23 11/11; EL Progress 2023-24 15/15; EL Progress 2024-25 19/19; EL Progress 2025-26 17/17; ELA Growth 2021-22 135/145; ELA Growth 2022-23 135/145; ELA Growth 2023-24 136/144; ELA Growth 2024-25 145/148; ELA Growth 2025-26 145/145; Math Growth 2021-22 133/142; Math Growth 2022-23 132/142; Math Growth 2023-24 133/140; Math Growth 2024-25 146/149; Math Growth 2025-26 145/145]
 ok   every measure in the report card files is carried or has a specific reason (none is 'no reader')  [93 measures; 17 carried]

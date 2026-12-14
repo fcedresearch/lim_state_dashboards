@@ -2,8 +2,8 @@
  "state": "FL",
  "name": "Florida",
  "folder": "florida",
- "built": "2026-12-11",
- "seconds": 159,
+ "built": "2026-12-12",
+ "seconds": 119,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 180,
@@ -133,7 +133,7 @@
  },
  "extras_module": "fl_core_extras",
  "verified": true,
- "dashboard_bytes": 4761175,
+ "dashboard_bytes": 4764503,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -219,9 +219,9 @@
     "2017": 2978,
     "2018": 3066,
     "2019": 3187,
-    "2022": 3419,
-    "2023": 3543,
-    "2024": 3553,
+    "2022": 3413,
+    "2023": 3537,
+    "2024": 3547,
     "2025": 3555
    }
   },
@@ -453,36 +453,922 @@
   "statewide_jumps": [],
   "sensitivity": {
    "with": {
-    "y0": 2023,
+    "y0": 2024,
     "y1": 2026,
     "lim_n": 180,
-    "comp_n": 3121,
-    "lim_change": 7.44,
-    "comp_change": 6.9,
-    "p": 0.305
+    "comp_n": 3170,
+    "lim_change": 7.32,
+    "comp_change": 6.1,
+    "p": 0.008
    },
    "without": {
-    "y0": 2023,
+    "y0": 2024,
     "y1": 2026,
     "lim_n": 142,
-    "comp_n": 3116,
-    "lim_change": 7.58,
-    "comp_change": 6.9,
-    "p": 0.236
+    "comp_n": 3165,
+    "lim_change": 7.18,
+    "comp_change": 6.1,
+    "p": 0.028
    },
    "schools": 48
   },
   "subjects_by_keyword": [],
-  "subjects_excluded": []
+  "subjects_excluded": [],
+  "grad_without_grade12": {
+   "rule": "A graduation rate is shown only for a school whose grade span that year reaches grade 12 (the NCES directory that year; the nearest year's span or the school's current span in DOMO's exports where the directory does not list that year, with grade 11 counting after the directory's newest year, as a new high school adds a grade a year). A graduation rate at a school with no grade 12 that year is set aside.",
+   "since": "December 11, 2026 (bands; shared/school_bands.py)",
+   "keys": [
+    "grad_rate"
+   ],
+   "set_aside": 18,
+   "school_years": 3,
+   "by_key": {
+    "grad_rate": 18
+   },
+   "by_year": {
+    "2022": 6,
+    "2023": 6,
+    "2024": 6
+   },
+   "exact_zeros_set_aside": 3,
+   "rows_left_empty_and_dropped": 0,
+   "leader_in_me_school_years": [],
+   "examples": [
+    [
+     "120144007785",
+     "Innovations Middle Charter",
+     2022,
+     [
+      0.0
+     ],
+     "NCES directory that year"
+    ],
+    [
+     "120144007785",
+     "Innovations Middle Charter",
+     2023,
+     [
+      0.0
+     ],
+     "NCES directory that year"
+    ],
+    [
+     "120144007785",
+     "Innovations Middle Charter",
+     2024,
+     [
+      0.0
+     ],
+     "NCES directory that year"
+    ]
+   ],
+   "exact_zeros_at_schools_with_grade12": 137,
+   "exact_zero_examples": [
+    [
+     "120018002486",
+     "Lanier-James Education Center",
+     2018
+    ],
+    [
+     "120018002486",
+     "Lanier-James Education Center",
+     2022
+    ],
+    [
+     "120018002593",
+     "Cypress Run Alternative Center",
+     2019
+    ],
+    [
+     "120027003158",
+     "Srmi @ Renaissance Center",
+     2017
+    ],
+    [
+     "120027003158",
+     "Srmi @ Renaissance Center",
+     2018
+    ],
+    [
+     "120027003158",
+     "Srmi @ Renaissance Center",
+     2019
+    ],
+    [
+     "120027003158",
+     "Srmi @ Renaissance Center",
+     2022
+    ],
+    [
+     "120027003158",
+     "Srmi @ Renaissance Center",
+     2023
+    ],
+    [
+     "120027003158",
+     "Srmi @ Renaissance Center",
+     2024
+    ],
+    [
+     "120027003158",
+     "Srmi @ Renaissance Center",
+     2025
+    ],
+    [
+     "120033003160",
+     "The Phoenix Program Naples",
+     2017
+    ],
+    [
+     "120033003160",
+     "The Phoenix Program Naples",
+     2018
+    ],
+    [
+     "120033003160",
+     "The Phoenix Program Naples",
+     2019
+    ],
+    [
+     "120033003160",
+     "The Phoenix Program Naples",
+     2023
+    ],
+    [
+     "120033003160",
+     "The Phoenix Program Naples",
+     2025
+    ],
+    [
+     "120033003957",
+     "The Phoenix Program-Immokalee",
+     2022
+    ],
+    [
+     "120033003957",
+     "The Phoenix Program-Immokalee",
+     2023
+    ],
+    [
+     "120033003957",
+     "The Phoenix Program-Immokalee",
+     2024
+    ],
+    [
+     "120033003957",
+     "The Phoenix Program-Immokalee",
+     2025
+    ],
+    [
+     "120033003958",
+     "Beacon High School",
+     2017
+    ],
+    [
+     "120033003958",
+     "Beacon High School",
+     2018
+    ],
+    [
+     "120039000617",
+     "Cope Center North",
+     2017
+    ],
+    [
+     "120039000617",
+     "Cope Center North",
+     2018
+    ],
+    [
+     "120039000617",
+     "Cope Center North",
+     2022
+    ],
+    [
+     "120039005495",
+     "Stellar Leadership Academy",
+     2017
+    ]
+   ],
+   "no_span_known": 0
+  },
+  "grad_zeros": {
+   "rule": "A graduation rate of exactly 0 is shown only where it can stand for the state's own zero. In New York, where SchoolDigger prints 0 whenever the state's June four-year outcome is missing, an exact 0 is set aside as not reported. Elsewhere an exact 0 stands unless the state's own files contradict it (a reviewed list); the zeros that stand are counted by whether the state's file confirms them.",
+   "since": "December 12, 2026 (gradzero; shared/grad_zeros.py)",
+   "key": "grad_rate",
+   "not_reported_state": false,
+   "exact_zero_school_years": 137,
+   "set_aside": 0,
+   "set_aside_school_years": 0,
+   "kept": {
+    "confirmed": 14,
+    "untestable": 123,
+    "unreviewed": 0
+   },
+   "set_aside_by_year": {},
+   "rows_left_empty_and_dropped": 0,
+   "leader_in_me_school_years_set_aside": [],
+   "set_aside_list": [],
+   "unreviewed_list": [],
+   "kept_list": [
+    [
+     "120018002486",
+     2018,
+     "untestable"
+    ],
+    [
+     "120018002486",
+     2022,
+     "untestable"
+    ],
+    [
+     "120018002593",
+     2019,
+     "untestable"
+    ],
+    [
+     "120027003158",
+     2017,
+     "untestable"
+    ],
+    [
+     "120027003158",
+     2018,
+     "untestable"
+    ],
+    [
+     "120027003158",
+     2019,
+     "untestable"
+    ],
+    [
+     "120027003158",
+     2022,
+     "untestable"
+    ],
+    [
+     "120027003158",
+     2023,
+     "untestable"
+    ],
+    [
+     "120027003158",
+     2024,
+     "untestable"
+    ],
+    [
+     "120027003158",
+     2025,
+     "confirmed"
+    ],
+    [
+     "120033003160",
+     2017,
+     "untestable"
+    ],
+    [
+     "120033003160",
+     2018,
+     "untestable"
+    ],
+    [
+     "120033003160",
+     2019,
+     "untestable"
+    ],
+    [
+     "120033003160",
+     2023,
+     "untestable"
+    ],
+    [
+     "120033003160",
+     2025,
+     "confirmed"
+    ],
+    [
+     "120033003957",
+     2022,
+     "untestable"
+    ],
+    [
+     "120033003957",
+     2023,
+     "untestable"
+    ],
+    [
+     "120033003957",
+     2024,
+     "untestable"
+    ],
+    [
+     "120033003957",
+     2025,
+     "confirmed"
+    ],
+    [
+     "120033003958",
+     2017,
+     "untestable"
+    ],
+    [
+     "120033003958",
+     2018,
+     "untestable"
+    ],
+    [
+     "120039000617",
+     2017,
+     "untestable"
+    ],
+    [
+     "120039000617",
+     2018,
+     "untestable"
+    ],
+    [
+     "120039000617",
+     2022,
+     "untestable"
+    ],
+    [
+     "120039005495",
+     2017,
+     "untestable"
+    ],
+    [
+     "120039010618",
+     2018,
+     "untestable"
+    ],
+    [
+     "120039010618",
+     2019,
+     "untestable"
+    ],
+    [
+     "120048000635",
+     2017,
+     "untestable"
+    ],
+    [
+     "120048000635",
+     2023,
+     "untestable"
+    ],
+    [
+     "120048000635",
+     2025,
+     "confirmed"
+    ],
+    [
+     "120051004345",
+     2024,
+     "untestable"
+    ],
+    [
+     "120081003068",
+     2017,
+     "untestable"
+    ],
+    [
+     "120081003068",
+     2018,
+     "untestable"
+    ],
+    [
+     "120081003068",
+     2019,
+     "untestable"
+    ],
+    [
+     "120081003068",
+     2022,
+     "untestable"
+    ],
+    [
+     "120081003068",
+     2023,
+     "untestable"
+    ],
+    [
+     "120081003068",
+     2024,
+     "untestable"
+    ],
+    [
+     "120081003068",
+     2025,
+     "confirmed"
+    ],
+    [
+     "120084003853",
+     2024,
+     "untestable"
+    ],
+    [
+     "120087004097",
+     2023,
+     "untestable"
+    ],
+    [
+     "120087004097",
+     2024,
+     "untestable"
+    ],
+    [
+     "120087004097",
+     2025,
+     "confirmed"
+    ],
+    [
+     "120087004098",
+     2017,
+     "untestable"
+    ],
+    [
+     "120087004098",
+     2018,
+     "untestable"
+    ],
+    [
+     "120087004154",
+     2017,
+     "untestable"
+    ],
+    [
+     "120087004154",
+     2018,
+     "untestable"
+    ],
+    [
+     "120087004154",
+     2019,
+     "untestable"
+    ],
+    [
+     "120093003190",
+     2022,
+     "untestable"
+    ],
+    [
+     "120093003190",
+     2023,
+     "untestable"
+    ],
+    [
+     "120093003190",
+     2024,
+     "untestable"
+    ],
+    [
+     "120093003190",
+     2025,
+     "confirmed"
+    ],
+    [
+     "120108001161",
+     2017,
+     "untestable"
+    ],
+    [
+     "120108002200",
+     2017,
+     "untestable"
+    ],
+    [
+     "120108002200",
+     2018,
+     "untestable"
+    ],
+    [
+     "120108002200",
+     2022,
+     "untestable"
+    ],
+    [
+     "120108002200",
+     2023,
+     "untestable"
+    ],
+    [
+     "120108002338",
+     2018,
+     "untestable"
+    ],
+    [
+     "120108003077",
+     2023,
+     "untestable"
+    ],
+    [
+     "120126001902",
+     2017,
+     "untestable"
+    ],
+    [
+     "120129002655",
+     2018,
+     "untestable"
+    ],
+    [
+     "120129002655",
+     2019,
+     "untestable"
+    ],
+    [
+     "120129002655",
+     2022,
+     "untestable"
+    ],
+    [
+     "120129002848",
+     2019,
+     "untestable"
+    ],
+    [
+     "120129003615",
+     2017,
+     "untestable"
+    ],
+    [
+     "120129003615",
+     2018,
+     "untestable"
+    ],
+    [
+     "120129003615",
+     2019,
+     "untestable"
+    ],
+    [
+     "120141003624",
+     2017,
+     "untestable"
+    ],
+    [
+     "120141003624",
+     2018,
+     "untestable"
+    ],
+    [
+     "120141003624",
+     2019,
+     "untestable"
+    ],
+    [
+     "120141003624",
+     2022,
+     "untestable"
+    ],
+    [
+     "120141003624",
+     2023,
+     "untestable"
+    ],
+    [
+     "120141003624",
+     2024,
+     "untestable"
+    ],
+    [
+     "120141003624",
+     2025,
+     "confirmed"
+    ],
+    [
+     "120144007536",
+     2019,
+     "untestable"
+    ],
+    [
+     "120144007944",
+     2018,
+     "untestable"
+    ],
+    [
+     "120144007944",
+     2019,
+     "untestable"
+    ],
+    [
+     "120147003222",
+     2017,
+     "untestable"
+    ],
+    [
+     "120147003222",
+     2018,
+     "untestable"
+    ],
+    [
+     "120147003222",
+     2019,
+     "untestable"
+    ],
+    [
+     "120147003222",
+     2022,
+     "untestable"
+    ],
+    [
+     "120147003222",
+     2023,
+     "untestable"
+    ],
+    [
+     "120147003222",
+     2024,
+     "untestable"
+    ],
+    [
+     "120147003222",
+     2025,
+     "confirmed"
+    ],
+    [
+     "120150003772",
+     2019,
+     "untestable"
+    ],
+    [
+     "120150008496",
+     2023,
+     "untestable"
+    ],
+    [
+     "120153002237",
+     2017,
+     "untestable"
+    ],
+    [
+     "120153002237",
+     2018,
+     "untestable"
+    ],
+    [
+     "120153002237",
+     2019,
+     "untestable"
+    ],
+    [
+     "120153002237",
+     2022,
+     "untestable"
+    ],
+    [
+     "120153002237",
+     2023,
+     "untestable"
+    ],
+    [
+     "120153003107",
+     2017,
+     "untestable"
+    ],
+    [
+     "120153003107",
+     2018,
+     "untestable"
+    ],
+    [
+     "120153003107",
+     2019,
+     "untestable"
+    ],
+    [
+     "120153003107",
+     2022,
+     "untestable"
+    ],
+    [
+     "120156002889",
+     2017,
+     "untestable"
+    ],
+    [
+     "120156002890",
+     2018,
+     "untestable"
+    ],
+    [
+     "120156002890",
+     2019,
+     "untestable"
+    ],
+    [
+     "120156004431",
+     2017,
+     "untestable"
+    ],
+    [
+     "120156004431",
+     2018,
+     "untestable"
+    ],
+    [
+     "120156004431",
+     2019,
+     "untestable"
+    ],
+    [
+     "120156004431",
+     2022,
+     "untestable"
+    ],
+    [
+     "120156004431",
+     2023,
+     "untestable"
+    ],
+    [
+     "120156004431",
+     2024,
+     "untestable"
+    ],
+    [
+     "120156007852",
+     2018,
+     "untestable"
+    ],
+    [
+     "120156007852",
+     2022,
+     "untestable"
+    ],
+    [
+     "120156007852",
+     2023,
+     "untestable"
+    ],
+    [
+     "120156007852",
+     2024,
+     "untestable"
+    ],
+    [
+     "120156007951",
+     2017,
+     "untestable"
+    ],
+    [
+     "120159001777",
+     2017,
+     "untestable"
+    ],
+    [
+     "120159001989",
+     2018,
+     "untestable"
+    ],
+    [
+     "120159001989",
+     2023,
+     "untestable"
+    ],
+    [
+     "120159001989",
+     2024,
+     "untestable"
+    ],
+    [
+     "120159003256",
+     2024,
+     "untestable"
+    ],
+    [
+     "120159003929",
+     2025,
+     "confirmed"
+    ],
+    [
+     "120159004185",
+     2025,
+     "confirmed"
+    ],
+    [
+     "120159008455",
+     2023,
+     "untestable"
+    ],
+    [
+     "120159008455",
+     2024,
+     "untestable"
+    ],
+    [
+     "120168001857",
+     2017,
+     "untestable"
+    ],
+    [
+     "120168003123",
+     2017,
+     "untestable"
+    ],
+    [
+     "120168003123",
+     2019,
+     "untestable"
+    ],
+    [
+     "120168003123",
+     2023,
+     "untestable"
+    ],
+    [
+     "120171003510",
+     2022,
+     "untestable"
+    ],
+    [
+     "120171007721",
+     2018,
+     "untestable"
+    ],
+    [
+     "120171007721",
+     2019,
+     "untestable"
+    ],
+    [
+     "120174003017",
+     2018,
+     "untestable"
+    ],
+    [
+     "120174003017",
+     2023,
+     "untestable"
+    ],
+    [
+     "120174003017",
+     2024,
+     "untestable"
+    ],
+    [
+     "120174003017",
+     2025,
+     "confirmed"
+    ],
+    [
+     "120177004149",
+     2017,
+     "untestable"
+    ],
+    [
+     "120177004149",
+     2022,
+     "untestable"
+    ],
+    [
+     "120177004149",
+     2025,
+     "confirmed"
+    ],
+    [
+     "120180004453",
+     2017,
+     "untestable"
+    ],
+    [
+     "120180004453",
+     2018,
+     "untestable"
+    ],
+    [
+     "120180004453",
+     2022,
+     "untestable"
+    ],
+    [
+     "120180004453",
+     2023,
+     "untestable"
+    ],
+    [
+     "120180004453",
+     2024,
+     "untestable"
+    ],
+    [
+     "120180004453",
+     2025,
+     "confirmed"
+    ]
+   ],
+   "reviewed_file": "grad_zeros_reviewed.csv",
+   "reviewed_entries_for_state": 137
+  }
  },
  "best_schools": {
-  "qualified": 38,
-  "in_the_process": 36,
-  "lapsed_on_the_list": 2,
+  "qualified": 18,
+  "in_the_process": 17,
+  "lapsed_on_the_list": 1,
   "reviewed": 185,
   "measures": 58,
   "outcomes": 19,
-  "improved_every_year": 5,
+  "improved_every_year": 0,
   "lapsed_longer_ago": 117
  },
  "best_schools_added": "2026-12-11"
