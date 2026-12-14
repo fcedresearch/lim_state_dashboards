@@ -1,5 +1,5 @@
 
-$ python3 /home/claude/fi/tree/Build/build_payload_core.py --state TX --core /home/claude/fi/tree/Core --out /home/claude/fi/work/TX_tx4 --data /home/claude/fi/work/TX_tx4/data --cache /home/claude/fi/cache --extras tx_core_extras
+$ python3 /home/claude/final/tree/Build/build_payload_core.py --state TX --core /home/claude/final/tree/Core --out /home/claude/final/work/TX_a --data /home/claude/final/work/TX_a/data --cache /home/claude/final/cache --extras tx_core_extras
 reading the core for Texas ...
 [core] subjects: 587,883 school rows kept; dropped 223,571 rows with no school id and 15,292 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 7 with no date, 0 not in the ledger
@@ -42,10 +42,11 @@ applying the cleaning rules ...
   statewide jump: Math 2016->2017: 75.8 -> 46.3 (-29.5)
 folding in Texas's own measures (tx_core_extras) ...
   Texas's files (read through Build/cache; the audit file names every column read):
-    NCES directory: 10,609 federal-to-campus id pairs from the cache (8 CCD files unchanged)
-    TAPR: 393,708 rows from the cache (34 files unchanged)
-    accountability: 97,794 rows from the cache (11 files unchanged)
-    discipline: 85,942 rows from the cache (10 files unchanged)
+    NCES directory: 10,609 federal-to-campus id pairs for Texas from 8 CCD files (2016-17 to 2023-24), cached
+    TAPR: 393,708 campus-measure-years from 32 downloads, cached in modcache/
+    accountability: 97,794 campus-years from 11 files (2015 to 2026), cached
+    discipline: 85,942 campus-years from 10 files, cached
+    campus names: 10,519 campuses from the reference sets and accountability files, cached
   TAPR measures kept: act_avg 2013-14 to 2023-24; advanced_courses 2013-14 to 2023-24; apib_above 2013-14 to 2023-24; apib_taking 2013-14 to 2023-24; attendance_rate 2013-14 to 2023-24; ccmr 2016-17 to 2023-24; chronic_absent_tx 2018-19 to 2023-24; college_enroll_tx 2012-13 to 2021-22; dropout_78 2013-14 to 2023-24; dropout_912 2013-14 to 2023-24; dual_credit_grads 2016-17 to 2023-24; grad_adv_plan 2014-15 to 2022-23; sat_act_above 2017-18 to 2023-24; sat_act_grads_above 2017-18 to 2023-24; sat_act_tested 2013-14 to 2023-24; sat_avg 2017-18 to 2023-24; sat_avg_2400 2013-14 to 2015-16; tsi_both 2017-18 to 2023-24
   chain check: 128 measure-years read from two files, 1 below 99% agreement (ccmr:2022 76.7%)
   crosswalk: NCES's TEA campus number for each federal id, audited against the state's own campus and district names
@@ -56,26 +57,30 @@ folding in Texas's own measures (tx_core_extras) ...
   rows gain: attendance_rate on 64,614 school-year-bands (455 Leader in Me schools ever), dropout_912 on 14,041 school-year-bands (58 Leader in Me schools ever), ccmr on 10,961 school-year-bands (55 Leader in Me schools ever), college_enroll_tx on 8,891 school-year-bands (36 Leader in Me schools ever); 0 school-years had no band to sit in
   card: 10 Texas measures, each group on each year's own membership
   per-school Texas records for the pack: 87,849 (37 columns)
-  Texas's measures on 64,915 school-year-bands: 59,554 joined to existing rows, 5,361 school-year-bands added with no test rows of their own
-  core measures filled from Texas's own files where DOMO had none: chronic_absent 137,908 rows
+  whole-school values on bands: 2,689 school-year-bands that would have reached the page left off (2,704 of 5,612 without test rows), a grade band the school did not serve that year; by year {2016: 361, 2017: 404, 2018: 391, 2019: 401, 2022: 403, 2023: 372, 2024: 357}; by reason {'its grade span in the nearest directory year': 361, 'its grade span that year (NCES directory)': 2328}
+  Texas's measures on 64,915 school-year-bands: 62,243 joined to existing rows, 2,672 school-year-bands added with no test rows of their own
+  core measures filled from Texas's own files where DOMO had none: chronic_absent 136,376 rows
+  graduation rates at schools with no grade 12 that year set aside: 59 values on 11 school-years (10 of them exactly 0), by year {2018: 35, 2019: 15, 2022: 9}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 72
+  exact-zero graduation rates: 72 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 19, 'untestable': 53, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 8,620 schools (6,065 yes), charter 1,111, magnet 265, alternative 578; Title I published 2017-2022, carried forward after
   funders: 387 Texas schools carry a funding source (383 on the page; Kern 187, 187 on the page); latest non-blank year per school
+  test window: the state's test results start at 2022-23 (every other measure at 2021-22): ELA 2023; Math 2023
 building matched pairs, inside each band ...
-  pairs 367  by band {'Primary': {'pairs': 270, 'unmatched': 0}, 'Secondary': {'pairs': 97, 'unmatched': 0}}
+  pairs 367  by band {'Primary': {'pairs': 268, 'unmatched': 1}, 'Secondary': {'pairs': 99, 'unmatched': 0}}
   MRA: 885 surveys · 350 schools · 2089 sentinel values · 62 shells
-  headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 340, 'comp_n': 6818, 'lim_change': 2.11, 'comp_change': 2.57, 'p': 0.365} · without the 85 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 274, 'comp_n': 6814, 'lim_change': 1.79, 'comp_change': 2.56, 'p': 0.159}
+  headline 2022-23 to 2025-26: {'y0': 2023, 'y1': 2026, 'lim_n': 350, 'comp_n': 6993, 'lim_change': 1.22, 'comp_change': 1.65, 'p': 0.383} · without the 85 undated schools {'y0': 2023, 'y1': 2026, 'lim_n': 284, 'comp_n': 6989, 'lim_change': 1.11, 'comp_change': 1.65, 'p': 0.3}
   roster: 295 counted, 283 exited, 51 not counted yet, 7 not counted
-best-performing schools: 44 of 367 counted schools, 61 measures in 17 outcomes
+best-performing schools: 57 of 367 counted schools, 61 measures in 17 outcomes
 
-wrote tx_payload.json  (205.3 MB, 291,491 rows) · page kind full (340 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
+wrote tx_payload.json  (204.3 MB, 288,802 rows) · page kind full (350 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py tx_payload.json TX_Dashboard.html TX_Methods.html
-payload 205.3 MB -> 14.54 MB gzip
-TX_Dashboard.html: 19256 KB
-TX_Methods.html: 83 KB
+payload 204.3 MB -> 14.51 MB gzip
+TX_Dashboard.html: 19224 KB
+TX_Methods.html: 85 KB
 
-$ python3 /home/claude/fi/tree/Build/verify_core.py --state TX --work /home/claude/fi/work/TX_tx4
+$ python3 /home/claude/final/tree/Build/verify_core.py --state TX --work /home/claude/final/work/TX_a --core /home/claude/final/tree/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -113,11 +118,18 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2023 vs 2023; reading or math changes inside the window: [2023]]
+ok   the straight-numbers window is labeled by its real start  [Since 2022-23]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2023, start_other 2022; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   the page says why the test results start late: the window's caution, the line under the headline and the methods page  [{'start': 2023, 'base': 2022, 'subjects': ['ELA', 'Math'], 'why': 'Texas redesigned STAAR in spring 2023, with standards and scales re-set', 'changes': [{'subje]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2023, 2024, 2025, 2026]; declared changes [2023]]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 322 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 321 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [322 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [321 Year 0 rows]
 ok   schools with no start date appear in neither group  [7 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -147,47 +159,57 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [8,755 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [8,642 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [1742 schools]
-ok   the school count never exceeds the band-slice count  [7173 schools vs 7965 band slices]
+ok   the school count never exceeds the band-slice count  [7359 schools vs 8215 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
-ok   the signed baseline gap recomputes to the payload's  [offline +0.014 vs payload +0.010 on 367 pairs]
-ok   the mean signed baseline gap is under one point  [+0.014]
-ok   the widest single baseline gap is inside the caliper's reach  [2.8 points]
-ok   the printed signed gap is not a negative zero  [0.01]
+ok   the matched comparison names every band that matches on mathematics  [{'Primary': 'ELA', 'Secondary': 'ELA'}; payload []]
+ok   the signed baseline gap recomputes to the payload's  [offline -0.004 vs payload -0.010 on 367 pairs]
+ok   the mean signed baseline gap is under one point  [-0.004]
+ok   the widest single baseline gap is inside the caliper's reach  [3.4 points]
+ok   the printed signed gap is not a negative zero  [-0.01]
 ok   no MRA value of exactly 100 survives into the payload
 ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
+ok   no row carrying only the state's measures sits on a band where the school has test rows that year (one row per band)  [0 rows]
+ok   every row carrying only the state's measures sits on a grade band the school served that year (NCES directory, re-read here)  [2,672 such rows; 0 off the school's span, by year {}; directory 2017-2024]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [10,518 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [72 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [72 named; 0 missing]
   demo district: Houston Independent School District (Isd) · prospect district: Frisco Independent School District (Isd)
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [10,518 of 10,518 school-years]
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [3.7s]
+ok   load time is workable  [3.4s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
+ok   the line under the headline says why the test results start late  [The test results start at 2022-23, the first year of Texas's current reading and math tests, because Texas redesigned STAAR in spring 2023, with standards and s]
+ok   the window control is labeled by the test results' real start  [Since 2022-23]
+ok   a measure no test change touches (chronic_absent) reads the earlier window, and the control says so  [['Since 2021-22', 2022]]
 ok   the MRA card shows exactly when a trend line can be drawn
 ok   the discipline card shows exactly when the payload carries a discipline trend  [payload has no discipline_ga]
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has no incidents]
 ok   the state extras card shows exactly when the payload carries state measures  [10 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.3645 scipy 0.3645 · window 2022-2026 · LiM n=340 mean +2.11 · comparison n=6818 mean +2.57]
-ok   the headline counts schools, not band slices  [page 7158 vs offline 7158 on 2022-2026]
-ok   the page's Leader in Me count is the builder's  [340 vs 340]
-ok   the district filter re-renders the headline  [In Houston Independent School District (Isd) schools, between 2021-22 and 2025-26, Leader ]
+ok   the headline p recomputes offline  [page 0.3797 scipy 0.3797 · window 2023-2026 · LiM n=350 mean +1.22 · comparison n=6993 mean +1.64]
+ok   the headline counts schools, not band slices  [page 7343 vs offline 7343 on 2023-2026]
+ok   the page's Leader in Me count is the builder's  [350 vs 350]
+ok   the district filter re-renders the headline  [In Houston Independent School District (Isd) schools, between 2022-23 and 2025-26, Leader ]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Alternative schools, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [5975 of 9080 schools; In Texas Title I schools, between 2021-22 and 2025-26, Leader in Me schools rose]
+ok   choosing 'Title I schools' narrows the view and names it  [5893 of 9080 schools; In Texas Title I schools, between 2022-23 and 2025-26, Leader in Me schools rose]
 ok   every school in the 'Title I schools' view carries that attribute
-ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Texas schools (Leader in Me side: Kern Family Foundation schools), between 2021-22 and 2025-26, L]
+ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In Texas schools (Leader in Me side: Kern Family Foundation schools), between 2022-23 and 2025-26, L]
 ok   Title I status is known for most schools on the page  [94.9%]
 ok   the Primary band filter re-renders without error
 ok   the Secondary band filter re-renders without error
@@ -203,12 +225,12 @@ ok   measure 'attendance_rate' either draws or says why
 ok   measure 'dropout_912' either draws or says why
 ok   measure 'ccmr' either draws or says why
 ok   measure 'college_enroll_tx' either draws or says why
-ok   the matched toggle re-renders the headline  [In Texas schools (matched to similar schools only), between 2021-22 and 2025-26, Leader in]
-ok   the matched view shrinks or equals the Leader in Me count  [189 matched]
+ok   the matched toggle re-renders the headline  [In Texas schools (matched to similar schools only), between 2022-23 and 2025-26, Leader in]
+ok   the matched view shrinks or equals the Leader in Me count  [215 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
 ok   Houston Independent School District (Isd) generates cards or says there is nothing to report  [8 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.36449145410569206, 'n1': 340, 'n2': 6818}]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.37965101369866106, 'n1': 350, 'n2': 6993}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -227,22 +249,22 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [25,599 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [195,507 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [183,290 bytes]
 ok   the pptx export is named for the state and chart  [TX_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Texas_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [199,307 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [188,562 bytes]
 ok   the docx export is named for the state and chart  [TX_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_Texas_schools.docx]
-ok   the research pack downloads with its sections  [135,484 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [133,908 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [8 vs 8]
-ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Texas schools like Frisco Independent School District (Isd)’s, between 2021-22 and 2025-26, Leader in Me schools rose]
-ok   the look-alike box reports both counts or says why not  [Schools like Frisco Independent School District (Isd)’s: 50 Leader in Me schools and 882 comparison schools look like Frisco Independent School District (Isd)’s]
+ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Texas schools like Frisco Independent School District (Isd)’s, between 2022-23 and 2025-26, Leader in Me schools rose]
+ok   the look-alike box reports both counts or says why not  [Schools like Frisco Independent School District (Isd)’s: 50 Leader in Me schools and 863 comparison schools look like Frisco Independent School District (Isd)’s]
 ok   the matched switch is disabled while an anchor is set
 ok   no console errors in look-alike mode
-ok   the look-alike headline p recomputes offline  [p=0.1402]
+ok   the look-alike headline p recomputes offline  [p=0.6856]
 ok   the anchor's own schools are never inside the look-alike groups
 ok   the school list downloads with one row per school  [124 rows, 0 same-name pairs]
 ok   the school list carries traits and change columns
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In Texas grade 4 results, between 2021-22 and 2025-26, Leader in Me schools rose 3.4% on Meeting or ]
+ok   choosing a grade re-renders the headline and names the grade  [In Texas grade 4 results, between 2022-23 and 2025-26, Leader in Me schools rose 3.8% on Meeting or ]
 ok   the level measures stay on while a grade is chosen
 ok   whole-school measures switch off while a grade is chosen  [7 whole-school measures in the payload]
 ok   dark mode re-renders without errors
@@ -273,13 +295,13 @@ ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 ok   a statewide jump is flagged on the methods page
 
-  HEADLINE (statewide, 2022-2026, no filters): Leader in Me +2.11 pts (n=340) vs comparison +2.57 pts (n=6818), p=0.3645 -> not significant
+  HEADLINE (statewide, 2023-2026, no filters): Leader in Me +1.22 pts (n=350) vs comparison +1.64 pts (n=6993), p=0.3797 -> not significant
 
 ==========================================================================
-179 of 179 checks pass
+196 of 196 checks pass
 ==========================================================================
 
-$ python3 /home/claude/fi/tree/Build/states/tx_core_verify.py --work /home/claude/fi/work/TX_tx4
+$ python3 /home/claude/final/tree/Build/states/tx_core_verify.py --work /home/claude/final/work/TX_a
 
 Texas's own measures
 --------------------------------------------------------------------------
@@ -298,7 +320,7 @@ ok   no TAPR value comes from a closure-year column onto a row or the card
 ok   the class of 2022 college enrollment is the 2025 file's labelled column, not the 2024 file's mis-coded one  [1,928 campuses, classes 2013 to 2022]
 ok   the class of 2017 CCMR (one file, no workbook) agrees with the 2018 accountability file's own CCMR  [97.3% within half a point on 1,734 high schools]
 ok   the five Texas measures are on the page  [attendance_rate, dropout_912, ccmr, college_enroll_tx, chronic_absent]
-ok   the attendance rate sits on the rows in the TAPR years only, closures out  [220,170 rows, years [2016, 2017, 2018, 2019, 2022, 2023, 2024]]
+ok   the attendance rate sits on the rows in the TAPR years only, closures out  [217,481 rows, years [2016, 2017, 2018, 2019, 2022, 2023, 2024]]
 ok   the attendance rate is carried on both bands of a combined school
 ok   the rows carry TEA's own 2023-24 attendance rate (schools reconciled to the 2025 download)  [40 of 40 agree]
 ok   the grade 9-12 dropout rate sits on secondary rows only, closures out  [65,482 rows, years [2016, 2017, 2018, 2019, 2022, 2023, 2024]]

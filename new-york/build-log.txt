@@ -1,5 +1,5 @@
 
-$ python3 /home/claude/fi/tree/Build/build_payload_core.py --state NY --core /home/claude/fi/tree/Core --out /home/claude/fi/work/NY_ny3 --data /home/claude/fi/work/NY_ny3/data --cache /home/claude/fi/cache --extras ny_core_extras
+$ python3 /home/claude/final/tree/Build/build_payload_core.py --state NY --core /home/claude/final/tree/Core --out /home/claude/final/work/NY_a --data /home/claude/final/work/NY_a/data --cache /home/claude/final/cache --extras ny_core_extras
 reading the core for New York ...
 [core] subjects: 378,206 school rows kept; dropped 156,903 rows with no school id and 4,179 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 7 with no date, 0 not in the ledger
@@ -42,10 +42,42 @@ folding in New York's own measures (ny_core_extras) ...
     src: 2015 SRC2015_csv, 2016 SRC2016_csv, 2017 SRC2017_csv, 2018 SRC2018_csv, 2019 SRC2019_csv, 2020 SRC2020_csv, 2021 SRC2021_csv, 2022 SRC2022_csv, 2023 SRC2023_csv, 2024 SRC2024_csv, 2025 SRC2025_csv, 2026 SRC2026_csv
     studed: 2018 studed2018.zip, 2019 studed2019.zip, 2020 studed2020.zip, 2021 studed2021.zip, 2022 studed2022.zip, 2023 STUDED2023.zip, 2024 STUDED2024.zip, 2025 STUDED2025.zip
     ccr: 2018 pathways_2018.zip, 2019 pathways_2019.zip, 2020 pathways_2020.zip, 2021 pathways_2021.zip, 2022 pathways_2022.zip, 2023 pathways_2023.zip, 2024 pathways_2024.zip, 2025 pathways_2025.zip
-    NCES directory: 5,087 federal-to-BEDS pairs from the cache (8 CCD files unchanged)
-    report card tables: 189,018 rows across 9 tables from the cache (CSV exports unchanged)
-    student and educator database: 59,900 entity-years from the cache (8 databases unchanged)
-    graduation pathways: 81,274 entity-class-pathway rows from the cache (8 databases unchanged)
+    NCES directory: 5,087 federal-to-BEDS pairs for New York from 8 CCD files (2016-17 to 2023-24), 1,133 districts, cached
+    report card tables: 189,018 rows across 9 tables read from 59 CSV exports, cached in modcache/
+    student and educator database 2018: unpacking studed2018.zip (2.7 MB)
+      STUDED2018.mdb: attendance [2018], suspensions [2015, 2016, 2017], staff [2018], lunch [2016, 2017, 2018]; 18,022 school rows; turnover published for 253 schools and 722 districts
+    student and educator database 2019: unpacking studed2019.zip (5.4 MB)
+      STUDED2019.mdb: attendance [2018, 2019], suspensions [2019], staff [2018, 2019], lunch [2017, 2018, 2019]; 14,173 school rows; turnover published for 332 schools and 1444 districts
+    student and educator database 2020: unpacking studed2020.zip (8.8 MB)
+      STUDED2019-2020.mdb: attendance [2018, 2019, 2020], suspensions [2019, 2020], staff [2018, 2019, 2020], lunch [2018, 2019, 2020]; 14,198 school rows; turnover published for 488 schools and 2164 districts
+    student and educator database 2021: unpacking studed2021.zip (10.7 MB)
+      STUDED2020-2021_20220830.mdb: attendance [2019, 2020, 2021], suspensions [2019, 2020, 2021], staff [2019, 2020, 2021], lunch [2019, 2020, 2021]; 14,218 school rows; turnover published for 438 schools and 2160 districts
+    student and educator database 2022: unpacking studed2022.zip (11.1 MB)
+      STUDED2021-2022_20230824.mdb: attendance [2020, 2021, 2022], suspensions [2020, 2021, 2022], staff [2020, 2021, 2022], lunch [2020, 2021, 2022]; 14,234 school rows; turnover published for 612 schools and 2157 districts
+    student and educator database 2023: unpacking STUDED2023.zip (11.5 MB)
+      STUDED_2023.mdb: attendance [2021, 2022, 2023], suspensions [2021, 2022, 2023], staff [2021, 2022, 2023], lunch [2021, 2022, 2023]; 14,240 school rows; turnover published for 730 schools and 2156 districts
+    student and educator database 2024: unpacking STUDED2024.zip (11.7 MB)
+      STUDED_2024.mdb: attendance [2022, 2023, 2024], suspensions [2022, 2023, 2024], staff [2022, 2023, 2024], lunch [2022, 2023, 2024]; 14,248 school rows; turnover published for 802 schools and 2157 districts
+    student and educator database 2025: unpacking STUDED2025.zip (11.8 MB)
+      STUDED_2025_20260429.mdb: attendance [2023, 2024, 2025], suspensions [2023, 2024, 2025], staff [2023, 2024, 2025], lunch [2023, 2024, 2025]; 14,256 school rows; turnover published for 825 schools and 2157 districts
+    student and educator database: 59,900 entity-years from 8 databases, cached in modcache/
+    graduation pathways 2018: unpacking pathways_2018.zip (13.5 MB)
+      Cohort Pathways_2018.mdb: Cohort Pathways 2017-18, class of 2018 (cohort [2014]), 1,260 schools, 168,041 June graduates
+    graduation pathways 2019: unpacking pathways_2019.zip (20.2 MB)
+      Cohort Pathways_2019.mdb: Cohort_Pathways_2019, class of 2019 (cohort [2015]), 1,250 schools, 167,346 June graduates
+    graduation pathways 2020: unpacking pathways_2020.zip (19.6 MB)
+      Cohort Pathways_2020.mdb: Cohort_Pathways_2020, class of 2020 (cohort [2016]), 1,259 schools, 172,733 June graduates
+    graduation pathways 2021: unpacking pathways_2021.zip (11.8 MB)
+      Cohort Pathways 2021.mdb: Cohort_Pathways_2021, class of 2021 (cohort [2017]), 1,273 schools, 172,345 June graduates
+    graduation pathways 2022: unpacking pathways_2022.zip (17.0 MB)
+      Cohort Pathways 2022.mdb: Cohort_Pathways_2022, class of 2022 (cohort [2018]), 1,263 schools, 170,414 June graduates
+    graduation pathways 2023: unpacking pathways_2023.zip (26.0 MB)
+      2023CareerPathwaysResearcherFile.mdb: 2023CareerPathwaysResearcherFile, class of 2023 (cohort [2019]), 1,267 schools, 166,724 June graduates
+    graduation pathways 2024: unpacking pathways_2024.zip (9.0 MB)
+      Cohort Pathways 2024_Suppressed.mdb: 2024_GRADUATUON_PATHWAYS, class of 2024 (cohort [2020]), 1,272 schools, 166,203 June graduates
+    graduation pathways 2025: unpacking pathways_2025.zip (16.7 MB)
+      2025 Cohort Pathways Researcher File.mdb: GRADUATION_PATHWAYS_2025, class of 2025 (cohort [2021]), 1,277 schools, 169,082 June graduates
+    graduation pathways: 81,274 entity-class-pathway rows from 8 databases, cached in modcache/
   crosswalk: NCES's BEDS code for each federal id, audited against the state files' own school and district names
     4,642 of 4,646 schools carry a BEDS code (4,645 pairs from NCES's directory, 29 by name within district); Leader in Me 361 of 361, comparison 4,281 of 4,285; 4,642 appear in at least one New York file
     names: the state's own school name agrees with DOMO's on 4,621 of 4,670 crosswalked schools, the district on 4,596 of 4,670; 0 pairs re-pointed to a folded id; 0 shared BEDS codes settled; 31 schools carry more than one BEDS code across the years
@@ -65,26 +97,30 @@ folding in New York's own measures (ny_core_extras) ...
     card line cccr_index: 3 Leader in Me points, latest 2025 n=26 (156.44)
     card line college_enroll: 3 Leader in Me points, latest 2024 n=24 (59.21)
   per-school New York records for the pack: 52,999 (60 columns)
-  New York's measures on 49,215 school-year-bands: 46,435 joined to existing rows, 2,780 school-year-bands added with no test rows of their own
-  core measures filled from New York's own files where DOMO had none: chronic_absent 81,345 rows
+  whole-school values on bands: 1,251 school-year-bands that would have reached the page left off (1,265 of 3,022 without test rows), a grade band the school did not serve that year; by year {2015: 102, 2016: 116, 2017: 141, 2018: 151, 2019: 153, 2022: 154, 2023: 157, 2024: 147, 2025: 130}; by reason {'its grade span in the nearest directory year': 219, "its grade span in the nearest directory year and DOMO's current span": 130, 'its grade span that year (NCES directory)': 902}
+  New York's measures on 49,215 school-year-bands: 47,686 joined to existing rows, 1,529 school-year-bands added with no test rows of their own
+  core measures filled from New York's own files where DOMO had none: chronic_absent 80,584 rows
+  graduation rates at schools with no grade 12 that year set aside: 47 values on 9 school-years (6 of them exactly 0), by year {2018: 8, 2019: 6, 2022: 11, 2024: 17, 2025: 5}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 30
+  exact-zero graduation rates: 30 school-years; set aside 30 (172 values), by year {2018: 4, 2019: 8, 2022: 7, 2023: 8, 2025: 3}; kept {'confirmed': 0, 'untestable': 0, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 4,540 schools (3,500 yes), charter 348, magnet 120, alternative 28; Title I published 2017-2022, carried forward after
   funders: 170 New York schools carry a funding source (170 on the page; Kern 56, 56 on the page); latest non-blank year per school
+  test window: the state's test results start at 2022-23 (every other measure at 2021-22): ELA 2023; Math 2023
 building matched pairs, inside each band ...
-  pairs 227  by band {'Primary': {'pairs': 146, 'unmatched': 0}, 'Secondary': {'pairs': 81, 'unmatched': 0}}
+  pairs 247  by band {'Primary': {'pairs': 152, 'unmatched': 0}, 'Secondary': {'pairs': 95, 'unmatched': 1}}
   MRA: 391 surveys · 163 schools · 1236 sentinel values · 42 shells
-  headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 191, 'comp_n': 3899, 'lim_change': 10.46, 'comp_change': 8.43, 'p': 0.012} · without the 56 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 141, 'comp_n': 3898, 'lim_change': 10.61, 'comp_change': 8.44, 'p': 0.017}
+  headline 2022-23 to 2024-25: {'y0': 2023, 'y1': 2025, 'lim_n': 191, 'comp_n': 3962, 'lim_change': 4.35, 'comp_change': 3.28, 'p': 0.102} · without the 56 undated schools {'y0': 2023, 'y1': 2025, 'lim_n': 141, 'comp_n': 3961, 'lim_change': 4.9, 'comp_change': 3.28, 'p': 0.025}
   roster: 170 counted, 135 exited, 49 not counted yet, 7 not counted
-best-performing schools: 39 of 184 counted schools, 60 measures in 14 outcomes
+best-performing schools: 22 of 184 counted schools, 60 measures in 14 outcomes
 
-wrote ny_payload.json  (118.8 MB, 175,939 rows) · page kind full (191 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-11-23', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '2f2e46849140'}
+wrote ny_payload.json  (118.3 MB, 174,688 rows) · page kind full (191 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
 
 $ python3 build2.py ny_payload.json NY_Dashboard.html NY_Methods.html
-payload 118.8 MB -> 8.85 MB gzip
-NY_Dashboard.html: 11848 KB
-NY_Methods.html: 79 KB
+payload 118.3 MB -> 8.84 MB gzip
+NY_Dashboard.html: 11832 KB
+NY_Methods.html: 83 KB
 
-$ python3 /home/claude/fi/tree/Build/verify_core.py --state NY --work /home/claude/fi/work/NY_ny3
+$ python3 /home/claude/final/tree/Build/verify_core.py --state NY --work /home/claude/final/work/NY_a --core /home/claude/final/tree/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -122,12 +158,19 @@ ok   skill_version.py self-tests pass
 ok   payload carries a build stamp
 ok   years exclude both COVID years
 ok   the straight-numbers window starts in 2022 or later
-note the headline window settles on 2022-2025 (the window's edges are 2022-2026)
+ok   the straight-numbers window starts the test results at the first year of the current reading and math tests (worked out from the state's settings)  [page 2023 vs 2023; reading or math changes inside the window: [2023]]
+ok   the straight-numbers window is labeled by its real start  [Since 2022-23]
+ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2023, start_other 2022; 0 measures off]
+ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
+ok   the page says why the test results start late: the window's caution, the line under the headline and the methods page  [{'start': 2023, 'base': 2022, 'subjects': ['ELA', 'Math'], 'why': 'New York first gave grades 3 to 8 English language arts tests on the Next Generation Learning]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2023, 2024, 2025]; declared changes [2023, 2026]]
+ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
+note the headline window settles on 2023-2025 (the window's edges are 2023-2026)
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 414 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 411 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [414 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [411 Year 0 rows]
 ok   schools with no start date appear in neither group  [7 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -156,45 +199,55 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [6,950 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [6,878 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [1124 schools]
-ok   the school count never exceeds the band-slice count  [4104 schools vs 4944 band slices]
+ok   the school count never exceeds the band-slice count  [4167 schools vs 5027 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
 ok   no comparison school is used twice
 ok   no Leader in Me school is paired twice inside a band
-ok   the signed baseline gap recomputes to the payload's  [offline +0.002 vs payload +0.000 on 227 pairs]
-ok   the mean signed baseline gap is under one point  [+0.002]
-ok   the widest single baseline gap is inside the caliper's reach  [1.7 points]
-ok   the printed signed gap is not a negative zero  [0.0]
+ok   the matched comparison names every band that matches on mathematics  [{'Secondary': 'ELA', 'Primary': 'ELA'}; payload []]
+ok   the signed baseline gap recomputes to the payload's  [offline +0.012 vs payload +0.010 on 247 pairs]
+ok   the mean signed baseline gap is under one point  [+0.012]
+ok   the widest single baseline gap is inside the caliper's reach  [1.9 points]
+ok   the printed signed gap is not a negative zero  [0.01]
 ok   no MRA value of exactly 100 survives into the payload
 ok   every MRA value sits on the published scale
 ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
+ok   no row carrying only the state's measures sits on a band where the school has test rows that year (one row per band)  [0 rows]
+ok   every row carrying only the state's measures sits on a grade band the school served that year (NCES directory, re-read here)  [1,529 such rows; 0 off the school's span, by year {}; directory 2017-2024]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [7,230 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [0 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [0 named; 0 missing]
   demo district: New York City Geographic District #10 · prospect district: New York City Geographic District # 2
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [7,230 of 7,230 school-years]
 
 --------------------------------------------------------------------------
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [2.3s]
+ok   load time is workable  [2.2s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
+ok   the line under the headline says why the test results start late  [The test results start at 2022-23, the first year of New York's current reading and math tests, because New York first gave grades 3 to 8 English language arts ]
+ok   the window control is labeled by the test results' real start  [Since 2022-23]
+ok   a measure no test change touches (chronic_absent) reads the earlier window, and the control says so  [['Since 2021-22', 2022]]
 ok   the MRA card shows exactly when a trend line can be drawn
 ok   the discipline card shows exactly when the payload carries a discipline trend  [payload has no discipline_ga]
 ok   the incidents card shows exactly when the payload carries an incident trend  [payload has no incidents]
 ok   the state extras card shows exactly when the payload carries state measures  [6 state measures]
 ok   every state measure on the card draws a Leader in Me and a comparison line
 ok   the in-page Welch test matches scipy on 25 random samples  [worst |dp| 1.14e-08]
-ok   the headline p recomputes offline  [page 0.0118 scipy 0.0118 · window 2022-2025 · LiM n=191 mean +10.46 · comparison n=3899 mean +8.43]
-ok   the headline counts schools, not band slices  [page 4090 vs offline 4090 on 2022-2025]
+ok   the headline p recomputes offline  [page 0.1023 scipy 0.1023 · window 2023-2025 · LiM n=191 mean +4.35 · comparison n=3962 mean +3.28]
+ok   the headline counts schools, not band slices  [page 4153 vs offline 4153 on 2023-2025]
 ok   the page's Leader in Me count is the builder's  [191 vs 191]
-ok   the district filter re-renders the headline  [In New York City Geographic District #10 schools, between 2021-22 and 2024-25, Leader in M]
+ok   the district filter re-renders the headline  [In New York City Geographic District #10 schools, between 2022-23 and 2024-25, Leader in M]
 ok   the school type filter is offered with the payload's kinds  [Title I schools, Not Title I, Charter schools, Magnet schools, Alternative schools, Kern Family Foundation schools]
-ok   choosing 'Title I schools' narrows the view and names it  [3419 of 4639 schools; In New York Title I schools, between 2021-22 and 2024-25, Leader in Me schools r]
+ok   choosing 'Title I schools' narrows the view and names it  [3395 of 4639 schools; In New York Title I schools, between 2022-23 and 2024-25, Leader in Me schools r]
 ok   every school in the 'Title I schools' view carries that attribute
 ok   'Kern Family Foundation schools' narrows the Leader in Me side only and keeps the comparison side whole  [In New York schools (Leader in Me side: Kern Family Foundation schools), between 2023-24 and 2024-25]
 ok   Title I status is known for most schools on the page  [97.9%]
@@ -211,12 +264,12 @@ ok   measure 'grad_rate' either draws or says why
 ok   measure 'attendance_rate' either draws or says why
 ok   measure 'pct_suspended' either draws or says why
 ok   measure 'college_enroll' either draws or says why
-ok   the matched toggle re-renders the headline  [In New York schools (matched to similar schools only), between 2021-22 and 2024-25, Leader]
-ok   the matched view shrinks or equals the Leader in Me count  [146 matched]
+ok   the matched toggle re-renders the headline  [In New York schools (matched to similar schools only), between 2022-23 and 2024-25, Leader]
+ok   the matched view shrinks or equals the Leader in Me count  [163 matched]
 ok   no console errors after the filter sweep
 ok   the insights tab hides the explore view
-ok   New York City Geographic District #10 generates cards or says there is nothing to report  [13 cards]
-ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.011835392488030541, 'n1': 191, 'n2': 3899}]
+ok   New York City Geographic District #10 generates cards or says there is nothing to report  [10 cards]
+ok   the insights tab uses the same unit and window as the explore tab  [{'p': 0.10225468424996986, 'n1': 191, 'n2': 3962}]
 ok   no console errors on the insights tab
 ok   the MRA tab is offered exactly when the payload carries surveys
 ok   the MRA tab shows its own view and sidebar and hides the explore ones
@@ -235,22 +288,22 @@ ok   the same-schools switch keeps only schools surveyed at both ends
 ok   no console errors on the MRA tab
 ok   the MRA view downloads one row per school, year and measure  [11,226 rows]
 ok   leaving the MRA tab restores the explore view
-ok   export c1.pptx downloads, opens and carries the chart image  [200,172 bytes]
+ok   export c1.pptx downloads, opens and carries the chart image  [176,533 bytes]
 ok   the pptx export is named for the state and chart  [NY_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_New_York_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [203,222 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [181,333 bytes]
 ok   the docx export is named for the state and chart  [NY_Meeting_or_exceeding_the_standard_levels_3_and_4_year_by_year_New_York_schools.docx]
-ok   the research pack downloads with its sections  [65,923 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
+ok   the research pack downloads with its sections  [67,803 rows, sections ['about', 'district_published', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card']]
 ok   the pack's Leader in Me count for the district is the page's  [11 vs 11]
-ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In New York schools like New York City Geographic District # 2’s, between 2021-22 and 2024-25, Leader in Me schools rose]
-ok   the look-alike box reports both counts or says why not  [Schools like New York City Geographic District # 2’s: 54 Leader in Me schools and 745 comparison schools look like New York City Geographic District # 2’s 107 s]
+ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In New York schools like New York City Geographic District # 2’s, between 2022-23 and 2024-25, Leader in Me schools rose]
+ok   the look-alike box reports both counts or says why not  [Schools like New York City Geographic District # 2’s: 51 Leader in Me schools and 796 comparison schools look like New York City Geographic District # 2’s 107 s]
 ok   the matched switch is disabled while an anchor is set
 ok   no console errors in look-alike mode
-ok   the look-alike headline p recomputes offline  [p=0.7564]
+ok   the look-alike headline p recomputes offline  [p=0.8871]
 ok   the anchor's own schools are never inside the look-alike groups
-ok   the school list downloads with one row per school  [170 rows, 0 same-name pairs]
+ok   the school list downloads with one row per school  [167 rows, 0 same-name pairs]
 ok   the school list carries traits and change columns
 ok   the grade filter lists the tested grades
-ok   choosing a grade re-renders the headline and names the grade  [In New York grade 4 results, between 2021-22 and 2024-25, Leader in Me schools rose 1.1% on Meeting ]
+ok   choosing a grade re-renders the headline and names the grade  [In New York grade 4 results, between 2022-23 and 2024-25, Leader in Me schools rose 5.2% on Meeting ]
 ok   the level measures stay on while a grade is chosen
 ok   whole-school measures switch off while a grade is chosen  [6 whole-school measures in the payload]
 ok   dark mode re-renders without errors
@@ -281,13 +334,13 @@ ok   the methods page carries the look-alike section
 ok   the undated schools are listed by name in the payload
 ok   a statewide jump is flagged on the methods page
 
-  HEADLINE (statewide, 2022-2025, no filters): Leader in Me +10.46 pts (n=191) vs comparison +8.43 pts (n=3899), p=0.0118 -> significant
+  HEADLINE (statewide, 2023-2025, no filters): Leader in Me +4.35 pts (n=191) vs comparison +3.28 pts (n=3962), p=0.1023 -> not significant
 
 ==========================================================================
-177 of 177 checks pass
+194 of 194 checks pass
 ==========================================================================
 
-$ python3 /home/claude/fi/tree/Build/states/ny_core_verify.py --work /home/claude/fi/work/NY_ny3
+$ python3 /home/claude/final/tree/Build/states/ny_core_verify.py --work /home/claude/final/work/NY_a
 
 New York's own measures
 --------------------------------------------------------------------------
@@ -311,13 +364,13 @@ ok   every pathway course of study in the files was mapped
 ok   the chronic-absence fill never overwrote a DOMO value  [4954 of 4,954 DOMO school-years with rows unchanged]
 ok   the chronic-absence fill landed on every row DOMO lacked  [20,790 of 20,790 filled school-years with rows carry the state's value (177 had no row to land on)]
 ok   the fill reaches 2017-18 and 2018-19, where DOMO carried nothing, and the closure years not at all  [years [2018, 2019, 2022, 2023, 2024, 2025]]
-ok   chronic absence now sits on primary rows in every year the state carries (elementary schools filled)  [{2018: 2502, 2019: 2527, 2022: 2617, 2023: 2608, 2024: 2536, 2025: 2520}]
-ok   the payload's fill count is on the cleaning audit  [{'chronic_absent': 81345}]
+ok   chronic absence now sits on primary rows in every year the state carries (elementary schools filled)  [{2018: 2474, 2019: 2498, 2022: 2596, 2023: 2587, 2024: 2518, 2025: 2501}]
+ok   the payload's fill count is on the cleaning audit  [{'chronic_absent': 80584}]
 ok   filled 2024-25 elementary and middle schools carry the state's own all-students grades 1-8 rate (read from the CSV)  [376 of 376 agree]
-ok   the attendance rate sits on the rows in the years the files carry, 2016-17 and the closure years out  [146,111 rows, years [2015, 2016, 2018, 2019, 2022, 2023, 2024, 2025]]
+ok   the attendance rate sits on the rows in the years the files carry, 2016-17 and the closure years out  [145,024 rows, years [2015, 2016, 2018, 2019, 2022, 2023, 2024, 2025]]
 ok   the attendance rate is carried on both bands of a combined school
-ok   the suspension share sits on the rows in the years the files carry, 2017-18 and the closure years out, nothing above 100  [141,378 rows, years [2015, 2016, 2017, 2019, 2022, 2023, 2024, 2025]]
-ok   a reported zero suspension share stays a zero on the rows (not read as missing)  [38,849 zero rows]
+ok   the suspension share sits on the rows in the years the files carry, 2017-18 and the closure years out, nothing above 100  [140,313 rows, years [2015, 2016, 2017, 2019, 2022, 2023, 2024, 2025]]
+ok   a reported zero suspension share stays a zero on the rows (not read as missing)  [38,539 zero rows]
 ok   college enrollment within 16 months sits on secondary rows only, on the classes of 2022 to 2024 (the class of 2021 a closure year)  [17,883 rows, years [2022, 2023, 2024]]
 ok   each row measure rests on three or more Leader in Me schools ever counted  [{'attendance_rate': 270, 'pct_suspended': 270, 'college_enroll': 28}]
 ok   the New York row measures are on the page's measure list
