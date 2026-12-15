@@ -2,8 +2,8 @@
  "state": "OH",
  "name": "Ohio",
  "folder": "ohio",
- "built": "2026-12-12",
- "seconds": 122,
+ "built": "2026-12-14",
+ "seconds": 68,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 138,
@@ -77,7 +77,7 @@
  },
  "extras_module": "oh_core_extras",
  "verified": true,
- "dashboard_bytes": 6367969,
+ "dashboard_bytes": 6368653,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
@@ -153,8 +153,8 @@
     "2016": 4431,
     "2017": 3524,
     "2018": 3639,
-    "2019": 3793,
-    "2022": 3871,
+    "2019": 3786,
+    "2022": 3867,
     "2023": 3973,
     "2024": 3952,
     "2025": 3896
@@ -1022,22 +1022,51 @@
    "no_span_known": 3
   },
   "grad_zeros": {
-   "rule": "A graduation rate of exactly 0 is shown only where it can stand for the state's own zero. In New York, where SchoolDigger prints 0 whenever the state's June four-year outcome is missing, an exact 0 is set aside as not reported. Elsewhere an exact 0 stands unless the state's own files contradict it (a reviewed list); the zeros that stand are counted by whether the state's file confirms them.",
+   "rule": "A graduation rate of exactly 0 is shown only where it can stand for the state's own zero. In New York, where SchoolDigger prints 0 whenever the state's June four-year outcome is missing, an exact 0 is set aside as not reported. Elsewhere an exact 0 stands unless the state's own files contradict it (a reviewed list); the zeros that stand are counted by whether the state's file confirms them. A zero the state prints for both the four-year and five-year rates of one class, at a school whose other classes graduate at ordinary rates, is also set aside as a likely reporting error and named on the methods page (reviewed list).",
    "since": "December 12, 2026 (gradzero; shared/grad_zeros.py)",
    "key": "grad_rate",
    "not_reported_state": false,
    "exact_zero_school_years": 9,
-   "set_aside": 0,
-   "set_aside_school_years": 0,
+   "set_aside": 11,
+   "set_aside_school_years": 2,
    "kept": {
-    "confirmed": 9,
+    "confirmed": 7,
     "untestable": 0,
     "unreviewed": 0
    },
-   "set_aside_by_year": {},
+   "set_aside_by_year": {
+    "2019": 1,
+    "2022": 1
+   },
    "rows_left_empty_and_dropped": 0,
    "leader_in_me_school_years_set_aside": [],
-   "set_aside_list": [],
+   "set_aside_list": [
+    [
+     "390462502488",
+     "Kenton Ridge Middle/High School",
+     2022,
+     "held as a likely reporting error (December 14, 2026): BUILDING_HIGH_LEVEL_2223.xlsx [BUILDING_OVERVIEW] Four Year Graduation Rate 2022 = '0'"
+    ],
+    [
+     "390507104039",
+     "Northwood High School",
+     2019,
+     "held as a likely reporting error (December 14, 2026): BUILDING_HIGH_LEVEL_1920.xlsx [BUILDING_OVERVIEW] Four Year Graduation Rate 2019 = '0'; BUILDING_HIGH_LEVE"
+    ]
+   ],
+   "held_list": [
+    [
+     "390462502488",
+     "Kenton Ridge Middle/High School",
+     2022
+    ],
+    [
+     "390507104039",
+     "Northwood High School",
+     2019
+    ]
+   ],
+   "held_values": 11,
    "unreviewed_list": [],
    "kept_list": [
     [
@@ -1073,16 +1102,6 @@
     [
      "390451606086",
      2024,
-     "confirmed"
-    ],
-    [
-     "390462502488",
-     2022,
-     "confirmed"
-    ],
-    [
-     "390507104039",
-     2019,
      "confirmed"
     ]
    ],
@@ -1277,5 +1296,6 @@
   "improved_every_year": 9,
   "lapsed_longer_ago": 94
  },
- "best_schools_added": "2026-12-12"
+ "best_schools_added": "2026-12-14",
+ "verified_note": "built with --skip-verify to fit the Mac's 180-second call limit; verify_core.py (186 of 186) and states/oh_core_verify.py (all Ohio checks pass) then ran on the same work folder, December 14, 2026"
 }

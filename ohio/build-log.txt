@@ -105,7 +105,7 @@ folding in Ohio's own measures (oh_core_extras) ...
   Ohio's measures on 41,006 school-year-bands: 39,357 joined to existing rows, 1,649 school-year-bands added with no test rows of their own
   core measures filled from Ohio's own files where DOMO had none: chronic_absent 47,026 rows, grad_rate 8,102 rows
   graduation rates at schools with no grade 12 that year set aside: 50 values on 9 school-years (2 of them exactly 0), by year {2015: 16, 2016: 21, 2017: 4, 2022: 9}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 9
-  exact-zero graduation rates: 9 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 9, 'untestable': 0, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
+  exact-zero graduation rates: 9 school-years; set aside 2 (11 values), by year {2019: 1, 2022: 1}; kept {'confirmed': 7, 'untestable': 0, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 3,342 schools (2,180 yes), charter 390, magnet 0, alternative 0; Title I published 2017-2022, carried forward after
   funders: 105 Ohio schools carry a funding source (102 on the page; Kern 44, 44 on the page); latest non-blank year per school
 building matched pairs, inside each band ...
@@ -117,14 +117,16 @@ measures not offered (no school-year carries a value): percent_below
 best-performing schools: 37 of 150 counted schools, 58 measures in 21 outcomes
 
 wrote oh_payload.json  (81.2 MB, 135,791 rows) · page kind full (138 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'ec3b44ce6a77'}
 
 $ python3 build2.py oh_payload.json OH_Dashboard.html OH_Methods.html
 payload 81.2 MB -> 4.52 MB gzip
 OH_Dashboard.html: 6219 KB
-OH_Methods.html: 72 KB
+OH_Methods.html: 73 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state OH --work /tmp/work2/OH --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
+[lead, December 14, 2026] The build above ran with --skip-verify (the Mac's 180-second call limit). The two verifiers ran next on the same work folder (/tmp/work2/OH):
+
+$ python3 verify_core.py --state OH --work /tmp/work2/OH --core Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -217,11 +219,12 @@ ok   every promised MRA group either draws or is explained with real counts  [dr
 ok   movers are built on ten or more schools each
 ok   no row carrying only the state's measures sits on a band where the school has test rows that year (one row per band)  [0 rows]
 ok   every row carrying only the state's measures sits on a grade band the school served that year (NCES directory, re-read here)  [1,649 such rows; 0 off the school's span, by year {}; directory 2017-2024]
-ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [7,194 school-years carry one; 0 at a school with no grade 12 that year]
-ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [9 exact-zero school-years on the rows; 0 that should have been set aside]
-ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [9 named; 0 missing]
+ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [7,192 school-years carry one; 0 at a school with no grade 12 that year]
+ok   no graduation rate of exactly 0 stands in New York or at a school-year the reviewed list sets aside (contradicted, placeholder, or a likely reporting error; re-read here)  [7 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [7 named; 0 missing]
+ok   every graduation zero the reviewed list holds as a likely reporting error is named with its class on the methods page  [2 held; 0 not named]
   demo district: Cincinnati Public Schools · prospect district: Toledo City
-ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table: 2017-18 to 2016-17, 2018-19 to 2017-18, 2019-20 to 2018-19, 2020-21 to 2019-20, 2021-22 to 2020-21, 2022-23 to 2021-22, 2023-24 to 2022-23, 2024-25 to 2023-24, 2025-26 to 2024-25)  [5,670 of 5,670 school-years]
+ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table: 2017-18 to 2016-17, 2018-19 to 2017-18, 2019-20 to 2018-19, 2020-21 to 2019-20, 2021-22 to 2020-21, 2022-23 to 2021-22, 2023-24 to 2022-23, 2024-25 to 2023-24, 2025-26 to 2024-25)  [5,668 of 5,668 school-years]
 ok   no graduation rate stays on the year SchoolDigger printed it when its class graduated in another year  [0 school-years]
 ok   the methods page says graduation rates were moved to the year their class graduated, and the payload records the move
 
@@ -229,7 +232,7 @@ ok   the methods page says graduation rates were moved to the year their class g
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.8s]
+ok   load time is workable  [1.5s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -285,9 +288,9 @@ ok   the MRA view downloads one row per school, year and measure  [10,396 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [211,087 bytes]
 ok   the pptx export is named for the state and chart  [OH_Percent_meeting_the_standard_year_by_year_Ohio_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [215,192 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [216,075 bytes]
 ok   the docx export is named for the state and chart  [OH_Percent_meeting_the_standard_year_by_year_Ohio_schools.docx]
-ok   the research pack downloads with its sections  [38,972 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [38,975 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [6 vs 6]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Ohio schools like Toledo City’s, between 2021-22 and 2025-26, Leader in Me schools rose 7.4% on Percent meeting the s]
 ok   the look-alike box reports both counts or says why not  [Schools like Toledo City’s: 39 Leader in Me schools and 576 comparison schools look like Toledo City’s 53 schools with results in these years (each matched at i]
@@ -331,10 +334,10 @@ ok   a statewide jump is flagged on the methods page
   HEADLINE (statewide, 2022-2026, no filters): Leader in Me +5.39 pts (n=138) vs comparison +4.59 pts (n=2567), p=0.2618 -> not significant
 
 ==========================================================================
-185 of 185 checks pass
+186 of 186 checks pass
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/oh_core_verify.py --work /tmp/work2/OH
+$ python3 states/oh_core_verify.py --work /tmp/work2/OH
 
 Ohio's own measures
 --------------------------------------------------------------------------
