@@ -2,8 +2,8 @@
  "state": "AZ",
  "name": "Arizona",
  "folder": "arizona",
- "built": "2026-12-12",
- "seconds": 76,
+ "built": "2026-12-24",
+ "seconds": 77,
  "builder": "build_payload_core.py",
  "page_kind": "full",
  "lim_headline_n": 79,
@@ -56,8 +56,11 @@
  "state_files": [
   "LiM roster with start dates_AZ.csv",
   "PULL-MANIFEST_AZ.csv",
+  "Proficiency_AZ_Science/",
   "School Grade_AZ/",
   "SchoolDigger API_AZ_2026/",
+  "az_2026_science_subjects.csv",
+  "az_2026_science_subjects_audit.json",
   "sd_newest_audit.json",
   "sd_newest_subjects.csv"
  ],
@@ -72,19 +75,18 @@
  },
  "extras_module": "az_core_extras",
  "verified": true,
- "dashboard_bytes": 2215307,
+ "dashboard_bytes": 2236947,
  "latest_results": {
   "year": 2026,
   "label": "2025-26",
-  "status": "partial",
+  "status": "complete",
   "subjects": [
    "ELA",
-   "Math"
-  ],
-  "missing": [
+   "Math",
    "Science"
   ],
-  "rows_share_of_prior": 0.77,
+  "missing": [],
+  "rows_share_of_prior": 1.05,
   "prior_year": 2025
  },
  "measure_years": {
@@ -102,7 +104,7 @@
     "2023": 8252,
     "2024": 5462,
     "2025": 5422,
-    "2026": 4183
+    "2026": 5707
    }
   },
   "percent_below": {
@@ -128,7 +130,7 @@
     "2023": 7468,
     "2024": 4837,
     "2025": 4822,
-    "2026": 3234
+    "2026": 4667
    }
   },
   "grad_rate": {
@@ -158,7 +160,7 @@
     "2023": 6147,
     "2024": 4824,
     "2025": 4777,
-    "2026": 3527
+    "2026": 4663
    }
   },
   "az_points_hybrid": {
@@ -185,7 +187,7 @@
     "2023": 282,
     "2024": 156,
     "2025": 162,
-    "2026": 157
+    "2026": 168
    }
   },
   "az_grade_ab": {
@@ -213,7 +215,7 @@
     "2022": 1778,
     "2023": 1826,
     "2025": 1792,
-    "2026": 1726
+    "2026": 1730
    }
   },
   "az_points": {
@@ -228,7 +230,7 @@
     "2023": 1826,
     "2024": 1802,
     "2025": 1791,
-    "2026": 1612
+    "2026": 1614
    }
   },
   "az_model": {
@@ -243,24 +245,24 @@
     "2023": 1826,
     "2024": 1802,
     "2025": 1792,
-    "2026": 1726
+    "2026": 1730
    }
   }
  },
  "audits": {
   "levels": {
-   "rows": 142696,
-   "levels 3 and 4": 11.4,
+   "rows": 144241,
+   "levels 3 and 4": 11.3,
    "levels 2, 3 and 4": 0.1,
    "level 4 alone": 0.1,
    "100 minus level 1": 0.0,
    "best": "levels 3 and 4",
-   "levels_sum_to_100_share": 15.1,
+   "levels_sum_to_100_share": 14.9,
    "structure": "four levels, numbered from the bottom; proficiency is the top 2",
    "n_levels": 4,
    "proficient_from": 3,
    "reversed_numbering": false,
-   "coverage": 16.3,
+   "coverage": 16.2,
    "years_ok": [
     2015,
     2018
@@ -304,13 +306,14 @@
     "2024-25 Math",
     "2024-25 Science",
     "2025-26 ELA",
-    "2025-26 Math"
+    "2025-26 Math",
+    "2025-26 Science"
    ],
    "latest_year_ok": false,
    "reason": "the levels add up on too few rows to stand as measures",
    "combination_shares": {
-    "levels 3 and 4": 84.2,
-    "levels 2, 3 and 4": 7.3,
+    "levels 3 and 4": 83.8,
+    "levels 2, 3 and 4": 7.4,
     "levels 1 and 2 (1 the top)": 1.7,
     "levels 1, 2 and 3 (1 the top)": 1.1
    },
@@ -620,6 +623,15 @@
      "sum_to_100": 41.4,
      "match": 58.5,
      "ok": false
+    },
+    {
+     "year": 2026,
+     "subject": "Science",
+     "rows": 1545,
+     "level_rows": 1151,
+     "sum_to_100": 27.1,
+     "match": 46.4,
+     "ok": false
     }
    ],
    "levels_as_measures": false
@@ -762,7 +774,7 @@
    "no_span_known": 0
   },
   "grad_zeros": {
-   "rule": "A graduation rate of exactly 0 is shown only where it can stand for the state's own zero. In New York, where SchoolDigger prints 0 whenever the state's June four-year outcome is missing, an exact 0 is set aside as not reported. Elsewhere an exact 0 stands unless the state's own files contradict it (a reviewed list); the zeros that stand are counted by whether the state's file confirms them.",
+   "rule": "A graduation rate of exactly 0 is shown only where it can stand for the state's own zero. In New York, where SchoolDigger prints 0 whenever the state's June four-year outcome is missing, an exact 0 is set aside as not reported. Elsewhere an exact 0 stands unless the state's own files contradict it (a reviewed list); the zeros that stand are counted by whether the state's file confirms them. A zero the state prints for both the four-year and five-year rates of one class, at a school whose other classes graduate at ordinary rates, is also set aside as a likely reporting error and named on the methods page (reviewed list).",
    "since": "December 12, 2026 (gradzero; shared/grad_zeros.py)",
    "key": "grad_rate",
    "not_reported_state": false,
@@ -778,6 +790,8 @@
    "rows_left_empty_and_dropped": 0,
    "leader_in_me_school_years_set_aside": [],
    "set_aside_list": [],
+   "held_list": [],
+   "held_values": 0,
    "unreviewed_list": [],
    "kept_list": [
     [
@@ -837,8 +851,8 @@
     "newest": 2024,
     "school_years": 15754
    },
-   "candidates": 2829,
-   "kept": 2829,
+   "candidates": 2826,
+   "kept": 2826,
    "left_off": 0,
    "left_off_counted": 0,
    "left_off_by_year": {},
@@ -849,14 +863,14 @@
   }
  },
  "best_schools": {
-  "qualified": 7,
-  "in_the_process": 6,
+  "qualified": 9,
+  "in_the_process": 8,
   "lapsed_on_the_list": 1,
   "reviewed": 88,
   "measures": 48,
   "outcomes": 11,
-  "improved_every_year": 3,
-  "lapsed_longer_ago": 26
+  "improved_every_year": 4,
+  "lapsed_longer_ago": 27
  },
- "best_schools_added": "2026-12-11"
+ "best_schools_added": "2026-12-24"
 }

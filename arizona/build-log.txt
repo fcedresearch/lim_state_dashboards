@@ -1,5 +1,5 @@
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state AZ --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/AZ --data /tmp/work2/AZ/data --cache /tmp/limcache --extras az_core_extras
+$ python3 /sessions/rcw-01ehwqywdgbeteyyyangarae/mnt/State Data Files/Build/build_payload_core.py --state AZ --core /sessions/rcw-01ehwqywdgbeteyyyangarae/mnt/State Data Files/Core --out /tmp/work2/AZ --data /tmp/work2/AZ/data --cache /tmp/limcache --extras az_core_extras
 reading the core for Arizona ...
 [core] subjects: 151,415 school rows kept; dropped 65,789 rows with no school id and 3,981 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 4 with no date, 0 not in the ledger
@@ -10,9 +10,8 @@ reading the core for Arizona ...
 [core] comparison: 4 rows set aside for 2 schools the roster now carries in the same years (joined after the comparison export)
 [core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2024': 98, '2025': 96, '2026': 1305, '2018': 2, '2019': 4, '2020': 5, '2021': 5, '2022': 22, '2023': 19}
 [core] MRA surveys: 126 rows
-  newest-year like-for-like: 3 grade-test pairs not in the state's newest file; 0 rows at 0 schools left out of that year
-  subject rows added from SchoolDigger's bulk file: 8,853 (Arizona 2025-26 results (SchoolDigger bulk file, the source of DOMO's subject file))
-  subject rows 160,268 · roster rows 1,149 (124 schools) · comparison rows 16,533 (1973 schools) · MRA surveys 126
+  subject rows added from the state's own file: 10,398 (Arizona 2025-26 results (SchoolDigger's file for reading and mathematics; the Arizona Department of Education's AzSCI file for science))
+  subject rows 161,813 · roster rows 1,149 (124 schools) · comparison rows 16,533 (1973 schools) · MRA surveys 126
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
 [core] Leader in Me roster: 59,452 rows
@@ -23,13 +22,13 @@ applying the cleaning rules ...
 [core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 874, 'Stand Score MIDD': 521, 'Stand Score HIGH': 234, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {'2026': 1284}
 [core] AZ roster: 1,122 rows -> LIM Schools (Current_Active) (11).csv
 [core] AZ comparison: 16,288 rows -> All Other Schools (Non-LiM & Exited).csv
-  SchoolDigger measures settled on 15,691 school-years with test rows: new {'Stand Score ELEM': 874, 'Stand Score MIDD': 521, 'Stand Score HIGH': 234, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
-  64,258 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+  SchoolDigger measures settled on 15,698 school-years with test rows: new {'Stand Score ELEM': 874, 'Stand Score MIDD': 521, 'Stand Score HIGH': 234, 'Chronic Absence': 0, 'Grad Rate': 0}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
+  65,782 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
   Leader in Me school-years counted: 538 of 1240 reviewed
   no start date: 4 schools · dated exits: 27 (school-years after an exit with rows: 58) · aggregate 'All grades' rows used 47, skipped 28
-  achievement levels as measures: no (four levels, numbered from the bottom; proficiency is the top 2; 16.3% of rows in years and subjects whose levels add up; not offered because the levels add up on too few rows to stand as measures)
-  level values blanked on 29 year-subject cells that do not add up: 2014-15 Math (end-of-course), 2015-16 ELA, 2015-16 Math (end-of-course), 2015-16 Math, 2015-16 Science, 2016-17 ELA, 2016-17 Math (end-of-course), 2016-17 Math ...
-  proficiency = levels 3 and 4 on 11.4% of rows
+  achievement levels as measures: no (four levels, numbered from the bottom; proficiency is the top 2; 16.2% of rows in years and subjects whose levels add up; not offered because the levels add up on too few rows to stand as measures)
+  level values blanked on 30 year-subject cells that do not add up: 2014-15 Math (end-of-course), 2015-16 ELA, 2015-16 Math (end-of-course), 2015-16 Math, 2015-16 Science, 2016-17 ELA, 2016-17 Math (end-of-course), 2016-17 Math ...
+  proficiency = levels 3 and 4 on 11.3% of rows
 folding in Arizona's own measures (az_core_extras) ...
   A-F files (School Grade_AZ): 8 files
     FY2017 (2016-17)/2016-2017%20A-F%20Letter%20Grades_0_0.xlsx: FY17 (2016-17), 1,721 schools; 9-12 307; Hybrid 36; K-8 1378; workbook modified 2018-09-24
@@ -63,11 +62,11 @@ folding in Arizona's own measures (az_core_extras) ...
     as the test ran before the split (traditional models pooled): 2016-17 None against 40.3; 2017-18 None against 42.3; 2018-19 None against 43.8; 2021-22 None against 47.8; 2025-26 41.3 against 41.0; would hold none
     the share graded A or B (every model), 2023-24 held on 1 schools with a prior year (1 under review; none a suppressed value): Arizona Preparatory Academy (Alternative, UR, 4.0)
     the points of schools graded on both models, 2025-26 held on 3 schools with a prior year (3 under review; none a suppressed value): Mingus Union High School (Hybrid, UR, 22.5); Sedona Red Rock Junior/Senior High School (Hybrid, UR, 32.2); A+ Charter Schools (Hybrid, UR, 33.8)
-  rows gain: az_points_k8 on 17,220 school-year-bands (108 Leader in Me schools ever), az_points_912 on 1,893 school-year-bands (2 Leader in Me schools ever), az_points_hybrid on 995 school-year-bands (4 Leader in Me schools ever), az_points_alt on 801 school-year-bands (4 Leader in Me schools ever); left off the rows for thin Leader in Me coverage: az_points_912; 2016-17, 2017-18, 2018-19, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26; 0 school-years had no band to sit in; bands from the school's test rows that year 12,032, the directory's span that year 1,174, the nearest directory year's span and DOMO's current span 808
-  card: 4 Arizona measures: az_grade_ab 2016-17 l 45.16 (n=31), 2016-17 c 58.18 (n=1571), 2017-18 l 56.76 (n=37), 2017-18 c 59.35 (n=1599), 2018-19 l 58.14 (n=43), 2018-19 c 61.79 (n=1683), 2021-22 l 63.46 (n=52), 2021-22 c 72.95 (n=1723), 2022-23 l 78.12 (n=64), 2022-23 c 74.62 (n=1761), 2024-25 l 75.56 (n=90), 2024-25 c 79.54 (n=1701), 2025-26 l 88.64 (n=88), 2025-26 c 84.31 (n=1619); az_points_k8 2016-17 l 71.52 (n=31), 2016-17 c 73.97 (n=1281), 2017-18 l 75.0 (n=37), 2017-18 c 75.36 (n=1292), 2018-19 l 73.88 (n=43), 2018-19 c 75.39 (n=1281), 2021-22 l 77.24 (n=51), 2021-22 c 78.27 (n=1277), 2022-23 l 78.31 (n=60), 2022-23 c 79.09 (n=1296), 2023-24 l 77.78 (n=80), 2023-24 c 78.98 (n=1269), 2024-25 l 79.95 (n=82), 2024-25 c 79.28 (n=1251), 2025-26 l 81.93 (n=80), 2025-26 c 80.63 (n=1205); az_points_hybrid 2016-17 c 73.75 (n=26), 2017-18 c 76.23 (n=85), 2018-19 c 76.92 (n=80), 2021-22 c 74.8 (n=99), 2022-23 c 74.87 (n=121), 2023-24 c 79.14 (n=122), 2024-25 l 69.51 (n=3), 2024-25 c 77.74 (n=127); az_points_alt 2018-19 c 67.42 (n=123), 2021-22 c 67.34 (n=114), 2022-23 l 87.6 (n=3), 2022-23 c 73.22 (n=118), 2023-24 l 85.74 (n=3), 2023-24 c 76.08 (n=130), 2024-25 l 87.23 (n=3), 2024-25 c 76.91 (n=132), 2025-26 l 88.43 (n=4), 2025-26 c 76.16 (n=131) (thin, left off: az_points_912)
-  per-school A-F records for the pack: 13,919 school-years; state entity ids for 2,041 schools
-  whole-school values on bands: 0 school-year-bands that would have reached the page left off (0 of 2,829 without test rows), a grade band the school did not serve that year; by year {}; by reason {}
-  Arizona's measures on 19,016 school-year-bands: 16,324 joined to existing rows, 2,692 school-year-bands added with no test rows of their own
+  rows gain: az_points_k8 on 17,224 school-year-bands (108 Leader in Me schools ever), az_points_912 on 1,893 school-year-bands (2 Leader in Me schools ever), az_points_hybrid on 995 school-year-bands (4 Leader in Me schools ever), az_points_alt on 801 school-year-bands (4 Leader in Me schools ever); left off the rows for thin Leader in Me coverage: az_points_912; 2016-17, 2017-18, 2018-19, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26; 0 school-years had no band to sit in; bands from the school's test rows that year 12,037, the directory's span that year 1,174, the nearest directory year's span and DOMO's current span 803
+  card: 4 Arizona measures: az_grade_ab 2016-17 l 45.16 (n=31), 2016-17 c 58.18 (n=1571), 2017-18 l 56.76 (n=37), 2017-18 c 59.35 (n=1599), 2018-19 l 58.14 (n=43), 2018-19 c 61.79 (n=1683), 2021-22 l 63.46 (n=52), 2021-22 c 72.95 (n=1723), 2022-23 l 78.12 (n=64), 2022-23 c 74.62 (n=1761), 2024-25 l 75.56 (n=90), 2024-25 c 79.54 (n=1701), 2025-26 l 88.64 (n=88), 2025-26 c 84.35 (n=1623); az_points_k8 2016-17 l 71.52 (n=31), 2016-17 c 73.97 (n=1281), 2017-18 l 75.0 (n=37), 2017-18 c 75.36 (n=1292), 2018-19 l 73.88 (n=43), 2018-19 c 75.39 (n=1281), 2021-22 l 77.24 (n=51), 2021-22 c 78.27 (n=1277), 2022-23 l 78.31 (n=60), 2022-23 c 79.09 (n=1296), 2023-24 l 77.78 (n=80), 2023-24 c 78.98 (n=1269), 2024-25 l 79.95 (n=82), 2024-25 c 79.28 (n=1251), 2025-26 l 81.93 (n=80), 2025-26 c 80.63 (n=1205); az_points_hybrid 2016-17 c 73.75 (n=26), 2017-18 c 76.23 (n=85), 2018-19 c 76.92 (n=80), 2021-22 c 74.8 (n=99), 2022-23 c 74.87 (n=121), 2023-24 c 79.14 (n=122), 2024-25 l 69.51 (n=3), 2024-25 c 77.74 (n=127); az_points_alt 2018-19 c 67.42 (n=123), 2021-22 c 67.34 (n=114), 2022-23 l 87.6 (n=3), 2022-23 c 73.22 (n=118), 2023-24 l 85.74 (n=3), 2023-24 c 76.08 (n=130), 2024-25 l 87.23 (n=3), 2024-25 c 76.91 (n=132), 2025-26 l 88.43 (n=4), 2025-26 c 76.16 (n=131) (thin, left off: az_points_912)
+  per-school A-F records for the pack: 13,923 school-years; state entity ids for 2,041 schools
+  whole-school values on bands: 0 school-year-bands that would have reached the page left off (0 of 2,826 without test rows), a grade band the school did not serve that year; by year {}; by reason {}
+  Arizona's measures on 19,020 school-year-bands: 16,331 joined to existing rows, 2,689 school-year-bands added with no test rows of their own
   graduation rates at schools with no grade 12 that year set aside: 20 values on 5 school-years (3 of them exactly 0), by year {2016: 5, 2017: 5, 2018: 8, 2022: 2}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 5
   exact-zero graduation rates: 5 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 0, 'untestable': 5, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 2,052 schools (1,098 yes), charter 603, magnet 0, alternative 48; Title I published 2017-2022, carried forward after
@@ -78,17 +77,17 @@ building matched pairs, inside each band ...
   headline 2021-22 to 2025-26: {'y0': 2022, 'y1': 2026, 'lim_n': 79, 'comp_n': 1266, 'lim_change': 3.25, 'comp_change': 1.42, 'p': 0.047} · without the 11 undated schools {'y0': 2022, 'y1': 2026, 'lim_n': 69, 'comp_n': 1266, 'lim_change': 2.95, 'comp_change': 1.42, 'p': 0.124}
   roster: 80 counted, 38 exited, 2 not counted yet, 4 not counted
 measures not offered (no school-year carries a value): chronic_absent
-best-performing schools: 7 of 88 counted schools, 48 measures in 11 outcomes
+best-performing schools: 9 of 88 counted schools, 48 measures in 11 outcomes
 
-wrote az_payload.json  (30.7 MB, 66,950 rows) · page kind full (79 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
+wrote az_payload.json  (31.3 MB, 68,471 rows) · page kind full (79 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'ec3b44ce6a77'}
 
 $ python3 build2.py az_payload.json AZ_Dashboard.html AZ_Methods.html
-payload 30.7 MB -> 1.41 MB gzip
-AZ_Dashboard.html: 2163 KB
-AZ_Methods.html: 67 KB
+payload 31.3 MB -> 1.43 MB gzip
+AZ_Dashboard.html: 2185 KB
+AZ_Methods.html: 69 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state AZ --work /tmp/work2/AZ --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
+$ python3 /sessions/rcw-01ehwqywdgbeteyyyangarae/mnt/State Data Files/Build/verify_core.py --state AZ --work /tmp/work2/AZ --core /sessions/rcw-01ehwqywdgbeteyyyangarae/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -160,7 +159,7 @@ ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [2,180 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [2,182 rows]
 ok   Lighthouse schools are inside the Leader in Me family
 ok   combined-grade schools appear in both bands  [1143 schools]
 ok   the school count never exceeds the band-slice count  [1345 schools vs 1907 band slices]
@@ -179,9 +178,9 @@ ok   the MRA trend stays inside one instrument version
 ok   every promised MRA group either draws or is explained with real counts  [drawn=['all', 'early', 'established', 'lighthouse'] absent=[]]
 ok   movers are built on ten or more schools each
 ok   no row carrying only the state's measures sits on a band where the school has test rows that year (one row per band)  [0 rows]
-ok   every row carrying only the state's measures sits on a grade band the school served that year (NCES directory, re-read here)  [2,692 such rows; 0 off the school's span, by year {}; directory 2017-2024]
+ok   every row carrying only the state's measures sits on a grade band the school served that year (NCES directory, re-read here)  [2,689 such rows; 0 off the school's span, by year {}; directory 2017-2024]
 ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [2,430 school-years carry one; 0 at a school with no grade 12 that year]
-ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [5 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   no graduation rate of exactly 0 stands in New York or at a school-year the reviewed list sets aside (contradicted, placeholder, or a likely reporting error; re-read here)  [5 exact-zero school-years on the rows; 0 that should have been set aside]
 ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [5 named; 0 missing]
   demo district: Chandler Unified District #80 · prospect district: Gilbert Unified District
 ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [2,430 of 2,430 school-years]
@@ -244,9 +243,9 @@ ok   the MRA view downloads one row per school, year and measure  [3,238 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [174,458 bytes]
 ok   the pptx export is named for the state and chart  [AZ_Percent_meeting_the_standard_year_by_year_Arizona_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [176,640 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [176,877 bytes]
 ok   the docx export is named for the state and chart  [AZ_Percent_meeting_the_standard_year_by_year_Arizona_schools.docx]
-ok   the research pack downloads with its sections  [13,127 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
+ok   the research pack downloads with its sections  [13,213 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'mra_school', 'report_card', 'report_card_school']]
 ok   the pack's Leader in Me count for the district is the page's  [3 vs 3]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Arizona schools like Gilbert Unified District’s, between 2021-22 and 2025-26, Leader in Me schools fell 0.1% on Perce]
 ok   the look-alike box reports both counts or says why not  [Schools like Gilbert Unified District’s: 18 Leader in Me schools and 225 comparison schools look like Gilbert Unified District’s 37 schools with results in thes]
@@ -292,7 +291,7 @@ ok   the undated schools are listed by name in the payload
 179 of 179 checks pass
 ==========================================================================
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/states/az_core_verify.py --work /tmp/work2/AZ
+$ python3 /sessions/rcw-01ehwqywdgbeteyyyangarae/mnt/State Data Files/Build/states/az_core_verify.py --work /tmp/work2/AZ
 
 Arizona's own measures
 --------------------------------------------------------------------------
@@ -314,16 +313,16 @@ ok   each held measure-year names the schools behind it, each marked not rated b
 ok   a held measure-year is off the rows, the card and the pack for that measure  [none]
 ok   the A-F points are one measure per model, each subjectless; the old single measure is gone; a model is off the rows only when fewer than three Leader in Me schools were ever graded on it  [on the rows: az_points_k8 (108 Leader in Me schools), az_points_hybrid (4 Leader in Me schools), az_points_alt (4 Leader in Me schools); off: ['az_points_912']]
 ok   every entity id the page joins through is in state_ids for its school  [2,041 schools with an id]
-ok   every A-F points value on the rows is the file's own for that school-year, under the model the school was graded on that year, one model a row  [46,600 school-year-band-subject values, 0 off, 0 rows with two models]
+ok   every A-F points value on the rows is the file's own for that school-year, under the model the school was graded on that year, one model a row  [47,747 school-year-band-subject values, 0 off, 0 rows with two models]
 ok   a school with test rows that year carries its points only on the bands it reports that year (the December 11 rule)  [0 on another band]
-ok   no Arizona state-only row (one with no test rows that school-year) sits on a band the school's NCES grade span rules out that year, in any year  [2,692 state-only school-year-bands; 0 outside the span: []; directory years to 2023-24]
-ok   every counted school-year with test rows and file points carries the points on the rows, under its model  [10,310 school-years, 0 missing]
-ok   every letter, model and points value in the pack is the file's own (points for every model with a letter, none for schools under review or not rated, held measure-years left out)  [13,919 school-years, 0 off]
+ok   no Arizona state-only row (one with no test rows that school-year) sits on a band the school's NCES grade span rules out that year, in any year  [2,689 state-only school-year-bands; 0 outside the span: []; directory years to 2023-24]
+ok   every counted school-year with test rows and file points carries the points on the rows, under its model  [10,313 school-years, 0 missing]
+ok   every letter, model and points value in the pack is the file's own (points for every model with a letter, none for schools under review or not rated, held measure-years left out)  [13,923 school-years, 0 off]
 ok   every school-year on the page with an A-F record in a year carried is in the pack  [0 missing]
 ok   the pack carries only the years carried  [[2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]]
 ok   the share graded A or B counts every graded model: alternative schools with a letter carry it in the pack  [629 alternative school-years]
 ok   the card carries the share graded A or B and the K-8 points; its points are one line per model  [['az_grade_ab', 'az_points_alt', 'az_points_hybrid', 'az_points_k8']]
-ok   card line 'az_grade_ab' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each  [2017 l 45.16 (n=31); 2017 c 58.18 (n=1571); 2018 l 56.76 (n=37); 2018 c 59.35 (n=1599); 2019 l 58.14 (n=43); 2019 c 61.79 (n=1683); 2022 l 63.46 (n=52); 2022 c 72.95 (n=1723); 2023 l 78.12 (n=64); 2023 c 74.62 (n=1761); 2025 l 75.56 (n=90); 2025 c 79.54 (n=1701); 2026 l 88.64 (n=88); 2026 c 84.31 (n=1619)]
+ok   card line 'az_grade_ab' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each  [2017 l 45.16 (n=31); 2017 c 58.18 (n=1571); 2018 l 56.76 (n=37); 2018 c 59.35 (n=1599); 2019 l 58.14 (n=43); 2019 c 61.79 (n=1683); 2022 l 63.46 (n=52); 2022 c 72.95 (n=1723); 2023 l 78.12 (n=64); 2023 c 74.62 (n=1761); 2025 l 75.56 (n=90); 2025 c 79.54 (n=1701); 2026 l 88.64 (n=88); 2026 c 84.35 (n=1623)]
 ok   card line 'az_points_k8' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each  [2017 l 71.52 (n=31); 2017 c 73.97 (n=1281); 2018 l 75.0 (n=37); 2018 c 75.36 (n=1292); 2019 l 73.88 (n=43); 2019 c 75.39 (n=1281); 2022 l 77.24 (n=51); 2022 c 78.27 (n=1277); 2023 l 78.31 (n=60); 2023 c 79.09 (n=1296); 2024 l 77.78 (n=80); 2024 c 78.98 (n=1269); 2025 l 79.95 (n=82); 2025 c 79.28 (n=1251); 2026 l 81.93 (n=80); 2026 c 80.63 (n=1205)]
 ok   card line 'az_points_hybrid' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each  [2017 c 73.75 (n=26); 2018 c 76.23 (n=85); 2019 c 76.92 (n=80); 2022 c 74.8 (n=99); 2023 c 74.87 (n=121); 2024 c 79.14 (n=122); 2025 l 69.51 (n=3); 2025 c 77.74 (n=127)]
 ok   card line 'az_points_alt' recomputes from the pack on the rows' own status, three or more counted Leader in Me schools a point, a comparison point beside each  [2019 c 67.42 (n=123); 2022 c 67.34 (n=114); 2023 l 87.6 (n=3); 2023 c 73.22 (n=118); 2024 l 85.74 (n=3); 2024 c 76.08 (n=130); 2025 l 87.23 (n=3); 2025 c 76.91 (n=132); 2026 l 88.43 (n=4); 2026 c 76.16 (n=131)]
@@ -333,5 +332,14 @@ ok   the methods page prints the crosswalk's reach
 ok   the methods page names the model changes with their sources, the split by model, the masking line and the exclusions
 ok   the sources name the A-F grades
 ok   the methods page prints no missing value as a bare word (None, nan)  [0 found]
+
+Arizona's 2025-26 AzSCI science, grades 5, 8 and 11
+--------------------------------------------------------------------------
+ok   every prepared 2025-26 science row equals the department's workbook, re-read here in full (percent passing and the four levels)  [1,545 rows compared, 0 off, 0 not in the workbook; 4 rows with level 4 printed as '<2' read as 1]
+ok   the reading is proved in the prep audit: the department's 2025 file gives back every DOMO science row for 2024-25, percent passing and levels  [1,489 of 1,489 rows found, 1,489 identical]
+ok   the masked share did not rise from the 2025 file to the 2026 file (checklist 23, a state that masks the same way every year), and no grade's median school moved more than five points  [masked 44.6% then 41.7%; median change by grade 5th Grade +4, 8th Grade -1, 11th Grade +2]
+ok   every grade 5, 8 and 11 science value on the page for 2025-26 is the prepared file's value for that school and grade  [1,524 grade rows on the page, 0 off; the file has 1,544 rows at schools on the page and 1 at schools that are not]
+ok   the methods page names the science source, the proof and the masking counts
+ok   the sources name the science file
 
 ALL ARIZONA CHECKS PASS

@@ -1,5 +1,5 @@
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/build_payload_core.py --state IA --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core --out /tmp/work2/IA --data /tmp/work2/IA/data --cache /tmp/limcache
+$ python3 /sessions/rcw-01ehwqywdgbeteyyyangarae/mnt/State Data Files/Build/build_payload_core.py --state IA --core /sessions/rcw-01ehwqywdgbeteyyyangarae/mnt/State Data Files/Core --out /tmp/work2/IA --data /tmp/work2/IA/data --cache /tmp/limcache --extras ia_core_extras
 reading the core for Iowa ...
 [core] subjects: 72,500 school rows kept; dropped 54,368 rows with no school id and 1,058 with an id but no school record
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 1 with no date, 0 not in the ledger
@@ -10,7 +10,8 @@ reading the core for Iowa ...
 [core] comparison: 10 rows set aside for 5 schools the roster now carries in the same years (joined after the comparison export)
 [core] comparison: SchoolDigger measures (sd_measures_2026-12-09.parquet) laid over the export; rows added {'2018': 8, '2019': 11, '2020': 20, '2021': 18, '2022': 21, '2023': 27, '2024': 26, '2025': 33}
 [core] MRA surveys: 353 rows
-  subject rows 72,500 · roster rows 1,795 (192 schools) · comparison rows 9,723 (1112 schools) · MRA surveys 353
+  subject rows added from the state's own file: 8,622 (Iowa 2025-26 Iowa LEAD results (Iowa Department of Education, by school and grade))
+  subject rows 81,122 · roster rows 1,795 (192 schools) · comparison rows 9,723 (1112 schools) · MRA surveys 353
   identity: Berg Middle School (Newton): 192061001221 -> 192061002240
 [core] roster start dates: 0 schools filled from the ledger (school-start-dates-2026-11-23.csv), 130 with no date, 0 not in the ledger
 [core] start dates from each state's own file: 6430 schools in 50 states, 0 differ from the core roster (the state file wins), 0 best-guess expirations added
@@ -22,14 +23,19 @@ applying the cleaning rules ...
 [core] SchoolDigger measures settled on school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 1120, 'Grad Rate': 2}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}; rows added {}
 [core] IA roster: 1,772 rows -> LIM Schools (Current_Active) (11).csv
 [core] IA comparison: 9,582 rows -> All Other Schools (Non-LiM & Exited).csv
-  SchoolDigger measures settled on 10,191 school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 1120, 'Grad Rate': 2}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
-  30,800 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025]
-  Leader in Me school-years counted: 730 of 1728 reviewed
-  no start date: 1 schools · dated exits: 23 (school-years after an exit with rows: 42) · aggregate 'All grades' rows used 0, skipped 0
-  achievement levels as measures: no (2 levels, numbered from the bottom; proficiency is the top 1; 27.6% of rows in years and subjects whose levels add up; not offered because the latest year's reading and math levels do not add up)
+  SchoolDigger measures settled on 11,308 school-years with test rows: new {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 1120, 'Grad Rate': 2}; revised {'Stand Score ELEM': 0, 'Stand Score MIDD': 0, 'Stand Score HIGH': 0, 'Chronic Absence': 0, 'Grad Rate': 0}
+  ELA 2026: 1,425 rows kept out of the combined figure (Iowa gave the new Iowa LEAD test in spring 2026, with new achievement levels; the state says the results should not be compared with 2024-25 and earlier)
+  Math 2026: 1,425 rows kept out of the combined figure (Iowa gave the new Iowa LEAD test in spring 2026, with new achievement levels; the state says the results should not be compared with 2024-25 and earlier)
+  34,815 school-year-band-subject rows · years [2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+  Leader in Me school-years counted: 875 of 1920 reviewed
+  no start date: 1 schools · dated exits: 39 (school-years after an exit with rows: 79) · aggregate 'All grades' rows used 0, skipped 0
+  achievement levels as measures: no (2 levels, numbered from the bottom; proficiency is the top 1; 24.4% of rows in years and subjects whose levels add up; not offered because the latest year's reading and math levels do not add up)
   level values blanked on 2 year-subject cells that do not add up: 2014-15 ELA, 2014-15 Math
-  proficiency = 100 minus level 1 on 27.8% of rows
+  proficiency = 100 minus level 1 on 24.6% of rows
+  statewide jump: ELA 2025->2026: 73.3 -> 53.0 (-20.3)
   statewide jump: Math 2018->2019: 78.2 -> 69.8 (-8.4)
+  statewide jump: Math 2025->2026: 71.8 -> 51.9 (-19.9)
+folding in Iowa's own measures (ia_core_extras) ...
   graduation rates at schools with no grade 12 that year set aside: 0 values on 0 school-years (0 of them exactly 0), by year {}; Leader in Me school-years []; rows left empty and dropped 0; exact zeros kept at schools that serve grade 12 2
   exact-zero graduation rates: 2 school-years; set aside 0 (0 values), by year {}; kept {'confirmed': 0, 'untestable': 2, 'unreviewed': 0}; Leader in Me school-years set aside []; rows left empty and dropped 0
   school type from NCES: Title I on 1,252 schools (540 yes), charter 5, magnet 0, alternative 13; Title I published 2017-2022, carried forward after
@@ -38,18 +44,18 @@ building matched pairs, inside each band ...
   pairs 126  by band {'Primary': {'pairs': 75, 'unmatched': 2}, 'Secondary': {'pairs': 51, 'unmatched': 0}}
   MRA: 327 surveys · 123 schools · 1037 sentinel values · 7 shells
   headline 2021-22 to 2024-25: {'y0': 2022, 'y1': 2025, 'lim_n': 141, 'comp_n': 916, 'lim_change': 4.03, 'comp_change': 4.26, 'p': 0.678} · without the 4 undated schools {'y0': 2022, 'y1': 2025, 'lim_n': 138, 'comp_n': 916, 'lim_change': 4.14, 'comp_change': 4.26, 'p': 0.832}
-  roster: 128 counted, 44 exited, 19 not counted yet, 1 not counted
-best-performing schools: 21 of 131 counted schools, 45 measures in 9 outcomes
+  roster: 138 counted, 44 exited, 9 not counted yet, 1 not counted
+best-performing schools: 21 of 141 counted schools, 45 measures in 9 outcomes
 
-wrote ia_payload.json  (14.2 MB, 30,800 rows) · page kind full (141 Leader in Me schools on the headline)
-build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': '6de358045740'}
+wrote ia_payload.json  (15.8 MB, 34,815 rows) · page kind full (141 Leader in Me schools on the headline)
+build stamp: {'skill_version': '2026-12-12', 'rules_fingerprint': '14c8e8e4e5ca', 'rules_files': ['lim_rules.py', 'analysis.py'], 'builder': 'build_payload_core.py', 'builder_sha': 'ec3b44ce6a77'}
 
 $ python3 build2.py ia_payload.json IA_Dashboard.html IA_Methods.html
-payload 14.2 MB -> 0.76 MB gzip
-IA_Dashboard.html: 1317 KB
-IA_Methods.html: 47 KB
+payload 15.8 MB -> 0.84 MB gzip
+IA_Dashboard.html: 1420 KB
+IA_Methods.html: 53 KB
 
-$ python3 /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Build/verify_core.py --state IA --work /tmp/work2/IA --core /sessions/rcw-01ehwqyw3192sps2uv7epplo/mnt/State Data Files/Core
+$ python3 /sessions/rcw-01ehwqywdgbeteyyyangarae/mnt/State Data Files/Build/verify_core.py --state IA --work /tmp/work2/IA --core /sessions/rcw-01ehwqywdgbeteyyyangarae/mnt/State Data Files/Core
 
 --------------------------------------------------------------------------
 Tier 0 — install and input-value audit
@@ -91,13 +97,14 @@ ok   the straight-numbers window starts the test results at the first year of th
 ok   the straight-numbers window is labeled by its real start  [Since 2021-22]
 ok   every measure no test change touches keeps the earlier window, and every test measure reads from the test results' start  [start 2022, start_other None; 0 measures off]
 ok   a measure whose straight-numbers view starts at its own change year carries the reason to print under the headline  [[]; notes for []]
-ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2022, 2023, 2024, 2025]; declared changes []]
+ok   no combined reading-and-math comparison on the straight-numbers window crosses a declared change of test  [combined years [2022, 2023, 2024, 2025]; declared changes [2026]]
 ok   every set-aside reading or mathematics year is out of the combined figure  [[]; still in: []]
+note the headline window settles on 2022-2025 (the window's edges are 2022-2026)
 ok   the long window is scored relative to the state
 ok   no Leader in Me row counted before its Year 1  [0 rows]
-ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 115 Year 0 rows]
+ok   every Year 0 row is the school year a school launched into after it began  [0 rows out of place of 129 Year 0 rows]
 ok   the launch-year rule re-derived from start dates agrees with every counted row  [0 rows out of place]
-ok   Year 0 rows carry no years-in-process credit  [115 Year 0 rows]
+ok   Year 0 rows carry no years-in-process credit  [129 Year 0 rows]
 ok   schools with no start date appear in neither group  [1 schools]
 ok   the count of undated schools is on the methods page
 ok   no row survives after a school's dated exit, in either group  [0 rows]
@@ -105,24 +112,24 @@ ok   exited schools keep their true Leader in Me years  [40 exited schools with 
 ok   the exit counts on the methods page match the rule  [44 exited (0 from DOMO's flags)]
 ok   lim_exit carries every exited school and nothing else
 ok   the roster section lists every roster school once
-ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 128, 'exited': 44, 'not counted yet': 19, 'not counted': 1}]
+ok   the roster section's exited count matches (a school with no start date stays 'not counted')  [{'counted': 138, 'exited': 44, 'not counted yet': 9, 'not counted': 1}]
 ok   an exited school's reason names its expiration and the grace rule, or DOMO's own flag
 ok   the headline sensitivity without the undated schools is on the methods page
 ok   size bands are the NCES categories in the payload's order
 ok   the poverty share rides on most rows for the look-alike caliper  [100%]
 ok   every offered measure is carried by at least one school-year
-ok   the composite flag keeps science, social studies and writing out of the no-filter view
+ok   the composite flag keeps science, social studies and writing out of the no-filter view  [declared exclusions: [('ELA', 2026), ('Math', 2026)]]
 ok   the grade table lists tested grades in order and every school in it has a name
-ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [556 schools]
+ok   grade-4 reading values in the grade table equal the subject file's, to the tenth  [547 schools]
 ok   the grade table carries no school-year the rules dropped
 ok   no level measure is offered when the level structure is unconfirmed  [the latest year's reading and math levels do not add up]
 ok   school names and start dates are in the payload for the pack
 ok   MRA by-school rows exist for the pack
 ok   the MRA respondent map names a group or a blend for every measure
 ok   look-alike settings are in the payload with their rationale
-ok   a Leader in Me school's years before launch count in the comparison group  [2,136 rows]
+ok   a Leader in Me school's years before launch count in the comparison group  [2,147 rows]
 ok   Lighthouse schools are inside the Leader in Me family
-ok   combined-grade schools appear in both bands  [318 schools]
+ok   combined-grade schools appear in both bands  [329 schools]
 ok   the school count never exceeds the band-slice count  [1063 schools vs 1229 band slices]
 ok   pairs are built inside bands
 ok   the by-band pair counts sum to the total
@@ -140,7 +147,7 @@ ok   every promised MRA group either draws or is explained with real counts  [dr
 ok   movers are built on ten or more schools each
 skip every row carrying only the state's measures sits on a band the school served that year  [no row carries only the state's measures]
 ok   every graduation rate sits at a school whose grade span that year reaches grade 12 (NCES directory, re-read here)  [1,646 school-years carry one; 0 at a school with no grade 12 that year]
-ok   no graduation rate of exactly 0 stands in New York or where the state's own files contradict it (reviewed list, re-read here)  [2 exact-zero school-years on the rows; 0 that should have been set aside]
+ok   no graduation rate of exactly 0 stands in New York or at a school-year the reviewed list sets aside (contradicted, placeholder, or a likely reporting error; re-read here)  [2 exact-zero school-years on the rows; 0 that should have been set aside]
 ok   every exact-zero graduation rate on the rows is named in the build's grad_zeros audit (the rule ran on this page)  [2 named; 0 missing]
   demo district: Des Moines Independent Community School District · prospect district: Dubuque Community School District
 ok   the graduation rate on tested secondary school-years is SchoolDigger's, on the year its class graduated (re-keyed here from the raw table)  [1,646 of 1,646 school-years]
@@ -149,7 +156,7 @@ ok   the graduation rate on tested secondary school-years is SchoolDigger's, on 
 Tier 2 — behaviour in a real browser
 --------------------------------------------------------------------------
 ok   the page loads and the headline renders
-ok   load time is workable  [0.3s]
+ok   load time is workable  [0.2s]
 ok   no console errors on load
 ok   chart c1 draws an svg or explains why
 ok   chart c2 draws an svg or explains why
@@ -200,9 +207,9 @@ ok   the MRA view downloads one row per school, year and measure  [9,127 rows]
 ok   leaving the MRA tab restores the explore view
 ok   export c1.pptx downloads, opens and carries the chart image  [195,710 bytes]
 ok   the pptx export is named for the state and chart  [IA_Percent_meeting_the_standard_year_by_year_Iowa_schools.pptx]
-ok   export c1.docx downloads, opens and carries the chart image  [195,301 bytes]
+ok   export c1.docx downloads, opens and carries the chart image  [195,742 bytes]
 ok   the docx export is named for the state and chart  [IA_Percent_meeting_the_standard_year_by_year_Iowa_schools.docx]
-ok   the research pack downloads with its sections  [8,990 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'roster', 'school']]
+ok   the research pack downloads with its sections  [9,223 rows, sections ['about', 'field_insight', 'growth_test', 'movement', 'mra', 'report_card', 'roster', 'school']]
 ok   the pack's Leader in Me count for the district is the page's  [9 vs 9]
 ok   look-alike mode rewrites the headline around the anchor district, or says nothing matched  [In Iowa schools like Dubuque Community School District’s, between 2021-22 and 2024-25, Leader in Me schools rose 4.2% on]
 ok   the look-alike box reports both counts or says why not  [Schools like Dubuque Community School District’s: 13 Leader in Me schools and 48 comparison schools look like Dubuque Community School District’s 19 schools wit]
@@ -248,3 +255,23 @@ ok   a statewide jump is flagged on the methods page
 ==========================================================================
 174 of 174 checks pass · 1 skipped
 ==========================================================================
+
+$ python3 /sessions/rcw-01ehwqywdgbeteyyyangarae/mnt/State Data Files/Build/states/ia_core_verify.py --work /tmp/work2/IA
+
+Iowa's own file
+--------------------------------------------------------------------------
+ok   the audit beside the prepared file proves the reading on 2024-25: every DOMO row found and identical  [8,588 of 8,588]
+ok   both state workbooks are in the build's data folder
+ok   the 2025-26 workbook re-read here has the cells and small-N counts the audit recorded  [25,272 cells, 8,793 values, 447 small N]
+ok   small N is the state's every-year rule: about the same share of cells in both years  [397 in 2024-25, 447 in 2025-26]
+ok   2025-26: every grade-level value on the page is the value the state's workbook prints for that school, grade and subject  [8,331 of 8,331 identical, 0 different, 0 at schools whose id the core moved or the directory does not list; []]
+ok   2025-26: no value on the page sits on a cell the state prints as small N  [0]
+ok   2024-25: every grade-level value on the page is the value the state's workbook prints for that school, grade and subject  [8,418 of 8,418 identical, 0 different, 0 at schools whose id the core moved or the directory does not list; []]
+ok   2024-25: no value on the page sits on a cell the state prints as small N  [0]
+ok   every prepared 2025-26 row is on the page, except at roster schools counted in neither group that year (exited, or no start date; named on the page)  [8,331 on the page of 8,622 prepared; 291 rows at 38 roster schools that are exited or have no start date; unexplained []]
+ok   the prepared file carries English language arts, mathematics and science in the grades DOMO carried in 2024-25, and no test DOMO did not carry  [['English Language Arts', 'Mathematics', 'Science']]
+ok   the page names the change of test for English language arts, mathematics and science from 2025-26  [{'ELA': 2026, 'Math': 2026, 'Science': 2026}]
+ok   the methods page names Iowa LEAD, the state's caution on comparing with earlier years, and the science standard setting still to come
+ok   the methods page says the combined reading-and-math figure ends at 2024-25
+ok   the state's file is listed among the page's sources
+ALL IOWA CHECKS PASS
